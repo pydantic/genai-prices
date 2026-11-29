@@ -2016,6 +2016,32 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='global.openai.gpt-6.2-astra',
+                match=ClauseContains(contains='global.openai.gpt-6.2-astra'),
+                name='GPT-6.2 Astra (global)',
+                context_window=1050000,
+                price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html, https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='global.openai.gpt-6.2-sol',
+                match=ClauseContains(contains='global.openai.gpt-6.2-sol'),
+                name='GPT-6.2 Sol (global)',
+                context_window=1050000,
+                price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html, https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
                 id='global.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='global.zai.glm-5.3'), ClauseEndsWith(ends_with='/global.zai.glm-5.3')]
@@ -3159,6 +3185,50 @@ providers: list[Provider] = [
                         base=Decimal('0.055'), tiers=[Tier(start=272000, price=Decimal('0.11'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('5.5'), tiers=[Tier(start=272000, price=Decimal('8.25'))]),
+                ),
+            ),
+            ModelInfo(
+                id='regional.openai.gpt-6.2-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseStartsWith(starts_with='openai.gpt-6.2-astra'),
+                        ClauseStartsWith(starts_with='gpt-6.2-astra'),
+                        ClauseContains(contains='us.openai.gpt-6.2-astra'),
+                    ]
+                ),
+                name='GPT-6.2 Astra (regional)',
+                context_window=1050000,
+                price_comments='In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.2 Astra. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8.8'), tiers=[Tier(start=272000, price=Decimal('17.6'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('11'), tiers=[Tier(start=272000, price=Decimal('22'))]),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.44'), tiers=[Tier(start=272000, price=Decimal('0.88'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('44'), tiers=[Tier(start=272000, price=Decimal('66'))]),
+                ),
+            ),
+            ModelInfo(
+                id='regional.openai.gpt-6.2-sol',
+                match=ClauseOr(
+                    or_=[
+                        ClauseStartsWith(starts_with='openai.gpt-6.2-sol'),
+                        ClauseStartsWith(starts_with='gpt-6.2-sol'),
+                        ClauseContains(contains='us.openai.gpt-6.2-sol'),
+                    ]
+                ),
+                name='GPT-6.2 Sol (regional)',
+                context_window=1050000,
+                price_comments='In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.2 Sol. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2.2'), tiers=[Tier(start=272000, price=Decimal('4.4'))]),
+                    cache_write_mtok=TieredPrices(
+                        base=Decimal('2.75'), tiers=[Tier(start=272000, price=Decimal('5.5'))]
+                    ),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.11'), tiers=[Tier(start=272000, price=Decimal('0.22'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('11'), tiers=[Tier(start=272000, price=Decimal('16.5'))]),
                 ),
             ),
             ModelInfo(
