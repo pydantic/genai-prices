@@ -64,7 +64,7 @@ Merge the finisher change before the Team Worker sends these requests; GitHub dr
 Deploy the Team Worker and apply its D1 migration before merging these workflow changes. Configure the new Slack app and
 its Worker secrets, then enable `app_mention` after the targeted lockfile exists on main. The previous notifier stays intact.
 
-Compile both sources with gh-aw `v0.91.1`. The new entrypoint uses the existing Mistral, safe-output App, and trusted Logfire
+Compile both sources with gh-aw `v0.91.1`. The new entrypoint uses the weekly check's Mistral, safe-output App, and trusted Logfire
 secrets with the same boundaries. Callback jobs separately request job-scoped OIDC tokens.
 Run workflow contract tests, source/bridge/transport/scope tests, the pinned agent-composition check, and repository checks.
 

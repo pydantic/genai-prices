@@ -50,7 +50,7 @@ The workflow imports the public [Pydantic AI engine] and runs CLAI 2 with harnes
 `openai/` routing prefix before sending the model ID upstream. gh-aw configures the API proxy to forward
 `/v1/chat/completions` to `https://api.mistral.ai/v1/chat/completions` and inject `MISTRAL_API_KEY` as a bearer token.
 The sandbox receives a placeholder key; the provider secret remains in the proxy.
-See Mistral's [chat completions API][mistral-api] and [model list][mistral-pricing].
+See Mistral's [chat completions API][mistral-api] and [API pricing][mistral-pricing].
 
 `PAI_AGENT: scripts.price_check_agent:agent` selects the workflow's tool composition. It binds gh-aw's published
 proxy-aware fetcher as `web_fetch`, adds Coder's filesystem and shell tools, and disables delegation. The shell retains proxy,
