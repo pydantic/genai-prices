@@ -3275,7 +3275,7 @@ export const data: Provider[] = [
         id: 'global.openai.gpt-6.2-astra',
         name: 'GPT-6.2 Astra (global)',
         match: {
-          contains: 'global.openai.gpt-6.2-astra',
+          ends_with: 'global.openai.gpt-6.2-astra',
         },
         context_window: 1050000,
         price_comments:
@@ -3323,7 +3323,7 @@ export const data: Provider[] = [
         id: 'global.openai.gpt-6.2-sol',
         name: 'GPT-6.2 Sol (global)',
         match: {
-          contains: 'global.openai.gpt-6.2-sol',
+          ends_with: 'global.openai.gpt-6.2-sol',
         },
         context_window: 1050000,
         price_comments:
@@ -5498,13 +5498,13 @@ export const data: Provider[] = [
         match: {
           or: [
             {
-              starts_with: 'openai.gpt-6.2-astra',
+              equals: 'openai.gpt-6.2-astra',
             },
             {
-              starts_with: 'gpt-6.2-astra',
+              equals: 'gpt-6.2-astra',
             },
             {
-              contains: 'us.openai.gpt-6.2-astra',
+              ends_with: 'us.openai.gpt-6.2-astra',
             },
           ],
         },
@@ -5556,13 +5556,13 @@ export const data: Provider[] = [
         match: {
           or: [
             {
-              starts_with: 'openai.gpt-6.2-sol',
+              equals: 'openai.gpt-6.2-sol',
             },
             {
-              starts_with: 'gpt-6.2-sol',
+              equals: 'gpt-6.2-sol',
             },
             {
-              contains: 'us.openai.gpt-6.2-sol',
+              ends_with: 'us.openai.gpt-6.2-sol',
             },
           ],
         },

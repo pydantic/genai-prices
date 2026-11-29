@@ -2017,7 +2017,7 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='global.openai.gpt-6.2-astra',
-                match=ClauseContains(contains='global.openai.gpt-6.2-astra'),
+                match=ClauseEndsWith(ends_with='global.openai.gpt-6.2-astra'),
                 name='GPT-6.2 Astra (global)',
                 context_window=1050000,
                 price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html, https://developers.openai.com/api/docs/models/gpt-6.2-astra",
@@ -2030,7 +2030,7 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='global.openai.gpt-6.2-sol',
-                match=ClauseContains(contains='global.openai.gpt-6.2-sol'),
+                match=ClauseEndsWith(ends_with='global.openai.gpt-6.2-sol'),
                 name='GPT-6.2 Sol (global)',
                 context_window=1050000,
                 price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html, https://developers.openai.com/api/docs/models/gpt-6.2-sol",
@@ -3191,9 +3191,9 @@ providers: list[Provider] = [
                 id='regional.openai.gpt-6.2-astra',
                 match=ClauseOr(
                     or_=[
-                        ClauseStartsWith(starts_with='openai.gpt-6.2-astra'),
-                        ClauseStartsWith(starts_with='gpt-6.2-astra'),
-                        ClauseContains(contains='us.openai.gpt-6.2-astra'),
+                        ClauseEquals(equals='openai.gpt-6.2-astra'),
+                        ClauseEquals(equals='gpt-6.2-astra'),
+                        ClauseEndsWith(ends_with='us.openai.gpt-6.2-astra'),
                     ]
                 ),
                 name='GPT-6.2 Astra (regional)',
@@ -3212,9 +3212,9 @@ providers: list[Provider] = [
                 id='regional.openai.gpt-6.2-sol',
                 match=ClauseOr(
                     or_=[
-                        ClauseStartsWith(starts_with='openai.gpt-6.2-sol'),
-                        ClauseStartsWith(starts_with='gpt-6.2-sol'),
-                        ClauseContains(contains='us.openai.gpt-6.2-sol'),
+                        ClauseEquals(equals='openai.gpt-6.2-sol'),
+                        ClauseEquals(equals='gpt-6.2-sol'),
+                        ClauseEndsWith(ends_with='us.openai.gpt-6.2-sol'),
                     ]
                 ),
                 name='GPT-6.2 Sol (regional)',

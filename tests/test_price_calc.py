@@ -1006,6 +1006,18 @@ def test_aws_gpt_5_6_context_boundary(model_ref: str, short_input_rate: Decimal,
         ('us.openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        (
+            'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.openai.gpt-6.2-astra',
+            'global.openai.gpt-6.2-astra',
+            Decimal('8'),
+            Decimal('16'),
+        ),
+        (
+            'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.openai.gpt-6.2-sol',
+            'regional.openai.gpt-6.2-sol',
+            Decimal('2.2'),
+            Decimal('4.4'),
+        ),
     ],
 )
 def test_aws_gpt_6_context_boundary(
@@ -1022,6 +1034,20 @@ def test_aws_gpt_6_context_boundary(
 
         assert price.model.id == model_id
         assert price.input_price == rate * tokens / 1_000_000
+
+
+@pytest.mark.parametrize(
+    'model_ref',
+    [
+        f'{prefix}gpt-6.2-{model}-healthcare'
+        for model in ('astra', 'sol')
+        for prefix in ('', 'openai.', 'us.openai.', 'global.openai.')
+    ],
+)
+def test_aws_gpt_6_2_matchers_reject_other_ids(model_ref: str) -> None:
+    """OpenAI's `-healthcare` configurations are separate models and must not get the Bedrock GPT-6.2 rates."""
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='aws')
 
 
 @pytest.mark.parametrize(
