@@ -1,7 +1,7 @@
 # Agentic price-update workflow
 
 ```bash
-gh secret set ZAI_API_KEY
+gh secret set MISTRAL_API_KEY
 gh secret set LOGFIRE_OTLP_AUTHORIZATION
 gh variable set PRICE_UPDATE_APP_CLIENT_ID --body Iv23libntR0K6oyQrZWX
 gh secret set PRICE_UPDATE_APP_PRIVATE_KEY < /path/to/genai-prices-automation.private-key.pem
@@ -34,7 +34,7 @@ See [performance measurements and implementation plan](AGENTIC_PRICE_CHECK_PERFO
 | Variable or secret             | Purpose                                                                                             |
 | ------------------------------ | --------------------------------------------------------------------------------------------------- |
 | `AGENTIC_WORKFLOWS_ENABLED`    | Set this repository variable to `true` to enable the checks.                                        |
-| `ZAI_API_KEY`                  | Repository secret held by the API proxy for GLM-5.3-Flash through Z.ai's Anthropic-compatible API.  |
+| `MISTRAL_API_KEY`              | Repository secret held by the API proxy for DeepSeek V4.1 Flash through Mistral's API.              |
 | `PRICE_UPDATE_APP_CLIENT_ID`   | Repository variable containing the GenAI Prices Automation App's client ID: `Iv23libntR0K6oyQrZWX`. |
 | `PRICE_UPDATE_APP_PRIVATE_KEY` | Repository secret containing the App's complete PEM private key.                                    |
 | `SLACK_WEBHOOK_URL`            | Slack incoming-webhook URL for the channel that should receive price-update PR links.               |
@@ -46,11 +46,11 @@ and store the webhook secret there instead of at repository scope. The job fails
 the request. It does not undo a successfully created PR.
 
 The workflow imports the public [Pydantic AI engine] and runs CLAI 2 with harness version `0.60.0`.
-`engine.model: anthropic/glm-5.3-flash` selects the Anthropic Messages protocol. The engine removes the
-`anthropic/` routing prefix before sending the model ID upstream. gh-aw configures the API proxy to forward
-`/v1/messages` to `https://api.z.ai/api/anthropic/v1/messages` and inject `ZAI_API_KEY` as `x-api-key`.
+`engine.model: openai/deepseek-v4-1-flash-1017` selects the Chat Completions protocol. The engine removes the
+`openai/` routing prefix before sending the model ID upstream. gh-aw configures the API proxy to forward
+`/v1/chat/completions` to `https://api.mistral.ai/v1/chat/completions` and inject `MISTRAL_API_KEY` as a bearer token.
 The sandbox receives a placeholder key; the provider secret remains in the proxy.
-See Z.ai's [model documentation][zai-model] and [endpoint guide][zai-api].
+See Mistral's [chat completions API][mistral-api] and [model list][mistral-pricing].
 
 `PAI_AGENT: scripts.price_check_agent:agent` selects the workflow's tool composition. It binds gh-aw's published
 proxy-aware fetcher as `web_fetch`, adds Coder's filesystem and shell tools, and disables delegation. The shell retains proxy,
@@ -200,15 +200,15 @@ The public engine requires gh-aw v0.91.1 or newer for canonical sessions and sch
 This workflow pins v0.91.1 and firewall 0.28.31. Keep `max-ai-credits: -1` and `max-daily-ai-credits: -1`:
 the compiler omits the configurable per-run credit budget and disables token steering. AWF still enforces
 its fixed, non-configurable 10,000-credit ceiling. A custom upstream also disables
-model fallback, preserving `glm-5.3-flash`.
+model fallback, preserving `deepseek-v4-1-flash-1017`.
 
 `models.default-ai-credits-pricing` supplies fallback accounting in USD per million tokens, avoiding
 `unknown_model_ai_credits` for an unrecognized model. Catalog pricing takes precedence over this fallback.
-`models.providers.anthropic` supplies an accounting
+`models.providers.openai` supplies an accounting
 overlay in USD per token, used for reporting and credit enforcement before catalog/fallback pricing for this provider.
-Both use Z.ai's [published API rates][zai-pricing],
-checked on 2026-10-15.
-These are API-equivalent accounting figures, not Coding Plan charges or quota measurements. Threat detection
+Both use Mistral's [published API rates][mistral-pricing],
+checked on 2026-11-29.
+These are API-equivalent accounting figures, not Mistral plan charges or quota measurements. Threat detection
 remains disabled under the existing safe-output policy.
 
 ### Verify a branch run
@@ -229,7 +229,7 @@ The trusted host exporter described above uses service `gh-aw.agentic-price-chec
 Native in-process model/tool export is deliberately disabled; exporter variables are excluded from the agent container.
 The canonical session and usage artifacts remain available without an exporter. Missing Logfire rows or zero-valued
 provider usage fields do not prove zero consumption. Compare only runs that reached the agent, and distinguish
-reported tokens from Coding Plan quota consumption.
+reported tokens from Mistral plan quota consumption.
 
 To add a provider to the ordinary weekly sweep, update `.github/agentic-price-check-providers.yml`, update the shared network policy if needed, and
 add its YAML path to `create-pull-request.allowed-files` in both `agentic-price-check.md` and
@@ -245,6 +245,5 @@ aggregator prices, or remembered values.
 [GitHub Actions schedule syntax]: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule
 [GitHub Actions concurrency]: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
 [Pydantic AI engine]: https://github.com/pydantic/pydantic-ai/blob/main/src/pydantic_ai_harness/gh-aw/pydantic.md
-[zai-model]: https://docs.z.ai/guides/vlm/glm-5.3-flash
-[zai-api]: https://docs.z.ai/devpack/latest-model
-[zai-pricing]: https://docs.z.ai/guides/overview/pricing
+[mistral-api]: https://docs.mistral.ai/api/endpoint/chat
+[mistral-pricing]: https://docs.mistral.ai/inference/pricing
