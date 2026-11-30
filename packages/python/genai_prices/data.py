@@ -2042,6 +2042,26 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='global.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.6'), ClauseEndsWith(ends_with='/global.xai.grok-4.6')]
+                ),
+                name='Grok 4.6 (global)',
+                context_window=500000,
+                price_comments="Launched on Bedrock 2026-08-18. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='global.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.7'), ClauseEndsWith(ends_with='/global.xai.grok-4.7')]
+                ),
+                name='Grok 4.7 (global)',
+                context_window=524288,
+                price_comments="Launched on Bedrock 2026-09-28. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
                 id='global.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='global.zai.glm-5.3'), ClauseEndsWith(ends_with='/global.zai.glm-5.3')]
@@ -3232,6 +3252,38 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='regional.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.6'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.6'),
+                        ClauseEquals(equals='xai.grok-4.6'),
+                    ]
+                ),
+                name='Grok 4.6 (regional)',
+                context_window=500000,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.6-mantle-*` usage types), so the bare `xai.grok-4.6` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
+                id='regional.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.7'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.7'),
+                        ClauseEquals(equals='xai.grok-4.7'),
+                    ]
+                ),
+                name='Grok 4.7 (regional)',
+                context_window=524288,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.7-mantle-*` usage types), so the bare `xai.grok-4.7` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
                 id='regional.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='us.zai.glm-5.3'), ClauseEndsWith(ends_with='/us.zai.glm-5.3')]
@@ -3261,6 +3313,16 @@ providers: list[Provider] = [
                 context_window=128000,
                 price_comments="Bedrock serves Palmyra X5 through cross-region inference profiles, so the model reference arrives prefixed, e.g. 'us.writer.palmyra-x5-v1:0'. Pricing is flat across regions. Ref: https://aws.amazon.com/bedrock/pricing/",
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='xai.grok-4.3',
+                match=ClauseOr(or_=[ClauseEquals(equals='xai.grok-4.3'), ClauseEndsWith(ends_with='/xai.grok-4.3')]),
+                name='Grok 4.3',
+                context_window=1000000,
+                price_comments='Launched on Bedrock 2026-06-15. In-Region inference only, on the `bedrock-mantle` endpoint. Standard tier. Grok has no cache-write charge on Bedrock. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
         ],
     ),
