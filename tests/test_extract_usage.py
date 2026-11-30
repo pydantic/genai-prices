@@ -1127,7 +1127,7 @@ def test_cohere_default_flavor_uses_billed_units_and_prices():
     assert extracted_usage.provider.name == snapshot('Cohere')
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == snapshot('command-r-plus')
-    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.0001125'))
+    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.000159'))
 
 
 def test_cohere_tokens_flavor_extracts_raw_tokens_and_cache():
@@ -1940,6 +1940,22 @@ def test_accumulate_extracted_usage():
     assert Usage(input_tokens=1).__radd__(Usage(output_tokens=2)) == Usage(input_tokens=1, output_tokens=2)
     with pytest.raises(TypeError):
         _ = Usage() + 1
+
+    model_less = ExtractedUsage(
+        usage=Usage(input_tokens=5, output_tokens=42),
+        model=None,
+        provider=extracted.provider,
+        auto_update_timestamp=None,
+    )
+    assert (model_less + model_less).usage == Usage(input_tokens=10, output_tokens=84)
+    with pytest.raises(ValueError, match='models do not match'):
+        _ = model_less + extracted
+    total = sum([extracted, extracted])
+    assert isinstance(total, ExtractedUsage)
+    assert total.usage == double_extracted.usage
+    total_model_less = sum([model_less, model_less])
+    assert isinstance(total_model_less, ExtractedUsage)
+    assert total_model_less.usage == Usage(input_tokens=10, output_tokens=84)
 
 
 @pytest.mark.parametrize('with_details', [True, False])

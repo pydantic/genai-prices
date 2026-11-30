@@ -288,7 +288,7 @@ timeout-minutes: 90
 max-ai-credits: -1
 max-daily-ai-credits: -1
 engine:
-  model: anthropic/glm-5.3-flash
+  model: openai/deepseek-v4-1-flash-1017
 sandbox:
   agent:
     token-steering: false

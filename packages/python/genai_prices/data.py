@@ -11,7 +11,7 @@ providers: list[Provider] = [
     Provider(
         id='anthropic',
         name='Anthropic',
-        api_pattern='https://api\\.anthropic\\.com',
+        api_pattern='https://(api\\.anthropic\\.com|claude\\.googleapis\\.com)(?:[:/?#]|$)',
         pricing_urls=['https://www.anthropic.com/pricing#api'],
         price_comments="Message Batches API usage is charged at 50% of the standard rates. Prompt caching multipliers stack with the batch discount, so batch cache writes and cache reads are also 50% of standard; on Claude Haiku 5.5 the over-100k-token prompt tier is halved too. Web search ($10 per 1,000 searches) has no published batch rate, so it stays at the standard price. Batch variants cover the active models listed in Anthropic's batch price table as of 2026-10-14; earlier batch history is not modelled. Retired models are skipped. Refs: https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing, https://platform.claude.com/docs/en/about-claude/pricing#batch-processing",
         model_match=ClauseContains(contains='claude'),
@@ -2016,6 +2016,52 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='global.openai.gpt-6.2-astra',
+                match=ClauseEndsWith(ends_with='global.openai.gpt-6.2-astra'),
+                name='GPT-6.2 Astra (global)',
+                context_window=1050000,
+                price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html, https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='global.openai.gpt-6.2-sol',
+                match=ClauseEndsWith(ends_with='global.openai.gpt-6.2-sol'),
+                name='GPT-6.2 Sol (global)',
+                context_window=1050000,
+                price_comments="Launched on Bedrock 2026-11-17. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. AWS bills the whole request at long-context rates above 272K input tokens: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html, https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
+                id='global.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.6'), ClauseEndsWith(ends_with='/global.xai.grok-4.6')]
+                ),
+                name='Grok 4.6 (global)',
+                context_window=500000,
+                price_comments="Launched on Bedrock 2026-08-18. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='global.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.7'), ClauseEndsWith(ends_with='/global.xai.grok-4.7')]
+                ),
+                name='Grok 4.7 (global)',
+                context_window=524288,
+                price_comments="Launched on Bedrock 2026-09-28. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
                 id='global.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='global.zai.glm-5.3'), ClauseEndsWith(ends_with='/global.zai.glm-5.3')]
@@ -3162,6 +3208,82 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='regional.openai.gpt-6.2-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai.gpt-6.2-astra'),
+                        ClauseEquals(equals='gpt-6.2-astra'),
+                        ClauseEndsWith(ends_with='us.openai.gpt-6.2-astra'),
+                    ]
+                ),
+                name='GPT-6.2 Astra (regional)',
+                context_window=1050000,
+                price_comments='In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.2 Astra. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8.8'), tiers=[Tier(start=272000, price=Decimal('17.6'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('11'), tiers=[Tier(start=272000, price=Decimal('22'))]),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.44'), tiers=[Tier(start=272000, price=Decimal('0.88'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('44'), tiers=[Tier(start=272000, price=Decimal('66'))]),
+                ),
+            ),
+            ModelInfo(
+                id='regional.openai.gpt-6.2-sol',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai.gpt-6.2-sol'),
+                        ClauseEquals(equals='gpt-6.2-sol'),
+                        ClauseEndsWith(ends_with='us.openai.gpt-6.2-sol'),
+                    ]
+                ),
+                name='GPT-6.2 Sol (regional)',
+                context_window=1050000,
+                price_comments='In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.2 Sol. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2.2'), tiers=[Tier(start=272000, price=Decimal('4.4'))]),
+                    cache_write_mtok=TieredPrices(
+                        base=Decimal('2.75'), tiers=[Tier(start=272000, price=Decimal('5.5'))]
+                    ),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.11'), tiers=[Tier(start=272000, price=Decimal('0.22'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('11'), tiers=[Tier(start=272000, price=Decimal('16.5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='regional.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.6'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.6'),
+                        ClauseEquals(equals='xai.grok-4.6'),
+                    ]
+                ),
+                name='Grok 4.6 (regional)',
+                context_window=500000,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.6-mantle-*` usage types), so the bare `xai.grok-4.6` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
+                id='regional.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.7'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.7'),
+                        ClauseEquals(equals='xai.grok-4.7'),
+                    ]
+                ),
+                name='Grok 4.7 (regional)',
+                context_window=524288,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.7-mantle-*` usage types), so the bare `xai.grok-4.7` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
                 id='regional.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='us.zai.glm-5.3'), ClauseEndsWith(ends_with='/us.zai.glm-5.3')]
@@ -3191,6 +3313,16 @@ providers: list[Provider] = [
                 context_window=128000,
                 price_comments="Bedrock serves Palmyra X5 through cross-region inference profiles, so the model reference arrives prefixed, e.g. 'us.writer.palmyra-x5-v1:0'. Pricing is flat across regions. Ref: https://aws.amazon.com/bedrock/pricing/",
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='xai.grok-4.3',
+                match=ClauseOr(or_=[ClauseEquals(equals='xai.grok-4.3'), ClauseEndsWith(ends_with='/xai.grok-4.3')]),
+                name='Grok 4.3',
+                context_window=1000000,
+                price_comments='Launched on Bedrock 2026-06-15. In-Region inference only, on the `bedrock-mantle` endpoint. Standard tier. Grok has no cache-write charge on Bedrock. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
         ],
     ),
@@ -4494,18 +4626,38 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='command-r',
-                match=ClauseOr(or_=[ClauseEquals(equals='command-r'), ClauseEquals(equals='command-r-08-2024')]),
+                match=ClauseOr(or_=[ClauseEquals(equals='command-r'), ClauseEquals(equals='command-r-03-2024')]),
                 name='Command R',
                 description='Command-R is a 35B parameter model that performs conversational language tasks at a higher quality, more reliably, and with a longer context than previous models. It can be used for complex workflows like code generation, retrieval augmented generation (RAG), tool use, and agents.',
+                price_comments='`command-r` is an alias for `command-r-03-2024`, deprecated 2025-09-15 per https://docs.cohere.com/docs/models. https://cohere.com/pricing FAQ: Command R 03-2024 pricing is $0.50/1M tokens for input and $1.50/1M tokens for output.',
+                deprecated=True,
+                prices=ModelPrice(input_mtok=Decimal('0.5'), output_mtok=Decimal('1.5')),
+            ),
+            ModelInfo(
+                id='command-r-08-2024',
+                match=ClauseEquals(equals='command-r-08-2024'),
+                name='Command R (08-2024)',
+                description='`command-r-08-2024` is an update of the Command R model, delivered in August 2024.',
+                price_comments='https://cohere.com/pricing "Command R" card: $0.15/1M tokens for input and $0.60/1M tokens for output.',
                 prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.6')),
             ),
             ModelInfo(
                 id='command-r-plus',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='command-r-plus'), ClauseEquals(equals='command-r-plus-08-2024')]
+                    or_=[ClauseEquals(equals='command-r-plus'), ClauseEquals(equals='command-r-plus-04-2024')]
                 ),
                 name='Command R+',
                 description="Command R+ is a new, 104B-parameter LLM from Cohere. It's useful for roleplay, general consumer usecases, and Retrieval Augmented Generation (RAG).",
+                price_comments='`command-r-plus` is an alias for `command-r-plus-04-2024`, deprecated 2025-09-15 per https://docs.cohere.com/docs/models. https://cohere.com/pricing FAQ: Command R+ 04-2024 pricing is $3.00/1M tokens for input and $15.00/1M tokens for output.',
+                deprecated=True,
+                prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('15')),
+            ),
+            ModelInfo(
+                id='command-r-plus-08-2024',
+                match=ClauseEquals(equals='command-r-plus-08-2024'),
+                name='Command R+ (08-2024)',
+                description='`command-r-plus-08-2024` is an update of the Command R+ model, delivered in August 2024.',
+                price_comments='https://cohere.com/pricing FAQ: Command R+ 08-2024 pricing is $2.50/1M tokens for input and $10.00/1M tokens for output.',
                 prices=ModelPrice(input_mtok=Decimal('2.5'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
@@ -6712,7 +6864,7 @@ providers: list[Provider] = [
     Provider(
         id='google',
         name='Google',
-        api_pattern='https://(.*\\.)?googleapis\\.com',
+        api_pattern='https://(?!claude\\.googleapis\\.com(?:[:/?#]|$))([^/?#]*\\.)?googleapis\\.com(?:[:/?#]|$)',
         pricing_urls=[
             'https://ai.google.dev/gemini-api/docs/pricing',
             'https://cloud.google.com/vertex-ai/generative-ai/pricing',
@@ -7485,23 +7637,49 @@ providers: list[Provider] = [
                 name='Gemini 2.5 Flash',
                 description='Gemini 2.5 Flash is Google\'s state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in "thinking" capabilities, enabling it to provide responses with greater accuracy and nuanced context handling.',
                 context_window=1048576,
-                price_comments='Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate.',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.3'),
-                    cache_read_mtok=Decimal('0.03'),
-                    output_mtok=Decimal('2.5'),
-                    input_audio_mtok=Decimal('1'),
-                    cache_audio_read_mtok=Decimal('0.1'),
-                    web_searches_kcount=Decimal('35'),
-                ),
+                price_comments="Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-flash requests to Gemini 3.5 Flash-Lite and bills them at that model's rates: text input, cache-read and output are unchanged, audio input drops from $1.00 to $0.30 and audio cache-read from $0.10 to $0.03 per Mtok. Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.5 Flash-Lite's batch rates too. Vertex AI pricing is separate and unaffected by this rerouting.",
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'),
+                            cache_read_mtok=Decimal('0.03'),
+                            output_mtok=Decimal('2.5'),
+                            input_audio_mtok=Decimal('1'),
+                            cache_audio_read_mtok=Decimal('0.1'),
+                            web_searches_kcount=Decimal('35'),
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'),
+                            cache_read_mtok=Decimal('0.03'),
+                            output_mtok=Decimal('2.5'),
+                            input_audio_mtok=Decimal('0.3'),
+                            cache_audio_read_mtok=Decimal('0.03'),
+                            web_searches_kcount=Decimal('35'),
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'),
+                            cache_read_mtok=Decimal('0.02'),
+                            output_mtok=Decimal('1.25'),
+                            input_audio_mtok=Decimal('0.15'),
+                            cache_audio_read_mtok=Decimal('0.02'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.15'), output_mtok=Decimal('1.25'), input_audio_mtok=Decimal('0.5')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(
@@ -7613,16 +7791,56 @@ providers: list[Provider] = [
                 ),
                 name='Gemini 2.5 Pro',
                 description='Gemini 2.5 Pro is Google\'s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs "thinking" capabilities, enabling it to reason through responses with enhanced accuracy and nuanced context handling. Gemini 2.5 Pro achieves top-tier performance on multiple benchmarks, including first-place positioning on the LMArena leaderboard, reflecting superior human-preference alignment and complex problem-solving abilities.',
-                price_comments='See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate.',
-                prices=ModelPrice(
-                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
-                    cache_read_mtok=TieredPrices(
-                        base=Decimal('0.125'), tiers=[Tier(start=200000, price=Decimal('0.25'))]
+                price_comments="See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-pro requests to Gemini 3.8 Flash and bills them at that model's rates (the over-200K-prompt tier no longer applies; grounding keeps the recorded 2.x rate pending documentation). Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.8 Flash's batch rates too, including its 2027-01-01 rise. Vertex AI pricing is separate and unaffected by this Gemini API rerouting.",
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.125'), tiers=[Tier(start=200000, price=Decimal('0.25'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('10'), tiers=[Tier(start=200000, price=Decimal('15'))]
+                            ),
+                            web_searches_kcount=Decimal('35'),
+                        )
                     ),
-                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=200000, price=Decimal('15'))]),
-                    web_searches_kcount=Decimal('35'),
-                ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'),
+                            cache_read_mtok=Decimal('0.075'),
+                            output_mtok=Decimal('3.75'),
+                            web_searches_kcount=Decimal('35'),
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'),
+                            cache_read_mtok=Decimal('0.15'),
+                            output_mtok=Decimal('7.5'),
+                            web_searches_kcount=Decimal('35'),
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.375'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('1.875')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
@@ -7634,7 +7852,7 @@ providers: list[Provider] = [
                             ),
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(

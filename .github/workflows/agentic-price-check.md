@@ -199,22 +199,22 @@ timeout-minutes: 90
 max-ai-credits: -1
 max-daily-ai-credits: -1
 models:
-  # USD per million tokens, https://docs.z.ai/guides/overview/pricing (2026-10-15).
+  # USD per million tokens, https://docs.mistral.ai/inference/pricing (2026-11-29).
   default-ai-credits-pricing:
-    input: 0.15
-    cache_read: 0.03
-    output: 0.50
+    input: 0.30
+    cache_read: 0.007
+    output: 1.20
   providers:
-    anthropic:
+    openai:
       models:
-        glm-5.3-flash:
+        deepseek-v4-1-flash-1017:
           # The accounting overlay uses USD per token, including credit enforcement.
           cost:
-            input: 0.00000015
-            cache_read: 0.00000003
-            output: 0.00000050
+            input: 0.0000003
+            cache_read: 0.000000007
+            output: 0.0000012
 engine:
-  model: anthropic/glm-5.3-flash
+  model: openai/deepseek-v4-1-flash-1017
 sandbox:
   agent:
     token-steering: false
