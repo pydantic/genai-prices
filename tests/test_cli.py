@@ -305,6 +305,13 @@ def test_list_provider_wrong_rich(capsys: pytest.CaptureFixture[str]):
     assert 'Error:' in err
 
 
+def test_list_provider_wrong_rich_renders_markup_literally(capsys: pytest.CaptureFixture[str]):
+    assert cli_logic(['list', '[bold]foobar[/bold]']) == 1
+    out, err = capsys.readouterr()
+    assert out == ''
+    assert err.startswith("Error: provider '[bold]foobar[/bold]' not found in ")
+
+
 def test_calc_table_compact(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     monkeypatch.setenv('COLUMNS', '80')
     assert (

@@ -3272,6 +3272,50 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.xai.grok-4.6',
+        name: 'Grok 4.6 (global)',
+        match: {
+          or: [
+            {
+              equals: 'global.xai.grok-4.6',
+            },
+            {
+              ends_with: '/global.xai.grok-4.6',
+            },
+          ],
+        },
+        context_window: 500000,
+        price_comments:
+          "Launched on Bedrock 2026-08-18. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.5,
+          output_mtok: 6,
+        },
+      },
+      {
+        id: 'global.xai.grok-4.7',
+        name: 'Grok 4.7 (global)',
+        match: {
+          or: [
+            {
+              equals: 'global.xai.grok-4.7',
+            },
+            {
+              ends_with: '/global.xai.grok-4.7',
+            },
+          ],
+        },
+        context_window: 524288,
+        price_comments:
+          "Launched on Bedrock 2026-09-28. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.5,
+          output_mtok: 6,
+        },
+      },
+      {
         id: 'global.zai.glm-5.3',
         name: 'GLM 5.3 (global)',
         match: {
@@ -3460,6 +3504,26 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.17,
           output_mtok: 0.66,
+        },
+      },
+      {
+        id: 'minimax.minimax-m2.1',
+        match: {
+          equals: 'minimax.minimax-m2.1',
+        },
+        prices: {
+          input_mtok: 0.3,
+          output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'minimax.minimax-m2.5',
+        match: {
+          equals: 'minimax.minimax-m2.5',
+        },
+        prices: {
+          input_mtok: 0.3,
+          output_mtok: 1.2,
         },
       },
       {
@@ -3703,6 +3767,16 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'qwen.qwen3-235b-a22b-2507-v1:0',
+        match: {
+          equals: 'qwen.qwen3-235b-a22b-2507-v1:0',
+        },
+        prices: {
+          input_mtok: 0.22,
+          output_mtok: 0.88,
+        },
+      },
+      {
         id: 'qwen.qwen3-32b-v1:0',
         name: 'Qwen3 32B (dense)',
         match: {
@@ -3736,6 +3810,16 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.45,
           output_mtok: 1.8,
+        },
+      },
+      {
+        id: 'qwen.qwen3-next-80b-a3b',
+        match: {
+          equals: 'qwen.qwen3-next-80b-a3b',
+        },
+        prices: {
+          input_mtok: 0.14,
+          output_mtok: 1.2,
         },
       },
       {
@@ -5397,6 +5481,56 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'regional.xai.grok-4.6',
+        name: 'Grok 4.6 (regional)',
+        match: {
+          or: [
+            {
+              equals: 'us.xai.grok-4.6',
+            },
+            {
+              ends_with: '/us.xai.grok-4.6',
+            },
+            {
+              equals: 'xai.grok-4.6',
+            },
+          ],
+        },
+        context_window: 500000,
+        price_comments:
+          "US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.6-mantle-*` usage types), so the bare `xai.grok-4.6` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html",
+        prices: {
+          input_mtok: 2.2,
+          cache_read_mtok: 0.55,
+          output_mtok: 6.6,
+        },
+      },
+      {
+        id: 'regional.xai.grok-4.7',
+        name: 'Grok 4.7 (regional)',
+        match: {
+          or: [
+            {
+              equals: 'us.xai.grok-4.7',
+            },
+            {
+              ends_with: '/us.xai.grok-4.7',
+            },
+            {
+              equals: 'xai.grok-4.7',
+            },
+          ],
+        },
+        context_window: 524288,
+        price_comments:
+          "US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.7-mantle-*` usage types), so the bare `xai.grok-4.7` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html",
+        prices: {
+          input_mtok: 2.2,
+          cache_read_mtok: 0.55,
+          output_mtok: 6.6,
+        },
+      },
+      {
         id: 'regional.zai.glm-5.3',
         name: 'GLM 5.3 (regional)',
         match: {
@@ -5445,6 +5579,38 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.6,
           output_mtok: 6,
+        },
+      },
+      {
+        id: 'xai.grok-4.3',
+        name: 'Grok 4.3',
+        match: {
+          or: [
+            {
+              equals: 'xai.grok-4.3',
+            },
+            {
+              ends_with: '/xai.grok-4.3',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Launched on Bedrock 2026-06-15. In-Region inference only, on the `bedrock-mantle` endpoint. Standard tier. Grok has no cache-write charge on Bedrock. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+        prices: {
+          input_mtok: 1.25,
+          cache_read_mtok: 0.2,
+          output_mtok: 2.5,
+        },
+      },
+      {
+        id: 'zai.glm-4.7-flash',
+        match: {
+          equals: 'zai.glm-4.7-flash',
+        },
+        prices: {
+          input_mtok: 0.07,
+          output_mtok: 0.4,
         },
       },
     ],
