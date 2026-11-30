@@ -81,6 +81,12 @@ def test_openai_service_tiers(model: str, tier: str, total: str) -> None:
         ('anthropic', 'claude-sonnet-5', datetime(2026, 10, 14), '5.775'),
         ('google', 'gemini-4-argon', datetime(2026, 10, 14), '5.7625'),
         ('google', 'gemini-4-argon', datetime(2026, 12, 1), '11.525'),
+        ('google', 'gemini-4-carbon', datetime(2026, 11, 16), '5.7625'),
+        ('google', 'gemini-4-carbon', datetime(2026, 12, 1), '11.525'),
+        ('google', 'gemini-4-hydrogen', datetime(2026, 11, 15), '8.64375'),
+        ('google', 'gemini-4-hydrogen', datetime(2026, 11, 16), '4.321875'),
+        ('google', 'gemini-4-neon', datetime(2026, 11, 18), '17.2875'),
+        ('google', 'gemini-4-neon', datetime(2026, 11, 19), '8.64375'),
         ('groq', 'openai/gpt-oss-120b', datetime(2026, 10, 14), '0.375'),
         ('mistral', 'mistral-small-2603', datetime(2026, 10, 14), '0.358125'),
         ('x-ai', 'grok-4.3', datetime(2026, 10, 14), '5.58'),
@@ -93,6 +99,100 @@ def test_batch_processing(provider: str, model: str, timestamp: datetime, total:
         provider_id=provider,
         genai_request_timestamp=timestamp,
         price_context={'processing': 'batch'},
+    )
+    assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'model,context,input_tokens,total',
+    [
+        ('gpt-6.2-astra', {'service_tier': 'default'}, 200_000, '5.24'),
+        ('gpt-6.2-astra', {'service_tier': 'default'}, 1_000_000, '21.28'),
+        ('gpt-6.2-astra', {'service_tier': 'fast'}, 200_000, '10.48'),
+        ('gpt-6.2-astra', {'service_tier': 'fast'}, 1_000_000, '42.56'),
+        ('gpt-6.2-astra', {'service_tier': 'priority'}, 200_000, '10.48'),
+        ('gpt-6.2-astra', {'service_tier': 'priority'}, 1_000_000, '42.56'),
+        ('gpt-6.2-astra', {'processing': 'batch'}, 200_000, '2.62'),
+        ('gpt-6.2-astra', {'processing': 'batch'}, 1_000_000, '10.64'),
+        ('gpt-6.2-sol', {'service_tier': 'default'}, 200_000, '1.31'),
+        ('gpt-6.2-sol', {'service_tier': 'default'}, 1_000_000, '5.32'),
+        ('gpt-6.2-sol', {'service_tier': 'fast'}, 200_000, '2.62'),
+        ('gpt-6.2-sol', {'service_tier': 'fast'}, 1_000_000, '10.64'),
+        ('gpt-6.2-sol', {'service_tier': 'priority'}, 200_000, '2.62'),
+        ('gpt-6.2-sol', {'service_tier': 'priority'}, 1_000_000, '10.64'),
+        ('gpt-6.2-sol', {'processing': 'batch'}, 200_000, '0.655'),
+        ('gpt-6.2-sol', {'processing': 'batch'}, 1_000_000, '2.66'),
+    ],
+)
+def test_openai_gpt_6_2_price_variants(model: str, context: dict[str, str], input_tokens: int, total: str) -> None:
+    """Base and long-context (>272K input) rates for every GPT-6.2 variant, on the release date."""
+    result = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=50_000, cache_write_tokens=10_000, output_tokens=100_000),
+        model,
+        provider_id='openai',
+        genai_request_timestamp=datetime(2026, 11, 17),
+        price_context=context,
+    )
+    assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'model,timestamp,input_tokens,total',
+    [
+        ('gpt-6.2-astra', datetime(2026, 11, 17), 200_000, '15.72'),
+        ('gpt-6.2-astra', datetime(2026, 11, 17), 1_000_000, '63.84'),
+        ('gpt-6.2-astra', datetime(2027, 2, 28), 200_000, '15.72'),
+        ('gpt-6.2-astra', datetime(2027, 3, 1), 200_000, '31.44'),
+        ('gpt-6.2-astra', datetime(2027, 3, 1), 1_000_000, '127.68'),
+        ('gpt-6.2-sol', datetime(2026, 11, 17), 200_000, '3.93'),
+        ('gpt-6.2-sol', datetime(2026, 11, 17), 1_000_000, '15.96'),
+        ('gpt-6.2-sol', datetime(2027, 2, 28), 200_000, '3.93'),
+        ('gpt-6.2-sol', datetime(2027, 3, 1), 200_000, '7.86'),
+        ('gpt-6.2-sol', datetime(2027, 3, 1), 1_000_000, '31.92'),
+    ],
+)
+def test_openai_gpt_6_2_ultrafast(model: str, timestamp: datetime, input_tokens: int, total: str) -> None:
+    """Ultrafast is 3x Standard through 2027-02-28 and 6x from 2027-03-01, for the same context length."""
+    result = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=50_000, cache_write_tokens=10_000, output_tokens=100_000),
+        model,
+        provider_id='openai',
+        genai_request_timestamp=timestamp,
+        price_context={'service_tier': 'ultrafast'},
+    )
+    assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'model,tier,timestamp,total',
+    [
+        ('gemini-4-hydrogen', 'flex', datetime(2026, 11, 15), '8.64375'),
+        ('gemini-4-hydrogen', 'flex', datetime(2026, 11, 16), '4.321875'),
+        ('gemini-4-hydrogen', 'priority', datetime(2026, 11, 15), '8.64375'),
+        ('gemini-4-hydrogen', 'priority', datetime(2026, 11, 16), '15.55875'),
+        ('gemini-4-neon', 'flex', datetime(2026, 11, 18), '17.2875'),
+        ('gemini-4-neon', 'flex', datetime(2026, 11, 19), '8.64375'),
+        ('gemini-4-neon', 'priority', datetime(2026, 11, 18), '17.2875'),
+        ('gemini-4-neon', 'priority', datetime(2026, 11, 19), '31.1175'),
+        ('gemini-4-carbon', 'flex', datetime(2026, 11, 16), '5.7625'),
+        ('gemini-4-carbon', 'flex', datetime(2026, 12, 1), '11.525'),
+        ('gemini-4-carbon', 'priority', datetime(2026, 11, 16), '20.745'),
+        ('gemini-4-carbon', 'priority', datetime(2026, 12, 1), '41.49'),
+        ('gemini-4-argon', 'flex', datetime(2026, 10, 13), '11.525'),
+        ('gemini-4-argon', 'flex', datetime(2026, 10, 14), '5.7625'),
+        ('gemini-4-argon', 'flex', datetime(2026, 12, 1), '11.525'),
+        ('gemini-4-argon', 'priority', datetime(2026, 10, 13), '11.525'),
+        ('gemini-4-argon', 'priority', datetime(2026, 10, 14), '20.745'),
+        ('gemini-4-argon', 'priority', datetime(2026, 12, 1), '41.49'),
+    ],
+)
+def test_google_gemini_4_service_tiers(model: str, tier: str, timestamp: datetime, total: str) -> None:
+    result = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=250_000, output_tokens=1_000_000),
+        model,
+        provider_id='google',
+        genai_request_timestamp=timestamp,
+        price_context={'service_tier': tier},
     )
     assert result.total_price == Decimal(total)
 

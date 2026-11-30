@@ -321,6 +321,8 @@ def test_elevenlabs_does_not_price_other_models_in_its_namespace():
         ('claude-sonnet-5', Decimal('12.2')),
         ('claude-sonnet-5.5', Decimal('12.1')),
         ('gemini-3.6-flash', Decimal('4.575')),
+        ('gemini-4-hydrogen', Decimal('9.075')),
+        ('gemini-4-neon', Decimal('18.15')),
         ('gpt-5-mini', Decimal('2.275')),
         ('gpt-5.4-nano', Decimal('1.47')),
         ('gpt-6-astra', Decimal('97')),
@@ -796,6 +798,58 @@ def test_gpt_6_astra_long_context_boundary():
 
 
 @pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'standard_total', 'long_total'),
+    [
+        ('gpt-6.2-astra', 'gpt-6.2-astra', Decimal('2.2104'), Decimal('4.400816')),
+        ('gpt-6.2-astra-2026-11-17', 'gpt-6.2-astra', Decimal('2.2104'), Decimal('4.400816')),
+        ('gpt-6.2-sol', 'gpt-6.2-sol', Decimal('0.5526'), Decimal('1.100204')),
+        ('gpt-6.2-sol-2026-11-17', 'gpt-6.2-sol', Decimal('0.5526'), Decimal('1.100204')),
+    ],
+)
+def test_gpt_6_2_prices(model_ref: str, model_id: str, standard_total: Decimal, long_total: Decimal):
+    for tokens, expected_total in ((272_000, standard_total), (272_001, long_total)):
+        price = calc_price(
+            Usage(input_tokens=tokens, cache_read_tokens=1_000, cache_write_tokens=1_000, output_tokens=1_000),
+            model_ref=model_ref,
+            provider_id='openai',
+        )
+
+        assert price.model.id == model_id
+        assert price.model.context_window == 1_050_000
+        assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_rate', 'cache_read_rate', 'output_rate'),
+    [
+        ('gpt-6.2-astra', Decimal('8'), Decimal('0.4'), Decimal('40')),
+        ('gpt-6.2-sol', Decimal('2'), Decimal('0.1'), Decimal('10')),
+    ],
+)
+def test_gpt_6_2_standard_rates(model_ref: str, input_rate: Decimal, cache_read_rate: Decimal, output_rate: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000, cache_read_tokens=1_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='openai',
+    )
+
+    assert price.input_price == cache_read_rate / 1_000
+    assert price.output_price == output_rate
+    assert price.model_price.cache_write_mtok is not None
+    assert price.model_price.input_mtok == TieredPrices(
+        base=input_rate, tiers=[Tier(start=272_000, price=input_rate * 2)]
+    )
+
+
+@pytest.mark.parametrize(
+    'model_ref', ['gpt-6.2-astra-2026-11', 'gpt-6.2-astra-pro', 'gpt-6-2-astra', 'gpt-6.2-sol-pro']
+)
+def test_gpt_6_2_matchers_reject_other_ids(model_ref: str):
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='openai')
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'request_timestamp', 'expected_prices'),
     [
         (
@@ -1203,6 +1257,83 @@ def test_gemini_4_argon_introductory_price_expiry(
     assert price.model_price == expected_prices
     assert price.model.context_window == 1_048_576
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    'request_timestamp,expected_prices,expected_total',
+    [
+        (
+            datetime(2026, 11, 30, 23, 59, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('2'),
+                cache_read_mtok=Decimal('0.1'),
+                output_mtok=Decimal('10'),
+                web_searches_kcount=Decimal('14'),
+            ),
+            Decimal('11.81'),
+        ),
+        (
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('4'),
+                cache_read_mtok=Decimal('0.2'),
+                output_mtok=Decimal('20'),
+                web_searches_kcount=Decimal('14'),
+            ),
+            Decimal('23.62'),
+        ),
+    ],
+)
+def test_gemini_4_carbon_introductory_price_expiry(
+    request_timestamp: datetime, expected_prices: ModelPrice, expected_total: Decimal
+) -> None:
+    """Introductory rates run through 2026-11-30, standard rates take over on 2026-12-01."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-carbon',
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.model_price == expected_prices
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == expected_total
+
+
+def test_gemini_4_hydrogen_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-hydrogen',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 11, 16, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('1.5'),
+        cache_read_mtok=Decimal('0.075'),
+        output_mtok=Decimal('7.5'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('8.8575')
+
+
+def test_gemini_4_neon_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-neon',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 11, 19, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('3'),
+        cache_read_mtok=Decimal('0.15'),
+        output_mtok=Decimal('15'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('17.715')
 
 
 def test_sync_success_with_url():
@@ -2841,6 +2972,8 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         ('gpt-5.6-terra', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-sol', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-terra', 272_001, Decimal('1'), Decimal('2')),
+        ('gpt-6.2-astra', 272_001, Decimal('8'), Decimal('16')),
+        ('gpt-6.2-sol', 272_001, Decimal('2'), Decimal('4')),
     ],
 )
 def test_price_long_context_cliff(model_ref: str, first_long_token: int, base_input: Decimal, long_input: Decimal):
@@ -3405,6 +3538,8 @@ def test_openrouter_gpt_56_sol_cache_write_price():
         ('openrouter', 'typesafe/jev-1.14', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
         ('openrouter', 'typesafe/jev-1.14-20261014', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
         ('openrouter', '~typesafe/jev-latest', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
+        ('openrouter', 'jev-1.14', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
+        ('openrouter', 'jev-latest', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
         ('typesafe', 'typesafe/jev-1.13', 'jev-1.13.0', 476, Decimal('0.000019992')),
         ('typesafe', 'typesafe/jev-1.13-20260917', 'jev-1.13.0', 476, Decimal('0.000019992')),
         ('typesafe', 'typesafe/jev-1.14', 'jev-1.14.0', 285, Decimal('0.00001197')),
@@ -3431,7 +3566,14 @@ def test_decision_model_input_only_prices(
 
 @pytest.mark.parametrize('provider_id', ['openrouter', 'typesafe'])
 @pytest.mark.parametrize(
-    'model_ref', ['typesafe/jev-1.140', 'typesafe/jev-1.14-2026101', 'typesafe/jev-1.14-router', 'typesafe/jev-router']
+    'model_ref',
+    [
+        'typesafe/jev-1.140',
+        'typesafe/jev-1.14-2026101',
+        'typesafe/jev-1.14-router',
+        'typesafe/jev-router',
+        'typesafe/jev-latest',
+    ],
 )
 def test_typesafe_served_id_match_is_exact(provider_id: str, model_ref: str) -> None:
     with pytest.raises(LookupError, match='Unable to find model'):

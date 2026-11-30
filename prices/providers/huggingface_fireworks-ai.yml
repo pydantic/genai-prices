@@ -97,6 +97,32 @@ models:
       output_mtok: 1.2
     prices_checked: 2026-10-20
 
+  - id: Qwen/Qwen3.8-2.4T-A95B
+    name: Qwen3.8-2.4T-A95B
+    match:
+      or:
+        - equals: qwen/qwen3.8-2.4t-a95b
+        - equals: qwen/qwen3.8-2.4t-a95b-fast
+    context_window: 1000000
+    prices:
+      input_mtok: 2
+      output_mtok: 6
+    prices_checked: 2026-11-30
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash
+    name: DeepSeek-V4.1-Flash
+    match:
+      or:
+        - equals: deepseek-ai/deepseek-v4.1-flash
+        - equals: deepseek-ai/deepseek-v4.1-flash-fast
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.15
+      output_mtok: 0.6
+    prices_checked: 2026-11-30
+
   - id: meta-llama/Llama-3.3-70B-Instruct
     name: Llama-3.3-70B-Instruct
     match:
@@ -108,6 +134,18 @@ models:
       input_mtok: 0.9
       output_mtok: 0.9
 
+  - id: meta-models/Muse-Spark-Open-816B-A42B
+    name: Muse-Spark-Open-816B-A42B
+    match:
+      or:
+        - equals: meta-models/muse-spark-open-816b-a42b
+        - equals: meta-models/muse-spark-open-816b-a42b-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 1.25
+      output_mtok: 4.25
+    prices_checked: 2026-11-30
+
   - id: moonshotai/Kimi-K3
     name: Kimi-K3
     match:
@@ -116,9 +154,39 @@ models:
         - equals: moonshotai/kimi-k3-fast
     context_window: 1048576
     prices:
-      input_mtok: 3
-      output_mtok: 15
-    prices_checked: 2026-10-20
+      - prices:
+          input_mtok: 3
+          output_mtok: 15
+      - constraint:
+          start_date: 2026-11-30
+        prices:
+          input_mtok: 4.5
+          output_mtok: 22.5
+    prices_checked: 2026-11-30
+
+  - id: moonshotai/Kimi-K3.1-Pro
+    name: Kimi-K3.1-Pro
+    match:
+      or:
+        - equals: moonshotai/kimi-k3.1-pro
+        - equals: moonshotai/kimi-k3.1-pro-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+    prices_checked: 2026-11-30
+
+  - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    name: NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
+    match:
+      or:
+        - equals: nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16
+        - equals: nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16-fast
+    context_window: 262144
+    prices:
+      input_mtok: 0.6
+      output_mtok: 2.4
+    prices_checked: 2026-11-30
 
   - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4
     name: NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4
@@ -131,6 +199,18 @@ models:
       input_mtok: 0.6
       output_mtok: 2.4
     prices_checked: 2026-10-20
+
+  - id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    name: NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    match:
+      or:
+        - equals: nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16
+        - equals: nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16-fast
+    context_window: 262144
+    prices:
+      input_mtok: 0.05
+      output_mtok: 0.2
+    prices_checked: 2026-11-30
 
   - id: openai/gpt-oss-120b
     name: gpt-oss-120b
@@ -154,3 +234,39 @@ models:
     prices:
       input_mtok: 0.05
       output_mtok: 0.2
+
+  - id: tencent/Hy4-flash
+    name: Hy4-flash
+    match:
+      or:
+        - equals: tencent/hy4-flash
+        - equals: tencent/hy4-flash-fast
+    context_window: 524288
+    prices:
+      input_mtok: 0.07
+      output_mtok: 0.281
+    prices_checked: 2026-11-30
+
+  - id: zai-org/GLM-5.3
+    name: GLM-5.3
+    match:
+      or:
+        - equals: zai-org/glm-5.3
+        - equals: zai-org/glm-5.3-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.7
+      output_mtok: 2.2
+    prices_checked: 2026-11-30
+
+  - id: zai-org/GLM-5.3-Flash
+    name: GLM-5.3-Flash
+    match:
+      or:
+        - equals: zai-org/glm-5.3-flash
+        - equals: zai-org/glm-5.3-flash-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.15
+      output_mtok: 0.5
+    prices_checked: 2026-11-30

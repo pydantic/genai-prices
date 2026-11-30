@@ -99,6 +99,12 @@ func TestBatchProcessing(t *testing.T) {
 		{"anthropic", "claude-sonnet-5", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.775},
 		{"google", "gemini-4-argon", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.7625},
 		{"google", "gemini-4-argon", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
+		{"google", "gemini-4-carbon", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 5.7625},
+		{"google", "gemini-4-carbon", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
+		{"google", "gemini-4-hydrogen", time.Date(2026, 11, 15, 0, 0, 0, 0, time.UTC), 8.64375},
+		{"google", "gemini-4-hydrogen", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 4.321875},
+		{"google", "gemini-4-neon", time.Date(2026, 11, 18, 0, 0, 0, 0, time.UTC), 17.2875},
+		{"google", "gemini-4-neon", time.Date(2026, 11, 19, 0, 0, 0, 0, time.UTC), 8.64375},
 		{"groq", "openai/gpt-oss-120b", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 0.375},
 		{"mistral", "mistral-small-2603", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 0.358125},
 		{"x-ai", "grok-4.3", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.58},
@@ -108,6 +114,119 @@ func TestBatchProcessing(t *testing.T) {
 				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000, genai_prices.UsageCacheReadTokens: 250_000, genai_prices.UsageOutputTokens: 1_000_000},
 				Model: test.model, ProviderID: test.provider, Timestamp: test.timestamp,
 				PriceContext: map[string]string{"processing": "batch"},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.total) > 1e-12 {
+				t.Fatalf("got %v, want %v", result.TotalPrice, test.total)
+			}
+			if len(result.Warnings) != 0 {
+				t.Fatalf("got warnings %v", result.Warnings)
+			}
+		})
+	}
+}
+
+func TestOpenAIGPT62PriceVariants(t *testing.T) {
+	for _, test := range []struct {
+		model, key, value  string
+		inputTokens, total float64
+	}{
+		{"gpt-6.2-astra", "service_tier", "default", 200_000, 5.24}, {"gpt-6.2-astra", "service_tier", "default", 1_000_000, 21.28},
+		{"gpt-6.2-astra", "service_tier", "fast", 200_000, 10.48}, {"gpt-6.2-astra", "service_tier", "fast", 1_000_000, 42.56},
+		{"gpt-6.2-astra", "service_tier", "priority", 200_000, 10.48}, {"gpt-6.2-astra", "service_tier", "priority", 1_000_000, 42.56},
+		{"gpt-6.2-astra", "processing", "batch", 200_000, 2.62}, {"gpt-6.2-astra", "processing", "batch", 1_000_000, 10.64},
+		{"gpt-6.2-sol", "service_tier", "default", 200_000, 1.31}, {"gpt-6.2-sol", "service_tier", "default", 1_000_000, 5.32},
+		{"gpt-6.2-sol", "service_tier", "fast", 200_000, 2.62}, {"gpt-6.2-sol", "service_tier", "fast", 1_000_000, 10.64},
+		{"gpt-6.2-sol", "service_tier", "priority", 200_000, 2.62}, {"gpt-6.2-sol", "service_tier", "priority", 1_000_000, 10.64},
+		{"gpt-6.2-sol", "processing", "batch", 200_000, 0.655}, {"gpt-6.2-sol", "processing", "batch", 1_000_000, 2.66},
+	} {
+		t.Run(fmt.Sprintf("%s/%s/%g", test.model, test.value, test.inputTokens), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: test.inputTokens, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageCacheWriteTokens: 10_000, genai_prices.UsageOutputTokens: 100_000},
+				Model: test.model, ProviderID: "openai", Timestamp: time.Date(2026, 11, 17, 0, 0, 0, 0, time.UTC),
+				PriceContext: map[string]string{test.key: test.value},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.total) > 1e-12 {
+				t.Fatalf("got %v, want %v", result.TotalPrice, test.total)
+			}
+			if len(result.Warnings) != 0 {
+				t.Fatalf("got warnings %v", result.Warnings)
+			}
+		})
+	}
+}
+
+func TestOpenAIGPT62Ultrafast(t *testing.T) {
+	for _, test := range []struct {
+		model              string
+		timestamp          time.Time
+		inputTokens, total float64
+	}{
+		{"gpt-6.2-astra", time.Date(2026, 11, 17, 0, 0, 0, 0, time.UTC), 200_000, 15.72},
+		{"gpt-6.2-astra", time.Date(2026, 11, 17, 0, 0, 0, 0, time.UTC), 1_000_000, 63.84},
+		{"gpt-6.2-astra", time.Date(2027, 2, 28, 0, 0, 0, 0, time.UTC), 200_000, 15.72},
+		{"gpt-6.2-astra", time.Date(2027, 3, 1, 0, 0, 0, 0, time.UTC), 200_000, 31.44},
+		{"gpt-6.2-astra", time.Date(2027, 3, 1, 0, 0, 0, 0, time.UTC), 1_000_000, 127.68},
+		{"gpt-6.2-sol", time.Date(2026, 11, 17, 0, 0, 0, 0, time.UTC), 200_000, 3.93},
+		{"gpt-6.2-sol", time.Date(2026, 11, 17, 0, 0, 0, 0, time.UTC), 1_000_000, 15.96},
+		{"gpt-6.2-sol", time.Date(2027, 2, 28, 0, 0, 0, 0, time.UTC), 200_000, 3.93},
+		{"gpt-6.2-sol", time.Date(2027, 3, 1, 0, 0, 0, 0, time.UTC), 200_000, 7.86},
+		{"gpt-6.2-sol", time.Date(2027, 3, 1, 0, 0, 0, 0, time.UTC), 1_000_000, 31.92},
+	} {
+		t.Run(fmt.Sprintf("%s/%s/%g", test.model, test.timestamp.Format(time.DateOnly), test.inputTokens), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: test.inputTokens, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageCacheWriteTokens: 10_000, genai_prices.UsageOutputTokens: 100_000},
+				Model: test.model, ProviderID: "openai", Timestamp: test.timestamp,
+				PriceContext: map[string]string{"service_tier": "ultrafast"},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.total) > 1e-12 {
+				t.Fatalf("got %v, want %v", result.TotalPrice, test.total)
+			}
+			if len(result.Warnings) != 0 {
+				t.Fatalf("got warnings %v", result.Warnings)
+			}
+		})
+	}
+}
+
+func TestGoogleGemini4ServiceTiers(t *testing.T) {
+	for _, test := range []struct {
+		model, tier string
+		timestamp   time.Time
+		total       float64
+	}{
+		{"gemini-4-hydrogen", "flex", time.Date(2026, 11, 15, 0, 0, 0, 0, time.UTC), 8.64375},
+		{"gemini-4-hydrogen", "flex", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 4.321875},
+		{"gemini-4-hydrogen", "priority", time.Date(2026, 11, 15, 0, 0, 0, 0, time.UTC), 8.64375},
+		{"gemini-4-hydrogen", "priority", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 15.55875},
+		{"gemini-4-neon", "flex", time.Date(2026, 11, 18, 0, 0, 0, 0, time.UTC), 17.2875},
+		{"gemini-4-neon", "flex", time.Date(2026, 11, 19, 0, 0, 0, 0, time.UTC), 8.64375},
+		{"gemini-4-neon", "priority", time.Date(2026, 11, 18, 0, 0, 0, 0, time.UTC), 17.2875},
+		{"gemini-4-neon", "priority", time.Date(2026, 11, 19, 0, 0, 0, 0, time.UTC), 31.1175},
+		{"gemini-4-carbon", "flex", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 5.7625},
+		{"gemini-4-carbon", "flex", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
+		{"gemini-4-carbon", "priority", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 20.745},
+		{"gemini-4-carbon", "priority", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 41.49},
+		{"gemini-4-argon", "flex", time.Date(2026, 10, 13, 0, 0, 0, 0, time.UTC), 11.525},
+		{"gemini-4-argon", "flex", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.7625},
+		{"gemini-4-argon", "flex", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
+		{"gemini-4-argon", "priority", time.Date(2026, 10, 13, 0, 0, 0, 0, time.UTC), 11.525},
+		{"gemini-4-argon", "priority", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 20.745},
+		{"gemini-4-argon", "priority", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 41.49},
+	} {
+		t.Run(test.model+"/"+test.tier+"/"+test.timestamp.Format(time.DateOnly), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000, genai_prices.UsageCacheReadTokens: 250_000, genai_prices.UsageOutputTokens: 1_000_000},
+				Model: test.model, ProviderID: "google", Timestamp: test.timestamp,
+				PriceContext: map[string]string{"service_tier": test.tier},
 			})
 			if err != nil {
 				t.Fatal(err)
