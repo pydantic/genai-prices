@@ -115,6 +115,8 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_output_tokens_global_flex-Units', '1M tokens', '0.25'),
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_input_tokens_ultrafast-Units', '1M tokens', '0.66'),
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_cache_write_tokens_1h_global_standard-Units', '1M tokens', '0.2'),
+                ('OpenAI GPT-6.2 Astra', 'USE1-MP:USE1_output_tokens_global_standard-Units', '1M tokens', '40'),
+                ('OpenAI GPT-6.2 Sol', 'USE1-MP:USE1_input_tokens_standard-Units', '1M tokens', '2.2'),
             ],
         )
     )
@@ -135,6 +137,8 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
         model('anthropic.claude-haiku-4-5-20251001-v1:0', cache_write_mtok='1.375', cache_read_mtok='0.11'),
         model('anthropic.claude-haiku-5-5', input_mtok='0.11'),
         model('global.anthropic.claude-haiku-5-5', cache_write_1h_mtok='0.2'),
+        model('global.openai.gpt-6.2-astra', output_mtok='40'),
+        model('openai.gpt-6.2-sol', input_mtok='2.2'),
     ]
 
 

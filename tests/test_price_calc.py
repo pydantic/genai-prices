@@ -434,6 +434,71 @@ def test_arcee_provider_inference() -> None:
 
 
 @pytest.mark.parametrize(
+    'provider_api_url',
+    [
+        'https://claude.googleapis.com/v1/projects/p/locations/global/messages',
+        'https://claude.googleapis.com/v1/projects/p/locations/global/workspaces/w/invoke',
+    ],
+)
+def test_anthropic_managed_claude_on_google_cloud(provider_api_url: str) -> None:
+    """claude.googleapis.com is Anthropic-managed, so Anthropic's rates apply there, not Vertex's."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='claude-opus-5-5',
+        provider_api_url=provider_api_url,
+        price_context={'speed': 'fast'},
+    )
+    assert price.provider.id == 'anthropic'
+    assert price.total_price == Decimal('48')
+
+
+@pytest.mark.parametrize(
+    'provider_api_url',
+    [
+        'https://claude.googleapis.com.example.net/v1/messages',
+        'https://claude.googleapis.comx/v1/messages',
+        'https://api.anthropic.com.example.net/v1/messages',
+        'https://googleapis.com.example.net/v1/messages',
+    ],
+)
+def test_provider_api_url_requires_the_real_host(provider_api_url: str) -> None:
+    """The patterns are prefix matches (re.match), so a look-alike host must not select a provider."""
+    with pytest.raises(LookupError):
+        calc_price(Usage(input_tokens=1), 'claude-opus-5-5', provider_api_url=provider_api_url)
+
+
+@pytest.mark.parametrize(
+    'provider_api_url',
+    [
+        'https://claude.googleapis.com',
+        'https://claude.googleapis.com:443/v1/messages',
+        'https://api.anthropic.com/v1/messages',
+        'https://api.anthropic.com:443/v1/messages',
+    ],
+)
+def test_provider_api_url_accepts_the_real_host(provider_api_url: str) -> None:
+    """The host boundary must still accept the bare host and the port form."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='claude-opus-5-5',
+        provider_api_url=provider_api_url,
+        price_context={'speed': 'fast'},
+    )
+    assert price.provider.id == 'anthropic'
+    assert price.total_price == Decimal('48')
+
+
+def test_vertex_ai_claude_still_uses_google_provider() -> None:
+    """Excluding claude.googleapis.com must not move Vertex AI's Claude entries off the google provider."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref='claude-3-5-sonnet',
+        provider_api_url='https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1/publishers/anthropic/models/claude-3-5-sonnet:rawPredict',
+    )
+    assert price.provider.id == 'google'
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'expected_total_price'),
     [
         ('databricks-kimi-k3', Decimal('18.3')),
@@ -487,6 +552,26 @@ def test_databricks_api_url(provider_api_url: str) -> None:
 def test_databricks_api_url_rejects_other_hosts_and_paths(provider_api_url: str) -> None:
     with pytest.raises(LookupError, match='Unable to find provider provider_api_url='):
         calc_price(Usage(input_tokens=1), model_ref='databricks-gpt-oss-120b', provider_api_url=provider_api_url)
+
+
+@pytest.mark.parametrize(
+    ('speed', 'expected_total_price'),
+    [
+        (None, Decimal('0.48')),
+        ('fast', Decimal('0.96')),
+    ],
+)
+def test_anthropic_managed_fast_mode_on_google_cloud(speed: str | None, expected_total_price: Decimal) -> None:
+    """The Anthropic-managed endpoint applies fast mode and stays on the anthropic provider (#935)."""
+    price_context = {} if speed is None else {'speed': speed}
+    price = calc_price(
+        Usage(input_tokens=10_000, output_tokens=10_000),
+        model_ref='claude-fable-5-2',
+        provider_api_url='https://claude.googleapis.com/v1/projects/p/locations/global/messages',
+        price_context=price_context,
+    )
+    assert price.provider.id == 'anthropic'
+    assert price.total_price == expected_total_price
 
 
 def test_databricks_provider_inference() -> None:
@@ -998,6 +1083,26 @@ def test_aws_gpt_5_6_context_boundary(model_ref: str, short_input_rate: Decimal,
         ('us.openai.gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
         ('openai.gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
         ('gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
+        ('global.openai.gpt-6.2-astra', 'global.openai.gpt-6.2-astra', Decimal('8'), Decimal('16')),
+        ('us.openai.gpt-6.2-astra', 'regional.openai.gpt-6.2-astra', Decimal('8.8'), Decimal('17.6')),
+        ('openai.gpt-6.2-astra', 'regional.openai.gpt-6.2-astra', Decimal('8.8'), Decimal('17.6')),
+        ('gpt-6.2-astra', 'regional.openai.gpt-6.2-astra', Decimal('8.8'), Decimal('17.6')),
+        ('global.openai.gpt-6.2-sol', 'global.openai.gpt-6.2-sol', Decimal('2'), Decimal('4')),
+        ('us.openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        ('openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        ('gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        (
+            'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.openai.gpt-6.2-astra',
+            'global.openai.gpt-6.2-astra',
+            Decimal('8'),
+            Decimal('16'),
+        ),
+        (
+            'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.openai.gpt-6.2-sol',
+            'regional.openai.gpt-6.2-sol',
+            Decimal('2.2'),
+            Decimal('4.4'),
+        ),
     ],
 )
 def test_aws_gpt_6_context_boundary(
@@ -1014,6 +1119,20 @@ def test_aws_gpt_6_context_boundary(
 
         assert price.model.id == model_id
         assert price.input_price == rate * tokens / 1_000_000
+
+
+@pytest.mark.parametrize(
+    'model_ref',
+    [
+        f'{prefix}gpt-6.2-{model}-healthcare'
+        for model in ('astra', 'sol')
+        for prefix in ('', 'openai.', 'us.openai.', 'global.openai.')
+    ],
+)
+def test_aws_gpt_6_2_matchers_reject_other_ids(model_ref: str) -> None:
+    """OpenAI's `-healthcare` configurations are separate models and must not get the Bedrock GPT-6.2 rates."""
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='aws')
 
 
 @pytest.mark.parametrize(
@@ -3099,6 +3218,12 @@ EXAMPLES: list[tuple[str, str, Decimal]] = [
     ('anthropic', 'claude-opus-4-20250514', snapshot(Decimal('0.0225'))),
     ('anthropic', 'claude-opus-4-20250514', snapshot(Decimal('0.0225'))),
     ('anthropic', 'claude-opus-4-0', snapshot(Decimal('0.0225'))),
+    ('cohere', 'command-r', snapshot(Decimal('0.00065'))),
+    ('cohere', 'command-r-03-2024', snapshot(Decimal('0.00065'))),
+    ('cohere', 'command-r-08-2024', snapshot(Decimal('0.00021'))),
+    ('cohere', 'command-r-plus', snapshot(Decimal('0.0045'))),
+    ('cohere', 'command-r-plus-04-2024', snapshot(Decimal('0.0045'))),
+    ('cohere', 'command-r-plus-08-2024', snapshot(Decimal('0.0035'))),
     ('cohere', 'command-r7b-12-2024', snapshot(Decimal('0.0000525'))),
     ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000769'))),
     ('google', 'gemini-1.5-flash-002', snapshot(Decimal('0.000105'))),
@@ -3630,3 +3755,158 @@ def test_decision_model_input_only_prices(
 def test_typesafe_served_id_match_is_exact(provider_id: str, model_ref: str) -> None:
     with pytest.raises(LookupError, match='Unable to find model'):
         calc_price(Usage(input_tokens=285), model_ref=model_ref, provider_id=provider_id)
+
+
+@pytest.mark.parametrize(
+    'request_timestamp,expected_prices,expected_total',
+    [
+        (
+            datetime(2026, 11, 30, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200_000, price=Decimal('2.5'))]),
+                cache_read_mtok=TieredPrices(base=Decimal('0.125'), tiers=[Tier(start=200_000, price=Decimal('0.25'))]),
+                output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=200_000, price=Decimal('15'))]),
+                web_searches_kcount=Decimal('35'),
+            ),
+            Decimal('17.50'),
+        ),
+        (
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('0.75'),
+                cache_read_mtok=Decimal('0.075'),
+                output_mtok=Decimal('3.75'),
+                web_searches_kcount=Decimal('35'),
+            ),
+            Decimal('4.50'),
+        ),
+        (
+            datetime(2027, 1, 1, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('1.5'),
+                cache_read_mtok=Decimal('0.15'),
+                output_mtok=Decimal('7.5'),
+                web_searches_kcount=Decimal('35'),
+            ),
+            Decimal('9.00'),
+        ),
+    ],
+)
+def test_gemini_2_5_pro_rebilling_dated_entries(
+    request_timestamp: datetime, expected_prices: ModelPrice, expected_total: Decimal
+) -> None:
+    """Gemini 2.5 Pro rebills at Gemini 3.8 Flash rates from 2026-12-01 and those rise on 2027-01-01."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='gemini-2.5-pro',
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.model_price == expected_prices
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    'request_timestamp,expected_prices,expected_total',
+    [
+        (
+            datetime(2026, 11, 30, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('0.3'),
+                input_audio_mtok=Decimal('1'),
+                cache_read_mtok=Decimal('0.03'),
+                cache_audio_read_mtok=Decimal('0.1'),
+                output_mtok=Decimal('2.5'),
+                web_searches_kcount=Decimal('35'),
+            ),
+            Decimal('3.80'),
+        ),
+        (
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('0.3'),
+                input_audio_mtok=Decimal('0.3'),
+                cache_read_mtok=Decimal('0.03'),
+                cache_audio_read_mtok=Decimal('0.03'),
+                output_mtok=Decimal('2.5'),
+                web_searches_kcount=Decimal('35'),
+            ),
+            Decimal('3.10'),
+        ),
+    ],
+)
+def test_gemini_2_5_flash_audio_rates_drop_on_2026_12_01(
+    request_timestamp: datetime, expected_prices: ModelPrice, expected_total: Decimal
+) -> None:
+    """Gemini 2.5 Flash rebills at Gemini 3.5 Flash-Lite rates from 2026-12-01: audio in 1->0.3, audio cache 0.1->0.03."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, input_audio_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='gemini-2.5-flash',
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.model_price == expected_prices
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    'model_ref,usage,request_timestamp,expected_total',
+    [
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('9.00'),
+        ),
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.2875'),
+        ),
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2027, 1, 1, tzinfo=UTC),
+            Decimal('4.575'),
+        ),
+        (
+            'gemini-2.5-flash',
+            Usage(
+                input_tokens=3_000_000,
+                input_audio_tokens=1_000_000,
+                cache_read_tokens=1_000_000,
+                cache_audio_read_tokens=0,
+                output_tokens=1_000_000,
+            ),
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('1.93'),
+        ),
+        (
+            'gemini-2.5-flash',
+            Usage(
+                input_tokens=3_000_000,
+                input_audio_tokens=1_000_000,
+                cache_read_tokens=1_000_000,
+                cache_audio_read_tokens=0,
+                output_tokens=1_000_000,
+            ),
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('1.57'),
+        ),
+    ],
+)
+def test_gemini_2_5_rerouted_batch_follows_target_model(
+    model_ref: str, usage: Usage, request_timestamp: datetime, expected_total: Decimal
+) -> None:
+    price = calc_price(
+        usage,
+        model_ref=model_ref,
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+        price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == expected_total
