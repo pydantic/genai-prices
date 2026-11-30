@@ -1049,6 +1049,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
             ),
             ModelInfo(
+                id='moonshotai/kimi-k3.1-pro',
+                match=ClauseEquals(equals='moonshotai/kimi-k3.1-pro'),
+                name='moonshotai/kimi-k3.1-pro',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
                 id='thinkingmachines/inkling-small',
                 match=ClauseEquals(equals='thinkingmachines/inkling-small'),
                 name='Inkling Small',
@@ -2010,6 +2016,26 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='global.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.6'), ClauseEndsWith(ends_with='/global.xai.grok-4.6')]
+                ),
+                name='Grok 4.6 (global)',
+                context_window=500000,
+                price_comments="Launched on Bedrock 2026-08-18. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='global.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='global.xai.grok-4.7'), ClauseEndsWith(ends_with='/global.xai.grok-4.7')]
+                ),
+                name='Grok 4.7 (global)',
+                context_window=524288,
+                price_comments="Launched on Bedrock 2026-09-28. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output. Matched as the exact ID or the end of an inference profile ARN. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html, AWS price list API (AmazonBedrock offer, us-east-1)",
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
                 id='global.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='global.zai.glm-5.3'), ClauseEndsWith(ends_with='/global.zai.glm-5.3')]
@@ -2487,12 +2513,14 @@ providers: list[Provider] = [
                         ClauseEquals(equals='eu.anthropic.claude-haiku-5-5'),
                         ClauseEquals(equals='us-gov.anthropic.claude-haiku-5-5'),
                         ClauseEquals(equals='jp.anthropic.claude-haiku-5-5'),
+                        ClauseEquals(equals='ca.anthropic.claude-haiku-5-5'),
                         ClauseContains(contains='us.anthropic.claude-haiku-5-5-v1'),
                         ClauseContains(contains='au.anthropic.claude-haiku-5-5-v1'),
                         ClauseContains(contains='apac.anthropic.claude-haiku-5-5-v1'),
                         ClauseContains(contains='eu.anthropic.claude-haiku-5-5-v1'),
                         ClauseContains(contains='us-gov.anthropic.claude-haiku-5-5-v1'),
                         ClauseContains(contains='jp.anthropic.claude-haiku-5-5-v1'),
+                        ClauseContains(contains='ca.anthropic.claude-haiku-5-5-v1'),
                     ]
                 ),
                 context_window=1000000,
@@ -2815,12 +2843,14 @@ providers: list[Provider] = [
                         ClauseEquals(equals='eu.anthropic.claude-sonnet-5-5'),
                         ClauseEquals(equals='us-gov.anthropic.claude-sonnet-5-5'),
                         ClauseEquals(equals='jp.anthropic.claude-sonnet-5-5'),
+                        ClauseEquals(equals='ca.anthropic.claude-sonnet-5-5'),
                         ClauseContains(contains='us.anthropic.claude-sonnet-5-5-v1'),
                         ClauseContains(contains='au.anthropic.claude-sonnet-5-5-v1'),
                         ClauseContains(contains='apac.anthropic.claude-sonnet-5-5-v1'),
                         ClauseContains(contains='eu.anthropic.claude-sonnet-5-5-v1'),
                         ClauseContains(contains='us-gov.anthropic.claude-sonnet-5-5-v1'),
                         ClauseContains(contains='jp.anthropic.claude-sonnet-5-5-v1'),
+                        ClauseContains(contains='ca.anthropic.claude-sonnet-5-5-v1'),
                     ]
                 ),
                 context_window=1000000,
@@ -3152,6 +3182,38 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='regional.xai.grok-4.6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.6'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.6'),
+                        ClauseEquals(equals='xai.grok-4.6'),
+                    ]
+                ),
+                name='Grok 4.6 (regional)',
+                context_window=500000,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.6-mantle-*` usage types), so the bare `xai.grok-4.6` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
+                id='regional.xai.grok-4.7',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.xai.grok-4.7'),
+                        ClauseEndsWith(ends_with='/us.xai.grok-4.7'),
+                        ClauseEquals(equals='xai.grok-4.7'),
+                    ]
+                ),
+                name='Grok 4.7 (regional)',
+                context_window=524288,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. The AWS price list API bills this rate under the model's own ID (`xai.grok-4.7-mantle-*` usage types), so the bare `xai.grok-4.7` is matched too. Bedrock bills a flat rate at every prompt length. Grok has no cache-write charge on Bedrock. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
                 id='regional.zai.glm-5.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='us.zai.glm-5.3'), ClauseEndsWith(ends_with='/us.zai.glm-5.3')]
@@ -3181,6 +3243,16 @@ providers: list[Provider] = [
                 context_window=128000,
                 price_comments="Bedrock serves Palmyra X5 through cross-region inference profiles, so the model reference arrives prefixed, e.g. 'us.writer.palmyra-x5-v1:0'. Pricing is flat across regions. Ref: https://aws.amazon.com/bedrock/pricing/",
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='xai.grok-4.3',
+                match=ClauseOr(or_=[ClauseEquals(equals='xai.grok-4.3'), ClauseEndsWith(ends_with='/xai.grok-4.3')]),
+                name='Grok 4.3',
+                context_window=1000000,
+                price_comments='Launched on Bedrock 2026-06-15. In-Region inference only, on the `bedrock-mantle` endpoint. Standard tier. Grok has no cache-write charge on Bedrock. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
         ],
     ),
@@ -4050,7 +4122,14 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='@cf/cloudflare/clairic',
-                match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clairic'), ClauseEquals(equals='clairic')]),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='@cf/cloudflare/clairic'),
+                        ClauseEquals(equals='clairic'),
+                        ClauseEquals(equals='@cf/cloudflare/clairic-flash'),
+                        ClauseEquals(equals='clairic-flash'),
+                    ]
+                ),
                 name='clairic',
                 price_comments='Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
                 prices=ModelPrice(input_mtok=Decimal('0.1')),
@@ -4123,6 +4202,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
                 ),
+            ),
+            ModelInfo(
+                id='@cf/google/embeddinggemma-2',
+                match=ClauseEquals(equals='@cf/google/embeddinggemma-2'),
+                name='embeddinggemma-2',
+                prices=ModelPrice(input_mtok=Decimal('0.0017')),
             ),
             ModelInfo(
                 id='@cf/google/gemma-3-12b-it',
@@ -4350,6 +4435,12 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='@cf/qwen/qwq-32b'),
                 name='QwQ 32B',
                 prices=ModelPrice(input_mtok=Decimal('0.66'), output_mtok=Decimal('1')),
+            ),
+            ModelInfo(
+                id='@cf/thinkingmachines/inkling-2-small',
+                match=ClauseEquals(equals='@cf/thinkingmachines/inkling-2-small'),
+                name='inkling-2-small',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('1')),
             ),
             ModelInfo(
                 id='@cf/zai-org/glm-4.7-flash',
@@ -5577,12 +5668,30 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-v4p1-flash-1017-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex'),
+                name='DeepSeek V4.1 Flash 1017 Flex',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-v4p1-flash-1017-ultrafast',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast'),
                 name='DeepSeek V4.1 Flash 1017 Ultra-fast (Preview)',
-                prices=ModelPrice(
-                    input_mtok=Decimal('2.4'), cache_read_mtok=Decimal('0.048'), output_mtok=Decimal('9.6')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.4'), cache_read_mtok=Decimal('0.048'), output_mtok=Decimal('9.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 24)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.2'), cache_read_mtok=Decimal('0.024'), output_mtok=Decimal('4.8')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='deepseek-v4p1-flash-1017-us',
@@ -5737,6 +5846,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='hy4-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/hy4-flash'),
+                name='HY4 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.281')
+                ),
+            ),
+            ModelInfo(
                 id='inkling',
                 match=ClauseEquals(equals='accounts/fireworks/models/inkling'),
                 name='Inkling',
@@ -5746,6 +5863,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.17'), output_mtok=Decimal('4.05')
                 ),
+            ),
+            ModelInfo(
+                id='inkling-2-small',
+                match=ClauseEquals(equals='accounts/fireworks/models/inkling-2-small'),
+                name='Inkling 2 Small',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
             ),
             ModelInfo(
                 id='kimi-k2p5',
@@ -5833,6 +5956,14 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3p1-pro'),
                 name='Kimi K3.1 Pro',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='kimi-k3p1-pro-us',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-us'),
+                name='Kimi K3.1 Pro US',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('12.5')
+                ),
             ),
             ModelInfo(
                 id='llama-v3p1-8b-instruct',
@@ -5941,6 +6072,14 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='accounts/fireworks/models/qwen3p8-max'),
                 name='Qwen 3.8 Max',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='qwen4-max',
+                match=ClauseEquals(equals='accounts/fireworks/models/qwen4-max'),
+                name='Qwen 4 Max',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
+                ),
             ),
             ModelInfo(
                 id='ultramarine-1-flash-us',
@@ -6235,6 +6374,22 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
+                id='gemini-4-hydrogen',
+                match=ClauseEquals(equals='gemini-4-hydrogen'),
+                name='Gemini 4 Hydrogen',
+                price_comments='Rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing. The page lists no promotional end date and no cache-write column. Copilot does not charge for cache writes on the Gemini models.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='gemini-4-neon',
+                match=ClauseEquals(equals='gemini-4-neon'),
+                name='Gemini 4 Neon',
+                price_comments='Rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing. The page lists no promotional end date and no cache-write column. Copilot does not charge for cache writes on the Gemini models.',
+                prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('15')),
+            ),
+            ModelInfo(
                 id='gpt-3.5-turbo',
                 match=ClauseOr(or_=[ClauseEquals(equals='gpt-3.5-turbo'), ClauseEquals(equals='gpt-3.5-turbo-0613')]),
                 name='GPT 3.5 Turbo',
@@ -6496,6 +6651,37 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gpt-6.2-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gpt-6.2-astra'),
+                        ClauseRegex(regex='^gpt-6\\.2-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='GPT-6.2 Astra',
+                price_comments='Prompts over 272,000 tokens are billed at the long-context rates.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.2-sol',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='gpt-6.2-sol'), ClauseRegex(regex='^gpt-6\\.2-sol-\\d{4}-\\d{2}-\\d{2}$')]
+                ),
+                name='GPT-6.2 Sol',
+                price_comments='Prompts over 272,000 tokens are billed at the long-context rates.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
                 id='grok-4.5',
                 match=ClauseEquals(equals='grok-4.5'),
                 name='Grok 4.5',
@@ -6565,6 +6751,24 @@ providers: list[Provider] = [
                     input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('1.2')
                 ),
             ),
+            ModelInfo(
+                id='mai-code-2',
+                match=ClauseEquals(equals='mai-code-2'),
+                name='MAI Code 2',
+                price_comments='Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing until May 17, 2027, when they rise to $1.00 input, $0.05 cached input and $5.00 output per 1M tokens.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('2.5')
+                ),
+            ),
+            ModelInfo(
+                id='mai-code-2-flash',
+                match=ClauseEquals(equals='mai-code-2-flash'),
+                name='MAI Code 2 Flash',
+                price_comments='Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing until May 17, 2027, when they rise to $0.10 input, $0.01 cached input and $0.50 output per 1M tokens.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.25')
+                ),
+            ),
         ],
     ),
     Provider(
@@ -6575,7 +6779,7 @@ providers: list[Provider] = [
             'https://ai.google.dev/gemini-api/docs/pricing',
             'https://cloud.google.com/vertex-ai/generative-ai/pricing',
         ],
-        model_match=ClauseContains(contains='gemini'),
+        model_match=ClauseOr(or_=[ClauseContains(contains='gemini'), ClauseStartsWith(starts_with='genie-')]),
         provider_match=ClauseOr(
             or_=[
                 ClauseContains(contains='google'),
@@ -7822,6 +8026,30 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gemini-3.5-live-translate-preview',
+                match=ClauseEquals(equals='gemini-3.5-live-translate-preview'),
+                name='Gemini 3.5 Live Translate Preview',
+                description="Google's low-latency, real-time speech-to-speech translation model for more than 70 languages.",
+                price_comments='See https://aistudio.google.com/docs/pricing. Input and output are audio, at 25 tokens per second. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('3.5'), output_mtok=Decimal('21')),
+            ),
+            ModelInfo(
+                id='gemini-3.5-transcribe',
+                match=ClauseEquals(equals='gemini-3.5-transcribe'),
+                name='Gemini 3.5 Transcribe',
+                description="Google's speech-to-text model with automatic language detection, speaker diarization, word-level timestamps and custom vocabulary biasing.",
+                price_comments='See https://aistudio.google.com/docs/pricing. Input is audio and output is text, including thinking tokens. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('12')),
+            ),
+            ModelInfo(
+                id='gemini-3.5-transcribe-live',
+                match=ClauseEquals(equals='gemini-3.5-transcribe-live'),
+                name='Gemini 3.5 Transcribe Live',
+                description="Google's low-latency, real-time speech-to-text model for bidirectional streaming audio transcription over WebSockets.",
+                price_comments='See https://aistudio.google.com/docs/pricing. Input is audio and output is text, including thinking tokens. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('3.5'), output_mtok=Decimal('21')),
+            ),
+            ModelInfo(
                 id='gemini-3.6-flash',
                 match=ClauseStartsWith(starts_with='gemini-3.6-flash'),
                 name='Gemini 3.6 Flash',
@@ -8069,7 +8297,7 @@ providers: list[Provider] = [
                 name='Gemini 4 Argon',
                 description="Google's frontier model for complex, long-horizon workflows across real-world software engineering, enterprise knowledge work like legal and finance, and cybersecurity defense, with output of up to 1M tokens.",
                 context_window=1048576,
-                price_comments='See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount, Priority tier is 1.8x. Introductory rates apply through 2026-11-30. No prompt-size tiers or separate audio input rate are documented. Implicit caching only. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2026-12-01 rates.',
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-4-argon. Standard tier pricing shown. Introductory rates apply through 2026-11-30. Batch and Flex are half of standard; Priority is 1.8x, at both the introductory and the 2026-12-01 rates. No prompt-size tiers or separate audio input rate are documented. Implicit caching only. Batch rates verified on 2026-10-14; Flex and Priority verified on 2026-11-16. Tier history before 2026-10-14 is not modelled.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -8103,6 +8331,197 @@ providers: list[Provider] = [
                             input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('5')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('7.2'), cache_read_mtok=Decimal('0.36'), output_mtok=Decimal('36')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('3.6'), cache_read_mtok=Decimal('0.18'), output_mtok=Decimal('18')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='gemini-4-carbon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gemini-4-carbon'),
+                        ClauseStartsWith(starts_with='gemini-4-carbon-preview'),
+                        ClauseRegex(regex='^gemini-4-carbon-\\d'),
+                    ]
+                ),
+                name='Gemini 4 Carbon',
+                description="Google's most capable reasoning model, for complex software engineering, mathematical and scientific problem solving, high factual accuracy, and autonomous multi-step agents, with output of up to 1M tokens.",
+                context_window=1048576,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-4-carbon. Standard tier shown. Introductory rates apply through 2026-11-30. Batch and Flex are half of standard; Priority is 1.8x, at both the introductory and the 2026-12-01 rates. No prompt-size tiers or separate audio input rate are documented. Implicit caching only; explicit caching is not supported, and Vertex lists no cache-write rate. Vertex global rates match these figures; multi-region endpoints add a 10% premium and are not encoded. Grounding is $14 per 1,000 search queries. Batch, Flex and Priority history before 2026-11-16 is not modelled. The invite-only Contributor tier is not modelled. Vertex ref: https://cloud.google.com/model-garden/pricing',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'),
+                            cache_read_mtok=Decimal('0.1'),
+                            output_mtok=Decimal('10'),
+                            web_searches_kcount=Decimal('14'),
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('4'),
+                            cache_read_mtok=Decimal('0.2'),
+                            output_mtok=Decimal('20'),
+                            web_searches_kcount=Decimal('14'),
+                        ),
+                    ),
+                ],
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('7.2'), cache_read_mtok=Decimal('0.36'), output_mtok=Decimal('36')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('3.6'), cache_read_mtok=Decimal('0.18'), output_mtok=Decimal('18')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='gemini-4-hydrogen',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gemini-4-hydrogen'),
+                        ClauseStartsWith(starts_with='gemini-4-hydrogen-preview'),
+                        ClauseRegex(regex='^gemini-4-hydrogen-\\d'),
+                    ]
+                ),
+                name='Gemini 4 Hydrogen',
+                description="Google's Gemini 4 model for everyday coding and agentic workflows, with a 1M-token context window and output of up to 1M tokens.",
+                context_window=1048576,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-4-hydrogen. Standard tier shown. No promotional end date is published. Batch and Flex are half of standard; Priority is 1.8x. Batch, Flex and Priority history before 2026-11-16 is not modelled. No prompt-size tiers or separate audio input rate are documented. Implicit caching only; explicit caching is not supported. Vertex lists a global cache-write rate of $1.875 per 1M tokens effective 2027-01-12 (https://cloud.google.com/model-garden/pricing); it is not scheduled here, because this card is shared with the Gemini API, which publishes no cache-write price. Vertex global rates match these figures; multi-region endpoints add a 10% premium and are not encoded. Grounding is $14 per 1,000 search queries. The invite-only Contributor tier is not modelled.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_read_mtok=Decimal('0.075'),
+                    output_mtok=Decimal('7.5'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.7'), cache_read_mtok=Decimal('0.135'), output_mtok=Decimal('13.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='gemini-4-neon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gemini-4-neon'),
+                        ClauseStartsWith(starts_with='gemini-4-neon-preview'),
+                        ClauseRegex(regex='^gemini-4-neon-\\d'),
+                    ]
+                ),
+                name='Gemini 4 Neon',
+                description="Google's frontier Gemini 4 model for fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, with a 1M-token context window and output of up to 1M tokens.",
+                context_window=1048576,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-4-neon. Standard tier shown. Paid tier only; flat across the 1M context, with no prompt-size tiers, no promotional period and no separate audio input rate. Batch and Flex are half of standard; Priority is 1.8x. Batch, Flex and Priority rates were verified on 2026-11-19, the day after launch; tier history before then is not modelled. Implicit caching only; explicit caching is not supported. Vertex lists a global cache-write rate of $3.75 per 1M tokens effective 2027-01-12 (https://cloud.google.com/vertex-ai/generative-ai/pricing); it is not scheduled here, because this card is shared with the Gemini API, which publishes no cache-write price. Vertex global rates match these figures; multi-region endpoints add a 10% premium and are not encoded. Vertex lists no Flex tier. Grounding is $14 per 1,000 search queries.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('3'),
+                    cache_read_mtok=Decimal('0.15'),
+                    output_mtok=Decimal('15'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 19)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 19)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('5.4'), cache_read_mtok=Decimal('0.27'), output_mtok=Decimal('27')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 19)),
                     ),
                 ],
             ),
@@ -8222,6 +8641,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gemini-omni-1.2-flash',
+                match=ClauseEquals(equals='gemini-omni-1.2-flash'),
+                name='Gemini Omni 1.2 Flash',
+                description="Google's video generation and editing model, generating and editing up to 15 seconds of video with native audio.",
+                price_comments='See https://aistudio.google.com/docs/pricing. Input is $1.50 / 1M tokens across text, image and video; output is $9 / 1M tokens for text and $12 / 1M tokens for video, at 5,792 tokens per second of 720p video.',
+                prices=ModelPrice(input_mtok=Decimal('1.5'), output_mtok=Decimal('9'), output_video_mtok=Decimal('12')),
+            ),
+            ModelInfo(
                 id='gemini-omni-flash-preview',
                 match=ClauseStartsWith(starts_with='gemini-omni-flash-preview'),
                 name='Gemini Omni Flash Preview',
@@ -8258,17 +8685,23 @@ providers: list[Provider] = [
             ModelInfo(
                 id='gemini-robotics-er-2-preview',
                 match=ClauseEquals(equals='gemini-robotics-er-2-preview'),
-                price_comments='Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Robotics ER 2): input $1 / 1M tokens and output $5 / 1M tokens through 2026-12-31, rising to $2 and $10 from 2027-01-01. Cache reads are implicit only at $0.10 / 1M tokens through 2026-12-31 and $0.20 from 2027-01-01; the engines do not represent the cache storage fee.',
+                price_comments='Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Robotics ER 2): input $1 / 1M tokens and output $5 / 1M tokens through 2026-12-31, rising to $2 and $10 from 2027-01-01. Cache reads are implicit only at $0.10 / 1M tokens through 2026-12-31 and $0.20 from 2027-01-01; the engines do not represent the cache storage fee. Grounding with Google Search is $14 per 1,000 search requests at both rate levels; the page lists it undated, at the rate shared by all Gemini 3 and newer models, so it is not a rate change. First recorded here on 2026-11-25.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
-                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')
+                            input_mtok=Decimal('1'),
+                            cache_read_mtok=Decimal('0.1'),
+                            output_mtok=Decimal('5'),
+                            web_searches_kcount=Decimal('14'),
                         )
                     ),
                     ConditionalPrice(
                         constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')
+                            input_mtok=Decimal('2'),
+                            cache_read_mtok=Decimal('0.2'),
+                            output_mtok=Decimal('10'),
+                            web_searches_kcount=Decimal('14'),
                         ),
                     ),
                 ],
@@ -8276,14 +8709,18 @@ providers: list[Provider] = [
             ModelInfo(
                 id='gemini-robotics-er-2-streaming-preview',
                 match=ClauseEquals(equals='gemini-robotics-er-2-streaming-preview'),
-                price_comments='Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Robotics ER 2 Streaming): input $1 / 1M tokens and output $5 / 1M tokens through 2026-12-31, rising to $2 and $10 from 2027-01-01. No context-caching section is published for the streaming endpoint.',
+                price_comments='Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Robotics ER 2 Streaming): input $1 / 1M tokens and output $5 / 1M tokens through 2026-12-31, rising to $2 and $10 from 2027-01-01. No context-caching section is published for the streaming endpoint. Grounding with Google Search is $14 per 1,000 search requests at both rate levels; the page lists it undated, at the rate shared by all Gemini 3 and newer models, so it is not a rate change. First recorded here on 2026-11-25.',
                 prices=[
                     ConditionalPrice(
-                        constraint=None, prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('5'))
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), output_mtok=Decimal('5'), web_searches_kcount=Decimal('14')
+                        )
                     ),
                     ConditionalPrice(
                         constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
-                        prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('10')),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'), output_mtok=Decimal('10'), web_searches_kcount=Decimal('14')
+                        ),
                     ),
                 ],
             ),
@@ -8337,6 +8774,16 @@ providers: list[Provider] = [
                 context_window=262144,
                 price_comments='Free of charge on the Gemini API with no paid tier, see https://ai.google.dev/gemini-api/docs/pricing. Not offered as Model-as-a-Service on Vertex AI (only Gemma 4 26B is); there it is self-deployed from Model Garden and billed as endpoint compute, so no per-token price applies. The previous rates were imported from OpenRouter, not Google.',
                 prices=ModelPrice(),
+            ),
+            ModelInfo(
+                id='genie-4',
+                match=ClauseEquals(equals='genie-4'),
+                name='Genie 4',
+                description="Google's real-time interactive world generation model, streaming steerable 24 fps video with synchronized stereo audio on the Interactions API.",
+                price_comments='See https://aistudio.google.com/docs/pricing. Input is $1.50 / 1M tokens for text and reference images; output is $9 / 1M tokens for text and $17.50 / 1M tokens for video, at 240 tokens per frame, with the audio included in the video rate. The free tier, Batch, Flex and Priority are not offered.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), output_mtok=Decimal('9'), output_video_mtok=Decimal('17.5')
+                ),
             ),
         ],
     ),
@@ -11956,6 +12403,18 @@ providers: list[Provider] = [
         ],
         models=[
             ModelInfo(
+                id='muse-ember-1.0',
+                match=ClauseEquals(equals='muse-ember-1.0'),
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=200000, price=Decimal('0.3'))]),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]),
+                    web_searches_kcount=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
                 id='muse-spark-1.1',
                 match=ClauseEquals(equals='muse-spark-1.1'),
                 name='Muse Spark 1.1',
@@ -13135,6 +13594,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('1.2'), cache_read_mtok=Decimal('0.27'), output_mtok=Decimal('5')),
             ),
             ModelInfo(
+                id='thinkingmachines/inkling-2-small',
+                match=ClauseEquals(equals='thinkingmachines/inkling-2-small'),
+                name='Inkling 2 Small',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
+            ),
+            ModelInfo(
                 id='zai-org/GLM-5.3',
                 match=ClauseEquals(equals='zai-org/GLM-5.3'),
                 name='GLM 5.3',
@@ -13742,7 +14207,15 @@ providers: list[Provider] = [
                     ]
                 ),
                 name='ming image 0.1 design',
-                prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('1')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('1'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 24)),
+                        prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('2')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='minimax/minimax-m2.5',
@@ -13962,6 +14435,26 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.7')),
             ),
             ModelInfo(
+                id='qwen/qwen3-vl-plus',
+                match=ClauseEquals(equals='qwen/qwen3-vl-plus'),
+                name='Qwen3 VL Plus',
+                context_window=262000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(
+                        base=Decimal('1'),
+                        tiers=[Tier(start=32000, price=Decimal('0.216')), Tier(start=128000, price=Decimal('0.431'))],
+                    ),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('1'),
+                        tiers=[Tier(start=32000, price=Decimal('0.022')), Tier(start=128000, price=Decimal('0.043'))],
+                    ),
+                    output_mtok=TieredPrices(
+                        base=Decimal('1'),
+                        tiers=[Tier(start=32000, price=Decimal('2.151')), Tier(start=128000, price=Decimal('4.301'))],
+                    ),
+                ),
+            ),
+            ModelInfo(
                 id='qwen/qwen3.5-122b-a10b',
                 match=ClauseEquals(equals='qwen/qwen3.5-122b-a10b'),
                 name='Qwen3.5 122B A10B',
@@ -14045,6 +14538,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('6')),
             ),
             ModelInfo(
+                id='qwen/qwen4-max',
+                match=ClauseEquals(equals='qwen/qwen4-max'),
+                name='Qwen4 Max',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.413'), cache_read_mtok=Decimal('0.071'), output_mtok=Decimal('4.24')
+                ),
+            ),
+            ModelInfo(
                 id='sao10k/l3-70b-euryale-v2.1',
                 match=ClauseEquals(equals='sao10k/l3-70b-euryale-v2.1'),
                 name='Llama 3 70B Euryale V2.1',
@@ -14106,6 +14608,15 @@ providers: list[Provider] = [
                 context_window=1000000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
+                ),
+            ),
+            ModelInfo(
+                id='tencent/hy4-flash',
+                match=ClauseEquals(equals='tencent/hy4-flash'),
+                name='Hy4 Flash',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.035'), cache_read_mtok=Decimal('0.0015'), output_mtok=Decimal('0.1405')
                 ),
             ),
             ModelInfo(
@@ -15694,6 +16205,13 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-5.5-cyber-preview',
+                match=ClauseEquals(equals='gpt-5.5-cyber-preview'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('12.5'), cache_read_mtok=Decimal('1.25'), output_mtok=Decimal('75')
+                ),
+            ),
+            ModelInfo(
                 id='gpt-5.5-pro',
                 match=ClauseOr(
                     or_=[
@@ -16189,14 +16707,68 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-6-astra-healthcare',
+                match=ClauseEquals(equals='gpt-6-astra-healthcare'),
+                price_comments='Healthcare configurations have no per-model docs page; standard and Fast rates are published in the grouped pricing tables at https://developers.openai.com/api/docs/pricing (verified 2026-11-25). Fast is 2x Standard for input, cached input and output; no cache-write rates are published for this configuration. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=272000, price=Decimal('2'))]),
+                    output_mtok=TieredPrices(base=Decimal('50'), tiers=[Tier(start=272000, price=Decimal('75'))]),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('100'), tiers=[Tier(start=272000, price=Decimal('150'))]
+                            ),
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='gpt-6-astra-law',
+                match=ClauseEquals(equals='gpt-6-astra-law'),
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=272000, price=Decimal('2'))]),
+                    output_mtok=TieredPrices(base=Decimal('50'), tiers=[Tier(start=272000, price=Decimal('75'))]),
+                ),
+            ),
+            ModelInfo(
                 id='gpt-6-cyber',
                 match=ClauseEquals(equals='gpt-6-cyber'),
-                prices=ModelPrice(
-                    input_mtok=Decimal('20'),
-                    cache_write_mtok=Decimal('25'),
-                    cache_read_mtok=Decimal('2'),
-                    output_mtok=Decimal('100'),
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('20'),
+                            cache_write_mtok=Decimal('25'),
+                            cache_read_mtok=Decimal('2'),
+                            output_mtok=Decimal('100'),
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 24)),
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_write_mtok=Decimal('25'),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('100'), tiers=[Tier(start=272000, price=Decimal('150'))]
+                            ),
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='gpt-6-luna',
@@ -16298,14 +16870,41 @@ providers: list[Provider] = [
             ModelInfo(
                 id='gpt-6-rosalind',
                 match=ClauseEquals(equals='gpt-6-rosalind'),
-                prices=ModelPrice(
-                    input_mtok=TieredPrices(base=Decimal('15'), tiers=[Tier(start=272000, price=Decimal('30'))]),
-                    cache_write_mtok=TieredPrices(
-                        base=Decimal('18.75'), tiers=[Tier(start=272000, price=Decimal('37.5'))]
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('15'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('18.75'), tiers=[Tier(start=272000, price=Decimal('37.5'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('1.5'), tiers=[Tier(start=272000, price=Decimal('3'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('75'), tiers=[Tier(start=272000, price=Decimal('112.5'))]
+                            ),
+                        )
                     ),
-                    cache_read_mtok=TieredPrices(base=Decimal('1.5'), tiers=[Tier(start=272000, price=Decimal('3'))]),
-                    output_mtok=TieredPrices(base=Decimal('75'), tiers=[Tier(start=272000, price=Decimal('112.5'))]),
-                ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 24)),
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('12.5'), tiers=[Tier(start=272000, price=Decimal('25'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('1'), tiers=[Tier(start=272000, price=Decimal('2'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('50'), tiers=[Tier(start=272000, price=Decimal('75'))]
+                            ),
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='gpt-6-sol',
@@ -16478,6 +17077,30 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-6.1-sol-healthcare',
+                match=ClauseEquals(equals='gpt-6.1-sol-healthcare'),
+                price_comments='Healthcare configurations have no per-model docs page; standard and Fast rates are published in the grouped pricing tables at https://developers.openai.com/api/docs/pricing (verified 2026-11-25). Fast is 2x Standard for input, cached input and output; no cache-write rates are published for this configuration. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
                 id='gpt-6.1-terra',
                 match=ClauseOr(
                     or_=[
@@ -16567,6 +17190,275 @@ providers: list[Provider] = [
                             ),
                         ),
                     ),
+                ],
+            ),
+            ModelInfo(
+                id='gpt-6.2-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gpt-6.2-astra'),
+                        ClauseRegex(regex='^gpt-6\\.2-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='GPT-6.2 Astra',
+                description='A frontier reasoning model for coding and professional work.',
+                context_window=1050000,
+                price_comments='Released 2026-11-17. Announced: 20% off GPT-6 Astra input and output ($8/$40) and 60% off cached input ($0.40). Official rates match. Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x; ultrafast is 3x through 2027-02-28 and 6x from 2027-03-01 Pacific time (applied by UTC date). No Flex rate is published, so flex is not modeled; background completion-window discounts are not modeled. Refs: https://developers.openai.com/api/docs/models/gpt-6.2-astra, https://developers.openai.com/api/docs/pricing, https://developers.openai.com/api/docs/changelog',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                    web_searches_kcount=Decimal('10'),
+                    storage_searches_kcount=Decimal('2.5'),
+                ),
+                price_variants=[
+                    PriceVariant(when={'service_tier': 'default'}, prices=ModelPrice(), constraint=None),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'ultrafast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('48'), tiers=[Tier(start=272000, price=Decimal('96'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('60'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('2.4'), tiers=[Tier(start=272000, price=Decimal('4.8'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('240'), tiers=[Tier(start=272000, price=Decimal('360'))]
+                            ),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 3, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'ultrafast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('24'), tiers=[Tier(start=272000, price=Decimal('48'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('30'), tiers=[Tier(start=272000, price=Decimal('60'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('1.2'), tiers=[Tier(start=272000, price=Decimal('2.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('120'), tiers=[Tier(start=272000, price=Decimal('180'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='gpt-6.2-astra-healthcare',
+                match=ClauseEquals(equals='gpt-6.2-astra-healthcare'),
+                price_comments='Healthcare configurations have no per-model docs page; standard and Fast rates are published in the grouped pricing tables at https://developers.openai.com/api/docs/pricing (verified 2026-11-25). Fast is 2x Standard for input, cached input and output; no Fast cache-write rate is published, so Fast cache writes fall back to the Standard rates. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='gpt-6.2-astra-law',
+                match=ClauseEquals(equals='gpt-6.2-astra-law'),
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.2-sol',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='gpt-6.2-sol'), ClauseRegex(regex='^gpt-6\\.2-sol-\\d{4}-\\d{2}-\\d{2}$')]
+                ),
+                name='GPT-6.2 Sol',
+                description='A reasoning model for text, images, and tool use.',
+                context_window=1050000,
+                price_comments="Released 2026-11-17. Announced: carries forward GPT-6.1 Sol's rates ($2 input, $0.10 cached input, $10 output). Official rates match. Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x; ultrafast is 3x through 2027-02-28 and 6x from 2027-03-01 Pacific time (applied by UTC date). No Flex rate is published, so flex is not modeled; background completion-window discounts are not modeled. Refs: https://developers.openai.com/api/docs/models/gpt-6.2-sol, https://developers.openai.com/api/docs/pricing, https://developers.openai.com/api/docs/changelog",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                    web_searches_kcount=Decimal('10'),
+                    storage_searches_kcount=Decimal('2.5'),
+                ),
+                price_variants=[
+                    PriceVariant(when={'service_tier': 'default'}, prices=ModelPrice(), constraint=None),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'ultrafast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('12'), tiers=[Tier(start=272000, price=Decimal('24'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('15'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.6'), tiers=[Tier(start=272000, price=Decimal('1.2'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('60'), tiers=[Tier(start=272000, price=Decimal('90'))]
+                            ),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 3, 1)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'ultrafast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('6'), tiers=[Tier(start=272000, price=Decimal('12'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('7.5'), tiers=[Tier(start=272000, price=Decimal('15'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.3'), tiers=[Tier(start=272000, price=Decimal('0.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('30'), tiers=[Tier(start=272000, price=Decimal('45'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=272000, price=Decimal('2'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('1.25'), tiers=[Tier(start=272000, price=Decimal('2.5'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.05'), tiers=[Tier(start=272000, price=Decimal('0.1'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('7.5'))]
+                            ),
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='gpt-6.2-sol-healthcare',
+                match=ClauseEquals(equals='gpt-6.2-sol-healthcare'),
+                price_comments='Healthcare configurations have no per-model docs page; standard and Fast rates are published in the grouped pricing tables at https://developers.openai.com/api/docs/pricing (verified 2026-11-25). Fast is 2x Standard for input, cached input and output; no Fast cache-write rate is published, so Fast cache writes fall back to the Standard rates. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start.',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    )
                 ],
             ),
             ModelInfo(
@@ -20075,6 +20967,35 @@ providers: list[Provider] = [
                     cache_write_mtok=Decimal('0.1875'),
                     cache_read_mtok=Decimal('0.05'),
                     output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-neon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-neon'),
+                        ClauseEquals(equals='google/gemini-4-neon-20261118'),
+                    ]
+                ),
+                name='Gemini 4 Neon',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('3'),
+                    cache_write_mtok=Decimal('0.0833333333333333'),
+                    cache_read_mtok=Decimal('0.15'),
+                    output_mtok=Decimal('15'),
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-neon:batch',
+                match=ClauseEquals(equals='google/gemini-4-neon:batch'),
+                name='Gemini 4 Neon (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_write_mtok=Decimal('0.0833333333333333'),
+                    cache_read_mtok=Decimal('0.075'),
+                    output_mtok=Decimal('7.5'),
                 ),
             ),
             ModelInfo(
@@ -26246,11 +27167,13 @@ providers: list[Provider] = [
                         ClauseEquals(equals='typesafe/jev-1.14'),
                         ClauseEquals(equals='~typesafe/jev-latest'),
                         ClauseRegex(regex='^typesafe/jev-1\\.14-\\d{8}$'),
+                        ClauseEquals(equals='jev-1.14'),
+                        ClauseEquals(equals='jev-latest'),
                     ]
                 ),
                 name='Jev 1.14',
                 context_window=32000,
-                price_comments='Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. ~typesafe/jev-latest redirects to the latest Jev release, Jev 1.14 since October 14, 2026, at the same rate as Jev 1.13. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints',
+                price_comments="Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. ~typesafe/jev-latest redirects to the latest Jev release, Jev 1.14 since October 14, 2026, at the same rate as Jev 1.13. OpenRouter also accepts TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints",
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
@@ -27533,6 +28456,18 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.74'), output_mtok=Decimal('0.74')),
             ),
             ModelInfo(
+                id='DeepSeek-V4.1-Flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='DeepSeek-V4.1-Flash-1017'),
+                        ClauseEquals(equals='deepseek-v4.1-flash-1017'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash-1017',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.31'), output_mtok=Decimal('1.25')),
+            ),
+            ModelInfo(
                 id='Llama-3.1-8B-Instruct',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='Llama-3.1-8B-Instruct'), ClauseEquals(equals='llama-3.1-8b-instruct')]
@@ -27690,6 +28625,20 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.01')),
             ),
             ModelInfo(
+                id='clef-flash',
+                match=ClauseEquals(equals='clef-flash'),
+                name='clef-flash',
+                context_window=16384,
+                prices=ModelPrice(input_mtok=Decimal('0.04')),
+            ),
+            ModelInfo(
+                id='gemma-4-26b-a4b',
+                match=ClauseEquals(equals='gemma-4-26b-a4b'),
+                name='gemma-4-26b-a4b',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.41')),
+            ),
+            ModelInfo(
                 id='gpt-oss-120b',
                 match=ClauseEquals(equals='gpt-oss-120b'),
                 name='gpt-oss-120b',
@@ -27702,6 +28651,41 @@ providers: list[Provider] = [
                 name='gpt-oss-20b',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.05'), output_mtok=Decimal('0.18')),
+            ),
+            ModelInfo(
+                id='laguna-xs-2.1',
+                match=ClauseEquals(equals='laguna-xs-2.1'),
+                name='laguna-xs-2.1',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.12')),
+            ),
+            ModelInfo(
+                id='nemotron3-nano-30b',
+                match=ClauseEquals(equals='nemotron3-nano-30b'),
+                name='nemotron3-nano-30b',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.23')),
+            ),
+            ModelInfo(
+                id='nemotron3-omni-30b',
+                match=ClauseEquals(equals='nemotron3-omni-30b'),
+                name='nemotron3-omni-30b',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.19'), output_mtok=Decimal('0.57')),
+            ),
+            ModelInfo(
+                id='qwen3-vl-30b-a3b',
+                match=ClauseEquals(equals='qwen3-vl-30b-a3b'),
+                name='qwen3-vl-30b-a3b',
+                context_window=32768,
+                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.58')),
+            ),
+            ModelInfo(
+                id='qwen3.6-35b-a3b',
+                match=ClauseEquals(equals='qwen3.6-35b-a3b'),
+                name='qwen3.6-35b-a3b',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('1.33')),
             ),
         ],
     ),
@@ -27845,6 +28829,11 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.01')),
             ),
             ModelInfo(
+                id='pplx-decider-flash-v1.3',
+                match=ClauseEquals(equals='pplx-decider-flash-v1.3'),
+                prices=ModelPrice(input_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
                 id='pplx-decider-v1-27b',
                 match=ClauseEquals(equals='pplx-decider-v1-27b'),
                 name='Decider V1 27B',
@@ -27871,6 +28860,11 @@ providers: list[Provider] = [
                 ),
                 name='Decider V1.2',
                 price_comments='Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this model. https://docs.perplexity.ai/docs/decisions/quickstart',
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='pplx-decider-v1.3',
+                match=ClauseEquals(equals='pplx-decider-v1.3'),
                 prices=ModelPrice(input_mtok=Decimal('0.02')),
             ),
             ModelInfo(
@@ -28063,6 +29057,18 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='claude-fable-5-2',
+                match=ClauseEquals(equals='claude-fable-5-2'),
+                name='Claude Fable 5.2',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('10'),
+                ),
             ),
             ModelInfo(
                 id='claude-haiku-4-5',
@@ -28272,6 +29278,12 @@ providers: list[Provider] = [
                             output_mtok=Decimal('0.2231'),
                         ),
                     ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 12)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.154'), cache_read_mtok=Decimal('0.0046'), output_mtok=Decimal('0.462')
+                        ),
+                    ),
                 ],
             ),
             ModelInfo(
@@ -28368,6 +29380,29 @@ providers: list[Provider] = [
                 name='Gemini 4 Argon',
                 context_window=1048576,
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='gemini-4-carbon',
+                match=ClauseEquals(equals='gemini-4-carbon'),
+                name='Gemini 4 Carbon',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='gemini-4-hydrogen',
+                match=ClauseEquals(equals='gemini-4-hydrogen'),
+                name='Gemini 4 Hydrogen',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='gemini-4-neon',
+                match=ClauseEquals(equals='gemini-4-neon'),
+                name='Gemini 4 Neon',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('15')),
             ),
             ModelInfo(
                 id='glm-5.2',
@@ -28581,6 +29616,28 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gpt-6.2-astra',
+                match=ClauseEquals(equals='gpt-6.2-astra'),
+                name='GPT-6.2 Astra',
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=200000, price=Decimal('16'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=200000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=200000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.2-sol',
+                match=ClauseEquals(equals='gpt-6.2-sol'),
+                name='GPT-6.2 Sol',
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=200000, price=Decimal('4'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=200000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=200000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
                 id='gpt-oss-120b',
                 match=ClauseEquals(equals='gpt-oss-120b'),
                 name='GPT-OSS 120B',
@@ -28661,12 +29718,39 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='hy4-flash',
+                match=ClauseEquals(equals='hy4-flash'),
+                name='Hy4 Flash',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.0385'), cache_read_mtok=Decimal('0.00165'), output_mtok=Decimal('0.1546')
+                ),
+            ),
+            ModelInfo(
                 id='hy4-preview',
                 match=ClauseEquals(equals='hy4-preview'),
                 name='Hy4 Preview',
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.6672'), cache_read_mtok=Decimal('0.0336'), output_mtok=Decimal('2.0008')
+                ),
+            ),
+            ModelInfo(
+                id='inkling-2-mini',
+                match=ClauseEquals(equals='inkling-2-mini'),
+                name='Inkling 2 Mini',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.11'), cache_read_mtok=Decimal('0.022'), output_mtok=Decimal('0.44')
+                ),
+            ),
+            ModelInfo(
+                id='inkling-2-small',
+                match=ClauseEquals(equals='inkling-2-small'),
+                name='Inkling 2 Small',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.165'), cache_read_mtok=Decimal('0.033'), output_mtok=Decimal('0.55')
                 ),
             ),
             ModelInfo(
@@ -28814,6 +29898,15 @@ providers: list[Provider] = [
                 context_window=524288,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.68'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('2.09')
+                ),
+            ),
+            ModelInfo(
+                id='muse-ember',
+                match=ClauseEquals(equals='muse-ember'),
+                name='Muse Ember',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.004'), output_mtok=Decimal('0.5')
                 ),
             ),
             ModelInfo(
@@ -29014,6 +30107,15 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='qwen4-max',
+                match=ClauseEquals(equals='qwen4-max'),
+                name='Qwen4-Max',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
+                ),
+            ),
+            ModelInfo(
                 id='step-5-preview',
                 match=ClauseEquals(equals='step-5-preview'),
                 name='Step 5 Preview',
@@ -29187,6 +30289,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.47')),
             ),
             ModelInfo(
+                id='Qwen/Qwen4-Max',
+                match=ClauseEquals(equals='Qwen/Qwen4-Max'),
+                name='Qwen4 Max',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.425'), cache_read_mtok=Decimal('0.07125'), output_mtok=Decimal('4.275')
+                ),
+            ),
+            ModelInfo(
                 id='Undi95/ReMM-SLERP-L2-13B',
                 match=ClauseEquals(equals='Undi95/ReMM-SLERP-L2-13B'),
                 prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('0.3')),
@@ -29256,9 +30367,25 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017-fast',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017-fast'),
+                name='DeepSeek V4.1 Flash 1017 Fast',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.012'), output_mtok=Decimal('2.4')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',
                 match=ClauseEquals(equals='deepseek-ai/deepseek-coder-33b-instruct'),
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('0.8')),
+            ),
+            ModelInfo(
+                id='elorian-labs/glimpse-1.0',
+                match=ClauseEquals(equals='elorian-labs/glimpse-1.0'),
+                name='Glimpse 1.0',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
                 id='garage-bAInd/Platypus2-70B-instruct',
@@ -29472,7 +30599,17 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='ricursive-ai/Ripple-65B-Preview'),
                 name='Ripple 65B Preview',
                 context_window=131072,
-                prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.6')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.6'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 18)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('0.6')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='snorkelai/Snorkel-Mistral-PairRM-DPO',
@@ -29490,6 +30627,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.2')),
             ),
             ModelInfo(
+                id='tencent/Hy4',
+                match=ClauseEquals(equals='tencent/Hy4'),
+                name='Hy4',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.834'), cache_read_mtok=Decimal('0.042'), output_mtok=Decimal('2.501')
+                ),
+            ),
+            ModelInfo(
                 id='thinkingmachines/Inkling',
                 match=ClauseEquals(equals='thinkingmachines/Inkling'),
                 name='Inkling',
@@ -29497,6 +30643,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.17'), output_mtok=Decimal('4.05')
                 ),
+            ),
+            ModelInfo(
+                id='thinkingmachines/Inkling-2-Small',
+                match=ClauseEquals(equals='thinkingmachines/Inkling-2-Small'),
+                name='Inkling 2 Small',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
             ),
             ModelInfo(
                 id='together/Tev1-4B-experimental',

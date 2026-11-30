@@ -19,7 +19,7 @@ Only an opaque request ID, model name, and optional source link enter the GitHub
 `agentic-model-price-check.md` allowlists Pydanty and atomically claims the request before its agent job.
 The OIDC-authenticated claim returns the stored request. Duplicate dispatches cannot enter a second agent job for that claim.
 
-The agent uses the same CLAI 2 engine and GLM route as the weekly check. It follows `/add-price-model`, checks confirmed
+The agent uses the same CLAI 2 engine and Mistral route as the weekly check. It follows `/add-price-model`, checks confirmed
 hosting providers, and limits edits to that model, aliases, necessary generated data, and pricing regressions.
 The source snapshot includes every existing provider file, including AWS, Azure, and OpenRouter.
 The fetcher retains HTTPS, proxy, DNS, redirect, and exact-host checks. Its firewall policy lives in
@@ -64,7 +64,7 @@ Merge the finisher change before the Team Worker sends these requests; GitHub dr
 Deploy the Team Worker and apply its D1 migration before merging these workflow changes. Configure the new Slack app and
 its Worker secrets, then enable `app_mention` after the targeted lockfile exists on main. The previous notifier stays intact.
 
-Compile both sources with gh-aw `v0.91.1`. The new entrypoint uses the existing Z.ai, safe-output App, and trusted Logfire
+Compile both sources with gh-aw `v0.91.1`. The new entrypoint uses the weekly check's Mistral, safe-output App, and trusted Logfire
 secrets with the same boundaries. Callback jobs separately request job-scoped OIDC tokens.
 Run workflow contract tests, source/bridge/transport/scope tests, the pinned agent-composition check, and repository checks.
 
