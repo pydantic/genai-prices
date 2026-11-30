@@ -1,6 +1,6 @@
 import re
 from datetime import UTC, date, datetime, time, timedelta, timezone
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal, localcontext
 
 import pytest
 from inline_snapshot import snapshot
@@ -2220,6 +2220,14 @@ def test_calc_unit_price_uses_shortest_decimal_fractional_count() -> None:
 
 def test_calc_unit_price_uses_decimal_fractional_count_directly() -> None:
     assert calc_unit_price(Decimal('3.6'), Decimal('0.1'), total_input_tokens=0, per=3_600) == Decimal('0.0001')
+
+
+def test_calc_price_ignores_ambient_decimal_context() -> None:
+    usage = Usage(input_tokens=1_234_567, cache_read_tokens=300_000, output_tokens=123_456)
+    expected = calc_price(usage, 'gpt-4o', provider_id='openai')
+
+    with localcontext(prec=3, rounding=ROUND_DOWN, Emax=2, Emin=-2):
+        assert calc_price(usage, 'gpt-4o', provider_id='openai') == expected
 
 
 def test_model_price_handles_fractional_duration() -> None:
