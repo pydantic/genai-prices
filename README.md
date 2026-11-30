@@ -37,7 +37,7 @@ The following providers are currently supported:
 - [Anthropic](prices/providers/anthropic.yml) - 29 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 118 models
+- [AWS Bedrock](prices/providers/aws.yml) - 127 models
 - [Microsoft Azure](prices/providers/azure.yml) - 24 models
 - [Baseten](prices/providers/baseten.yml) - 22 models
 - [Cerebras](prices/providers/cerebras.yml) - 8 models
@@ -48,9 +48,9 @@ The following providers are currently supported:
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
 - [Doubleword](prices/providers/doubleword.yml) - 29 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 48 models
+- [Fireworks](prices/providers/fireworks.yml) - 53 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
-- [Google](prices/providers/google.yml) - 73 models
+- [Google](prices/providers/google.yml) - 78 models
 - [Groq](prices/providers/groq.yml) - 37 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
 - [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 6 models
@@ -69,10 +69,10 @@ The following providers are currently supported:
 - [Modal](prices/providers/modal.yml) - 12 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
 - [Novita](prices/providers/novita.yml) - 117 models
-- [OpenAI](prices/providers/openai.yml) - 115 models
+- [OpenAI](prices/providers/openai.yml) - 122 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 926 models
-- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 20 models
+- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 25 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
 - [Together AI](prices/providers/together.yml) - 100 models

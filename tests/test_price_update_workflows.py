@@ -64,14 +64,14 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert base_branch is None or (isinstance(base_branch, str) and '${' not in base_branch)
     assert pr['fallback-as-issue'] is False
     assert pr['max-patch-size'] == 10240
-    assert source['engine']['model'] == 'anthropic/glm-5.3-flash'
+    assert source['engine']['model'] == 'openai/deepseek-v4-1-flash-1017'
     engine = read_workflow('shared/price-check-engine.md')['engine']
     assert engine['id'] == 'pydantic-ai'
     assert engine['version'] == '0.60.0'
     assert engine['env'] == {
         'PAI_AGENT': 'scripts.price_check_agent:agent',
-        'ANTHROPIC_BASE_URL': 'https://api.z.ai/api/anthropic',
-        'ANTHROPIC_API_KEY': '${{ secrets.ZAI_API_KEY }}',
+        'OPENAI_BASE_URL': 'https://api.mistral.ai/v1',
+        'OPENAI_API_KEY': '${{ secrets.MISTRAL_API_KEY }}',
     }
     assert 'github-token' not in pr
     assert 'PRICE_UPDATE_TOKEN' not in json.dumps(compiled)
@@ -100,11 +100,12 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     execution_step = next(step for step in compiled['jobs']['agent']['steps'] if step.get('id') == 'agentic_execution')
     execution_command = execution_step['run']
     assert 'pydantic-ai_harness.cjs clai2' in execution_command
-    assert '--exclude-env ANTHROPIC_API_KEY' in execution_command
-    assert '--anthropic-api-base-path /api/anthropic' in execution_command
-    assert execution_step['env']['PAI_MODEL'] == 'anthropic/glm-5.3-flash'
+    assert '--exclude-env OPENAI_API_KEY' in execution_command
+    assert '--exclude-env CODEX_API_KEY' in execution_command
+    assert '--openai-api-base-path /v1' in execution_command
+    assert execution_step['env']['PAI_MODEL'] == 'openai/deepseek-v4-1-flash-1017'
     assert execution_step['env']['PAI_AGENT'] == 'scripts.price_check_agent:agent'
-    assert execution_step['env']['ANTHROPIC_API_KEY'] == '${{ secrets.ZAI_API_KEY }}'
+    assert execution_step['env']['OPENAI_API_KEY'] == '${{ secrets.MISTRAL_API_KEY }}'
     assert compiled['jobs']['agent']['env']['GH_AW_ENGINE_VERSION'] == '0.60.0'
     assert 'observability' not in source
     excluded_env = read_workflow('shared/price-check-engine.md')['excluded-env']
@@ -125,12 +126,12 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'maxAiCredits' not in proxy
     assert proxy['enableTokenSteering'] is False
     assert proxy['modelFallback'] == {'enabled': False}
-    assert proxy['targets']['anthropic'] == {'host': 'api.z.ai'}
-    assert proxy['defaultAiCreditsPricing'] == {'input': 0.15, 'cachedInput': 0.03, 'output': 0.5}
-    assert proxy['providers']['anthropic']['models']['glm-5.3-flash']['cost'] == {
-        'input': 0.00000015,
-        'cache_read': 0.00000003,
-        'output': 0.00000050,
+    assert proxy['targets'] == {'openai': {'host': 'api.mistral.ai'}}
+    assert proxy['defaultAiCreditsPricing'] == {'input': 0.3, 'cachedInput': 0.007, 'output': 1.2}
+    assert proxy['providers']['openai']['models']['deepseek-v4-1-flash-1017']['cost'] == {
+        'input': 0.0000003,
+        'cache_read': 0.000000007,
+        'output': 0.0000012,
     }
     assert token_step['with'] == {
         'client-id': app['client-id'],
@@ -251,7 +252,7 @@ def test_targeted_request_uses_all_provider_files_and_the_trusted_host_set() -> 
         'tests/dataset/usages.json',
     }
     network = read_workflow('shared/price-check-network.md')['network']['allowed']
-    assert set(network) == set(official_source_hosts(ROOT)) | {'defaults', 'api.z.ai'}
+    assert set(network) == set(official_source_hosts(ROOT)) | {'defaults', 'api.mistral.ai'}
     assert 'shared/price-check-network.md' in source['imports']
     assert (
         'Read `$RUNNER_TEMP/gh-aw/price-check/provider-sources.json`'

@@ -1941,6 +1941,22 @@ def test_accumulate_extracted_usage():
     with pytest.raises(TypeError):
         _ = Usage() + 1
 
+    model_less = ExtractedUsage(
+        usage=Usage(input_tokens=5, output_tokens=42),
+        model=None,
+        provider=extracted.provider,
+        auto_update_timestamp=None,
+    )
+    assert (model_less + model_less).usage == Usage(input_tokens=10, output_tokens=84)
+    with pytest.raises(ValueError, match='models do not match'):
+        _ = model_less + extracted
+    total = sum([extracted, extracted])
+    assert isinstance(total, ExtractedUsage)
+    assert total.usage == double_extracted.usage
+    total_model_less = sum([model_less, model_less])
+    assert isinstance(total_model_less, ExtractedUsage)
+    assert total_model_less.usage == Usage(input_tokens=10, output_tokens=84)
+
 
 @pytest.mark.parametrize('with_details', [True, False])
 def test_xai_responses_usage_and_price(with_details: bool) -> None:
