@@ -75,7 +75,7 @@ extractors:
 models:
   - id: amazon.nova-2-sonic-v1:0
     name: Nova 2 Sonic
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: amazon.nova-2-sonic
     context_window: 1000000
@@ -98,7 +98,7 @@ models:
       input_mtok: 0.06
       cache_read_mtok: 0.015
       output_mtok: 0.24
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.nova-micro-v1:0
     name: Nova Micro
@@ -115,7 +115,7 @@ models:
       input_mtok: 0.035
       cache_read_mtok: 0.00875
       output_mtok: 0.14
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.nova-premier-v1:0
     name: Nova Premier
@@ -126,7 +126,7 @@ models:
       input_mtok: 2.5
       cache_read_mtok: 0.625
       output_mtok: 12.5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.nova-pro-v1:0
     name: Nova Pro
@@ -141,7 +141,7 @@ models:
       input_mtok: 0.8
       cache_read_mtok: 0.2
       output_mtok: 3.2
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.nova-sonic-v1:0
     name: Nova Sonic
@@ -152,7 +152,7 @@ models:
       output_mtok: 0.24
       input_audio_mtok: 3.4
       output_audio_mtok: 13.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.titan-embed-text-v1
     name: Titan Embeddings G1 - Text
@@ -163,11 +163,11 @@ models:
     context_window: 8192
     prices:
       input_mtok: 0.1
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.titan-embed-text-v2:0
     name: Titan Text Embeddings V2
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       On-demand input token price from the AWS price list API, AmazonBedrock (us-east-1),
       usage type TitanEmbeddingV2-Text-input-tokens: $0.00002 per 1K tokens.
@@ -185,7 +185,7 @@ models:
     prices:
       input_mtok: 0.2
       output_mtok: 0.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: amazon.titan-text-lite-v1
     name: Titan Text G1 - Lite
@@ -194,7 +194,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.2
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: deepseek.r1-v1:0
     name: DeepSeek-R1
@@ -204,11 +204,11 @@ models:
     prices:
       input_mtok: 1.35
       output_mtok: 5.4
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: global.amazon.nova-2-lite-v1:0
     name: Nova 2 Lite
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: global.amazon.nova-2-lite
     context_window: 1000000
@@ -219,7 +219,7 @@ models:
 
   - id: global.anthropic.claude-fable-5-1-v1:0
     canonical_model: anthropic/claude-fable-5-1
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Global endpoint (no premium). Cache hits are 0.025x base input (not the usual 0.1x),
       unique to Fable 5.1 and Mythos 5.1.
@@ -258,7 +258,7 @@ models:
 
   - id: global.anthropic.claude-fable-5-v1:0
     canonical_model: anthropic/claude-fable-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -274,7 +274,7 @@ models:
 
   - id: global.anthropic.claude-haiku-4-5-20251001-v1:0
     canonical_model: anthropic/claude-haiku-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -288,7 +288,7 @@ models:
 
   - id: global.anthropic.claude-haiku-5-5
     canonical_model: anthropic/claude-haiku-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - ends_with: global.anthropic.claude-haiku-5-5
@@ -347,7 +347,7 @@ models:
 
   - id: global.anthropic.claude-opus-4-5-v1:0
     canonical_model: anthropic/claude-opus-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -361,7 +361,7 @@ models:
 
   - id: global.anthropic.claude-opus-4-6-v1:0
     canonical_model: anthropic/claude-opus-4-6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -375,7 +375,7 @@ models:
 
   - id: global.anthropic.claude-opus-4-7-v1:0
     canonical_model: anthropic/claude-opus-4-7
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -389,7 +389,7 @@ models:
 
   - id: global.anthropic.claude-opus-4-8-v1:0
     canonical_model: anthropic/claude-opus-4-8
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -403,7 +403,7 @@ models:
 
   - id: global.anthropic.claude-opus-5
     canonical_model: anthropic/claude-opus-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -419,7 +419,7 @@ models:
 
   - id: global.anthropic.claude-opus-5-5
     canonical_model: anthropic/claude-opus-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Global endpoint (no premium). Cache hits are 0.05x base input (not the usual 0.1x), as on Sonnet 5.5.
       Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.5 (Amazon Bedrock Edition)"
@@ -445,11 +445,11 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: global.anthropic.claude-sonnet-4-5-20250929-v1:0
     canonical_model: anthropic/claude-sonnet-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -465,7 +465,7 @@ models:
 
   - id: global.anthropic.claude-sonnet-4-6-v1:0
     canonical_model: anthropic/claude-sonnet-4-6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -479,7 +479,7 @@ models:
 
   - id: global.anthropic.claude-sonnet-5-5
     canonical_model: anthropic/claude-sonnet-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - ends_with: global.anthropic.claude-sonnet-5-5
@@ -499,7 +499,7 @@ models:
 
   - id: global.anthropic.claude-sonnet-5-v1:0
     canonical_model: anthropic/claude-sonnet-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - ends_with: global.anthropic.claude-sonnet-5
@@ -524,7 +524,7 @@ models:
         - equals: global.moonshotai.kimi-k3
         - ends_with: /global.moonshotai.kimi-k3
     context_window: 1000000
-    prices_checked: 2026-11-07
+    prices_checked: 2026-11-30
     price_comments: >-
       Launched on Bedrock 2026-09-18. Global cross-Region inference, 10% below the US and India Geo profiles. Cache
       writes use the 30-minute TTL. Matched as the exact ID or the end of an inference profile ARN, so that it doesn't
@@ -698,7 +698,7 @@ models:
     match:
       contains: global.openai.gpt-6-astra
     context_window: 1050000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Global cross-Region inference at OpenAI's own list price; In-Region and Geo add 10% on top of it.
       Launched on Bedrock 2026-09-08. Cache writes (30m TTL) are billed at 1.25x the input rate. Above
@@ -898,7 +898,8 @@ models:
     price_comments: >-
       Launched on Bedrock 2026-09-28. Global cross-Region inference, 10% below the US Geo profile. Standard tier.
       Bedrock bills a flat rate at every prompt length, unlike xAI's own API, which doubles the rate from 200K prompt
-      tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output. Matched as the exact ID or the end of an
+      tokens. Grok has no cache-write charge on Bedrock. The 524,288-token context window is shared between input and output.
+      Matched as the exact ID or the end of an
       inference profile ARN. Refs:
       https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html,
       AWS price list API (AmazonBedrock offer, us-east-1)
@@ -928,7 +929,7 @@ models:
 
   - id: google.gemma-3-12b-it
     name: Gemma 3 12B IT
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: google.gemma-3-12b-it
     context_window: 128000
@@ -938,7 +939,7 @@ models:
 
   - id: google.gemma-3-27b-it
     name: Gemma 3 27B IT
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: google.gemma-3-27b-it
     context_window: 128000
@@ -948,7 +949,7 @@ models:
 
   - id: google.gemma-3-4b-it
     name: Gemma 3 4B IT
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: google.gemma-3-4b-it
     context_window: 128000
@@ -964,7 +965,7 @@ models:
     prices:
       input_mtok: 0.72
       output_mtok: 0.72
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-1-8b-instruct-v1:0
     name: Llama 3.1 8B Instruct
@@ -974,7 +975,7 @@ models:
     prices:
       input_mtok: 0.22
       output_mtok: 0.22
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-2-11b-instruct-v1:0
     name: Llama 3.2 11B Instruct
@@ -984,7 +985,7 @@ models:
     prices:
       input_mtok: 0.16
       output_mtok: 0.16
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-2-1b-instruct-v1:0
     name: Llama 3.2 1B Instruct
@@ -994,7 +995,7 @@ models:
     prices:
       input_mtok: 0.1
       output_mtok: 0.1
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-2-3b-instruct-v1:0
     name: Llama 3.2 3B Instruct
@@ -1004,7 +1005,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-2-90b-instruct-v1:0
     name: Llama 3.2 90B Instruct
@@ -1014,7 +1015,7 @@ models:
     prices:
       input_mtok: 0.72
       output_mtok: 0.72
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-3-70b-instruct-v1:0
     name: Llama 3.3 70B Instruct
@@ -1024,7 +1025,7 @@ models:
     prices:
       input_mtok: 0.72
       output_mtok: 0.72
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-70b-instruct-v1:0
     name: Llama 3 70B Instruct
@@ -1034,7 +1035,7 @@ models:
     prices:
       input_mtok: 2.65
       output_mtok: 3.5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama3-8b-instruct-v1:0
     name: Llama 3 8B Instruct
@@ -1044,7 +1045,7 @@ models:
     prices:
       input_mtok: 0.3
       output_mtok: 0.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama4-maverick-17b-instruct-v1:0
     name: Llama 4 Maverick 17B Instruct
@@ -1054,7 +1055,7 @@ models:
     prices:
       input_mtok: 0.24
       output_mtok: 0.97
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: meta.llama4-scout-17b-instruct-v1:0
     name: Llama 4 Scout 17B Instruct
@@ -1064,11 +1065,27 @@ models:
     prices:
       input_mtok: 0.17
       output_mtok: 0.66
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
+
+  - id: minimax.minimax-m2.1
+    match:
+      equals: minimax.minimax-m2.1
+    prices:
+      input_mtok: 0.3
+      output_mtok: 1.2
+    prices_checked: 2026-11-30
+
+  - id: minimax.minimax-m2.5
+    match:
+      equals: minimax.minimax-m2.5
+    prices:
+      input_mtok: 0.3
+      output_mtok: 1.2
+    prices_checked: 2026-11-30
 
   - id: mistral.devstral-2-123b
     name: Devstral 2 123B
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.devstral-2-123b
     context_window: 256000
@@ -1078,7 +1095,7 @@ models:
 
   - id: mistral.magistral-small-2509
     name: Magistral Small 2509
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.magistral-small-2509
     context_window: 128000
@@ -1088,7 +1105,7 @@ models:
 
   - id: mistral.ministral-3-14b-instruct
     name: Ministral 14B 3.0
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.ministral-3-14b-instruct
     context_window: 128000
@@ -1098,7 +1115,7 @@ models:
 
   - id: mistral.ministral-3-3b-instruct
     name: Ministral 3B 3.0
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.ministral-3-3b-instruct
     context_window: 128000
@@ -1108,7 +1125,7 @@ models:
 
   - id: mistral.ministral-3-8b-instruct
     name: Ministral 8B 3.0
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.ministral-3-8b-instruct
     context_window: 128000
@@ -1124,7 +1141,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.2
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: mistral.mistral-large-2402-v1:0
     name: Mistral Large (24.02)
@@ -1134,11 +1151,11 @@ models:
     prices:
       input_mtok: 4
       output_mtok: 12
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: mistral.mistral-large-3-675b-instruct
     name: Mistral Large 3
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.mistral-large-3-675b-instruct
     context_window: 256000
@@ -1154,7 +1171,7 @@ models:
     prices:
       input_mtok: 1
       output_mtok: 3
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: mistral.mixtral-8x7b-instruct-v0:1
     name: Mixtral 8x7B Instruct
@@ -1164,7 +1181,7 @@ models:
     prices:
       input_mtok: 0.45
       output_mtok: 0.7
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: mistral.pixtral-large-2502-v1:0
     name: Pixtral Large (25.02)
@@ -1174,11 +1191,11 @@ models:
     prices:
       input_mtok: 2
       output_mtok: 6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: mistral.voxtral-mini-3b-2507
     name: Voxtral Mini 3B 2507
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.voxtral-mini-3b-2507
     context_window: 32000
@@ -1188,7 +1205,7 @@ models:
 
   - id: mistral.voxtral-small-24b-2507
     name: Voxtral Small 24B 2507
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: mistral.voxtral-small-24b-2507
     context_window: 32000
@@ -1198,7 +1215,7 @@ models:
 
   - id: nvidia.nemotron-nano-3-30b:0
     name: Nemotron 3 Nano 30B
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: nvidia.nemotron-nano-3-30b
     context_window: 256000
@@ -1208,7 +1225,7 @@ models:
 
   - id: nvidia.nemotron-nano-9b-v2:0
     name: Nemotron 2 Nano 9B
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: nvidia.nemotron-nano-9b-v2
     context_window: 128000
@@ -1218,7 +1235,7 @@ models:
 
   - id: nvidia.nemotron-super-3-120b:0
     name: Nemotron 3 Super 120B
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: nvidia.nemotron-super-3-120b
     context_window: 256000
@@ -1258,7 +1275,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: openai.gpt-oss-20b-1:0
     name: gpt-oss-20b
@@ -1268,7 +1285,15 @@ models:
     prices:
       input_mtok: 0.07
       output_mtok: 0.3
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
+
+  - id: qwen.qwen3-235b-a22b-2507-v1:0
+    match:
+      equals: qwen.qwen3-235b-a22b-2507-v1:0
+    prices:
+      input_mtok: 0.22
+      output_mtok: 0.88
+    prices_checked: 2026-11-30
 
   - id: qwen.qwen3-32b-v1:0
     name: Qwen3 32B (dense)
@@ -1278,7 +1303,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: qwen.qwen3-coder-30b-a3b-v1:0
     name: Qwen3-Coder-30B-A3B-Instruct
@@ -1288,7 +1313,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: qwen.qwen3-coder-480b-a35b-v1:0
     name: Qwen3-Coder-480B-A35B-Instruct
@@ -1298,7 +1323,15 @@ models:
     prices:
       input_mtok: 0.45
       output_mtok: 1.8
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
+
+  - id: qwen.qwen3-next-80b-a3b
+    match:
+      equals: qwen.qwen3-next-80b-a3b
+    prices:
+      input_mtok: 0.14
+      output_mtok: 1.2
+    prices_checked: 2026-11-30
 
   - id: qwen.qwen3-vl-235b-a22b-v1:0
     name: Qwen3-VL-235B-A22B-Instruct
@@ -1308,11 +1341,11 @@ models:
     prices:
       input_mtok: 0.53
       output_mtok: 2.66
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.amazon.nova-2-lite-v1:0
     name: Nova 2 Lite
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     description: >-
       Amazon Nova 2 Lite is an advanced multimodal reasoning model that intelligently balances performance and efficiency
       by dynamically adjusting reasoning depth based on task complexity. With flexible controls for developers to adjust
@@ -1338,7 +1371,7 @@ models:
       cache_write_mtok: 1
       cache_read_mtok: 0.08
       output_mtok: 4
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-5-sonnet-20240620-v1:0
     canonical_model: anthropic/claude-3-5-sonnet
@@ -1349,7 +1382,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-5-sonnet-20241022-v2:0
     canonical_model: anthropic/claude-3-5-sonnet
@@ -1360,7 +1393,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-7-sonnet-20250219-v1:0
     canonical_model: anthropic/claude-3-7-sonnet-latest
@@ -1371,7 +1404,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-haiku-20240307-v1:0
     canonical_model: anthropic/claude-3-haiku
@@ -1380,7 +1413,7 @@ models:
     prices:
       input_mtok: 0.25
       output_mtok: 1.25
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-opus-20240229-v1:0
     canonical_model: anthropic/claude-3-opus-latest
@@ -1389,7 +1422,7 @@ models:
     prices:
       input_mtok: 15
       output_mtok: 75
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-3-sonnet-20240229-v1:0
     canonical_model: anthropic/claude-3-sonnet
@@ -1400,11 +1433,11 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-fable-5-1-v1:0
     canonical_model: anthropic/claude-fable-5-1
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Regional endpoint: 10% premium over the global endpoint. Fable 5.1 regional is
       currently the us. inference profile only; the AWS price list has no EU, AU or JP regional rate.
@@ -1454,7 +1487,7 @@ models:
 
   - id: regional.anthropic.claude-fable-5-v1:0
     canonical_model: anthropic/claude-fable-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
       The price list carries regional Fable 5 rates for US, EU and AU regions, but none for JP.
@@ -1480,7 +1513,7 @@ models:
 
   - id: regional.anthropic.claude-haiku-4-5-20251001-v1:0
     canonical_model: anthropic/claude-haiku-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1503,7 +1536,7 @@ models:
 
   - id: regional.anthropic.claude-haiku-5-5
     canonical_model: anthropic/claude-haiku-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - equals: anthropic.claude-haiku-5-5
@@ -1600,7 +1633,7 @@ models:
       cache_write_mtok: 18.75
       cache_read_mtok: 1.5
       output_mtok: 75
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-opus-4-20250514-v1:0
     canonical_model: anthropic/claude-opus-4-0
@@ -1619,11 +1652,11 @@ models:
       cache_write_mtok: 18.75
       cache_read_mtok: 1.5
       output_mtok: 75
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-opus-4-5-v1:0
     canonical_model: anthropic/claude-opus-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1645,7 +1678,7 @@ models:
 
   - id: regional.anthropic.claude-opus-4-6-v1:0
     canonical_model: anthropic/claude-opus-4-6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1667,7 +1700,7 @@ models:
 
   - id: regional.anthropic.claude-opus-4-7-v1:0
     canonical_model: anthropic/claude-opus-4-7
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1689,7 +1722,7 @@ models:
 
   - id: regional.anthropic.claude-opus-4-8-v1:0
     canonical_model: anthropic/claude-opus-4-8
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1709,7 +1742,7 @@ models:
 
   - id: regional.anthropic.claude-opus-5
     canonical_model: anthropic/claude-opus-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Regional endpoints and US/EU/JP/AU/IN inference profiles carry a 10% premium over the global endpoint.
       Ref: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#regions
@@ -1740,7 +1773,7 @@ models:
 
   - id: regional.anthropic.claude-opus-5-5
     canonical_model: anthropic/claude-opus-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       Regional endpoints and US/EU/JP/AU inference profiles carry a 10% premium over the global endpoint.
       Cache hits are 0.05x base input (not the usual 0.1x), as on Sonnet 5.5.
@@ -1784,11 +1817,11 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
 
   - id: regional.anthropic.claude-sonnet-4-5-20250929-v1:0
     canonical_model: anthropic/claude-sonnet-4-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1812,7 +1845,7 @@ models:
 
   - id: regional.anthropic.claude-sonnet-4-6-v1:0
     canonical_model: anthropic/claude-sonnet-4-6
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       One-hour cache write price from the AWS price list API, AmazonBedrockFoundationModels (us-east-1).
     match:
@@ -1834,7 +1867,7 @@ models:
 
   - id: regional.anthropic.claude-sonnet-5-5
     canonical_model: anthropic/claude-sonnet-5-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - equals: anthropic.claude-sonnet-5-5
@@ -1869,7 +1902,7 @@ models:
 
   - id: regional.anthropic.claude-sonnet-5-v1:0
     canonical_model: anthropic/claude-sonnet-5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       or:
         - equals: anthropic.claude-sonnet-5
@@ -1913,7 +1946,7 @@ models:
         - ends_with: /in.moonshotai.kimi-k3
         - equals: moonshotai.kimi-k3
     context_window: 1000000
-    prices_checked: 2026-11-07
+    prices_checked: 2026-11-30
     price_comments: >-
       US Geo (`us.`) and India Geo (`in.`) cross-Region inference, 10% above global. Kimi K3 has no In-Region
       inference, but the AWS price list API bills this rate under the model's own ID (`moonshotai.kimi-k3-mantle-*`
@@ -2116,7 +2149,7 @@ models:
         - starts_with: gpt-6-astra
         - contains: us.openai.gpt-6-astra
     context_window: 1050000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     price_comments: >-
       In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m TTL) are billed at 1.25x input.
       Above 272K input tokens, input and cache are 2x and output 1.5x; AWS bills 272K or fewer at the
@@ -2345,7 +2378,7 @@ models:
 
   - id: writer.palmyra-x4-v1:0
     name: Palmyra X4
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: writer.palmyra-x4
     context_window: 128000
@@ -2359,7 +2392,7 @@ models:
 
   - id: writer.palmyra-x5-v1:0
     name: Palmyra X5
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-30
     match:
       contains: writer.palmyra-x5
     context_window: 128000
@@ -2388,3 +2421,11 @@ models:
       input_mtok: 1.25
       cache_read_mtok: 0.2
       output_mtok: 2.5
+
+  - id: zai.glm-4.7-flash
+    match:
+      equals: zai.glm-4.7-flash
+    prices:
+      input_mtok: 0.07
+      output_mtok: 0.4
+    prices_checked: 2026-11-30
