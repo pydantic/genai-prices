@@ -73,7 +73,7 @@ models:
     match:
       equals: codestral-2508
     context_window: 256000
-    prices_checked: 2026-11-30
+    prices_checked: 2026-11-02
     prices:
       input_mtok: 0.3
       cache_read_mtok: 0.03
