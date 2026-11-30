@@ -182,15 +182,7 @@ class ExtractedUsage:
         if not isinstance(other, ExtractedUsage):
             return NotImplemented  # will raise a TypeError
 
-        # A missing model is a supported state: extract_usage returns model=None for responses
-        # whose data carries no model reference (e.g. xAI Realtime), and calc_price accepts that
-        # plus a `model` argument. Two model-less extracts can therefore be accumulated; only a
-        # mix of one model-less and one modelled extract is a mismatch.
-        if self.model is None or other.model is None:
-            models_match = self.model is None and other.model is None
-        else:
-            models_match = other.model.id == self.model.id
-        if not models_match:
+        if (self.model and self.model.id) != (other.model and other.model.id):
             raise ValueError(f'Cannot add {other} to {self}, models do not match {other.model} != {self.model}')
 
         providers_match = self.provider and other.provider and other.provider.id == self.provider.id

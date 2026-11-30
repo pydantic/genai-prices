@@ -1877,8 +1877,6 @@ def test_accumulate_extracted_usage():
     with pytest.raises(TypeError):
         _ = Usage() + 1
 
-    # A model-less extraction (xAI Realtime has no model reference) is a supported state, and
-    # two of them accumulate; only a model vs no-model pair is a mismatch.
     model_less = ExtractedUsage(
         usage=Usage(input_tokens=5, output_tokens=42),
         model=None,
@@ -1888,9 +1886,6 @@ def test_accumulate_extracted_usage():
     assert (model_less + model_less).usage == Usage(input_tokens=10, output_tokens=84)
     with pytest.raises(ValueError, match='models do not match'):
         _ = model_less + extracted
-    # sum() starts from the int 0, so __radd__ has to accept it like Usage.__radd__ does.
-    # isinstance() rather than `sum(...).usage` directly: sum() is typed `_T | int` (the empty
-    # sequence is 0), and pyright cannot attribute-access `.usage` through that union.
     total = sum([extracted, extracted])
     assert isinstance(total, ExtractedUsage)
     assert total.usage == double_extracted.usage
