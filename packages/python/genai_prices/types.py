@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import InitVar, dataclass, field
 from datetime import UTC, date, datetime, time
-from decimal import Decimal
+from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DefaultContext, localcontext
 from numbers import Integral
 from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeGuard, TypeVar, cast, overload
 
@@ -182,8 +182,7 @@ class ExtractedUsage:
         if not isinstance(other, ExtractedUsage):
             return NotImplemented  # will raise a TypeError
 
-        models_match = self.model and other.model and other.model.id == self.model.id
-        if not models_match:
+        if (self.model and self.model.id) != (other.model and other.model.id):
             raise ValueError(f'Cannot add {other} to {self}, models do not match {other.model} != {self.model}')
 
         providers_match = self.provider and other.provider and other.provider.id == self.provider.id
@@ -200,6 +199,9 @@ class ExtractedUsage:
         )
 
     def __radd__(self, other: ExtractedUsage | Any) -> ExtractedUsage:
+        if other == 0:
+            # Allow this to work with sum()
+            return self
         return self + other
 
 
@@ -840,20 +842,21 @@ class ModelPrice:
             usage_data.input_tokens if any(isinstance(price, TieredPrices) for _, price in resolved_prices) else 0
         )
 
-        for unit, price in resolved_prices:
-            unit_price = calc_unit_price(
-                price,
-                priced_counts[unit.usage_key],
-                total_input_tokens,
-                unit.per,
-            )
-            total_price += unit_price
+        with localcontext(Context(prec=DefaultContext.prec, Emax=MAX_EMAX, Emin=MIN_EMIN)):
+            for unit, price in resolved_prices:
+                unit_price = calc_unit_price(
+                    price,
+                    priced_counts[unit.usage_key],
+                    total_input_tokens,
+                    unit.per,
+                )
+                total_price += unit_price
 
-            direction = unit.dimensions.get('direction')
-            if direction == 'input':
-                input_price += unit_price
-            elif direction == 'output':
-                output_price += unit_price
+                direction = unit.dimensions.get('direction')
+                if direction == 'input':
+                    input_price += unit_price
+                elif direction == 'output':
+                    output_price += unit_price
 
         return {'input_price': input_price, 'output_price': output_price, 'total_price': total_price}
 

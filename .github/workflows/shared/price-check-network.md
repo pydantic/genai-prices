@@ -2,7 +2,7 @@
 network:
   allowed:
     - defaults
-    - api.z.ai
+    - api.mistral.ai
     - ai.google.dev
     - api-docs.deepseek.com
     - api.arcee.ai
