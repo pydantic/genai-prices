@@ -123,12 +123,19 @@ def test_importers_leave_scheduled_prices_to_a_human(
         '  - id: m\n    match: {equals: m}\n    prices:\n      - prices: {input_mtok: 1}\n'
         f'      - constraint: {{start_date: {date(today.year + 1, 1, 1)}}}\n        prices: {{input_mtok: 2}}\n'
     )
-    before = ProviderYaml(path).provider
+    before = ProviderYaml(path).provider.find_model('m')
+    assert before is not None
     new = ModelInfo(
-        id='m', match=ClauseEquals(equals='m'), prices=ModelPrice(input_mtok=Decimal(reported)), prices_checked=today
+        id='m',
+        match=ClauseOr.model_validate({'or': [{'equals': 'm'}, {'equals': 'native'}]}),
+        context_window=1000,
+        prices=ModelPrice(input_mtok=Decimal(reported)),
+        prices_checked=today,
     )
 
     assert ProviderYaml(path).upsert_models([new], source='Example', min_count=1) == (0, 0)
 
-    assert ProviderYaml(path).provider == before
+    model = ProviderYaml(path).provider.find_model('native')
+    assert model is not None and model.context_window == 1000
+    assert (model.prices, model.prices_checked) == (before.prices, before.prices_checked)
     assert ('it has prices scheduled after' in capsys.readouterr().out) is reports_manual_update

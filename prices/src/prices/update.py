@@ -244,14 +244,12 @@ class ProviderYaml:
                 continue
             # A source that doesn't report a key (e.g. cache writes) must not drop the curated rate for it.
             prices = without_redundant_cache_rates(ModelPrice(**(curated | reported | tiered)))
-            if scheduled:
-                # A dated entry appended after a scheduled one would override it, so leave both to a human.
-                if prices != ModelPrice(**curated):
-                    report_manual_update(
-                        f'{source}: kept {matching_model.id} unchanged, it has prices scheduled after '
-                        f'{model.prices_checked}; update them by hand'
-                    )
-                continue
+            # A dated entry appended after a scheduled one would override it, so leave both to a human.
+            if scheduled and prices != ModelPrice(**curated):
+                report_manual_update(
+                    f'{source}: kept {matching_model.id} prices unchanged, it has prices scheduled after '
+                    f'{model.prices_checked}; update them by hand'
+                )
             if previous := updated_prices.get(matching_model.id):
                 if previous != prices:
                     report_manual_update(
@@ -260,7 +258,7 @@ class ProviderYaml:
                 continue
             updated_prices[matching_model.id] = prices
             model = model.model_copy(update={'prices': prices})
-            price_update_blocked = self._same_day_change(matching_model, model)
+            price_update_blocked = scheduled or self._same_day_change(matching_model, model)
             if model.match == ClauseEquals(equals=model.id):
                 # The existing match already covers this id, so an `equals` clause for it would only add noise.
                 current_match = match_logic_schema.validate_python(self._get_model(matching_model.id)['match'])
