@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import InitVar, dataclass, field
 from datetime import UTC, date, datetime, time
-from decimal import Decimal
+from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DefaultContext, localcontext
 from numbers import Integral
 from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeGuard, TypeVar, cast, overload
 
@@ -840,20 +840,21 @@ class ModelPrice:
             usage_data.input_tokens if any(isinstance(price, TieredPrices) for _, price in resolved_prices) else 0
         )
 
-        for unit, price in resolved_prices:
-            unit_price = calc_unit_price(
-                price,
-                priced_counts[unit.usage_key],
-                total_input_tokens,
-                unit.per,
-            )
-            total_price += unit_price
+        with localcontext(Context(prec=DefaultContext.prec, Emax=MAX_EMAX, Emin=MIN_EMIN)):
+            for unit, price in resolved_prices:
+                unit_price = calc_unit_price(
+                    price,
+                    priced_counts[unit.usage_key],
+                    total_input_tokens,
+                    unit.per,
+                )
+                total_price += unit_price
 
-            direction = unit.dimensions.get('direction')
-            if direction == 'input':
-                input_price += unit_price
-            elif direction == 'output':
-                output_price += unit_price
+                direction = unit.dimensions.get('direction')
+                if direction == 'input':
+                    input_price += unit_price
+                elif direction == 'output':
+                    output_price += unit_price
 
         return {'input_price': input_price, 'output_price': output_price, 'total_price': total_price}
 
