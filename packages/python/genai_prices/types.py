@@ -182,8 +182,7 @@ class ExtractedUsage:
         if not isinstance(other, ExtractedUsage):
             return NotImplemented  # will raise a TypeError
 
-        models_match = self.model and other.model and other.model.id == self.model.id
-        if not models_match:
+        if (self.model and self.model.id) != (other.model and other.model.id):
             raise ValueError(f'Cannot add {other} to {self}, models do not match {other.model} != {self.model}')
 
         providers_match = self.provider and other.provider and other.provider.id == self.provider.id
@@ -200,6 +199,9 @@ class ExtractedUsage:
         )
 
     def __radd__(self, other: ExtractedUsage | Any) -> ExtractedUsage:
+        if other == 0:
+            # Allow this to work with sum()
+            return self
         return self + other
 
 
