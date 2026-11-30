@@ -1125,6 +1125,50 @@ def test_aws_cross_region_only_models(model_ref: str, model_id: str, expected_pr
     assert price.model_price == expected_prices
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'context_window', 'expected_prices'),
+    [
+        *(
+            (
+                f'{prefix}global.xai.grok-{version}',
+                f'global.xai.grok-{version}',
+                context_window,
+                ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            )
+            for version, context_window in (('4.6', 500_000), ('4.7', 524_288))
+            for prefix in ('', 'arn:aws:bedrock:us-east-1:123456789012:inference-profile/')
+        ),
+        *(
+            (
+                model_ref,
+                f'regional.xai.grok-{version}',
+                context_window,
+                ModelPrice(input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')),
+            )
+            for version, context_window in (('4.6', 500_000), ('4.7', 524_288))
+            for model_ref in (
+                f'us.xai.grok-{version}',
+                f'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.xai.grok-{version}',
+                f'xai.grok-{version}',
+            )
+        ),
+        (
+            'xai.grok-4.3',
+            'xai.grok-4.3',
+            1_000_000,
+            ModelPrice(input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')),
+        ),
+    ],
+)
+def test_aws_xai_grok_models(model_ref: str, model_id: str, context_window: int, expected_prices: ModelPrice) -> None:
+    """Bedrock bills Grok at a flat rate, with no long-context tier and no cache-write charge."""
+    price = calc_price(Usage(input_tokens=300_000), model_ref=model_ref, provider_id='aws')
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.model_price == expected_prices
+
+
 def test_aws_titan_embed_text_v2_price() -> None:
     price = calc_price(
         Usage(input_tokens=1_000_000),
