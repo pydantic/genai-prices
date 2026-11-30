@@ -110,3 +110,25 @@ def test_repeated_updates_on_one_provider_instance_preserve_the_first_rate(
         assert model.price_variants[0].prices == ModelPrice(input_mtok=Decimal(1))
         assert model.price_variants[1].prices == ModelPrice(input_mtok=Decimal('0.5'))
     assert capsys.readouterr().out.count('cannot be represented by date-only constraints') == 1
+
+
+@pytest.mark.parametrize(('reported', 'reports_manual_update'), [(1, False), (3, True)])
+def test_importers_leave_scheduled_prices_to_a_human(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], reported: int, reports_manual_update: bool
+) -> None:
+    today = date.today()
+    path = tmp_path / 'provider.yml'
+    path.write_text(
+        'id: example\nname: Example\napi_pattern: example\nmodels:\n'
+        '  - id: m\n    match: {equals: m}\n    prices:\n      - prices: {input_mtok: 1}\n'
+        f'      - constraint: {{start_date: {date(today.year + 1, 1, 1)}}}\n        prices: {{input_mtok: 2}}\n'
+    )
+    before = ProviderYaml(path).provider
+    new = ModelInfo(
+        id='m', match=ClauseEquals(equals='m'), prices=ModelPrice(input_mtok=Decimal(reported)), prices_checked=today
+    )
+
+    assert ProviderYaml(path).upsert_models([new], source='Example', min_count=1) == (0, 0)
+
+    assert ProviderYaml(path).provider == before
+    assert ('it has prices scheduled after' in capsys.readouterr().out) is reports_manual_update

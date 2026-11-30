@@ -206,7 +206,21 @@ class ProviderYaml:
                 )
                 continue
             current = matching_model.prices
-            curated = dict(current[-1].prices if isinstance(current, list) else current)
+            scheduled = False
+            if isinstance(current, list):
+                in_effect = [
+                    price
+                    for price in current
+                    if not (
+                        isinstance(price.constraint, StartDateConstraint)
+                        and model.prices_checked is not None
+                        and price.constraint.start_date > model.prices_checked
+                    )
+                ]
+                scheduled = len(in_effect) < len(current)
+                curated = dict(in_effect[-1].prices)
+            else:
+                curated = dict(current)
             assert isinstance(model.prices, ModelPrice)
             reported = {
                 # A rate written as a float (0.08333333333333334) is the same rate as its exact decimal.
@@ -230,6 +244,14 @@ class ProviderYaml:
                 continue
             # A source that doesn't report a key (e.g. cache writes) must not drop the curated rate for it.
             prices = without_redundant_cache_rates(ModelPrice(**(curated | reported | tiered)))
+            if scheduled:
+                # A dated entry appended after a scheduled one would override it, so leave both to a human.
+                if prices != ModelPrice(**curated):
+                    report_manual_update(
+                        f'{source}: kept {matching_model.id} unchanged, it has prices scheduled after '
+                        f'{model.prices_checked}; update them by hand'
+                    )
+                continue
             if previous := updated_prices.get(matching_model.id):
                 if previous != prices:
                     report_manual_update(
