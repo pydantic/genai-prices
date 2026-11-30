@@ -13399,6 +13399,7 @@ providers: list[Provider] = [
                 id='voxtral-small-transcribe-3-0',
                 match=ClauseEquals(equals='voxtral-small-transcribe-3-0'),
                 name='Voxtral Small Transcribe 3',
+                price_comments='Mistral bills Voxtral Small Transcribe 3 at $0.004 per minute of audio. Audio models bill per marked price, so the rate is stored per hour: 0.004 x 60 = $0.24 per hour. The pricing page publishes one transcription rate with no separate input/output split, and the input rate mirrors the audio rate as on the other Voxtral entries. Ref: https://docs.mistral.ai/inference/pricing',
                 prices=ModelPrice(audio_hours=Decimal('0.24'), input_audio_hours=Decimal('0.24')),
             ),
             ModelInfo(
