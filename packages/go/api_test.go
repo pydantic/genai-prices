@@ -513,6 +513,49 @@ func TestClaude52Prices(t *testing.T) {
 	}
 }
 
+// From 2026-12-01 the Gemini API bills gemini-2.5-pro and gemini-2.5-flash batch at Gemini 3.8 Flash and
+// Gemini 3.5 Flash-Lite batch rates.
+func TestGemini25ReroutedBatch(t *testing.T) {
+	pro := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens: 1_000_000,
+		genai_prices.UsageOutputTokens:    1_000_000,
+	}
+	flash := genai_prices.Usage{
+		genai_prices.UsageInputTokens:          3_000_000,
+		genai_prices.UsageInputAudioTokens:     1_000_000,
+		genai_prices.UsageCacheReadTokens:      1_000_000,
+		genai_prices.UsageCacheAudioReadTokens: 0,
+		genai_prices.UsageOutputTokens:         1_000_000,
+	}
+	tests := []struct {
+		model string
+		usage genai_prices.Usage
+		day   time.Time
+		want  float64
+	}{
+		{"gemini-2.5-pro", pro, time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 9},
+		{"gemini-2.5-pro", pro, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 2.2875},
+		{"gemini-2.5-pro", pro, time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.575},
+		{"gemini-2.5-flash", flash, time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 1.93},
+		{"gemini-2.5-flash", flash, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 1.57},
+	}
+	for _, test := range tests {
+		t.Run(test.model+"/"+test.day.Format(time.DateOnly), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Timestamp: test.day, Usage: test.usage, Model: test.model, ProviderID: "google",
+				PriceContext: map[string]string{"processing": "batch"},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)
+			}
+		})
+	}
+}
+
 // 5.2 batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches.
 func TestClaude52BatchAndWebSearch(t *testing.T) {
 	tests := []struct {
@@ -788,6 +831,8 @@ func TestClaudeSonnet55ResolvesToItsOwnModel(t *testing.T) {
 		{"aws", "global.anthropic.claude-sonnet-5-5-v1:0", "global.anthropic.claude-sonnet-5-5", 12.1},
 		{"aws", "us.anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"aws", "us.anthropic.claude-sonnet-5-5-v1:0", "regional.anthropic.claude-sonnet-5-5", 13.31},
+		{"aws", "ca.anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
+		{"aws", "ca.anthropic.claude-sonnet-5-5-v1:0", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"aws", "anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"openrouter", "anthropic/claude-sonnet-5.5", "anthropic/claude-sonnet-5.5", 12.1},
 	} {
@@ -1112,6 +1157,8 @@ func TestClaudeHaiku55PricesByPromptLength(t *testing.T) {
 		{"aws", "global.anthropic.claude-haiku-5-5-v1:0", "global.anthropic.claude-haiku-5-5", 0.06, 0.3000005},
 		{"aws", "us.anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"aws", "eu.anthropic.claude-haiku-5-5-v1:0", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
+		{"aws", "ca.anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
+		{"aws", "ca.anthropic.claude-haiku-5-5-v1:0", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"aws", "anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"openrouter", "anthropic/claude-haiku-5.5", "anthropic/claude-haiku-5.5", 0.06, 0.3000005},
 		{"openrouter", "anthropic/claude-haiku-5.5-20261007", "anthropic/claude-haiku-5.5", 0.06, 0.3000005},

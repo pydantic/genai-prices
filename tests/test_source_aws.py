@@ -3,8 +3,6 @@ from __future__ import annotations
 import json
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
-from shutil import copyfile
 from typing import Any
 
 import pytest
@@ -12,7 +10,8 @@ from cassetter.cassette import RawResponse
 
 from prices import source_aws
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
-from prices.utils import package_dir
+
+from .fixtures import ProviderSnapshot
 
 
 def keep_priced_models(response: RawResponse) -> RawResponse:  # pragma: no cover - runs only when recording
@@ -87,6 +86,24 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
                 ('Gemma 3 4B', 'USE1-google.gemma-3-4b-it-mantle-output-tokens-standard', '1K tokens', '0.00008'),
                 ('Gemma 3 4B', 'USE1-Gemma-3-4B-IT-output-tokens-batch', '1K tokens', '0.00004'),
                 ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-input-tokens-standard', '1K tokens', '0.0033'),
+                ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-input-tokens-global-standard', '1K tokens', '0.003'),
+                ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-input-tokens-global-flex', '1K tokens', '0.0015'),
+                ('Minimax M2.1', 'USE1-minimax.minimax-m2.1-mantle-input-tokens-standard', '1K tokens', '0.0003'),
+                ('MiniMax M2.5', 'USE1-minimax.minimax-m2.5-output-tokens', '1K tokens', '0.0012'),
+                (
+                    'Qwen3 235B A22B 2507',
+                    'USE1-qwen.qwen3-235b-a22b-2507-mantle-input-tokens-standard',
+                    '1K tokens',
+                    '0.00022',
+                ),
+                (
+                    'Qwen3 Next 80B A3B',
+                    'USE1-qwen.qwen3-next-80b-a3b-instruct-mantle-output-tokens-standard',
+                    '1K tokens',
+                    '0.0012',
+                ),
+                ('GLM 4.7 Flash', 'USE1-zai.glm-4.7-flash-input-tokens', '1K tokens', '0.00007'),
+                ('GLM 5', 'USE1-zai.glm-5-mantle-input-tokens-standard', '1K tokens', '0.001'),
             ],
             [
                 ('Claude Opus 4.1', 'USE1-MP:USE1_InputTokenCount_Global-Units', '1M tokens', '15'),
@@ -96,7 +113,10 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_input_tokens_standard-Units', '1M tokens', '0.11'),
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_input_tokens_long_ctx_standard-Units', '1M tokens', '0.55'),
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_output_tokens_global_flex-Units', '1M tokens', '0.25'),
+                ('Claude Haiku 5.5', 'USE1-MP:USE1_input_tokens_ultrafast-Units', '1M tokens', '0.66'),
                 ('Claude Haiku 5.5', 'USE1-MP:USE1_cache_write_tokens_1h_global_standard-Units', '1M tokens', '0.2'),
+                ('OpenAI GPT-6.2 Astra', 'USE1-MP:USE1_output_tokens_global_standard-Units', '1M tokens', '40'),
+                ('OpenAI GPT-6.2 Sol', 'USE1-MP:USE1_input_tokens_standard-Units', '1M tokens', '2.2'),
             ],
         )
     )
@@ -106,32 +126,46 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
         model('global.amazon.nova-2-lite-v1:0', input_mtok='0.3'),
         model('amazon.nova-sonic-v1:0', input_audio_mtok='3.4', output_audio_mtok='13.6', output_mtok='0.24'),
         model('google.gemma-3-4b-it', output_mtok='0.08'),
+        model('moonshotai.kimi-k3', input_mtok='3.3'),
+        model('global.moonshotai.kimi-k3', input_mtok='3'),
+        model('minimax.minimax-m2.1', input_mtok='0.3'),
+        model('minimax.minimax-m2.5', output_mtok='1.2'),
+        model('qwen.qwen3-235b-a22b-2507-v1:0', input_mtok='0.22'),
+        model('qwen.qwen3-next-80b-a3b', output_mtok='1.2'),
+        model('zai.glm-4.7-flash', input_mtok='0.07'),
         model('global.anthropic.claude-haiku-4-5-20251001-v1:0', cache_write_1h_mtok='2'),
         model('anthropic.claude-haiku-4-5-20251001-v1:0', cache_write_mtok='1.375', cache_read_mtok='0.11'),
         model('anthropic.claude-haiku-5-5', input_mtok='0.11'),
         model('global.anthropic.claude-haiku-5-5', cache_write_1h_mtok='0.2'),
+        model('global.openai.gpt-6.2-astra', output_mtok='40'),
+        model('openai.gpt-6.2-sol', input_mtok='2.2'),
     ]
 
 
-def test_aws_rejects_conflicting_rates() -> None:
+def test_aws_keeps_models_it_cannot_price_unchanged(capsys: pytest.CaptureFixture[str]) -> None:
     rows = [
         ('Llama 3 8B', 'USE1-Llama3-8B-input-tokens', '1K tokens', '0.0003'),
         ('Llama 3 8B', 'USE1-meta.llama3-8b-instruct-mantle-input-tokens-standard', '1K tokens', '0.0004'),
+        ('Llama 3 70B', 'USE1-Llama3-70B-thinking-tokens', '1K tokens', '0.0003'),
+        ('Llama 3.1 8B', 'USE1-Llama3-1-8B-input-tokens', '1K tokens', '0.00022'),
     ]
-    with pytest.raises(RuntimeError, match='conflicting input_mtok rates for meta.llama3-8b-instruct-v1:0'):
-        source_aws.parse_price_lists(offers(rows, []))
 
+    models = source_aws.parse_price_lists(offers(rows, []))
 
-def test_aws_rejects_an_unrecognised_token_usage_type() -> None:
-    rows = [('Llama 3 8B', 'USE1-Llama3-8B-thinking-tokens', '1K tokens', '0.0003')]
-    with pytest.raises(RuntimeError, match="Unrecognised AWS token usage type 'llama38bthinkingtokens'"):
-        source_aws.parse_price_lists(offers(rows, []))
+    assert models == [model('meta.llama3-1-8b-instruct-v1:0', input_mtok='0.22')]
+    assert capsys.readouterr().out == (
+        'AWS: kept meta.llama3-8b-instruct-v1:0 unchanged, the price list has conflicting input_mtok rates; '
+        'update it by hand\n'
+        'AWS: kept meta.llama3-70b-instruct-v1:0 unchanged, the price list has an unrecognised token usage type '
+        "'llama370bthinkingtokens'; update it by hand\n"
+    )
 
 
 @pytest.mark.vcr()
-def test_aws_main_fetches_recorded_price_lists(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    provider_path = tmp_path / 'aws.yml'
-    copyfile(package_dir / 'providers/aws.yml', provider_path)
+def test_aws_main_fetches_recorded_price_lists(
+    provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]
+) -> None:
+    provider_path = provider_snapshot('aws.yml')
 
     source_aws.main(provider_path)
 

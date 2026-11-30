@@ -9,13 +9,13 @@ from typing import Any
 import httpx2
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
-from prices.update import ProviderYaml
+from prices.update import ProviderYaml, report_manual_update
 from prices.utils import package_dir
 
 OFFER_URL = 'https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{offer}/current/us-east-1/index.json'
 MIN_MODEL_COUNT = 50
 UNIT_SCALES = {'1K tokens': Decimal(1000), '1M tokens': Decimal(1)}
-SKIPPED_USAGE = re.compile(r'batch|flex|priority|latencyoptimized|longctx|image|video|custom')
+SKIPPED_USAGE = re.compile(r'batch|flex|priority|ultrafast|latencyoptimized|longctx|image|video|custom')
 
 # Price-list model name -> (Bedrock id billed at the us-east-1 rate, Bedrock id billed at the global cross-Region rate).
 MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
@@ -46,6 +46,8 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
         'Llama 3.3 70B': ('meta.llama3-3-70b-instruct-v1:0', None),
         'Llama 4 Maverick 17B': ('meta.llama4-maverick-17b-instruct-v1:0', None),
         'Llama 4 Scout 17B': ('meta.llama4-scout-17b-instruct-v1:0', None),
+        'Minimax M2.1': ('minimax.minimax-m2.1', None),
+        'MiniMax M2.5': ('minimax.minimax-m2.5', None),
         'Devstral': ('mistral.devstral-2-123b', None),
         'Magistral Small 1.2': ('mistral.magistral-small-2509', None),
         'Ministral 3B 3.0': ('mistral.ministral-3-3b-instruct', None),
@@ -59,15 +61,19 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
         'Pixtral Large 25.02': ('mistral.pixtral-large-2502-v1:0', None),
         'Voxtral Mini 1.0': ('mistral.voxtral-mini-3b-2507', None),
         'Voxtral Small 1.0': ('mistral.voxtral-small-24b-2507', None),
+        'Kimi K3': ('moonshotai.kimi-k3', 'global.moonshotai.kimi-k3'),
         'NVIDIA Nemotron Nano 2': ('nvidia.nemotron-nano-9b-v2:0', None),
         'Nemotron Nano 3 30B': ('nvidia.nemotron-nano-3-30b:0', None),
         'NVIDIA Nemotron 3 Super 120B A12B': ('nvidia.nemotron-super-3-120b:0', None),
         'gpt-oss-20b': ('openai.gpt-oss-20b-1:0', None),
         'gpt-oss-120b': ('openai.gpt-oss-120b-1:0', None),
         'Qwen3 32B': ('qwen.qwen3-32b-v1:0', None),
+        'Qwen3 235B A22B 2507': ('qwen.qwen3-235b-a22b-2507-v1:0', None),
+        'Qwen3 Next 80B A3B': ('qwen.qwen3-next-80b-a3b', None),
         'Qwen3 Coder 30B A3B': ('qwen.qwen3-coder-30b-a3b-v1:0', None),
         'Qwen3 Coder 480B A35B': ('qwen.qwen3-coder-480b-a35b-v1:0', None),
         'Qwen3 VL 235B A22B': ('qwen.qwen3-vl-235b-a22b-v1:0', None),
+        'GLM 4.7 Flash': ('zai.glm-4.7-flash', None),
     },
     'AmazonBedrockFoundationModels': {
         'Claude 3 Haiku': ('anthropic.claude-3-haiku-20240307-v1:0', None),
@@ -98,6 +104,8 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
                 'Claude Sonnet 5': 'anthropic.claude-sonnet-5-v1:0',
                 'Claude Sonnet 5.5': 'anthropic.claude-sonnet-5-5',
                 'OpenAI GPT-6 Astra': 'openai.gpt-6-astra',
+                'OpenAI GPT-6.2 Astra': 'openai.gpt-6.2-astra',
+                'OpenAI GPT-6.2 Sol': 'openai.gpt-6.2-sol',
             }.items()
         },
         'Palmyra X4': ('writer.palmyra-x4-v1:0', None),
@@ -108,6 +116,7 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
 
 def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
     rates: dict[str, dict[str, Decimal]] = {}
+    unhandled: dict[str, str] = {}
     for offer_code, model_ids in MODEL_IDS.items():
         offer = offers[offer_code]
         for sku, terms in offer['terms']['OnDemand'].items():
@@ -126,8 +135,12 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
                     key = _price_key(usage)
                     price = (price * scale).normalize()
                     model_rates = rates.setdefault(model_id, {})
-                    if model_rates.setdefault(key, price) != price:
-                        raise RuntimeError(f'AWS price list has conflicting {key} rates for {model_id}')
+                    if key is None:
+                        unhandled.setdefault(model_id, f'an unrecognised token usage type {usage!r}')
+                    elif model_rates.setdefault(key, price) != price:
+                        unhandled.setdefault(model_id, f'conflicting {key} rates')
+    for model_id, problem in unhandled.items():
+        report_manual_update(f'AWS: kept {model_id} unchanged, the price list has {problem}; update it by hand')
     return [
         ModelInfo(
             id=model_id,
@@ -136,13 +149,14 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
             prices_checked=date.today(),
         )
         for model_id, model_rates in rates.items()
+        if model_id not in unhandled
     ]
 
 
 def main(provider_path: Path | None = None) -> None:
     offers: dict[str, dict[str, Any]] = {}
     for offer_code in MODEL_IDS:
-        response = httpx2.get(OFFER_URL.format(offer=offer_code), timeout=30.0)
+        response = httpx2.get(OFFER_URL.format(offer=offer_code), timeout=30.0, follow_redirects=True)
         response.raise_for_status()
         offers[offer_code] = response.json()
     models = parse_price_lists(offers)
@@ -156,7 +170,7 @@ def get_aws_prices() -> None:  # pragma: no cover - thin CLI alias for main
     main()
 
 
-def _price_key(usage: str) -> str:
+def _price_key(usage: str) -> str | None:
     if 'cacheread' in usage:
         return 'cache_read_mtok'
     if 'cachewrite' in usage:
@@ -169,4 +183,4 @@ def _price_key(usage: str) -> str:
         return 'input_mtok'
     if 'output' in usage:
         return 'output_mtok'
-    raise RuntimeError(f'Unrecognised AWS token usage type {usage!r}')
+    return None

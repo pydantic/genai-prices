@@ -29,10 +29,11 @@ dev = [
     "types-jsonschema>=4.26.0.20260518",
     "cassetter>=0.15.1",
     "pyyaml>=6.0.2",
+    "time-machine>=3.6.0",
 ]
 
 [tool.uv]
-exclude-newer = "1 week"
+exclude-newer = "3 hours"
 exclude-newer-package = { cassetter = false }
 required-version = ">=0.12.1"
 
