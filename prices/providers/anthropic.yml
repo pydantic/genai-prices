@@ -210,7 +210,7 @@ models:
         - equals: claude-fable-5
         - regex: ^claude-fable-5-\d{8}$
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Ref: https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing
@@ -240,7 +240,7 @@ models:
         - equals: claude-fable-5-1
         - regex: ^claude-fable-5-1-\d{8}$
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Cache hits are 0.025x base input (not the usual 0.1x), unique to Fable 5.1 and Mythos 5.1.
@@ -263,6 +263,49 @@ models:
           cache_write_1h_mtok: 10
           output_mtok: 25
 
+  - id: claude-fable-5-2
+    name: Claude Fable 5.2
+    description: For demanding reasoning and long-horizon agentic work
+    match:
+      or:
+        - equals: claude-fable-5-2
+        - regex: ^claude-fable-5-2-\d{8}$
+    context_window: 1000000
+    price_comments: >-
+      Flat pricing across full 1M context window (no tiered pricing).
+      Cache hits are 0.025x base input (not the usual 0.1x), as on Mythos 5.2, Fable 5.1 and Mythos 5.1.
+      Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+      Model ref: https://platform.claude.com/docs/en/models/fable-5-2/overview
+      Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+      Fast mode (`speed: fast`) is $16 input / $80 output across the full context window, and the prompt caching
+      multipliers apply on top. Fast mode refs: https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing
+      and https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing
+    prices:
+      input_mtok: 8
+      cache_write_mtok: 10
+      cache_read_mtok: 0.2
+      output_mtok: 40
+      cache_write_1h_mtok: 16
+      web_searches_kcount: 10
+    price_variants:
+      - when: { processing: batch }
+        prices:
+          input_mtok: 4
+          cache_read_mtok: 0.10
+          cache_write_mtok: 5
+          cache_write_1h_mtok: 8
+          output_mtok: 20
+      - when: { speed: fast }
+        # Listed on the launch day (2026-11-09):
+        # https://web.archive.org/web/20261109230054/https://platform.claude.com/docs/en/build-with-claude/fast-mode
+        prices:
+          input_mtok: 16
+          cache_read_mtok: 0.40
+          cache_write_mtok: 20
+          cache_write_1h_mtok: 32
+          output_mtok: 80
+    prices_checked: 2026-11-10
+
   - id: claude-haiku-4-5
     name: Claude Haiku 4.5
     description: Fastest and most intelligent Haiku model
@@ -273,7 +316,7 @@ models:
         - starts_with: claude-4-5-haiku
         - starts_with: claude-4.5-haiku
     context_window: 200000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -306,7 +349,7 @@ models:
         - starts_with: claude-5-5-haiku
         - starts_with: claude-5.5-haiku
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Priced by prompt length: every token in a request whose prompt exceeds 100,000 tokens is billed
       at the higher rate (5x). Cache reads are the standard 0.1x of base input.
@@ -387,6 +430,51 @@ models:
       output_mtok: 5.51
     removed: true
 
+  - id: claude-mythos-5-2
+    name: Claude Mythos 5.2
+    description: Same model as Claude Fable 5.2, for organizations verified through Anthropic's verification programs
+    match:
+      or:
+        - equals: claude-mythos-5-2
+        - regex: ^claude-mythos-5-2-\d{8}$
+    context_window: 1000000
+    prices_checked: 2026-11-10
+    price_comments: >-
+      Same model and pricing as Claude Fable 5.2, with limited availability. The Anthropic price importer
+      skips limited-availability rows, so it does not update this entry.
+      Flat pricing across full 1M context window (no tiered pricing).
+      Cache hits are 0.025x base input (not the usual 0.1x), as on Fable 5.2, Fable 5.1 and Mythos 5.1.
+      Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+      Model ref: https://platform.claude.com/docs/en/models/mythos-5-2/overview
+      Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+      Fast mode (`speed: fast`) is $16 input / $80 output across the full context window, and the prompt caching
+      multipliers apply on top. Fast mode refs: https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing
+      and https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing
+    prices:
+      input_mtok: 8
+      cache_read_mtok: 0.20
+      cache_write_mtok: 10
+      cache_write_1h_mtok: 16
+      output_mtok: 40
+      web_searches_kcount: 10
+    price_variants:
+      - when: { processing: batch }
+        prices:
+          input_mtok: 4
+          cache_read_mtok: 0.10
+          cache_write_mtok: 5
+          cache_write_1h_mtok: 8
+          output_mtok: 20
+      - when: { speed: fast }
+        # Listed on the launch day (2026-11-09):
+        # https://web.archive.org/web/20261109230054/https://platform.claude.com/docs/en/build-with-claude/fast-mode
+        prices:
+          input_mtok: 16
+          cache_read_mtok: 0.40
+          cache_write_mtok: 20
+          cache_write_1h_mtok: 32
+          output_mtok: 80
+
   - id: claude-opus-4-0
     name: Claude Opus 4
     description: Most intelligent model for complex tasks
@@ -397,7 +485,7 @@ models:
         - equals: claude-opus-4
         - equals: claude-opus-4-20250514
     context_window: 200000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -418,7 +506,7 @@ models:
         - starts_with: claude-opus-4.1
     context_window: 200000
     collapse: true
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -440,7 +528,7 @@ models:
         - starts_with: claude-4-5-opus
         - starts_with: claude-4.5-opus
     context_window: 200000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -471,7 +559,7 @@ models:
         - starts_with: claude-4-6-opus
         - starts_with: claude-4.6-opus
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       The 1M context window is generally available.
@@ -535,7 +623,7 @@ models:
         - starts_with: claude-4-7-opus
         - starts_with: claude-4.7-opus
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Ref: https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing
@@ -567,11 +655,15 @@ models:
         - starts_with: claude-4-8-opus
         - starts_with: claude-4.8-opus
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-10
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Ref: https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing
       Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+      Fast mode (`speed: fast`, research preview) is $10 input / $50 output across the full context window, and the
+      prompt caching multipliers apply on top. Anthropic removes fast mode from Opus 4.8 on 2026-11-30. Fast mode refs:
+      https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing
+      and https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing
     prices:
       input_mtok: 5
       cache_read_mtok: 0.50
@@ -588,6 +680,15 @@ models:
           cache_write_mtok: 3.125
           cache_write_1h_mtok: 5
           output_mtok: 12.50
+      - when: { speed: fast }
+        # Listed on the launch day (2026-05-28):
+        # https://web.archive.org/web/20260528171922/https://platform.claude.com/docs/en/about-claude/pricing
+        prices:
+          input_mtok: 10
+          cache_read_mtok: 1
+          cache_write_mtok: 12.50
+          cache_write_1h_mtok: 20
+          output_mtok: 50
 
   - id: claude-opus-5
     name: Claude Opus 5
@@ -602,12 +703,16 @@ models:
         - starts_with: claude-5-opus
         - starts_with: claude-5.0-opus
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-10
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Refs: https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing
       and https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
       Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+      Fast mode (`speed: fast`, research preview) is $10 input / $50 output across the full context window, and the
+      prompt caching multipliers apply on top. Fast mode refs:
+      https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing
+      and https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing
     prices:
       input_mtok: 5
       cache_read_mtok: 0.50
@@ -624,6 +729,15 @@ models:
           cache_write_mtok: 3.125
           cache_write_1h_mtok: 5
           output_mtok: 12.50
+      - when: { speed: fast }
+        # Listed on the launch day (2026-07-24):
+        # https://web.archive.org/web/20260724234604/https://platform.claude.com/docs/en/about-claude/pricing
+        prices:
+          input_mtok: 10
+          cache_read_mtok: 1
+          cache_write_mtok: 12.50
+          cache_write_1h_mtok: 20
+          output_mtok: 50
 
   - id: claude-opus-5-5
     name: Claude Opus 5.5
@@ -636,12 +750,16 @@ models:
         - starts_with: claude-5-5-opus
         - starts_with: claude-5.5-opus
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-10
     price_comments: >-
       Flat pricing across full 1M context window (no tiered pricing).
       Cache hits are 0.05x base input (not the usual 0.1x), as on Sonnet 5.5.
       Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
       Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+      Fast mode (`speed: fast`) is $8 input / $40 output across the full context window, and the prompt caching
+      multipliers apply on top. Fast mode refs:
+      https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing
+      and https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing
     prices:
       input_mtok: 4
       cache_read_mtok: 0.20
@@ -658,6 +776,15 @@ models:
           cache_write_mtok: 2.50
           cache_write_1h_mtok: 4
           output_mtok: 10
+      - when: { speed: fast }
+        # Listed on the launch day (2026-09-22; archived 2026-09-23 05:19 UTC):
+        # https://web.archive.org/web/20260923051915/https://platform.claude.com/docs/en/about-claude/pricing
+        prices:
+          input_mtok: 8
+          cache_read_mtok: 0.40
+          cache_write_mtok: 10
+          cache_write_1h_mtok: 16
+          output_mtok: 40
 
   - id: claude-sonnet-4-0
     name: Claude Sonnet 4
@@ -670,7 +797,7 @@ models:
         - equals: claude-sonnet-4
         - starts_with: claude-4-sonnet
     context_window: 200000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -690,7 +817,7 @@ models:
         - starts_with: claude-sonnet-4-5
         - starts_with: claude-sonnet-4.5
     context_window: 200000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       The 1M context beta was retired on 2026-04-30; requests over 200k now error.
@@ -762,7 +889,7 @@ models:
         - starts_with: claude-sonnet-4-6
         - starts_with: claude-sonnet-4.6
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       One-hour cache writes cost 2x the base input price.
       Ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
@@ -826,7 +953,7 @@ models:
         - starts_with: claude-5-sonnet
         - starts_with: claude-5.0-sonnet
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Flat pricing across the full 1M context window (no tiered pricing). Anthropic made the introductory
       $2/$10 per MTok rates permanent and cancelled the previously scheduled 2026-09-01 increase.
@@ -861,7 +988,7 @@ models:
         - starts_with: claude-5-5-sonnet
         - starts_with: claude-5.5-sonnet
     context_window: 1000000
-    prices_checked: 2026-10-19
+    prices_checked: 2026-11-09
     price_comments: >-
       Flat pricing across the full 1M context window (no tiered pricing).
       Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5.

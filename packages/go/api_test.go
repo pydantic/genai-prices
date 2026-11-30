@@ -217,6 +217,8 @@ func TestOpenAILongContextBoundary(t *testing.T) {
 		{model: "gpt-5.6-terra", baseRate: 2, longRate: 4},
 		{model: "gpt-6.1-sol", baseRate: 2, longRate: 4},
 		{model: "gpt-6.1-terra", baseRate: 1, longRate: 2},
+		{model: "gpt-6.2-astra", baseRate: 8, longRate: 16},
+		{model: "gpt-6.2-sol", baseRate: 2, longRate: 4},
 	}
 	for _, test := range tests {
 		t.Run(test.model, func(t *testing.T) {
@@ -466,6 +468,141 @@ func TestClaudeFable51DoesNotUseFable5Prices(t *testing.T) {
 	}
 }
 
+// 5.2: $8 input, $0.20 cache read (0.025x) and $40 output per MTok; Bedrock regional endpoints add 10%.
+func TestClaude52Prices(t *testing.T) {
+	tests := []struct {
+		providerID string
+		model      string
+		wantModel  string
+		want       float64
+	}{
+		{"anthropic", "claude-fable-5-2", "claude-fable-5-2", 48.2},
+		{"anthropic", "claude-fable-5-2-20261109", "claude-fable-5-2", 48.2},
+		{"anthropic", "claude-mythos-5-2", "claude-mythos-5-2", 48.2},
+		{"anthropic", "claude-mythos-5-2-20261109", "claude-mythos-5-2", 48.2},
+		{"google", "claude-fable-5-2", "claude-fable-5-2", 48.2},
+		{"google", "claude-fable-5-2@20261109", "claude-fable-5-2", 48.2},
+		// No Vertex AI entry: google falls back to the anthropic record.
+		{"google", "claude-mythos-5-2", "claude-mythos-5-2", 48.2},
+		{"aws", "global.anthropic.claude-fable-5-2", "global.anthropic.claude-fable-5-2", 48.2},
+		{"aws", "global.anthropic.claude-mythos-5-2", "global.anthropic.claude-mythos-5-2", 48.2},
+		{"aws", "us.anthropic.claude-fable-5-2", "regional.anthropic.claude-fable-5-2", 53.02},
+		{"aws", "eu.anthropic.claude-mythos-5-2", "regional.anthropic.claude-mythos-5-2", 53.02},
+	}
+	usage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens: 1_000_000,
+		genai_prices.UsageOutputTokens:    1_000_000,
+	}
+	for _, test := range tests {
+		t.Run(test.providerID+"/"+test.model, func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Timestamp: time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC),
+				Usage:     usage, Model: test.model, ProviderID: test.providerID,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result.ModelID != test.wantModel {
+				t.Fatalf("got model %q, want %q", result.ModelID, test.wantModel)
+			}
+			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)
+			}
+		})
+	}
+}
+
+// 5.2 batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches.
+func TestClaude52BatchAndWebSearch(t *testing.T) {
+	tests := []struct {
+		providerID   string
+		model        string
+		priceContext map[string]string
+		want         float64
+	}{
+		{"anthropic", "claude-fable-5-2", nil, 48.22},
+		{"anthropic", "claude-fable-5-2", map[string]string{"processing": "batch"}, 24.12},
+		{"anthropic", "claude-mythos-5-2", nil, 48.22},
+		{"anthropic", "claude-mythos-5-2", map[string]string{"processing": "batch"}, 24.12},
+		{"google", "claude-fable-5-2", nil, 48.22},
+		{"google", "claude-fable-5-2", map[string]string{"processing": "batch"}, 24.12},
+	}
+	usage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens: 1_000_000,
+		genai_prices.UsageOutputTokens:    1_000_000,
+		genai_prices.UsageWebSearches:     2,
+	}
+	for _, test := range tests {
+		t.Run(test.providerID+"/"+test.model+"/"+test.priceContext["processing"], func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Timestamp: time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC),
+				Usage:     usage, Model: test.model, ProviderID: test.providerID, PriceContext: test.priceContext,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)
+			}
+		})
+	}
+}
+
+// Fast mode doubles input and output, and the cache multipliers apply to the fast rates. Web search stays at
+// $10 per 1,000 searches, and `speed: standard` selects the standard rates.
+func TestClaudeFastMode(t *testing.T) {
+	tests := []struct {
+		providerID   string
+		model        string
+		day          time.Time
+		wantStandard float64
+		wantFast     float64
+	}{
+		// Each fast rate applies from the model's launch day.
+		{"anthropic", "claude-fable-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 228.42},
+		{"anthropic", "claude-mythos-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 228.42},
+		{"anthropic", "claude-opus-5-5", time.Date(2026, 9, 22, 0, 0, 0, 0, time.UTC), 57.22, 114.42},
+		{"anthropic", "claude-opus-5", time.Date(2026, 7, 24, 0, 0, 0, 0, time.UTC), 71.77, 143.52},
+		{"anthropic", "claude-opus-4-8", time.Date(2026, 5, 28, 0, 0, 0, 0, time.UTC), 71.77, 143.52},
+		// Google publishes no fast mode rate for Claude on Vertex AI.
+		{"google", "claude-fable-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 114.22},
+	}
+	// 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+	usage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:        10_000_000,
+		genai_prices.UsageCacheReadTokens:    1_000_000,
+		genai_prices.UsageCacheWriteTokens:   5_000_000,
+		genai_prices.UsageCacheWrite1HTokens: 2_000_000,
+		genai_prices.UsageOutputTokens:       500_000,
+		genai_prices.UsageWebSearches:        2,
+	}
+	for _, test := range tests {
+		t.Run(test.providerID+"/"+test.model+"/"+test.day.Format(time.DateOnly), func(t *testing.T) {
+			for _, check := range []struct {
+				priceContext map[string]string
+				want         float64
+			}{
+				{nil, test.wantStandard},
+				{map[string]string{"speed": "standard"}, test.wantStandard},
+				{map[string]string{"speed": "fast"}, test.wantFast},
+			} {
+				result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+					Timestamp: test.day, Usage: usage, Model: test.model, ProviderID: test.providerID,
+					PriceContext: check.priceContext,
+				})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if math.Abs(result.TotalPrice-check.want) > 1e-9 {
+					t.Fatalf("context %v: got %g, want %g", check.priceContext, result.TotalPrice, check.want)
+				}
+			}
+		})
+	}
+}
+
 // Bedrock's Fable inference profile ids carry no `-v1:0` suffix; geographic ones take the regional rate.
 func TestAWSClaudeFableInferenceProfileIDs(t *testing.T) {
 	tests := []struct {
@@ -651,6 +788,8 @@ func TestClaudeSonnet55ResolvesToItsOwnModel(t *testing.T) {
 		{"aws", "global.anthropic.claude-sonnet-5-5-v1:0", "global.anthropic.claude-sonnet-5-5", 12.1},
 		{"aws", "us.anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"aws", "us.anthropic.claude-sonnet-5-5-v1:0", "regional.anthropic.claude-sonnet-5-5", 13.31},
+		{"aws", "ca.anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
+		{"aws", "ca.anthropic.claude-sonnet-5-5-v1:0", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"aws", "anthropic.claude-sonnet-5-5", "regional.anthropic.claude-sonnet-5-5", 13.31},
 		{"openrouter", "anthropic/claude-sonnet-5.5", "anthropic/claude-sonnet-5.5", 12.1},
 	} {
@@ -975,6 +1114,8 @@ func TestClaudeHaiku55PricesByPromptLength(t *testing.T) {
 		{"aws", "global.anthropic.claude-haiku-5-5-v1:0", "global.anthropic.claude-haiku-5-5", 0.06, 0.3000005},
 		{"aws", "us.anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"aws", "eu.anthropic.claude-haiku-5-5-v1:0", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
+		{"aws", "ca.anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
+		{"aws", "ca.anthropic.claude-haiku-5-5-v1:0", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"aws", "anthropic.claude-haiku-5-5", "regional.anthropic.claude-haiku-5-5", 0.066, 0.33000055},
 		{"openrouter", "anthropic/claude-haiku-5.5", "anthropic/claude-haiku-5.5", 0.06, 0.3000005},
 		{"openrouter", "anthropic/claude-haiku-5.5-20261007", "anthropic/claude-haiku-5.5", 0.06, 0.3000005},
@@ -1108,6 +1249,29 @@ func TestOctoberModelPricingAndMetaExtraction(t *testing.T) {
 		}
 		if math.Abs(calculation.TotalPrice-test.wantTotal) > 1e-9 {
 			t.Errorf("%s/%s got %g, want %g", test.providerID, test.model, calculation.TotalPrice, test.wantTotal)
+		}
+	}
+
+	for _, test := range []struct {
+		priceContext map[string]string
+		wantTotal    float64
+	}{{nil, 2.737}, {map[string]string{"route": "mistral/eu"}, 3.0107}} {
+		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Usage: genai_prices.Usage{
+				genai_prices.UsageInputTokens:     1_000_000,
+				genai_prices.UsageCacheReadTokens: 100_000,
+				genai_prices.UsageOutputTokens:    1_000_000,
+			},
+			Model:        "mistralai/mistral-large-4-0",
+			ProviderID:   "openrouter",
+			PriceContext: test.priceContext,
+			Timestamp:    time.Date(2026, 11, 3, 0, 0, 0, 0, time.UTC),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if math.Abs(calculation.TotalPrice-test.wantTotal) > 1e-9 {
+			t.Errorf("openrouter Mistral Large 4 %v got %g, want %g", test.priceContext, calculation.TotalPrice, test.wantTotal)
 		}
 	}
 

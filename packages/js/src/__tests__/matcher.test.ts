@@ -102,6 +102,19 @@ describe('Provider Matching', () => {
         timestamp: new Date('2026-10-17T00:00:00Z'),
       })?.total_price
     ).toBeCloseTo(2.9799, 10)
+    expect(
+      calcPrice(tokenUsage, 'mistralai/mistral-large-4-0', {
+        providerId: 'openrouter',
+        timestamp: new Date('2026-11-03T00:00:00Z'),
+      })?.total_price
+    ).toBeCloseTo(2.737, 10)
+    expect(
+      calcPrice(tokenUsage, 'mistralai/mistral-large-4-0', {
+        priceContext: { route: 'mistral/eu' },
+        providerId: 'openrouter',
+        timestamp: new Date('2026-11-03T00:00:00Z'),
+      })?.total_price
+    ).toBeCloseTo(3.0107, 10)
   })
 
   describe('matchProvider with modelId', () => {
@@ -558,6 +571,86 @@ describe('Claude Fable 5 vs 5.1', () => {
     expect(calcPrice(usage, modelRef, { providerId, timestamp: new Date('2026-10-17T00:00:00Z') })!.total_price).toBeCloseTo(expected, 10)
   })
 
+  // 5.2: $8 input, $0.20 cache read (0.025x) and $40 output per MTok; Bedrock regional endpoints add 10%.
+  it.each([
+    ['anthropic', 'claude-fable-5-2', 'claude-fable-5-2', 48.2],
+    ['anthropic', 'claude-fable-5-2-20261109', 'claude-fable-5-2', 48.2],
+    ['anthropic', 'claude-mythos-5-2', 'claude-mythos-5-2', 48.2],
+    ['anthropic', 'claude-mythos-5-2-20261109', 'claude-mythos-5-2', 48.2],
+    ['google', 'claude-fable-5-2', 'claude-fable-5-2', 48.2],
+    ['google', 'claude-fable-5-2@20261109', 'claude-fable-5-2', 48.2],
+    ['google', 'publishers/anthropic/models/claude-fable-5-2', 'claude-fable-5-2', 48.2],
+    // No Vertex AI entry: google falls back to the anthropic record.
+    ['google', 'claude-mythos-5-2', 'claude-mythos-5-2', 48.2],
+    ['aws', 'global.anthropic.claude-fable-5-2', 'global.anthropic.claude-fable-5-2', 48.2],
+    ['aws', 'global.anthropic.claude-mythos-5-2', 'global.anthropic.claude-mythos-5-2', 48.2],
+    ['aws', 'anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', 53.02],
+    ['aws', 'us.anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', 53.02],
+    ['aws', 'eu.anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', 53.02],
+    ['aws', 'anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', 53.02],
+    ['aws', 'us.anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', 53.02],
+    ['aws', 'eu.anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', 53.02],
+  ])('prices %s %s as %s', (providerId, modelRef, modelId, expected) => {
+    const result = calcPrice({ cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }, modelRef, {
+      providerId,
+      timestamp: new Date('2026-11-09T00:00:00Z'),
+    })
+
+    expect(result!.model.id).toBe(modelId)
+    expect(result!.total_price).toBeCloseTo(expected, 10)
+  })
+
+  // 5.2 batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches.
+  it.each([
+    ['anthropic', 'claude-fable-5-2', undefined, 48.22],
+    ['anthropic', 'claude-fable-5-2', 'batch', 24.12],
+    ['anthropic', 'claude-mythos-5-2', undefined, 48.22],
+    ['anthropic', 'claude-mythos-5-2', 'batch', 24.12],
+    ['google', 'claude-fable-5-2', undefined, 48.22],
+    ['google', 'claude-fable-5-2', 'batch', 24.12],
+  ] as const)('prices %s %s with web search (%s)', (providerId, modelRef, processing, expected) => {
+    const result = calcPrice(
+      { cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000, web_searches: 2 },
+      modelRef,
+      { priceContext: processing ? { processing } : undefined, providerId, timestamp: new Date('2026-11-09T00:00:00Z') }
+    )
+
+    expect(result!.total_price).toBeCloseTo(expected, 10)
+  })
+
+  // Fast mode doubles input and output, and the cache multipliers apply to the fast rates. Web search stays at
+  // $10 per 1,000 searches, and `speed: standard` selects the standard rates.
+  it.each([
+    // Each fast rate applies from the model's launch day.
+    ['anthropic', 'claude-fable-5-2', '2026-11-09', 114.22, 228.42],
+    ['anthropic', 'claude-mythos-5-2', '2026-11-09', 114.22, 228.42],
+    ['anthropic', 'claude-opus-5-5', '2026-09-22', 57.22, 114.42],
+    ['anthropic', 'claude-opus-5', '2026-07-24', 71.77, 143.52],
+    ['anthropic', 'claude-opus-4-8', '2026-05-28', 71.77, 143.52],
+    // Google publishes no fast mode rate for Claude on Vertex AI.
+    ['google', 'claude-fable-5-2', '2026-11-09', 114.22, 114.22],
+  ] as const)('prices %s %s fast mode on %s', (providerId, modelRef, day, expectedStandard, expectedFast) => {
+    // 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    const usage = {
+      cache_read_tokens: 1_000_000,
+      cache_write_1h_tokens: 2_000_000,
+      cache_write_tokens: 5_000_000,
+      input_tokens: 10_000_000,
+      output_tokens: 500_000,
+      web_searches: 2,
+    }
+    const total = (speed?: string) =>
+      calcPrice(usage, modelRef, {
+        priceContext: speed ? { speed } : undefined,
+        providerId,
+        timestamp: new Date(`${day}T00:00:00Z`),
+      })!.total_price
+
+    expect(total()).toBeCloseTo(expectedStandard, 10)
+    expect(total('standard')).toBeCloseTo(expectedStandard, 10)
+    expect(total('fast')).toBeCloseTo(expectedFast, 10)
+  })
+
   // Bedrock's Fable inference profile ids carry no `-v1:0` suffix; geographic ones take the regional rate.
   it.each([
     ['us.anthropic.claude-fable-5', 'regional.anthropic.claude-fable-5-v1:0', 80.85],
@@ -678,6 +771,8 @@ describe('Claude Sonnet 5 vs 5.5', () => {
     ['aws', 'global.anthropic.claude-sonnet-5-5-v1:0', 'global.anthropic.claude-sonnet-5-5', 12.1],
     ['aws', 'us.anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', 13.31],
     ['aws', 'us.anthropic.claude-sonnet-5-5-v1:0', 'regional.anthropic.claude-sonnet-5-5', 13.31],
+    ['aws', 'ca.anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', 13.31],
+    ['aws', 'ca.anthropic.claude-sonnet-5-5-v1:0', 'regional.anthropic.claude-sonnet-5-5', 13.31],
     ['aws', 'anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', 13.31],
     ['openrouter', 'anthropic/claude-sonnet-5.5', 'anthropic/claude-sonnet-5.5', 12.1],
   ])('resolves %s %s to %s', (providerId, modelRef, modelId, expected) => {
@@ -729,6 +824,8 @@ describe('Claude Haiku 5.5', () => {
     ['aws', 'global.anthropic.claude-haiku-5-5-v1:0', 'global.anthropic.claude-haiku-5-5', 0.06, 0.3000005],
     ['aws', 'us.anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', 0.066, 0.33000055],
     ['aws', 'eu.anthropic.claude-haiku-5-5-v1:0', 'regional.anthropic.claude-haiku-5-5', 0.066, 0.33000055],
+    ['aws', 'ca.anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', 0.066, 0.33000055],
+    ['aws', 'ca.anthropic.claude-haiku-5-5-v1:0', 'regional.anthropic.claude-haiku-5-5', 0.066, 0.33000055],
     ['aws', 'anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', 0.066, 0.33000055],
     ['openrouter', 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5', 0.06, 0.3000005],
     ['openrouter', 'anthropic/claude-haiku-5.5-20261007', 'anthropic/claude-haiku-5.5', 0.06, 0.3000005],

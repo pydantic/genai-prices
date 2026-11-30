@@ -68,6 +68,12 @@ it.each([
   ['anthropic', 'claude-sonnet-5', '2026-10-14', 5.775],
   ['google', 'gemini-4-argon', '2026-10-14', 5.7625],
   ['google', 'gemini-4-argon', '2026-12-01', 11.525],
+  ['google', 'gemini-4-carbon', '2026-11-16', 5.7625],
+  ['google', 'gemini-4-carbon', '2026-12-01', 11.525],
+  ['google', 'gemini-4-hydrogen', '2026-11-15', 8.64375],
+  ['google', 'gemini-4-hydrogen', '2026-11-16', 4.321875],
+  ['google', 'gemini-4-neon', '2026-11-18', 17.2875],
+  ['google', 'gemini-4-neon', '2026-11-19', 8.64375],
   ['groq', 'openai/gpt-oss-120b', '2026-10-14', 0.375],
   ['mistral', 'mistral-small-2603', '2026-10-14', 0.358125],
   ['x-ai', 'grok-4.3', '2026-10-14', 5.58],
@@ -76,6 +82,83 @@ it.each([
     calcPrice({ cache_read_tokens: 250_000, input_tokens: 1_000_000, output_tokens: 1_000_000 }, model, {
       priceContext: { processing: 'batch' },
       providerId,
+      timestamp: new Date(`${date}T00:00:00Z`),
+    })?.total_price
+  ).toBeCloseTo(total, 12)
+})
+
+it.each([
+  ['gpt-6.2-astra', 'service_tier', 'default', 200_000, 5.24],
+  ['gpt-6.2-astra', 'service_tier', 'default', 1_000_000, 21.28],
+  ['gpt-6.2-astra', 'service_tier', 'fast', 200_000, 10.48],
+  ['gpt-6.2-astra', 'service_tier', 'fast', 1_000_000, 42.56],
+  ['gpt-6.2-astra', 'service_tier', 'priority', 200_000, 10.48],
+  ['gpt-6.2-astra', 'service_tier', 'priority', 1_000_000, 42.56],
+  ['gpt-6.2-astra', 'processing', 'batch', 200_000, 2.62],
+  ['gpt-6.2-astra', 'processing', 'batch', 1_000_000, 10.64],
+  ['gpt-6.2-sol', 'service_tier', 'default', 200_000, 1.31],
+  ['gpt-6.2-sol', 'service_tier', 'default', 1_000_000, 5.32],
+  ['gpt-6.2-sol', 'service_tier', 'fast', 200_000, 2.62],
+  ['gpt-6.2-sol', 'service_tier', 'fast', 1_000_000, 10.64],
+  ['gpt-6.2-sol', 'service_tier', 'priority', 200_000, 2.62],
+  ['gpt-6.2-sol', 'service_tier', 'priority', 1_000_000, 10.64],
+  ['gpt-6.2-sol', 'processing', 'batch', 200_000, 0.655],
+  ['gpt-6.2-sol', 'processing', 'batch', 1_000_000, 2.66],
+] as const)('prices OpenAI %s with %s %s at %i input tokens', (model, key, value, inputTokens, total) => {
+  expect(
+    calcPrice({ cache_read_tokens: 50_000, cache_write_tokens: 10_000, input_tokens: inputTokens, output_tokens: 100_000 }, model, {
+      priceContext: { [key]: value },
+      providerId: 'openai',
+      timestamp: new Date('2026-11-17T00:00:00Z'),
+    })?.total_price
+  ).toBeCloseTo(total, 12)
+})
+
+it.each([
+  ['gpt-6.2-astra', '2026-11-17', 200_000, 15.72],
+  ['gpt-6.2-astra', '2026-11-17', 1_000_000, 63.84],
+  ['gpt-6.2-astra', '2027-02-28', 200_000, 15.72],
+  ['gpt-6.2-astra', '2027-03-01', 200_000, 31.44],
+  ['gpt-6.2-astra', '2027-03-01', 1_000_000, 127.68],
+  ['gpt-6.2-sol', '2026-11-17', 200_000, 3.93],
+  ['gpt-6.2-sol', '2026-11-17', 1_000_000, 15.96],
+  ['gpt-6.2-sol', '2027-02-28', 200_000, 3.93],
+  ['gpt-6.2-sol', '2027-03-01', 200_000, 7.86],
+  ['gpt-6.2-sol', '2027-03-01', 1_000_000, 31.92],
+] as const)('prices OpenAI %s ultrafast on %s at %i input tokens', (model, date, inputTokens, total) => {
+  expect(
+    calcPrice({ cache_read_tokens: 50_000, cache_write_tokens: 10_000, input_tokens: inputTokens, output_tokens: 100_000 }, model, {
+      priceContext: { service_tier: 'ultrafast' },
+      providerId: 'openai',
+      timestamp: new Date(`${date}T00:00:00Z`),
+    })?.total_price
+  ).toBeCloseTo(total, 12)
+})
+
+it.each([
+  ['gemini-4-hydrogen', 'flex', '2026-11-15', 8.64375],
+  ['gemini-4-hydrogen', 'flex', '2026-11-16', 4.321875],
+  ['gemini-4-hydrogen', 'priority', '2026-11-15', 8.64375],
+  ['gemini-4-hydrogen', 'priority', '2026-11-16', 15.55875],
+  ['gemini-4-neon', 'flex', '2026-11-18', 17.2875],
+  ['gemini-4-neon', 'flex', '2026-11-19', 8.64375],
+  ['gemini-4-neon', 'priority', '2026-11-18', 17.2875],
+  ['gemini-4-neon', 'priority', '2026-11-19', 31.1175],
+  ['gemini-4-carbon', 'flex', '2026-11-16', 5.7625],
+  ['gemini-4-carbon', 'flex', '2026-12-01', 11.525],
+  ['gemini-4-carbon', 'priority', '2026-11-16', 20.745],
+  ['gemini-4-carbon', 'priority', '2026-12-01', 41.49],
+  ['gemini-4-argon', 'flex', '2026-10-13', 11.525],
+  ['gemini-4-argon', 'flex', '2026-10-14', 5.7625],
+  ['gemini-4-argon', 'flex', '2026-12-01', 11.525],
+  ['gemini-4-argon', 'priority', '2026-10-13', 11.525],
+  ['gemini-4-argon', 'priority', '2026-10-14', 20.745],
+  ['gemini-4-argon', 'priority', '2026-12-01', 41.49],
+] as const)('prices Google %s %s on %s', (model, tier, date, total) => {
+  expect(
+    calcPrice({ cache_read_tokens: 250_000, input_tokens: 1_000_000, output_tokens: 1_000_000 }, model, {
+      priceContext: { service_tier: tier },
+      providerId: 'google',
       timestamp: new Date(`${date}T00:00:00Z`),
     })?.total_price
   ).toBeCloseTo(total, 12)

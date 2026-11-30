@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from pathlib import Path
-from shutil import copyfile
 
 import pytest
 
 from prices import source_novita
 from prices.prices_types import ModelPrice, Tier, TieredPrices
-from prices.utils import package_dir
+
+from .fixtures import ProviderSnapshot
 
 
 def rates(prompt: str, completion: str, cache_read: str | None = None) -> dict[str, object]:
@@ -66,9 +65,10 @@ def test_novita_billing_bands_become_tiers_only_where_a_base_rate_exists() -> No
 
 
 @pytest.mark.vcr()
-def test_novita_main_fetches_recorded_models(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    provider_path = tmp_path / 'novita.yml'
-    copyfile(package_dir / 'providers/novita.yml', provider_path)
+def test_novita_main_fetches_recorded_models(
+    provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]
+) -> None:
+    provider_path = provider_snapshot('novita.yml')
 
     source_novita.main(provider_path)
 

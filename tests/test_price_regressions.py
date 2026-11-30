@@ -99,6 +99,9 @@ def test_google_claude_sonnet_4_aliases_do_not_fall_back_to_anthropic(model_ref:
         ('gemini-3.8-flash', '14'),
         ('gemini-nano-banana-2.1', '14'),
         ('gemini-4-argon', '14'),
+        ('gemini-4-carbon', '14'),
+        ('gemini-4-hydrogen', '14'),
+        ('gemini-4-neon', '14'),
         ('gemini-2.5-flash', '35'),
         ('gemini-2.5-pro', '35'),
         ('gemini-2.0-flash', '35'),
@@ -739,6 +742,107 @@ def test_claude_fable_5_1_cache_read_rate(provider_id: str, model_ref: str, cach
 
 
 @pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'expected'),
+    [
+        ('anthropic', 'claude-fable-5-2', 'claude-fable-5-2', '48.2'),
+        ('anthropic', 'claude-fable-5-2-20261109', 'claude-fable-5-2', '48.2'),
+        ('anthropic', 'claude-mythos-5-2', 'claude-mythos-5-2', '48.2'),
+        ('anthropic', 'claude-mythos-5-2-20261109', 'claude-mythos-5-2', '48.2'),
+        ('google', 'claude-fable-5-2', 'claude-fable-5-2', '48.2'),
+        ('google', 'claude-fable-5-2@20261109', 'claude-fable-5-2', '48.2'),
+        ('google', 'publishers/anthropic/models/claude-fable-5-2', 'claude-fable-5-2', '48.2'),
+        # No Vertex AI entry: google falls back to the anthropic record.
+        ('google', 'claude-mythos-5-2', 'claude-mythos-5-2', '48.2'),
+        ('aws', 'global.anthropic.claude-fable-5-2', 'global.anthropic.claude-fable-5-2', '48.2'),
+        ('aws', 'global.anthropic.claude-mythos-5-2', 'global.anthropic.claude-mythos-5-2', '48.2'),
+        ('aws', 'anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', '53.02'),
+        ('aws', 'us.anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', '53.02'),
+        ('aws', 'eu.anthropic.claude-fable-5-2', 'regional.anthropic.claude-fable-5-2', '53.02'),
+        ('aws', 'anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', '53.02'),
+        ('aws', 'us.anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', '53.02'),
+        ('aws', 'eu.anthropic.claude-mythos-5-2', 'regional.anthropic.claude-mythos-5-2', '53.02'),
+    ],
+)
+def test_claude_5_2_prices(provider_id: str, model_ref: str, model_id: str, expected: str) -> None:
+    """$8 input, $0.20 cache read (0.025x) and $40 output per MTok; Bedrock regional endpoints add 10%.
+
+    The 5.2 records must not fall back to Fable 5.1's $10 / $0.25 / $50 rates.
+    """
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 11, 9),
+    )
+
+    assert price.model.id == model_id
+    assert price.total_price == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref'),
+    [('anthropic', 'claude-fable-5-2'), ('anthropic', 'claude-mythos-5-2'), ('google', 'claude-fable-5-2')],
+)
+@pytest.mark.parametrize(('processing', 'expected'), [(None, '48.22'), ('batch', '24.12')])
+def test_claude_5_2_batch_and_web_search(
+    provider_id: str, model_ref: str, processing: str | None, expected: str
+) -> None:
+    """Batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000, web_searches=2),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 11, 9),
+        price_context={'processing': processing} if processing else None,
+    )
+
+    assert price.total_price == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'day', 'expected_standard', 'expected_fast'),
+    [
+        # Each fast rate applies from the model's launch day.
+        ('anthropic', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '228.42'),
+        ('anthropic', 'claude-mythos-5-2', date(2026, 11, 9), '114.22', '228.42'),
+        ('anthropic', 'claude-opus-5-5', date(2026, 9, 22), '57.22', '114.42'),
+        ('anthropic', 'claude-opus-5', date(2026, 7, 24), '71.77', '143.52'),
+        ('anthropic', 'claude-opus-4-8', date(2026, 5, 28), '71.77', '143.52'),
+        # Google publishes no fast mode rate for Claude on Vertex AI.
+        ('google', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '114.22'),
+    ],
+)
+def test_claude_fast_mode(
+    provider_id: str, model_ref: str, day: date, expected_standard: str, expected_fast: str
+) -> None:
+    """Fast mode doubles input and output, and the cache multipliers apply to the fast rates.
+
+    Web search stays at $10 per 1,000 searches. `speed: standard` selects the standard rates.
+    """
+    # 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    usage = Usage(
+        input_tokens=10_000_000,
+        cache_read_tokens=1_000_000,
+        cache_write_tokens=5_000_000,
+        cache_write_1h_tokens=2_000_000,
+        output_tokens=500_000,
+        web_searches=2,
+    )
+
+    def total(speed: str | None) -> Decimal:
+        return calc_price(
+            usage,
+            model_ref=model_ref,
+            provider_id=provider_id,
+            genai_request_timestamp=datetime(day.year, day.month, day.day, tzinfo=UTC),
+            price_context={'speed': speed} if speed else None,
+        ).total_price
+
+    assert total(None) == total('standard') == Decimal(expected_standard)
+    assert total('fast') == Decimal(expected_fast)
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'model_id', 'expected'),
     [
         ('us.anthropic.claude-fable-5', 'regional.anthropic.claude-fable-5-v1:0', '80.85'),
@@ -925,6 +1029,8 @@ def test_vertex_claude_opus_4_6_drops_long_context_premium(timestamp: datetime, 
         ('aws', 'global.anthropic.claude-sonnet-5-5-v1:0', 'global.anthropic.claude-sonnet-5-5', '12.1'),
         ('aws', 'us.anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', '13.31'),
         ('aws', 'us.anthropic.claude-sonnet-5-5-v1:0', 'regional.anthropic.claude-sonnet-5-5', '13.31'),
+        ('aws', 'ca.anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', '13.31'),
+        ('aws', 'ca.anthropic.claude-sonnet-5-5-v1:0', 'regional.anthropic.claude-sonnet-5-5', '13.31'),
         ('aws', 'anthropic.claude-sonnet-5-5', 'regional.anthropic.claude-sonnet-5-5', '13.31'),
         ('openrouter', 'anthropic/claude-sonnet-5.5', 'anthropic/claude-sonnet-5.5', '12.1'),
     ],
@@ -1016,6 +1122,8 @@ def test_aws_titan_embed_text_v2_does_not_use_v1_prices(model_ref: str, model_id
         ('aws', 'global.anthropic.claude-haiku-5-5-v1:0', 'global.anthropic.claude-haiku-5-5', '0.06', '0.3000005'),
         ('aws', 'us.anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', '0.066', '0.33000055'),
         ('aws', 'eu.anthropic.claude-haiku-5-5-v1:0', 'regional.anthropic.claude-haiku-5-5', '0.066', '0.33000055'),
+        ('aws', 'ca.anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', '0.066', '0.33000055'),
+        ('aws', 'ca.anthropic.claude-haiku-5-5-v1:0', 'regional.anthropic.claude-haiku-5-5', '0.066', '0.33000055'),
         ('aws', 'anthropic.claude-haiku-5-5', 'regional.anthropic.claude-haiku-5-5', '0.066', '0.33000055'),
         ('openrouter', 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-5.5', '0.06', '0.3000005'),
         ('openrouter', 'anthropic/claude-haiku-5.5-20261007', 'anthropic/claude-haiku-5.5', '0.06', '0.3000005'),

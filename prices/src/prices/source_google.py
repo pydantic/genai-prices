@@ -6,13 +6,16 @@ from decimal import Decimal
 from pathlib import Path
 from typing import TypeAlias
 
-from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Tier, TieredPrices
-from prices.update import ProviderYaml
-from prices.utils import get_markdown, markdown_tables, package_dir
+from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Provider, StartDateConstraint, Tier, TieredPrices
+from prices.update import ProviderYaml, report_manual_update
+from prices.utils import get_markdown, package_dir
 
-PRICING_URL = 'https://ai.google.dev/gemini-api/docs/pricing.md.txt'
+PRICING_URL = 'https://aistudio.google.com/docs/pricing.md'
 MIN_MODEL_COUNT = 15
 MODEL_IDS = re.compile(r'\[`([\w.-]+)`\]')
+# The italic list of model IDs under each heading, which may wrap across lines.
+MODEL_ID_LIST = re.compile(r'^ *\*(\[`.*?)\*$', re.MULTILINE | re.DOTALL)
+MARKDOC_TABLE = re.compile(r'{% table %}(.*?){% /table %}', re.DOTALL)
 RATE = re.compile(
     r'\$(?P<price>\d+(?:\.\d+)?)'
     r'(?:,? prompts (?P<op><=|>) (?P<threshold>\d+)k(?: tokens)?)?'
@@ -22,11 +25,13 @@ RATE = re.compile(
 )
 SEARCH_RATE = re.compile(r'then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)')
 NOISE = [
-    re.compile(r'\^[\\*]+\^|\\\*'),
+    re.compile(r'{% sup %}[^{]*{% /sup %}'),
     re.compile(r',? equivalent to .*$', re.IGNORECASE),
     re.compile(r' ?\(\$[\d.]+ per \w+\)'),
     re.compile(r' ?\$[\d.]+ / 1,000,000 tokens per hour \(storage price\)(?: (?:through|starting) \w+ \d+, \d{4}\.)?'),
     re.compile(r' ?Implicit caching only \(explicit caching is not supported\)\.'),
+    # Genie 4 bills its audio inside the video rate: "$17.50 (video, audio included)".
+    re.compile(r', audio included(?=\))'),
 ]
 ROWS = {
     'Input price': 'input',
@@ -50,23 +55,39 @@ class UnreadablePriceError(ValueError):
     """A pricing cell the parser cannot turn into rates without guessing."""
 
 
-def parse_pricing_markdown(markdown: str, today: date | None = None) -> list[ModelInfo]:
+class ScheduledRateError(UnreadablePriceError):
+    """A rate that starts after the day the page is read, so only a dated entry can record it."""
+
+    def __init__(self, start: date) -> None:
+        super().__init__(f'a rate starts on {start}, which a dated entry must record')
+        self.start = start
+
+
+def parse_pricing_markdown(
+    markdown: str, today: date | None = None, provider: Provider | None = None
+) -> list[ModelInfo]:
     today = today or date.today()
     models: list[ModelInfo] = []
     for section in re.split(r'^## ', markdown, flags=re.MULTILINE)[1:]:
         heading, _, body = section.partition('\n')
-        model_ids = MODEL_IDS.findall(next((line for line in body.splitlines() if line.startswith('*[`')), ''))
-        tables = markdown_tables(body.split('### Standard', 1)[-1])
-        if not model_ids or not tables:
+        heading = re.sub(r'\s*{%.*?%}', '', heading)
+        model_ids = MODEL_IDS.findall(id_list[1]) if (id_list := MODEL_ID_LIST.search(body)) else []
+        table = MARKDOC_TABLE.search(body.split('{% tab title="Standard" %}', 1)[-1])
+        if not model_ids or table is None:
             continue
-        header, rows = tables[0]
+        header, *rows = _markdoc_rows(table[1])
         if len(header) != 3 or 'per 1M tokens' not in header[2]:
             print(f'Google: skipped {heading}, its prices are not per 1M tokens')
             continue
+        cells = {label: paid for label, _, paid in rows}
         try:
-            prices = _prices({label: paid for label, _, paid in rows}, today)
+            prices = _prices(cells, today)
+        except ScheduledRateError as e:
+            if provider is None or not all(_records(provider.find_model(i), e.start, cells) for i in model_ids):
+                report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
+            continue
         except UnreadablePriceError as e:
-            print(f'Google: skipped {heading}, {e}')
+            report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
             continue
         if prices.input_mtok is None:
             print(f'Google: skipped {heading}, it has no paid input price')
@@ -81,9 +102,9 @@ def parse_pricing_markdown(markdown: str, today: date | None = None) -> list[Mod
 def main(provider_path: Path | None = None) -> None:
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/google.yml')
     models: list[ModelInfo] = []
-    for model in parse_pricing_markdown(get_markdown(PRICING_URL)):
+    for model in parse_pricing_markdown(get_markdown(PRICING_URL), provider=provider_yaml.provider):
         if provider_yaml.provider.find_model(model.id) is None:
-            print(f'Google: skipped {model.id}, it is not in google.yml yet')
+            report_manual_update(f'Google: skipped {model.id}, it is not in google.yml yet; add it by hand')
         else:
             models.append(model)
     added, updated = provider_yaml.upsert_models(models, source='Google', min_count=MIN_MODEL_COUNT)
@@ -95,6 +116,37 @@ def get_google_prices() -> None:  # pragma: no cover - thin CLI alias for main
     main()
 
 
+def _records(model: ModelInfo | None, start: date, cells: dict[str, str]) -> bool:
+    try:
+        scheduled = {key: rate for key, rate in _prices(cells, start) if rate is not None}
+    except UnreadablePriceError:
+        return False
+    entries = model.prices if model is not None and isinstance(model.prices, list) else []
+    return any(
+        isinstance(entry.constraint, StartDateConstraint)
+        and entry.constraint.start_date == start
+        and all(dict(entry.prices).get(key) == rate for key, rate in scheduled.items())
+        for entry in entries
+    )
+
+
+def _markdoc_rows(table: str) -> list[list[str]]:
+    """Return a Markdoc table's rows, header first; a `* ` item starts a cell, and indented lines continue it."""
+    rows: list[list[str]] = []
+    for block in re.split(r'^ *--- *$', table, flags=re.MULTILINE):
+        cells: list[str] = []
+        for line in block.splitlines():
+            line = line.strip().removesuffix('\\\\').strip()
+            if line == '*' or line.startswith('* '):
+                cells.append(line[2:])
+            elif line:
+                cells[-1] += f' {line}'
+        if rows and len(cells) != len(rows[0]):
+            raise ValueError(f'Table row has {len(cells)} cells, header has {len(rows[0])}: {cells}')
+        rows.append(cells)
+    return rows
+
+
 def _prices(cells: dict[str, str], today: date) -> ModelPrice:
     keys: dict[str, Rate] = {}
     for label, cell in cells.items():
@@ -103,7 +155,8 @@ def _prices(cells: dict[str, str], today: date) -> ModelPrice:
                 keys['web_searches_kcount'] = Decimal(search[1])
             continue
         row = next((row for prefix, row in ROWS.items() if label.startswith(prefix)), None)
-        if row is None or cell.strip() in ('Not available', ''):
+        # Gemini Decision 1 lists its output price as "Not applicable (0 output tokens)".
+        if row is None or cell.strip() in ('Not available', '') or cell.startswith('Not applicable'):
             continue
         for key, rate in _cell_rates(row, cell, today).items():
             if key in keys:
@@ -113,7 +166,7 @@ def _prices(cells: dict[str, str], today: date) -> ModelPrice:
 
 
 def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
-    text = cell.replace('\\<', '<').replace('\\>', '>')
+    text = cell
     for noise in NOISE:
         text = noise.sub('', text)
     text = ' '.join(text.split())
@@ -130,7 +183,7 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
             continue
         if match['when'] == 'starting':
             if (start := datetime.strptime(match['date'], '%B %d, %Y').date()) > today:
-                raise UnreadablePriceError(f'a rate starts on {start}, which a dated entry must record')
+                raise ScheduledRateError(start)
             current += pending
         pending = []
     current += pending

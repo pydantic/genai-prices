@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 import pytest
 from ruamel.yaml import YAML
 
+from prices.update import MANUAL_UPDATE_NOTES_ENV
 from scripts.price_check_sources import load_provider_sources, official_source_hosts
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / '.github/workflows'
@@ -63,14 +64,14 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert base_branch is None or (isinstance(base_branch, str) and '${' not in base_branch)
     assert pr['fallback-as-issue'] is False
     assert pr['max-patch-size'] == 10240
-    assert source['engine']['model'] == 'anthropic/glm-5.3-flash'
+    assert source['engine']['model'] == 'openai/deepseek-v4-1-flash-1017'
     engine = read_workflow('shared/price-check-engine.md')['engine']
     assert engine['id'] == 'pydantic-ai'
     assert engine['version'] == '0.60.0'
     assert engine['env'] == {
         'PAI_AGENT': 'scripts.price_check_agent:agent',
-        'ANTHROPIC_BASE_URL': 'https://api.z.ai/api/anthropic',
-        'ANTHROPIC_API_KEY': '${{ secrets.ZAI_API_KEY }}',
+        'OPENAI_BASE_URL': 'https://api.mistral.ai/v1',
+        'OPENAI_API_KEY': '${{ secrets.MISTRAL_API_KEY }}',
     }
     assert 'github-token' not in pr
     assert 'PRICE_UPDATE_TOKEN' not in json.dumps(compiled)
@@ -99,11 +100,12 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     execution_step = next(step for step in compiled['jobs']['agent']['steps'] if step.get('id') == 'agentic_execution')
     execution_command = execution_step['run']
     assert 'pydantic-ai_harness.cjs clai2' in execution_command
-    assert '--exclude-env ANTHROPIC_API_KEY' in execution_command
-    assert '--anthropic-api-base-path /api/anthropic' in execution_command
-    assert execution_step['env']['PAI_MODEL'] == 'anthropic/glm-5.3-flash'
+    assert '--exclude-env OPENAI_API_KEY' in execution_command
+    assert '--exclude-env CODEX_API_KEY' in execution_command
+    assert '--openai-api-base-path /v1' in execution_command
+    assert execution_step['env']['PAI_MODEL'] == 'openai/deepseek-v4-1-flash-1017'
     assert execution_step['env']['PAI_AGENT'] == 'scripts.price_check_agent:agent'
-    assert execution_step['env']['ANTHROPIC_API_KEY'] == '${{ secrets.ZAI_API_KEY }}'
+    assert execution_step['env']['OPENAI_API_KEY'] == '${{ secrets.MISTRAL_API_KEY }}'
     assert compiled['jobs']['agent']['env']['GH_AW_ENGINE_VERSION'] == '0.60.0'
     assert 'observability' not in source
     excluded_env = read_workflow('shared/price-check-engine.md')['excluded-env']
@@ -124,12 +126,12 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'maxAiCredits' not in proxy
     assert proxy['enableTokenSteering'] is False
     assert proxy['modelFallback'] == {'enabled': False}
-    assert proxy['targets']['anthropic'] == {'host': 'api.z.ai'}
-    assert proxy['defaultAiCreditsPricing'] == {'input': 0.15, 'cachedInput': 0.03, 'output': 0.5}
-    assert proxy['providers']['anthropic']['models']['glm-5.3-flash']['cost'] == {
-        'input': 0.00000015,
-        'cache_read': 0.00000003,
-        'output': 0.00000050,
+    assert proxy['targets'] == {'openai': {'host': 'api.mistral.ai'}}
+    assert proxy['defaultAiCreditsPricing'] == {'input': 0.3, 'cachedInput': 0.007, 'output': 1.2}
+    assert proxy['providers']['openai']['models']['deepseek-v4-1-flash-1017']['cost'] == {
+        'input': 0.0000003,
+        'cache_read': 0.000000007,
+        'output': 0.0000012,
     }
     assert token_step['with'] == {
         'client-id': app['client-id'],
@@ -250,7 +252,7 @@ def test_targeted_request_uses_all_provider_files_and_the_trusted_host_set() -> 
         'tests/dataset/usages.json',
     }
     network = read_workflow('shared/price-check-network.md')['network']['allowed']
-    assert set(network) == set(official_source_hosts(ROOT)) | {'defaults', 'api.z.ai'}
+    assert set(network) == set(official_source_hosts(ROOT)) | {'defaults', 'api.mistral.ai'}
     assert 'shared/price-check-network.md' in source['imports']
     assert (
         'Read `$RUNNER_TEMP/gh-aw/price-check/provider-sources.json`'
@@ -742,55 +744,92 @@ const run = new (async () => {}).constructor('require', 'process', 'core', scrip
 
 
 def test_hourly_importer_failures_alert_slack_once() -> None:
-    workflow = read_workflow('update-prices.yml')
+    workflow = read_workflow('update-prices-failure.yml')
+    assert workflow['on'] == {
+        'workflow_run': {'workflows': ['Update prices'], 'types': ['completed'], 'branches': ['main']},
+        'schedule': [{'cron': '41 13 * * *'}],
+        'workflow_dispatch': None,
+    }
     check = workflow['jobs']['importer-failure']
-    assert check['needs'] == 'import'
-    assert check['if'] == "${{ !cancelled() && needs.import.result == 'failure' && github.event_name == 'schedule' }}"
+    assert check['if'] == (
+        "${{ github.event_name == 'workflow_run'"
+        " && github.event.workflow_run.event == 'schedule'"
+        ' && contains(fromJSON(\'["failure", "startup_failure"]\'), github.event.workflow_run.conclusion) }}'
+    )
     assert check['permissions'] == {'actions': 'read'}
     notify = workflow['jobs']['notify-failure']
-    assert notify['if'] == "${{ !cancelled() && needs.importer-failure.outputs.newly-failing == 'true' }}"
+    assert notify['if'] == "${{ needs.importer-failure.outputs.newly-failing != '' }}"
     assert notify['uses'] == './.github/workflows/price-update-slack.yml'
-    assert notify['with']['message'] == 'A GenAI Prices importer started failing:'
+    assert notify['with'] == {
+        'pr-url': '${{ github.event.workflow_run.html_url }}',
+        'message': 'GenAI Prices jobs started failing (${{ needs.importer-failure.outputs.newly-failing }}):',
+    }
+    assert not {'importer-failure', 'notify-failure'} & read_workflow('update-prices.yml')['jobs'].keys()
 
 
-@pytest.mark.parametrize(
-    ('previous_run', 'previous_import_conclusions', 'newly_failing'),
-    [
-        ('', '', 'true'),
-        ('41', 'success\nsuccess', 'true'),
-        ('41', 'success\nfailure', 'false'),
-    ],
-)
-def test_importer_failure_alerts_only_after_a_scheduled_run_whose_importers_passed(
-    tmp_path: Path, previous_run: str, previous_import_conclusions: str, newly_failing: str
-) -> None:
+def fake_run_view(tmp_path: Path) -> None:
     fake_gh = tmp_path / 'gh'
     fake_gh.write_text(
         '#!/bin/bash\n'
         'echo "$*" >> "$GH_CALLS"\n'
-        'if [ "$2" = list ]; then printf %s "$PREVIOUS_RUN"; else printf "$PREVIOUS_IMPORTS\\n"; fi\n'
+        'if [ "$2" = list ]; then json="$RUNS"; elif [ "$3" = 99 ]; then json="$CURRENT_JOBS"; else json="$PREVIOUS_JOBS"; fi\n'
+        'while [ "$1" != --jq ]; do shift; done\n'
+        'jq -r "$2" <<< "$json"\n'
     )
     fake_gh.chmod(0o755)
+
+
+def run_jobs(*failing: str) -> str:
+    passing = [{'name': 'import openai', 'conclusion': 'success'}, {'name': 'pull-request', 'conclusion': 'success'}]
+    jobs = [job for job in passing if job['name'] not in failing]
+    jobs += [{'name': name, 'conclusion': 'failure'} for name in [*failing, 'manual-updates']]
+    return json.dumps({'jobs': jobs})
+
+
+# GitHub can drop a run's import matrix entirely, leaving only the jobs that depend on it.
+NO_IMPORT_JOBS = json.dumps({'jobs': [{'name': 'pull-request', 'conclusion': 'success'}]})
+
+
+@pytest.mark.parametrize(
+    ('previous_run', 'previous_jobs', 'current_jobs', 'newly_failing'),
+    [
+        ('', run_jobs(), run_jobs('import baseten'), 'import baseten'),
+        ('41', run_jobs(), run_jobs('import baseten'), 'import baseten'),
+        ('41', run_jobs('import baseten'), run_jobs('import baseten'), ''),
+        ('41', run_jobs('import baseten'), run_jobs('import baseten', 'import mistral'), 'import mistral'),
+        ('41', run_jobs('import baseten'), run_jobs('pull-request'), 'pull-request'),
+        ('41', run_jobs('import baseten'), NO_IMPORT_JOBS, 'import: no job started'),
+        ('41', NO_IMPORT_JOBS, NO_IMPORT_JOBS, ''),
+    ],
+)
+def test_importer_failure_alerts_on_each_job_that_was_passing_in_the_previous_run(
+    tmp_path: Path, previous_run: str, previous_jobs: str, current_jobs: str, newly_failing: str
+) -> None:
+    fake_run_view(tmp_path)
     output = tmp_path / 'output'
     calls = tmp_path / 'calls'
-    script = read_workflow('update-prices.yml')['jobs']['importer-failure']['steps'][0]['run']
+    script = read_workflow('update-prices-failure.yml')['jobs']['importer-failure']['steps'][0]['run']
+    runs = [{'databaseId': int(previous_run)}] if previous_run else []
 
     subprocess.run(
-        ['bash', '-e', '-o', 'pipefail', '-c', script],
+        ['bash', '-e', '-c', script],
         env={
             **os.environ,
             'PATH': f'{tmp_path}:{os.environ["PATH"]}',
             'GITHUB_OUTPUT': str(output),
             'GITHUB_REPOSITORY': 'pydantic/genai-prices',
+            'RUN_ID': '99',
+            'CREATED_AT': '2026-11-09T18:21:27Z',
             'GH_CALLS': str(calls),
-            'PREVIOUS_RUN': previous_run,
-            'PREVIOUS_IMPORTS': previous_import_conclusions,
+            'RUNS': json.dumps(runs),
+            'PREVIOUS_JOBS': previous_jobs,
+            'CURRENT_JOBS': current_jobs,
         },
         check=True,
     )
 
     assert output.read_text() == f'newly-failing={newly_failing}\n'
-    assert '--event schedule --status completed --limit 1' in calls.read_text()
+    assert '--event schedule --status completed --created <2026-11-09T18:21:27Z --limit 1' in calls.read_text()
     assert ('run view 41 ' in calls.read_text()) == bool(previous_run)
 
 
@@ -799,10 +838,11 @@ def test_importer_failure_lookup_error_fails_instead_of_alerting(tmp_path: Path)
     fake_gh.write_text('#!/bin/bash\nif [ "$2" = list ]; then printf 41; else exit 1; fi\n')
     fake_gh.chmod(0o755)
     output = tmp_path / 'output'
-    script = read_workflow('update-prices.yml')['jobs']['importer-failure']['steps'][0]['run']
+    script = read_workflow('update-prices-failure.yml')['jobs']['importer-failure']['steps'][0]['run']
 
+    # GitHub runs a step without an explicit `shell` as `bash -e`, without pipefail.
     result = subprocess.run(
-        ['bash', '-e', '-o', 'pipefail', '-c', script],
+        ['bash', '-e', '-c', script],
         env={
             **os.environ,
             'PATH': f'{tmp_path}:{os.environ["PATH"]}',
@@ -814,6 +854,127 @@ def test_importer_failure_lookup_error_fails_instead_of_alerting(tmp_path: Path)
 
     assert result.returncode != 0
     assert not output.exists()
+
+
+def test_still_failing_jobs_get_a_daily_slack_reminder() -> None:
+    workflow = read_workflow('update-prices-failure.yml')
+    digest = workflow['jobs']['still-failing']
+    assert digest['if'] == "${{ github.event_name != 'workflow_run' }}"
+    assert digest['permissions'] == {'actions': 'read'}
+    notify = workflow['jobs']['notify-still-failing']
+    assert notify['if'] == "${{ needs.still-failing.outputs.message != '' }}"
+    assert notify['uses'] == './.github/workflows/price-update-slack.yml'
+    assert notify['with'] == {
+        'pr-url': '${{ needs.still-failing.outputs.run-url }}',
+        'message': '${{ needs.still-failing.outputs.message }}',
+    }
+
+
+def scheduled_run(run_id: int, created: str, conclusion: str = 'failure') -> dict[str, object]:
+    url = f'https://github.com/pydantic/genai-prices/actions/runs/{run_id}'
+    return {'databaseId': run_id, 'createdAt': created, 'url': url, 'conclusion': conclusion}
+
+
+def run_still_failing(
+    tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str]
+) -> subprocess.CompletedProcess[str]:
+    fake_gh = tmp_path / 'gh'
+    fake_gh.write_text(
+        '#!/bin/bash\n'
+        'if [ "$2" = list ]; then json="$RUNS"; else jobs="JOBS_$3"; json="${!jobs:?unknown run}"; fi\n'
+        'while [ "$1" != --jq ]; do shift; done\n'
+        'jq -r "$2" <<< "$json"\n'
+    )
+    fake_gh.chmod(0o755)
+    script = read_workflow('update-prices-failure.yml')['jobs']['still-failing']['steps'][0]['run']
+    return subprocess.run(
+        ['bash', '-e', '-c', script],
+        env={
+            **os.environ,
+            'PATH': f'{tmp_path}:{os.environ["PATH"]}',
+            'GITHUB_OUTPUT': str(tmp_path / 'output'),
+            'GITHUB_REPOSITORY': 'pydantic/genai-prices',
+            'RUNNER_TEMP': str(tmp_path),
+            'LOOKBACK_RUNS': '168',
+            'RUNS': json.dumps(runs),
+            **{f'JOBS_{run_id}': run_jobs for run_id, run_jobs in jobs.items()},
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+WEEKLY_JOBS = json.dumps(
+    {
+        'jobs': [
+            {'name': 'import huggingface', 'conclusion': 'success'},
+            {'name': 'pull-request', 'conclusion': 'success'},
+        ]
+    }
+)
+CANCELLED_JOBS = json.dumps({'jobs': [{'name': 'import openai', 'conclusion': 'cancelled'}]})
+
+
+@pytest.mark.parametrize(
+    ('runs', 'jobs', 'message'),
+    [
+        ([], {}, None),
+        ([scheduled_run(3, '2026-11-24T17:18:44Z', 'success')], {3: run_jobs()}, None),
+        (
+            [
+                scheduled_run(3, '2026-11-24T19:18:44Z'),
+                scheduled_run(2, '2026-11-24T18:18:44Z'),
+                scheduled_run(1, '2026-11-24T17:18:44Z', 'success'),
+            ],
+            {3: run_jobs('import openai'), 2: run_jobs('import openai'), 1: run_jobs()},
+            'import openai (since 2026-11-24 18:18 UTC)',
+        ),
+        (
+            [scheduled_run(3, '2026-11-24T19:18:44Z'), scheduled_run(2, '2026-11-24T18:18:44Z')],
+            {3: run_jobs('import openai', 'pull-request'), 2: run_jobs('import openai')},
+            'import openai (since 2026-11-24 18:18 UTC or earlier), pull-request (since 2026-11-24 19:18 UTC)',
+        ),
+        (
+            [
+                scheduled_run(4, '2026-11-24T20:18:44Z', 'cancelled'),
+                scheduled_run(3, '2026-11-24T19:18:44Z'),
+                scheduled_run(2, '2026-11-24T18:18:44Z', 'success'),
+                scheduled_run(1, '2026-11-24T17:18:44Z'),
+                scheduled_run(0, '2026-11-24T16:18:44Z', 'success'),
+            ],
+            {3: run_jobs('import openai'), 2: WEEKLY_JOBS, 1: CANCELLED_JOBS, 0: run_jobs()},
+            'import openai (since 2026-11-24 19:18 UTC)',
+        ),
+        (
+            [scheduled_run(3, '2026-11-24T19:18:44Z'), scheduled_run(2, '2026-11-24T18:18:44Z', 'success')],
+            {3: NO_IMPORT_JOBS, 2: run_jobs()},
+            'import: no job started (since 2026-11-24 19:18 UTC)',
+        ),
+    ],
+    ids=['no runs', 'passing', 'since', 'whole window', 'cancelled and weekly runs', 'no import job'],
+)
+def test_still_failing_lists_each_failing_job_with_when_it_started_failing(
+    tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str], message: str | None
+) -> None:
+    result = run_still_failing(tmp_path, runs, jobs)
+
+    assert result.returncode == 0, result.stderr
+    output = tmp_path / 'output'
+    if message is None:
+        assert not output.exists()
+    else:
+        latest = next(run for run in runs if run['conclusion'] != 'cancelled')
+        assert output.read_text() == (
+            f'message=GenAI Prices jobs still failing: {message}. Latest run:\nrun-url={latest["url"]}\n'
+        )
+
+
+def test_still_failing_lookup_error_fails_instead_of_staying_quiet(tmp_path: Path) -> None:
+    result = run_still_failing(tmp_path, [scheduled_run(3, '2026-11-24T19:18:44Z')], {})
+
+    assert result.returncode != 0
+    assert not (tmp_path / 'output').exists()
 
 
 def test_aggregators_update_weekly_on_their_own_proposal() -> None:
@@ -928,22 +1089,29 @@ def test_hourly_update_lists_rates_that_need_a_manual_update(
     )
 
 
-def test_hourly_importer_failure_still_fails_the_step_when_its_output_is_saved(tmp_path: Path) -> None:
+@pytest.mark.parametrize('exit_code', [0, 1])
+def test_hourly_importer_step_collects_manual_update_notes_and_fails_with_its_importer(
+    tmp_path: Path, exit_code: int
+) -> None:
+    note = 'OpenAI: kept gpt-x unchanged, the pricing page lists it at conflicting rates; update it by hand'
     fake_make = tmp_path / 'make'
-    fake_make.write_text('#!/bin/bash\necho "Cursor pricing returned only 0 priced models"\nexit 1\n')
+    fake_make.write_text(f'#!/bin/bash\necho "{note}" >> "$PRICE_UPDATE_NOTES"\nexit {exit_code}\n')
     fake_make.chmod(0o755)
     steps = read_workflow('update-prices.yml')['jobs']['import']['steps']
-    script = next(step['run'] for step in steps if 'importer.log' in step.get('run', '') and '-get' in step['run'])
+    step = next(step for step in steps if '-get' in step.get('run', ''))
+    assert step['env'][MANUAL_UPDATE_NOTES_ENV] == '${{ runner.temp }}/patches/${{ matrix.importer }}.notes'
+    notes = tmp_path / 'patches' / 'openai.notes'
 
     result = subprocess.run(
-        ['bash', '-e', '-c', script],
+        ['bash', '-e', '-c', step['run']],
         env={
             **os.environ,
             'PATH': f'{tmp_path}:{os.environ["PATH"]}',
             'RUNNER_TEMP': str(tmp_path),
-            'IMPORTER': 'cursor',
+            'IMPORTER': 'openai',
+            MANUAL_UPDATE_NOTES_ENV: str(notes),
         },
     )
 
-    assert result.returncode != 0
-    assert (tmp_path / 'importer.log').read_text() == 'Cursor pricing returned only 0 priced models\n'
+    assert result.returncode == exit_code
+    assert notes.read_text() == f'{note}\n'

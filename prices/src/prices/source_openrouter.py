@@ -11,13 +11,13 @@ from pydantic import BaseModel
 
 from . import source_prices
 from .prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice, Tier, TieredPrices
-from .update import ProviderYaml, get_providers_yaml
+from .update import ProviderYaml, UnreadableRowError, get_providers_yaml, skipping_unreadable_row
 from .utils import distinct_mtok, mtok, package_dir
 from .variants import rate_pairs, shape
 
 MODELS_URL = 'https://openrouter.ai/api/v1/models'
 MIN_MODEL_COUNT = 100
-# A model's listed price is its cheapest provider's current, often discounted, rate, which drifts by the hour.
+# Endpoint rates move with discounts and new hosts, so small moves are drift rather than price changes.
 PRICE_TOLERANCE = Decimal('0.05')
 TIERED_PRICE_FIELDS = {
     'input_mtok': 'prompt',
@@ -30,6 +30,15 @@ map_providers = {
     'mistralai': 'mistral',
     'microsoft': 'azure',
     'amazon': 'aws',
+}
+AUTHOR_ENDPOINTS = {
+    'amazon': {'amazon-bedrock'},
+    'bytedance-seed': {'seed'},
+    'google': {'google-ai-studio', 'google-vertex'},
+    'mistralai': {'mistral'},
+    'qwen': {'alibaba'},
+    'rekaai': {'reka'},
+    'x-ai': {'xai'},
 }
 
 
@@ -57,6 +66,12 @@ class OpenRouterModel(BaseModel):
 
     def model_name(self) -> str:
         return self.name.split(':', 1)[-1].strip()
+
+    def has_fixed_price(self) -> bool:
+        # A `~...-latest` alias redirects to another model, and its reported rates flip within minutes.
+        return (
+            self.provider_id() != 'openrouter' and not self.pricing.has_negative_price() and not self.id.startswith('~')
+        )
 
     def model_info(
         self, inc_description: bool = True, *, strip_provider: bool = True, include_context_window: bool = False
@@ -145,6 +160,20 @@ class OpenRouterPricing(BaseModel, extra='allow'):
 
 class OpenRouterResponse(BaseModel):
     data: list[OpenRouterModel]
+
+
+class OpenRouterEndpoint(BaseModel):
+    tag: str
+    service_tier: str | None
+    pricing: OpenRouterPricing
+
+
+class OpenRouterEndpoints(BaseModel):
+    endpoints: list[OpenRouterEndpoint]
+
+
+class OpenRouterEndpointsResponse(BaseModel):
+    data: OpenRouterEndpoints
 
 
 def report_unknown_pricing_fields(models: list[OpenRouterModel]) -> dict[str, int]:
@@ -274,42 +303,42 @@ def parse_provider_models(models: list[OpenRouterModel]) -> list[ModelInfo]:
     by_id = {model.id: model for model in models}
     model_infos: list[ModelInfo] = []
     for model in models:
-        if model.provider_id() == 'openrouter' or model.pricing.has_negative_price():
-            continue
-        if model.id.startswith('~'):
-            # A `~...-latest` alias redirects to another model, and its reported rates flip within minutes.
-            continue
-        if (base := by_id.get(model.id.removesuffix(':batch'))) and model.id.endswith(':batch'):
-            model = with_batch_cache_writes(model, base)
-        overrides: list[dict[str, Any]] = (model.pricing.model_extra or {}).get('overrides') or []
-        if any(key.startswith('utc_') for override in overrides for key in override):
-            # Time-of-day rates can't be expressed as one dated price; leave these models curated by hand.
-            continue
-        for override in overrides:
-            if 'min_prompt_tokens' not in override or 'internal_reasoning' in override:
-                raise RuntimeError(f'Unexpected OpenRouter price override for {model.id}: {override}')
-        model_info = model.model_info(inc_description=False, strip_provider=False, include_context_window=True)
-        if ':' in model.id:
-            # A `:batch` or `:free` route shares its base model's canonical slug, which must match only the base.
-            model_info = model_info.model_copy(update={'match': ClauseEquals(equals=model.id)})
-        prices = model_info.prices
-        assert isinstance(prices, ModelPrice)
-        tiered: dict[str, TieredPrices] = {}
-        for key, field in TIERED_PRICE_FIELDS.items():
-            tiers = [
-                Tier(start=override['min_prompt_tokens'], price=Decimal(override[field]) * 1_000_000)
-                for override in overrides
-                if field in override
-            ]
-            if not tiers:
+        with skipping_unreadable_row('OpenRouter'):
+            if not model.has_fixed_price():
                 continue
-            base = dict(prices).get(key)
-            if base is None:
-                raise RuntimeError(f'OpenRouter overrides {field} for {model.id} without a base rate')
-            tiered[key] = TieredPrices(base=base, tiers=sorted(tiers, key=lambda tier: tier.start))
-        model_infos.append(
-            model_info.model_copy(update={'prices': prices.model_copy(update=tiered), 'prices_checked': date.today()})
-        )
+            if (base := by_id.get(model.id.removesuffix(':batch'))) and model.id.endswith(':batch'):
+                model = with_batch_cache_writes(model, base)
+            overrides: list[dict[str, Any]] = (model.pricing.model_extra or {}).get('overrides') or []
+            if any(key.startswith('utc_') for override in overrides for key in override):
+                # Time-of-day rates can't be expressed as one dated price; leave these models curated by hand.
+                continue
+            for override in overrides:
+                if 'min_prompt_tokens' not in override or 'internal_reasoning' in override:
+                    raise UnreadableRowError(f'Unexpected OpenRouter price override for {model.id}: {override}')
+            model_info = model.model_info(inc_description=False, strip_provider=False, include_context_window=True)
+            if ':' in model.id:
+                # A `:batch` or `:free` route shares its base model's canonical slug, which must match only the base.
+                model_info = model_info.model_copy(update={'match': ClauseEquals(equals=model.id)})
+            prices = model_info.prices
+            assert isinstance(prices, ModelPrice)
+            tiered: dict[str, TieredPrices] = {}
+            for key, field in TIERED_PRICE_FIELDS.items():
+                tiers = [
+                    Tier(start=override['min_prompt_tokens'], price=Decimal(override[field]) * 1_000_000)
+                    for override in overrides
+                    if field in override
+                ]
+                if not tiers:
+                    continue
+                base = dict(prices).get(key)
+                if base is None:
+                    raise UnreadableRowError(f'OpenRouter overrides {field} for {model.id} without a base rate')
+                tiered[key] = TieredPrices(base=base, tiers=sorted(tiers, key=lambda tier: tier.start))
+            model_infos.append(
+                model_info.model_copy(
+                    update={'prices': prices.model_copy(update=tiered), 'prices_checked': date.today()}
+                )
+            )
     return model_infos
 
 
@@ -339,13 +368,39 @@ def with_batch_cache_writes(batch: OpenRouterModel, base: OpenRouterModel) -> Op
 
 def update_openrouter_provider(provider_path: Path | None = None) -> None:
     """Update only the `openrouter` provider's prices, keeping a dated entry for every rate change."""
-    response = httpx2.get(MODELS_URL, timeout=30.0)
-    response.raise_for_status()
-    models = parse_provider_models(OpenRouterResponse.model_validate_json(response.content).data)
+    with httpx2.Client(timeout=30.0, follow_redirects=True) as client:
+        response = client.get(MODELS_URL)
+        response.raise_for_status()
+        listed: list[OpenRouterModel] = []
+        for model in OpenRouterResponse.model_validate_json(response.content).data:
+            if model.has_fixed_price():
+                response = client.get(f'{MODELS_URL}/{model.id}/endpoints')
+                response.raise_for_status()
+                endpoints = OpenRouterEndpointsResponse.model_validate_json(response.content).data.endpoints
+                model = model.model_copy(update={'pricing': representative_pricing(model, endpoints)})
+            listed.append(model)
+    models = parse_provider_models(listed)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/openrouter.yml')
     models = [settled(model, provider_yaml) for model in models]
     added, updated = provider_yaml.upsert_models(models, source='OpenRouter', min_count=MIN_MODEL_COUNT)
     print(f'OpenRouter prices updated: {added} added, {updated} updated')
+
+
+def representative_pricing(model: OpenRouterModel, endpoints: list[OpenRouterEndpoint]) -> OpenRouterPricing:
+    """The model author's cheapest endpoint, or the median endpoint by input rate when the author doesn't host it.
+
+    OpenRouter lists each model at its cheapest endpoint, which one cut-rate host can set far below what others charge.
+    Service-tier endpoints such as `flex` and `priority` are opt-in, so they never set the standard price. Regional
+    endpoints such as `mistral/eu` add a surcharge, so the author's base rate is its cheapest endpoint.
+    """
+    standard = [e for e in endpoints if e.service_tier is None and not e.pricing.has_negative_price()]
+    author = model.canonical_slug.split('/', 1)[0]
+    hosts = AUTHOR_ENDPOINTS.get(author, {author})
+    own = [e for e in standard if e.tag.split('/', 1)[0] in hosts]
+    candidates = sorted(own or standard, key=lambda e: e.pricing.prompt or 0)
+    if not candidates:
+        return model.pricing
+    return candidates[0 if own else (len(candidates) - 1) // 2].pricing
 
 
 def settled(model: ModelInfo, provider_yaml: ProviderYaml) -> ModelInfo:

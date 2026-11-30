@@ -11,7 +11,7 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
 - **Unit Registry**: `prices/units.yml` defines every billable unit and its price key
 - **Packages**: `packages/python/` (PyPI `genai-prices`), `packages/js/` (npm `@pydantic/genai-prices`),
   `packages/go/` (Go module `github.com/pydantic/genai-prices/packages/go`) and `packages/rust/` (crate
-  `genai-prices`, not yet on crates.io) — four implementations that must match the Python reference (see
+  `genai-prices`) — four implementations that must match the Python reference (see
   "Python/JS/Go/Rust parity")
 - **Data Pipeline**: Tools to build JSON schemas, validate data, and update from external sources
 - **Price Sources**: Integration with Helicone, OpenRouter, LiteLLM, and other pricing sources
@@ -36,8 +36,7 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
   - `src/prices/`: Python package for data processing
   - `new_data/v2/`: the **live** published data — `data.json`, `data_slim.json` and their schemas (generated)
   - `data.json`, `data_slim.json` + schemas: **frozen v1** compatibility snapshots (see "Pricing Data")
-- `packages/python/`, `packages/js/`, `packages/go/`, `packages/rust/`: the packages (Rust is not yet published to
-  crates.io). Their provider data
+- `packages/python/`, `packages/js/`, `packages/go/`, `packages/rust/`: the packages. Their provider data
   (`data.py`, `data.ts`, `internal/data/prices.json`, `data/prices.json`) and unit data (`data_units.py`,
   `dataUnits.ts`, `data_units.go`, `src/data_units.rs`) are generated — never hand-edit them
 - `tests/`: Python test suite; JS tests live in `packages/js/src/__tests__/`, Go tests in `packages/go/*_test.go`,
@@ -51,7 +50,7 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
 ### Setup
 
 ```bash
-make install      # Install dependencies and pre-commit hooks
+make install      # Install the Python and JS dependencies and the pre-commit hooks
 make sync         # Update local packages and uv.lock
 ```
 
@@ -105,11 +104,19 @@ make detect-deprecated                 # Detect models that may be deprecated or
 make collapse-models                   # Collapse duplicate similar models
 ```
 
-`make help` lists every target. These importers run against live third-party APIs and nothing in CI
-exercises them, so they break silently when an upstream schema changes — if one returns suspiciously
-little, suspect the importer before the data. Every importer goes through `ProviderYaml.upsert_models`, which
-never deletes a model, adds a dated entry for each rate change, and exits non-zero when the source returns fewer
-models than the importer's `MIN_MODEL_COUNT`.
+`make help` lists every target. The hourly `Update prices` workflow (`.github/workflows/update-prices.yml`) runs
+the importers in its matrix against live third-party pages, so an upstream page change breaks an importer within the
+hour. If one returns suspiciously little, suspect the importer before the data. Every importer goes through
+`ProviderYaml.upsert_models`, which never deletes a model, adds a dated entry for each rate change, and exits non-zero
+when the source returns fewer models than the importer's `MIN_MODEL_COUNT`.
+
+When you fix a failing importer:
+
+- If one unreadable row failed it, raise `UnreadableRowError` for that row inside `skipping_unreadable_row(...)`
+  (`prices/src/prices/update.py`). The importer then reports the row for manual review and updates the other models.
+  Teach the parser the new row shape only when its prices should import automatically.
+- Search the other `prices/src/prices/source_*.py` modules for the same failure mode. Fix every one in the same PR,
+  or open an issue that lists them. A fix for only the importer that failed leaves the others to fail next.
 
 ## Important Notes
 
@@ -169,6 +176,17 @@ models than the importer's `MIN_MODEL_COUNT`.
   omitting it silently loses the breakdown. `make build` enforces this and names the provider and flavor.
   `openai.yml`'s `chat` extractor is the reference shape to copy for any OpenAI-compatible provider —
   `huggingface_*.yml` and `ovhcloud.yml` are generated copies of it.
+- Each extractor has an `api_flavor` that names the API whose responses it reads. A caller that doesn't
+  pass a flavor asks for `default`; a provider with no `default` extractor, such as OpenAI, raises an
+  error instead. So `default`, when a provider has one, should read the provider's own API, since
+  that's what most callers send. Give every other API the provider serves its own flavor name.
+  Example: Anthropic's own API is Messages, so Messages responses go under `default`, and its
+  OpenAI-compatible endpoint goes under `chat`. OpenRouter passes along TypeSafe's System One API, which
+  reports usage differently, so that goes under `systemone`. If System One were under OpenRouter's
+  `default`, a response sent without a flavor would be read with System One's rules and lose its cached
+  and reasoning token counts. One temporary exception: OpenRouter's `default` still holds a copy of
+  System One, because the gateway asks for `default` today. Don't remove it until the gateway sends
+  `systemone`; the comment above it in `openrouter.yml` says the same.
 
 ### Adding a unit
 

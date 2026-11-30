@@ -1,6 +1,6 @@
 import re
 from datetime import UTC, date, datetime, time, timedelta, timezone
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal, localcontext
 
 import pytest
 from inline_snapshot import snapshot
@@ -82,6 +82,15 @@ def test_october_model_prices_and_context_metadata():
         genai_request_timestamp=datetime(2026, 10, 17),
     )
     assert eu_price.total_price == Decimal('2.9799')
+    for price_context, total in ((None, '2.737'), ({'route': 'mistral/eu'}, '3.0107')):
+        cut_price = calc_price(
+            Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+            'mistralai/mistral-large-4-0',
+            provider_id='openrouter',
+            price_context=price_context,
+            genai_request_timestamp=datetime(2026, 11, 3),
+        )
+        assert cut_price.total_price == Decimal(total)
 
     openrouter_meta = calc_price(
         usage, 'meta/muse-wonder-20261012', provider_id='openrouter', genai_request_timestamp=datetime(2026, 10, 17)
@@ -312,6 +321,8 @@ def test_elevenlabs_does_not_price_other_models_in_its_namespace():
         ('claude-sonnet-5', Decimal('12.2')),
         ('claude-sonnet-5.5', Decimal('12.1')),
         ('gemini-3.6-flash', Decimal('4.575')),
+        ('gemini-4-hydrogen', Decimal('9.075')),
+        ('gemini-4-neon', Decimal('18.15')),
         ('gpt-5-mini', Decimal('2.275')),
         ('gpt-5.4-nano', Decimal('1.47')),
         ('gpt-6-astra', Decimal('97')),
@@ -787,6 +798,58 @@ def test_gpt_6_astra_long_context_boundary():
 
 
 @pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'standard_total', 'long_total'),
+    [
+        ('gpt-6.2-astra', 'gpt-6.2-astra', Decimal('2.2104'), Decimal('4.400816')),
+        ('gpt-6.2-astra-2026-11-17', 'gpt-6.2-astra', Decimal('2.2104'), Decimal('4.400816')),
+        ('gpt-6.2-sol', 'gpt-6.2-sol', Decimal('0.5526'), Decimal('1.100204')),
+        ('gpt-6.2-sol-2026-11-17', 'gpt-6.2-sol', Decimal('0.5526'), Decimal('1.100204')),
+    ],
+)
+def test_gpt_6_2_prices(model_ref: str, model_id: str, standard_total: Decimal, long_total: Decimal):
+    for tokens, expected_total in ((272_000, standard_total), (272_001, long_total)):
+        price = calc_price(
+            Usage(input_tokens=tokens, cache_read_tokens=1_000, cache_write_tokens=1_000, output_tokens=1_000),
+            model_ref=model_ref,
+            provider_id='openai',
+        )
+
+        assert price.model.id == model_id
+        assert price.model.context_window == 1_050_000
+        assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_rate', 'cache_read_rate', 'output_rate'),
+    [
+        ('gpt-6.2-astra', Decimal('8'), Decimal('0.4'), Decimal('40')),
+        ('gpt-6.2-sol', Decimal('2'), Decimal('0.1'), Decimal('10')),
+    ],
+)
+def test_gpt_6_2_standard_rates(model_ref: str, input_rate: Decimal, cache_read_rate: Decimal, output_rate: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000, cache_read_tokens=1_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='openai',
+    )
+
+    assert price.input_price == cache_read_rate / 1_000
+    assert price.output_price == output_rate
+    assert price.model_price.cache_write_mtok is not None
+    assert price.model_price.input_mtok == TieredPrices(
+        base=input_rate, tiers=[Tier(start=272_000, price=input_rate * 2)]
+    )
+
+
+@pytest.mark.parametrize(
+    'model_ref', ['gpt-6.2-astra-2026-11', 'gpt-6.2-astra-pro', 'gpt-6-2-astra', 'gpt-6.2-sol-pro']
+)
+def test_gpt_6_2_matchers_reject_other_ids(model_ref: str):
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='openai')
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'request_timestamp', 'expected_prices'),
     [
         (
@@ -931,6 +994,10 @@ def test_aws_gpt_5_6_context_boundary(model_ref: str, short_input_rate: Decimal,
         ('us.openai.gpt-6.1-sol', 'regional.openai.gpt-6.1-sol', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-6.1-sol', 'regional.openai.gpt-6.1-sol', Decimal('2.2'), Decimal('4.4')),
         ('gpt-6.1-sol', 'regional.openai.gpt-6.1-sol', Decimal('2.2'), Decimal('4.4')),
+        ('global.openai.gpt-6.1-terra', 'global.openai.gpt-6.1-terra', Decimal('1'), Decimal('2')),
+        ('us.openai.gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
+        ('openai.gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
+        ('gpt-6.1-terra', 'regional.openai.gpt-6.1-terra', Decimal('1.1'), Decimal('2.2')),
     ],
 )
 def test_aws_gpt_6_context_boundary(
@@ -947,6 +1014,159 @@ def test_aws_gpt_6_context_boundary(
 
         assert price.model.id == model_id
         assert price.input_price == rate * tokens / 1_000_000
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'expected_prices'),
+    [
+        *(
+            (
+                model_ref,
+                'global.moonshotai.kimi-k3',
+                ModelPrice(
+                    input_mtok=Decimal('3'),
+                    cache_write_mtok=Decimal('3.75'),
+                    cache_read_mtok=Decimal('0.3'),
+                    output_mtok=Decimal('15'),
+                ),
+            )
+            for model_ref in (
+                'global.moonshotai.kimi-k3',
+                'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.moonshotai.kimi-k3',
+            )
+        ),
+        *(
+            (
+                model_ref,
+                'regional.moonshotai.kimi-k3',
+                ModelPrice(
+                    input_mtok=Decimal('3.3'),
+                    cache_write_mtok=Decimal('4.125'),
+                    cache_read_mtok=Decimal('0.33'),
+                    output_mtok=Decimal('16.5'),
+                ),
+            )
+            for model_ref in (
+                'us.moonshotai.kimi-k3',
+                'in.moonshotai.kimi-k3',
+                'moonshotai.kimi-k3',
+                'arn:aws:bedrock:ap-south-1:123456789012:inference-profile/in.moonshotai.kimi-k3',
+            )
+        ),
+        *(
+            (
+                model_ref,
+                'global.moonshotai.kimi-k3.1',
+                ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                ),
+            )
+            for model_ref in (
+                'global.moonshotai.kimi-k3.1',
+                'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.moonshotai.kimi-k3.1',
+            )
+        ),
+        *(
+            (
+                model_ref,
+                'regional.moonshotai.kimi-k3.1',
+                ModelPrice(
+                    input_mtok=Decimal('4.4'),
+                    cache_write_mtok=Decimal('5.5'),
+                    cache_read_mtok=Decimal('0.22'),
+                    output_mtok=Decimal('22'),
+                ),
+            )
+            for model_ref in ('us.moonshotai.kimi-k3.1', 'in.moonshotai.kimi-k3.1')
+        ),
+        *(
+            (
+                model_ref,
+                'global.zai.glm-5.3',
+                ModelPrice(
+                    input_mtok=Decimal('1.68'),
+                    cache_write_mtok=Decimal('2.1'),
+                    cache_read_mtok=Decimal('0.312'),
+                    output_mtok=Decimal('5.28'),
+                ),
+            )
+            for model_ref in (
+                'global.zai.glm-5.3',
+                'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.zai.glm-5.3',
+            )
+        ),
+        *(
+            (
+                model_ref,
+                'regional.zai.glm-5.3',
+                ModelPrice(
+                    input_mtok=Decimal('1.848'),
+                    cache_write_mtok=Decimal('2.31'),
+                    cache_read_mtok=Decimal('0.3432'),
+                    output_mtok=Decimal('5.808'),
+                ),
+            )
+            for model_ref in (
+                'us.zai.glm-5.3',
+                'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.zai.glm-5.3',
+            )
+        ),
+    ],
+)
+def test_aws_cross_region_only_models(model_ref: str, model_id: str, expected_prices: ModelPrice) -> None:
+    """Kimi K3, K3.1 and GLM 5.3 are cross-Region only, with `global.` and `us.` profiles; only Kimi also has `in.`."""
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id='aws')
+
+    assert price.model.id == model_id
+    assert price.model.context_window == 1_000_000
+    assert price.model_price == expected_prices
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'context_window', 'expected_prices'),
+    [
+        *(
+            (
+                f'{prefix}global.xai.grok-{version}',
+                f'global.xai.grok-{version}',
+                context_window,
+                ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+            )
+            for version, context_window in (('4.6', 500_000), ('4.7', 524_288))
+            for prefix in ('', 'arn:aws:bedrock:us-east-1:123456789012:inference-profile/')
+        ),
+        *(
+            (
+                model_ref,
+                f'regional.xai.grok-{version}',
+                context_window,
+                ModelPrice(input_mtok=Decimal('2.2'), cache_read_mtok=Decimal('0.55'), output_mtok=Decimal('6.6')),
+            )
+            for version, context_window in (('4.6', 500_000), ('4.7', 524_288))
+            for model_ref in (
+                f'us.xai.grok-{version}',
+                f'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.xai.grok-{version}',
+                f'xai.grok-{version}',
+            )
+        ),
+        (
+            'xai.grok-4.3',
+            'xai.grok-4.3',
+            1_000_000,
+            ModelPrice(input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')),
+        ),
+    ],
+)
+def test_aws_xai_grok_models(model_ref: str, model_id: str, context_window: int, expected_prices: ModelPrice) -> None:
+    """Bedrock bills Grok at a flat rate, with no long-context tier and no cache-write charge."""
+    price = calc_price(Usage(input_tokens=300_000), model_ref=model_ref, provider_id='aws')
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.model_price == expected_prices
 
 
 def test_aws_titan_embed_text_v2_price() -> None:
@@ -1081,6 +1301,83 @@ def test_gemini_4_argon_introductory_price_expiry(
     assert price.model_price == expected_prices
     assert price.model.context_window == 1_048_576
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    'request_timestamp,expected_prices,expected_total',
+    [
+        (
+            datetime(2026, 11, 30, 23, 59, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('2'),
+                cache_read_mtok=Decimal('0.1'),
+                output_mtok=Decimal('10'),
+                web_searches_kcount=Decimal('14'),
+            ),
+            Decimal('11.81'),
+        ),
+        (
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('4'),
+                cache_read_mtok=Decimal('0.2'),
+                output_mtok=Decimal('20'),
+                web_searches_kcount=Decimal('14'),
+            ),
+            Decimal('23.62'),
+        ),
+    ],
+)
+def test_gemini_4_carbon_introductory_price_expiry(
+    request_timestamp: datetime, expected_prices: ModelPrice, expected_total: Decimal
+) -> None:
+    """Introductory rates run through 2026-11-30, standard rates take over on 2026-12-01."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-carbon',
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.model_price == expected_prices
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == expected_total
+
+
+def test_gemini_4_hydrogen_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-hydrogen',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 11, 16, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('1.5'),
+        cache_read_mtok=Decimal('0.075'),
+        output_mtok=Decimal('7.5'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('8.8575')
+
+
+def test_gemini_4_neon_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-4-neon',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 11, 19, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('3'),
+        cache_read_mtok=Decimal('0.15'),
+        output_mtok=Decimal('15'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('17.715')
 
 
 def test_sync_success_with_url():
@@ -1925,6 +2222,14 @@ def test_calc_unit_price_uses_decimal_fractional_count_directly() -> None:
     assert calc_unit_price(Decimal('3.6'), Decimal('0.1'), total_input_tokens=0, per=3_600) == Decimal('0.0001')
 
 
+def test_calc_price_ignores_ambient_decimal_context() -> None:
+    usage = Usage(input_tokens=1_234_567, cache_read_tokens=300_000, output_tokens=123_456)
+    expected = calc_price(usage, 'gpt-4o', provider_id='openai')
+
+    with localcontext(prec=3, rounding=ROUND_DOWN, Emax=2, Emin=-2):
+        assert calc_price(usage, 'gpt-4o', provider_id='openai') == expected
+
+
 def test_model_price_handles_fractional_duration() -> None:
     price = ModelPrice(audio_hours=Decimal('3.6')).calc_price(Usage(audio_seconds=0.1))
 
@@ -2719,6 +3024,8 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         ('gpt-5.6-terra', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-sol', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-terra', 272_001, Decimal('1'), Decimal('2')),
+        ('gpt-6.2-astra', 272_001, Decimal('8'), Decimal('16')),
+        ('gpt-6.2-sol', 272_001, Decimal('2'), Decimal('4')),
     ],
 )
 def test_price_long_context_cliff(model_ref: str, first_long_token: int, base_input: Decimal, long_input: Decimal):
@@ -3280,7 +3587,17 @@ def test_openrouter_gpt_56_sol_cache_write_price():
         ),
         ('openrouter', 'typesafe/jev-1.13', 'typesafe/jev-1.13', 476, Decimal('0.000019992')),
         ('openrouter', 'typesafe/jev-1.13-20260917', 'typesafe/jev-1.13', 476, Decimal('0.000019992')),
-        ('openrouter', '~typesafe/jev-latest', 'typesafe/jev-1.13', 476, Decimal('0.000019992')),
+        ('openrouter', 'typesafe/jev-1.14', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
+        ('openrouter', 'typesafe/jev-1.14-20261014', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
+        ('openrouter', '~typesafe/jev-latest', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
+        ('openrouter', 'jev-1.14', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
+        ('openrouter', 'jev-latest', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
+        ('typesafe', 'typesafe/jev-1.13', 'jev-1.13.0', 476, Decimal('0.000019992')),
+        ('typesafe', 'typesafe/jev-1.13-20260917', 'jev-1.13.0', 476, Decimal('0.000019992')),
+        ('typesafe', 'typesafe/jev-1.14', 'jev-1.14.0', 285, Decimal('0.00001197')),
+        ('typesafe', 'typesafe/jev-1.14-20261014', 'jev-1.14.0', 285, Decimal('0.00001197')),
+        ('typesafe', 'jev-1.14', 'jev-1.14.0', 285, Decimal('0.00001197')),
+        ('typesafe', 'jev-1.14-20261014', 'jev-1.14.0', 285, Decimal('0.00001197')),
     ],
 )
 def test_decision_model_input_only_prices(
@@ -3297,3 +3614,19 @@ def test_decision_model_input_only_prices(
     assert price.model.id == model_id
     assert price.output_price == 0
     assert price.total_price == total
+
+
+@pytest.mark.parametrize('provider_id', ['openrouter', 'typesafe'])
+@pytest.mark.parametrize(
+    'model_ref',
+    [
+        'typesafe/jev-1.140',
+        'typesafe/jev-1.14-2026101',
+        'typesafe/jev-1.14-router',
+        'typesafe/jev-router',
+        'typesafe/jev-latest',
+    ],
+)
+def test_typesafe_served_id_match_is_exact(provider_id: str, model_ref: str) -> None:
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=285), model_ref=model_ref, provider_id=provider_id)
