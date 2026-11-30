@@ -13058,7 +13058,7 @@ export const data: Provider[] = [
         },
         context_window: 1048576,
         price_comments:
-          "Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-flash requests to Gemini 3.5 Flash-Lite and bills them at that model's rates: text input, cache-read and output are unchanged, audio input drops from $1.00 to $0.30 and audio cache-read from $0.10 to $0.03 per Mtok. Google does not document batch handling after the rerouting, so batch variants keep the pre-rerouting rates. Vertex AI pricing is separate and unaffected by this rerouting.",
+          "Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-flash requests to Gemini 3.5 Flash-Lite and bills them at that model's rates: text input, cache-read and output are unchanged, audio input drops from $1.00 to $0.30 and audio cache-read from $0.10 to $0.03 per Mtok. Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.5 Flash-Lite's batch rates too. Vertex AI pricing is separate and unaffected by this rerouting.",
         prices: [
           {
             prices: {
@@ -13086,6 +13086,22 @@ export const data: Provider[] = [
           },
         ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.02,
+              output_mtok: 1.25,
+              input_audio_mtok: 0.15,
+              cache_audio_read_mtok: 0.02,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -13274,7 +13290,7 @@ export const data: Provider[] = [
           ],
         },
         price_comments:
-          "See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-pro requests to Gemini 3.8 Flash and bills them at that model's rates (the over-200K-prompt tier no longer applies; grounding keeps the recorded 2.x rate pending documentation). Google does not document batch handling after the rerouting, so batch variants keep the pre-rerouting rates. Vertex AI pricing is separate and unaffected by this Gemini API rerouting.",
+          "See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-pro requests to Gemini 3.8 Flash and bills them at that model's rates (the over-200K-prompt tier no longer applies; grounding keeps the recorded 2.x rate pending documentation). Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.8 Flash's batch rates too, including its 2027-01-01 rise. Vertex AI pricing is separate and unaffected by this Gemini API rerouting.",
         prices: [
           {
             prices: {
@@ -13334,6 +13350,34 @@ export const data: Provider[] = [
           },
         ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',

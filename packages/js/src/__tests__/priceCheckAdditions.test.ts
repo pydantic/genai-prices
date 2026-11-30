@@ -92,3 +92,24 @@ it.each([
   const usage = { input_tokens: 1_000_000, output_tokens: 1_000_000 }
   expect(calcPrice(usage, model, { providerId: 'google', timestamp: new Date(`${day}T00:00:00Z`) })?.total_price).toBeCloseTo(total, 12)
 })
+
+it.each([
+  ['gemini-2.5-pro', '2026-11-30', 9],
+  ['gemini-2.5-pro', '2026-12-01', 2.2875],
+  ['gemini-2.5-pro', '2027-01-01', 4.575],
+  ['gemini-2.5-flash', '2026-11-30', 1.93],
+  ['gemini-2.5-flash', '2026-12-01', 1.57],
+])('prices %s batch on %s at the rerouted model batch rates', (model, day, total) => {
+  const usage =
+    model === 'gemini-2.5-pro'
+      ? { cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }
+      : {
+          cache_audio_read_tokens: 0,
+          cache_read_tokens: 1_000_000,
+          input_audio_tokens: 1_000_000,
+          input_tokens: 3_000_000,
+          output_tokens: 1_000_000,
+        }
+  const options = { priceContext: { processing: 'batch' }, providerId: 'google', timestamp: new Date(`${day}T00:00:00Z`) }
+  expect(calcPrice(usage, model, options)?.total_price).toBeCloseTo(total, 12)
+})

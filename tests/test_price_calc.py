@@ -3724,3 +3724,64 @@ def test_gemini_2_5_flash_audio_rates_drop_on_2026_12_01(
 
     assert price.model_price == expected_prices
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    'model_ref,usage,request_timestamp,expected_total',
+    [
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('9.00'),
+        ),
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.2875'),
+        ),
+        (
+            'gemini-2.5-pro',
+            Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+            datetime(2027, 1, 1, tzinfo=UTC),
+            Decimal('4.575'),
+        ),
+        (
+            'gemini-2.5-flash',
+            Usage(
+                input_tokens=3_000_000,
+                input_audio_tokens=1_000_000,
+                cache_read_tokens=1_000_000,
+                cache_audio_read_tokens=0,
+                output_tokens=1_000_000,
+            ),
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('1.93'),
+        ),
+        (
+            'gemini-2.5-flash',
+            Usage(
+                input_tokens=3_000_000,
+                input_audio_tokens=1_000_000,
+                cache_read_tokens=1_000_000,
+                cache_audio_read_tokens=0,
+                output_tokens=1_000_000,
+            ),
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('1.57'),
+        ),
+    ],
+)
+def test_gemini_2_5_rerouted_batch_follows_target_model(
+    model_ref: str, usage: Usage, request_timestamp: datetime, expected_total: Decimal
+) -> None:
+    price = calc_price(
+        usage,
+        model_ref=model_ref,
+        provider_id='google',
+        genai_request_timestamp=request_timestamp,
+        price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == expected_total
