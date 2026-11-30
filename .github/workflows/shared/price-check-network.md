@@ -2,6 +2,7 @@
 network:
   allowed:
     - defaults
+    - app.yoob.com
     - api.mistral.ai
     - ai.google.dev
     - api-docs.deepseek.com

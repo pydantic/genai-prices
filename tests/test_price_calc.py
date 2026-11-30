@@ -309,6 +309,19 @@ def test_elevenlabs_does_not_price_other_models_in_its_namespace():
         calc_price(Usage(input_tokens=1), 'eleven_multilingual_v2', provider_id='elevenlabs')
 
 
+def test_yoob_asr_prices():
+    for model, per_hour in (('yoob-asr-pro-v1', '0.3'), ('yoob-asr-turbo-v1', '0.15')):
+        by_provider_id = calc_price(Usage(audio_seconds=3600), model, provider_id='yoob')
+        by_model_namespace = calc_price(Usage(audio_seconds=3600), model)
+        by_api_url = calc_price(
+            Usage(audio_seconds=3600), model, provider_api_url='https://tts-api.yoob.com/v1/audio/transcriptions'
+        )
+        for price in (by_provider_id, by_model_namespace, by_api_url):
+            assert price.provider.id == 'yoob'
+            assert price.model.id == model
+            assert price.total_price == Decimal(per_hour)
+
+
 @pytest.mark.parametrize(
     ('model_ref', 'expected_total_price'),
     [
