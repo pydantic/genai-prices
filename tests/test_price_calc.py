@@ -3218,6 +3218,12 @@ EXAMPLES: list[tuple[str, str, Decimal]] = [
     ('anthropic', 'claude-opus-4-20250514', snapshot(Decimal('0.0225'))),
     ('anthropic', 'claude-opus-4-20250514', snapshot(Decimal('0.0225'))),
     ('anthropic', 'claude-opus-4-0', snapshot(Decimal('0.0225'))),
+    ('cohere', 'command-r', snapshot(Decimal('0.00065'))),
+    ('cohere', 'command-r-03-2024', snapshot(Decimal('0.00065'))),
+    ('cohere', 'command-r-08-2024', snapshot(Decimal('0.00021'))),
+    ('cohere', 'command-r-plus', snapshot(Decimal('0.0045'))),
+    ('cohere', 'command-r-plus-04-2024', snapshot(Decimal('0.0045'))),
+    ('cohere', 'command-r-plus-08-2024', snapshot(Decimal('0.0035'))),
     ('cohere', 'command-r7b-12-2024', snapshot(Decimal('0.0000525'))),
     ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000769'))),
     ('google', 'gemini-1.5-flash-002', snapshot(Decimal('0.000105'))),
@@ -3360,32 +3366,38 @@ def test_complex_usage():
     #   $0.10 (audio)
 
     mil = 1_000_000
+    before_reroute = datetime(2026, 11, 30, tzinfo=UTC)
     assert calc_price(
         Usage(input_tokens=mil),
         'gemini-2.5-flash',
+        genai_request_timestamp=before_reroute,
     ).total_price == snapshot(Decimal('0.3'))
 
     # input_audio_tokens == input_tokens means all tokens are audio tokens
     assert calc_price(
         Usage(input_tokens=mil, input_audio_tokens=mil),
         'gemini-2.5-flash',
+        genai_request_timestamp=before_reroute,
     ).total_price == snapshot(Decimal('1.0'))
 
     assert calc_price(
         Usage(output_tokens=mil),
         'gemini-2.5-flash',
+        genai_request_timestamp=before_reroute,
     ).total_price == snapshot(Decimal('2.5'))
 
     # All cached text tokens
     assert calc_price(
         Usage(input_tokens=mil, cache_read_tokens=mil),
         'gemini-2.5-flash',
+        genai_request_timestamp=before_reroute,
     ).total_price == snapshot(Decimal('0.03'))
 
     # All cached audio tokens
     assert calc_price(
         Usage(input_tokens=mil, input_audio_tokens=mil, cache_read_tokens=mil, cache_audio_read_tokens=mil),
         'gemini-2.5-flash',
+        genai_request_timestamp=before_reroute,
     ).total_price == snapshot(Decimal('0.10'))
 
     cached_text_tokens = 1
@@ -3406,6 +3418,7 @@ def test_complex_usage():
                 cache_audio_read_tokens=cached_audio_tokens,
             ),
             'gemini-2.5-flash',
+            genai_request_timestamp=before_reroute,
         ).total_price
         == snapshot(Decimal('1000.100_300_03'))
         == Decimal('0.03') * cached_text_tokens / mil
