@@ -23,6 +23,10 @@ The pool covers Grok 4.7, Grok 4.6, Grok 4.5, and Composer 2.5.
 
 * Grok 4.7 500k (SpaceXSI): input $4/M, cache write -, cache read $1/M, output $12/M
 
+* Grok 4.7 (Fast) (SpaceXSI): input $4/M, cache write -, cache read $1/M, output $12/M
+
+* Grok 4.7 500k (Fast) (SpaceXSI): input $6/M, cache write -, cache read $1.5/M, output $18/M
+
 * Grok 4.6 (SpaceXSI): input $2/M, cache write -, cache read $0.5/M, output $6/M
 
 * Grok 4.6 (Fast) (SpaceXSI): input $4/M, cache write -, cache read $1/M, output $12/M
@@ -46,6 +50,7 @@ def test_parse_pricing_markdown_extracts_cursor_models() -> None:
 
     assert [model.id for model in models] == [
         'grok-4.7',
+        'grok-4.7-fast',
         'grok-4.6',
         'grok-4.6-fast',
         'grok-4.5',
@@ -53,7 +58,7 @@ def test_parse_pricing_markdown_extracts_cursor_models() -> None:
         'composer-2.5',
         'composer-2.5-fast',
     ]
-    assert models[1].prices == ModelPrice(
+    assert models[2].prices == ModelPrice(
         input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')
     )
     assert models[-1].name == 'Composer 2.5 Fast'
@@ -68,12 +73,18 @@ def test_parse_pricing_markdown_returns_empty_without_cursor_section() -> None:
 
 
 def test_parse_pricing_markdown_folds_500k_rows_into_long_context_tiers() -> None:
-    [model] = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[:1]
+    model, fast = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[:2]
 
     assert model.prices == ModelPrice(
         input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=256_000, price=Decimal('4'))]),
         cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=256_000, price=Decimal('1'))]),
         output_mtok=TieredPrices(base=Decimal('6'), tiers=[Tier(start=256_000, price=Decimal('12'))]),
+    )
+    assert fast.id == 'grok-4.7-fast'
+    assert fast.prices == ModelPrice(
+        input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=256_000, price=Decimal('6'))]),
+        cache_read_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=256_000, price=Decimal('1.5'))]),
+        output_mtok=TieredPrices(base=Decimal('12'), tiers=[Tier(start=256_000, price=Decimal('18'))]),
     )
 
 
@@ -83,7 +94,7 @@ def test_parse_pricing_markdown_folds_500k_rows_into_long_context_tiers() -> Non
         (
             PRICING_MARKDOWN.replace('Grok 4.5 (SpaceXSI)', 'Grok 4.6 (SpaceXSI)', 1),
             'Cursor: kept grok-4.6 unchanged, the pricing page lists grok-4.6 more than once; update it by hand\n',
-            ['grok-4.7', 'grok-4.6-fast', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
+            ['grok-4.7', 'grok-4.7-fast', 'grok-4.6-fast', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
         ),
         (
             PRICING_MARKDOWN.replace(
@@ -92,7 +103,15 @@ def test_parse_pricing_markdown_folds_500k_rows_into_long_context_tiers() -> Non
                 1,
             ),
             'Cursor: kept grok-4.7 unchanged, the pricing page lists grok-4.7-500k more than once; update it by hand\n',
-            ['grok-4.6', 'grok-4.6-fast', 'grok-4.5', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
+            [
+                'grok-4.7-fast',
+                'grok-4.6',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
         ),
     ],
 )
@@ -115,21 +134,45 @@ UNREADABLE_GROK_4_6 = '* Grok 4.6 (SpaceXSI): input Contact sales, cache write -
             PRICING_MARKDOWN.replace('Grok 4.6 (SpaceXSI): input $2/M', 'Grok 4.6 (SpaceXSI): input Contact sales'),
             "Cursor: skipped a row it cannot read for grok-4.6; update it by hand. Unexpected Cursor price 'Contact "
             f"sales' in row: {UNREADABLE_GROK_4_6}\n",
-            ['grok-4.7', 'grok-4.6-fast', 'grok-4.5', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
+            [
+                'grok-4.7',
+                'grok-4.7-fast',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
         ),
         (
             # A readable row after an unreadable one for the same model still leaves the model unchanged.
             PRICING_MARKDOWN.replace('* Grok 4.6 (SpaceXSI)', f'{UNREADABLE_GROK_4_6}\n* Grok 4.6 (SpaceXSI)', 1),
             "Cursor: skipped a row it cannot read for grok-4.6; update it by hand. Unexpected Cursor price 'Contact "
             f"sales' in row: {UNREADABLE_GROK_4_6}\n",
-            ['grok-4.7', 'grok-4.6-fast', 'grok-4.5', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
+            [
+                'grok-4.7',
+                'grok-4.7-fast',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
         ),
         (
             # An unreadable long-context row leaves its model unchanged rather than priced without the tier.
             PRICING_MARKDOWN.replace('Grok 4.7 500k (SpaceXSI): input $4/M', 'Grok 4.7 500k (SpaceXSI): input TBD'),
             "Cursor: skipped a row it cannot read for grok-4.7-500k; update it by hand. Unexpected Cursor price 'TBD' "
             'in row: * Grok 4.7 500k (SpaceXSI): input TBD, cache write -, cache read $1/M, output $12/M\n',
-            ['grok-4.6', 'grok-4.6-fast', 'grok-4.5', 'grok-4.5-fast', 'composer-2.5', 'composer-2.5-fast'],
+            [
+                'grok-4.7-fast',
+                'grok-4.6',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
         ),
     ],
 )
@@ -166,7 +209,7 @@ models:
         prices: {input_mtok: 9}
 """
     )
-    model = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[1]
+    model = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[2]
 
     assert ProviderYaml(provider_path).upsert_models([model], source='Cursor pricing', min_count=1) == (0, 1)
 
@@ -196,7 +239,7 @@ models:
 def test_cursor_updater_adds_new_models(tmp_path: Path) -> None:
     provider_path = tmp_path / 'cursor.yml'
     provider_path.write_text('id: cursor\nname: Cursor\napi_pattern: cursor\nmodels: []\n')
-    model = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[1]
+    model = source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)[2]
 
     assert ProviderYaml(provider_path).upsert_models([model], source='Cursor pricing', min_count=1) == (1, 0)
     assert ProviderYaml(provider_path).provider.find_model('grok-4.6') is not None
