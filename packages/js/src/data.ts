@@ -3603,6 +3603,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'minimax.minimax-m2.1',
+        match: {
+          equals: 'minimax.minimax-m2.1',
+        },
+        prices: {
+          input_mtok: 0.3,
+          output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'minimax.minimax-m2.5',
+        match: {
+          equals: 'minimax.minimax-m2.5',
+        },
+        prices: {
+          input_mtok: 0.3,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'mistral.devstral-2-123b',
         name: 'Devstral 2 123B',
         match: {
@@ -3843,6 +3863,16 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'qwen.qwen3-235b-a22b-2507-v1:0',
+        match: {
+          equals: 'qwen.qwen3-235b-a22b-2507-v1:0',
+        },
+        prices: {
+          input_mtok: 0.22,
+          output_mtok: 0.88,
+        },
+      },
+      {
         id: 'qwen.qwen3-32b-v1:0',
         name: 'Qwen3 32B (dense)',
         match: {
@@ -3876,6 +3906,16 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.45,
           output_mtok: 1.8,
+        },
+      },
+      {
+        id: 'qwen.qwen3-next-80b-a3b',
+        match: {
+          equals: 'qwen.qwen3-next-80b-a3b',
+        },
+        prices: {
+          input_mtok: 0.14,
+          output_mtok: 1.2,
         },
       },
       {
@@ -5773,6 +5813,16 @@ export const data: Provider[] = [
           input_mtok: 1.25,
           cache_read_mtok: 0.2,
           output_mtok: 2.5,
+        },
+      },
+      {
+        id: 'zai.glm-4.7-flash',
+        match: {
+          equals: 'zai.glm-4.7-flash',
+        },
+        prices: {
+          input_mtok: 0.07,
+          output_mtok: 0.4,
         },
       },
     ],
@@ -8524,6 +8574,17 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'databricks-deepseek-v4-1-flash-1017',
+        match: {
+          equals: 'databricks-deepseek-v4-1-flash-1017',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.007,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'databricks-deepseek-v4-flash-0731',
         name: 'DeepSeek V4 Flash (0731)',
         match: {
@@ -8771,6 +8832,17 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'databricks-kimi-k3-1-pro',
+        match: {
+          equals: 'databricks-kimi-k3-1-pro',
+        },
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.2,
+          output_mtok: 10,
+        },
+      },
+      {
         id: 'databricks-llama-4-maverick',
         name: 'Llama 4 Maverick',
         match: {
@@ -8827,6 +8899,15 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.5,
           output_mtok: 1.5,
+        },
+      },
+      {
+        id: 'databricks-openjev-qwen35-4b',
+        match: {
+          equals: 'databricks-openjev-qwen35-4b',
+        },
+        prices: {
+          input_mtok: 0.042,
         },
       },
       {
@@ -10091,6 +10172,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p3-flash-flex',
+        name: 'GLM 5.3 Flash Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-flex',
+        },
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.25,
+        },
+      },
+      {
         id: 'glm-5p3-flash-us',
         name: 'GLM 5.3 Flash US',
         match: {
@@ -10100,6 +10193,30 @@ export const data: Provider[] = [
           input_mtok: 0.225,
           cache_read_mtok: 0.045,
           output_mtok: 0.75,
+        },
+      },
+      {
+        id: 'glm-5p3-flex',
+        name: 'GLM 5.3 Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flex',
+        },
+        prices: {
+          input_mtok: 0.7,
+          cache_read_mtok: 0.13,
+          output_mtok: 2.2,
+        },
+      },
+      {
+        id: 'glm-5p3-spot',
+        name: 'GLM 5.3 Spot',
+        match: {
+          equals: 'accounts/fireworks/models/glm-5p3-spot',
+        },
+        prices: {
+          input_mtok: 0.7,
+          cache_read_mtok: 0.13,
+          output_mtok: 2.2,
         },
       },
       {
@@ -10186,6 +10303,18 @@ export const data: Provider[] = [
           input_mtok: 1,
           cache_read_mtok: 0.17,
           output_mtok: 4.05,
+        },
+      },
+      {
+        id: 'inkling-2-mini',
+        name: 'Inkling 2 Mini',
+        match: {
+          equals: 'accounts/fireworks/models/inkling-2-mini',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.5,
         },
       },
       {
@@ -10340,6 +10469,18 @@ export const data: Provider[] = [
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
+        },
+      },
+      {
+        id: 'kimi-k3p1-pro-ultrafast',
+        name: 'Kimi K3.1 Pro Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-ultrafast',
+        },
+        prices: {
+          input_mtok: 5,
+          cache_read_mtok: 0.5,
+          output_mtok: 25,
         },
       },
       {
@@ -23580,8 +23721,35 @@ export const data: Provider[] = [
               input_audio_hours: 0.24,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-11-27',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.1,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.3,
+              audio_hours: 0.24,
+              input_audio_hours: 0.24,
+            },
+          },
         ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.05,
+              cache_read_mtok: 0.005,
+              output_mtok: 0.15,
+            },
+            constraint: {
+              start_date: '2026-11-27',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -23756,6 +23924,18 @@ export const data: Provider[] = [
           input_mtok: 0.25,
           cache_read_mtok: 0.005,
           output_mtok: 1,
+        },
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017-EU',
+        name: 'DeepSeek V4.1 Flash 1017 EU',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017-EU',
+        },
+        prices: {
+          input_mtok: 0.375,
+          cache_read_mtok: 0.0075,
+          output_mtok: 1.5,
         },
       },
       {
@@ -25181,10 +25361,24 @@ export const data: Provider[] = [
           equals: 'qwen/qwen-mt-plus',
         },
         context_window: 16384,
-        prices: {
-          input_mtok: 0.25,
-          output_mtok: 0.75,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.25,
+              output_mtok: 0.75,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-11-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.259,
+              output_mtok: 0.775,
+            },
+          },
+        ],
       },
       {
         id: 'qwen/qwen3-omni-30b-a3b-thinking',
@@ -25523,11 +25717,26 @@ export const data: Provider[] = [
           equals: 'tencent/hy4-flash',
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 0.035,
-          cache_read_mtok: 0.0015,
-          output_mtok: 0.1405,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.035,
+              cache_read_mtok: 0.0015,
+              output_mtok: 0.1405,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-11-30',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.07,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.281,
+            },
+          },
+        ],
       },
       {
         id: 'tencent/hy4-preview',
@@ -53077,11 +53286,26 @@ export const data: Provider[] = [
           equals: 'hy4-flash',
         },
         context_window: 1048576,
-        prices: {
-          input_mtok: 0.0385,
-          cache_read_mtok: 0.00165,
-          output_mtok: 0.1546,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.0385,
+              cache_read_mtok: 0.00165,
+              output_mtok: 0.1546,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-11-28',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.077,
+              cache_read_mtok: 0.0033,
+              output_mtok: 0.3091,
+            },
+          },
+        ],
       },
       {
         id: 'hy4-preview',
@@ -53989,11 +54213,26 @@ export const data: Provider[] = [
           equals: 'Qwen/Qwen4-Max',
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 1.425,
-          cache_read_mtok: 0.07125,
-          output_mtok: 4.275,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 1.425,
+              cache_read_mtok: 0.07125,
+              output_mtok: 4.275,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-11-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 1.5,
+              cache_read_mtok: 0.075,
+              output_mtok: 4.5,
+            },
+          },
+        ],
       },
       {
         id: 'Undi95/ReMM-SLERP-L2-13B',
