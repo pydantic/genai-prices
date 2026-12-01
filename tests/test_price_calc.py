@@ -1288,6 +1288,67 @@ def test_aws_xai_grok_models(model_ref: str, model_id: str, context_window: int,
     assert price.model_price == expected_prices
 
 
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'context_window', 'expected_prices'),
+    [
+        *(
+            (
+                'aws',
+                f'{prefix}global.amazon.ergo-1.0',
+                'global.amazon.ergo-1.0',
+                1_048_568,
+                ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.03'),
+                    output_mtok=Decimal('3'),
+                ),
+            )
+            for prefix in ('', 'arn:aws:bedrock:us-east-1:123456789012:inference-profile/')
+        ),
+        *(
+            (
+                'aws',
+                model_ref,
+                'regional.amazon.ergo-1.0',
+                1_048_568,
+                ModelPrice(
+                    input_mtok=Decimal('1.1'),
+                    cache_write_mtok=Decimal('1.375'),
+                    cache_read_mtok=Decimal('0.033'),
+                    output_mtok=Decimal('3.3'),
+                ),
+            )
+            for model_ref in (
+                'us.amazon.ergo-1.0',
+                'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.amazon.ergo-1.0',
+                'amazon.ergo-1.0',
+            )
+        ),
+        (
+            'openrouter',
+            'amazon/ergo-1.0',
+            'amazon/ergo-1.0',
+            1_048_568,
+            ModelPrice(
+                input_mtok=Decimal('1'),
+                cache_read_mtok=Decimal('0.03'),
+                output_mtok=Decimal('3'),
+            ),
+        ),
+    ],
+)
+def test_amazon_ergo_models(
+    provider_id: str, model_ref: str, model_id: str, context_window: int, expected_prices: ModelPrice
+) -> None:
+    """Ergo is cross-Region only on Bedrock, and Bedrock bills the bare ID at the US Geo rate."""
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id=provider_id)
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.model_price == expected_prices
+
+
 def test_aws_titan_embed_text_v2_price() -> None:
     price = calc_price(
         Usage(input_tokens=1_000_000),

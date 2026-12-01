@@ -2425,6 +2425,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.amazon.ergo-1.0',
+        name: 'Ergo 1.0 (global)',
+        match: {
+          or: [
+            {
+              equals: 'global.amazon.ergo-1.0',
+            },
+            {
+              ends_with: '/global.amazon.ergo-1.0',
+            },
+          ],
+        },
+        context_window: 1048568,
+        price_comments:
+          'Launched on Bedrock 2026-12-01. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Flex and batch use the same rates. Cache writes use the 30-minute TTL. Matched as the exact ID or the end of an inference profile ARN. The model card says 1M tokens of context; the coding tools guide gives the exact 1,048,568. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html, https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+        prices: {
+          input_mtok: 1,
+          cache_write_mtok: 1.25,
+          cache_read_mtok: 0.03,
+          output_mtok: 3,
+        },
+      },
+      {
         id: 'global.amazon.nova-2-lite-v1:0',
         name: 'Nova 2 Lite',
         match: {
@@ -3888,6 +3911,32 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.53,
           output_mtok: 2.66,
+        },
+      },
+      {
+        id: 'regional.amazon.ergo-1.0',
+        name: 'Ergo 1.0 (regional)',
+        match: {
+          or: [
+            {
+              equals: 'us.amazon.ergo-1.0',
+            },
+            {
+              ends_with: '/us.amazon.ergo-1.0',
+            },
+            {
+              equals: 'amazon.ergo-1.0',
+            },
+          ],
+        },
+        context_window: 1048568,
+        price_comments:
+          "US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. Flex and batch use the same rates. Ergo has no In-Region inference, but the AWS price list API bills this rate under the model's own ID (`amazon.ergo-1.0-mantle-*` usage types), so the bare `amazon.ergo-1.0` is matched too. Matched as the exact ID or the end of an inference profile ARN. Cache writes use the 30-minute TTL. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+        prices: {
+          input_mtok: 1.1,
+          cache_write_mtok: 1.375,
+          cache_read_mtok: 0.033,
+          output_mtok: 3.3,
         },
       },
       {
@@ -33482,6 +33531,21 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 1.5,
           output_mtok: 2.25,
+        },
+      },
+      {
+        id: 'amazon/ergo-1.0',
+        name: 'Ergo 1.0',
+        match: {
+          equals: 'amazon/ergo-1.0',
+        },
+        context_window: 1048568,
+        price_comments:
+          'OpenRouter serves Ergo from two Amazon Bedrock endpoints, at the global and US Geo rates. These are the global rates, the lower of the two. Ref: https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.03,
+          output_mtok: 3,
         },
       },
       {
