@@ -33540,6 +33540,8 @@ export const data: Provider[] = [
           equals: 'amazon/ergo-1.0',
         },
         context_window: 1048568,
+        price_comments:
+          'OpenRouter serves Ergo from two Amazon Bedrock endpoints, at the global and US Geo rates. These are the global rates, the lower of the two. Ref: https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints',
         prices: {
           input_mtok: 1,
           cache_read_mtok: 0.03,

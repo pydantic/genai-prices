@@ -18603,6 +18603,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='amazon/ergo-1.0'),
                 name='Ergo 1.0',
                 context_window=1048568,
+                price_comments='OpenRouter serves Ergo from two Amazon Bedrock endpoints, at the global and US Geo rates. These are the global rates, the lower of the two. Ref: https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints',
                 prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
