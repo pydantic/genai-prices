@@ -8085,7 +8085,7 @@ export const data: Provider[] = [
     id: 'cursor',
     name: 'Cursor',
     pricing_urls: [
-      'https://cursor.com/docs/models-and-pricing',
+      'https://docs.grok.com/build/agents-window/models-and-pricing',
       'https://cursor.com/docs/models/grok-4-6',
       'https://cursor.com/docs/models/grok-4-5',
       'https://cursor.com/docs/models/cursor-composer-2-5',
