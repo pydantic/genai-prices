@@ -1563,6 +1563,24 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('1.35'), output_mtok=Decimal('5.4')),
             ),
             ModelInfo(
+                id='global.amazon.ergo-1.0',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='global.amazon.ergo-1.0'),
+                        ClauseEndsWith(ends_with='/global.amazon.ergo-1.0'),
+                    ]
+                ),
+                name='Ergo 1.0 (global)',
+                context_window=1048568,
+                price_comments='Launched on Bedrock 2026-12-01. Global cross-Region inference, 10% below the US Geo profile. Standard tier. Flex and batch use the same rates. Cache writes use the 30-minute TTL. Matched as the exact ID or the end of an inference profile ARN. The model card says 1M tokens of context; the coding tools guide gives the exact 1,048,568. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html, https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html, AWS price list API (AmazonBedrock offer, us-east-1)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.03'),
+                    output_mtok=Decimal('3'),
+                ),
+            ),
+            ModelInfo(
                 id='global.amazon.nova-2-lite-v1:0',
                 match=ClauseContains(contains='global.amazon.nova-2-lite'),
                 name='Nova 2 Lite',
@@ -2343,6 +2361,25 @@ providers: list[Provider] = [
                 name='Qwen3-VL-235B-A22B-Instruct',
                 context_window=256000,
                 prices=ModelPrice(input_mtok=Decimal('0.53'), output_mtok=Decimal('2.66')),
+            ),
+            ModelInfo(
+                id='regional.amazon.ergo-1.0',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='us.amazon.ergo-1.0'),
+                        ClauseEndsWith(ends_with='/us.amazon.ergo-1.0'),
+                        ClauseEquals(equals='amazon.ergo-1.0'),
+                    ]
+                ),
+                name='Ergo 1.0 (regional)',
+                context_window=1048568,
+                price_comments="US Geo (`us.`) cross-Region inference, 10% above global. Standard tier. Flex and batch use the same rates. Ergo has no In-Region inference, but the AWS price list API bills this rate under the model's own ID (`amazon.ergo-1.0-mantle-*` usage types), so the bare `amazon.ergo-1.0` is matched too. Matched as the exact ID or the end of an inference profile ARN. Cache writes use the 30-minute TTL. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.1'),
+                    cache_write_mtok=Decimal('1.375'),
+                    cache_read_mtok=Decimal('0.033'),
+                    output_mtok=Decimal('3.3'),
+                ),
             ),
             ModelInfo(
                 id='regional.amazon.nova-2-lite-v1:0',
@@ -18560,6 +18597,13 @@ providers: list[Provider] = [
                 id='alpindale/magnum-72b',
                 match=ClauseEquals(equals='alpindale/magnum-72b'),
                 prices=ModelPrice(input_mtok=Decimal('1.5'), output_mtok=Decimal('2.25')),
+            ),
+            ModelInfo(
+                id='amazon/ergo-1.0',
+                match=ClauseEquals(equals='amazon/ergo-1.0'),
+                name='Ergo 1.0',
+                context_window=1048568,
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
                 id='amazon/nova-2-lite-v1',
