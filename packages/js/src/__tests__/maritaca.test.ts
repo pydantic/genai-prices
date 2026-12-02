@@ -40,6 +40,7 @@ describe('Maritaca pricing', () => {
       },
       flavor
     )
+    expect(extracted.model).toBe('S5')
     expect(extracted.usage).toEqual({
       cache_read_tokens: 400,
       input_tokens: 1000,
