@@ -12708,15 +12708,12 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='deepseek/deepseek-v4.1-flash',
-                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash'),
-                context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('0.55')
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                    ]
                 ),
-            ),
-            ModelInfo(
-                id='deepseek/deepseek-v4.1-flash-1017',
-                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('0.55')
@@ -12796,12 +12793,7 @@ providers: list[Provider] = [
                 id='moonshotai/kimi-k3.1-pro',
                 match=ClauseEquals(equals='moonshotai/kimi-k3.1-pro'),
                 context_window=917504,
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.6'),
-                    cache_write_mtok=Decimal('1.6'),
-                    cache_read_mtok=Decimal('0.16'),
-                    output_mtok=Decimal('8'),
-                ),
+                prices=ModelPrice(input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.16'), output_mtok=Decimal('8')),
             ),
             ModelInfo(
                 id='openai/gpt-6-astra',

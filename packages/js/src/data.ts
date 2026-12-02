@@ -21948,19 +21948,14 @@ export const data: Provider[] = [
       {
         id: 'deepseek/deepseek-v4.1-flash',
         match: {
-          equals: 'deepseek/deepseek-v4.1-flash',
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.14,
-          cache_read_mtok: 0.006,
-          output_mtok: 0.55,
-        },
-      },
-      {
-        id: 'deepseek/deepseek-v4.1-flash-1017',
-        match: {
-          equals: 'deepseek/deepseek-v4.1-flash-1017',
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1017',
+            },
+          ],
         },
         context_window: 1048576,
         prices: {
@@ -22085,7 +22080,6 @@ export const data: Provider[] = [
         context_window: 917504,
         prices: {
           input_mtok: 1.6,
-          cache_write_mtok: 1.6,
           cache_read_mtok: 0.16,
           output_mtok: 8,
         },
