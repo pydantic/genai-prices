@@ -191,6 +191,47 @@ def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_pr
     assert price.model.id == expected_model_id
 
 
+VERTEX_MUSE_URL = 'https://aiplatform.googleapis.com/v1/projects/p/locations/global/publishers/meta/v1/responses'
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_tokens', 'expected_model_id', 'expected_total'),
+    [
+        # 0.9M uncached x $4 + 0.1M cached x $0.20 + 1M out x $20
+        ('muse-wonder-1.0', 1_000_000, 'muse-wonder-1.0', Decimal('23.62')),
+        ('meta/muse-wonder-1.0', 1_000_000, 'muse-wonder-1.0', Decimal('23.62')),
+        # 0.9M uncached x $1.25 + 0.1M cached x $0.15 + 1M out x $4.25
+        ('muse-spark-1.3', 1_000_000, 'muse-spark-1.3', Decimal('5.39')),
+        ('publishers/meta/models/muse-spark-1.3', 1_000_000, 'muse-spark-1.3', Decimal('5.39')),
+        # At 200K input tokens: 0.1M uncached x $0.10 + 0.1M cached x $0.004 + 1M out x $0.50
+        ('muse-ember-1.0', 200_000, 'muse-ember-1.0', Decimal('0.5104')),
+        # Above 200K input tokens: 0.9M uncached x $0.30 + 0.1M cached x $0.012 + 1M out x $1.50
+        ('muse-ember-1.0', 1_000_000, 'muse-ember-1.0', Decimal('1.7712')),
+        ('meta/muse-ember-1.0', 1_000_000, 'muse-ember-1.0', Decimal('1.7712')),
+    ],
+)
+@pytest.mark.parametrize('by_url', [False, True])
+def test_muse_on_vertex_ai(
+    model_ref: str, input_tokens: int, expected_model_id: str, expected_total: Decimal, by_url: bool
+):
+    """Google serves three Muse models at Meta's rates, without Meta's web search charge."""
+    usage = Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000, web_searches=1)
+    timestamp = datetime(2026, 12, 2, tzinfo=UTC)
+    if by_url:
+        price = calc_price(usage, model_ref, provider_api_url=VERTEX_MUSE_URL, genai_request_timestamp=timestamp)
+    else:
+        price = calc_price(usage, model_ref, provider_id='google', genai_request_timestamp=timestamp)
+    assert price.provider.id == 'google'
+    assert price.model.id == expected_model_id
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == expected_total
+
+
+def test_a_bare_muse_id_still_finds_meta():
+    price = calc_price(Usage(input_tokens=1_000_000), 'muse-wonder-1.0')
+    assert price.provider.id == 'meta'
+
+
 def test_openai_decisions_price_and_usage_extraction():
     pinned = datetime(2026, 10, 18, tzinfo=UTC)
     decisions_usage = Usage(input_tokens=1_000, cache_read_tokens=200, output_tokens=100)

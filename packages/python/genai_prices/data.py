@@ -7074,6 +7074,7 @@ providers: list[Provider] = [
         pricing_urls=[
             'https://ai.google.dev/gemini-api/docs/pricing',
             'https://cloud.google.com/vertex-ai/generative-ai/pricing',
+            'https://cloud.google.com/model-garden/partner-models/pricing',
         ],
         model_match=ClauseOr(or_=[ClauseContains(contains='gemini'), ClauseStartsWith(starts_with='genie-')]),
         provider_match=ClauseOr(
@@ -9164,6 +9165,47 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1.5'), output_mtok=Decimal('9'), output_video_mtok=Decimal('17.5')
                 ),
+            ),
+            ModelInfo(
+                id='muse-ember-1.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-ember-1.0'), ClauseEndsWith(ends_with='/muse-ember-1.0')]
+                ),
+                name='Muse Ember 1.0',
+                description="Meta's Muse Ember, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. Requests with more than 200K input tokens bill at the long-context rates. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=200000, price=Decimal('0.3'))]),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='muse-spark-1.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-spark-1.3'), ClauseEndsWith(ends_with='/muse-spark-1.3')]
+                ),
+                name='Muse Spark 1.3',
+                description="Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-09-24, on the global endpoint only, at Meta's Standard mode rates. The same rate applies at every prompt length. Google does not offer Meta's Contributor mode, and lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-spark-1.3`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-spark-1-3",
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
+                ),
+            ),
+            ModelInfo(
+                id='muse-wonder-1.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-wonder-1.0'), ClauseEndsWith(ends_with='/muse-wonder-1.0')]
+                ),
+                name='Muse Wonder 1.0',
+                description="Meta's Muse Wonder, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. The same rate applies at every prompt length. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-wonder-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-wonder-1-0",
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
         ],
     ),

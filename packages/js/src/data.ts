@@ -12328,7 +12328,11 @@ export const data: Provider[] = [
   {
     id: 'google',
     name: 'Google',
-    pricing_urls: ['https://ai.google.dev/gemini-api/docs/pricing', 'https://cloud.google.com/vertex-ai/generative-ai/pricing'],
+    pricing_urls: [
+      'https://ai.google.dev/gemini-api/docs/pricing',
+      'https://cloud.google.com/vertex-ai/generative-ai/pricing',
+      'https://cloud.google.com/model-garden/partner-models/pricing',
+    ],
     api_pattern: 'https://(?!claude\\.googleapis\\.com(?:[:/?#]|$))([^/?#]*\\.)?googleapis\\.com(?:[:/?#]|$)',
     model_match: {
       or: [
@@ -15908,6 +15912,99 @@ export const data: Provider[] = [
           input_mtok: 1.5,
           output_mtok: 9,
           output_video_mtok: 17.5,
+        },
+      },
+      {
+        id: 'muse-ember-1.0',
+        name: 'Muse Ember 1.0',
+        description: "Meta's Muse Ember, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+        match: {
+          or: [
+            {
+              equals: 'muse-ember-1.0',
+            },
+            {
+              ends_with: '/muse-ember-1.0',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. Requests with more than 200K input tokens bill at the long-context rates. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0",
+        prices: {
+          input_mtok: {
+            base: 0.1,
+            tiers: [
+              {
+                start: 200000,
+                price: 0.3,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.004,
+            tiers: [
+              {
+                start: 200000,
+                price: 0.012,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 0.5,
+            tiers: [
+              {
+                start: 200000,
+                price: 1.5,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'muse-spark-1.3',
+        name: 'Muse Spark 1.3',
+        description: "Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+        match: {
+          or: [
+            {
+              equals: 'muse-spark-1.3',
+            },
+            {
+              ends_with: '/muse-spark-1.3',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "In Preview on Vertex AI since 2026-09-24, on the global endpoint only, at Meta's Standard mode rates. The same rate applies at every prompt length. Google does not offer Meta's Contributor mode, and lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-spark-1.3`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-spark-1-3",
+        prices: {
+          input_mtok: 1.25,
+          cache_read_mtok: 0.15,
+          output_mtok: 4.25,
+        },
+      },
+      {
+        id: 'muse-wonder-1.0',
+        name: 'Muse Wonder 1.0',
+        description: "Meta's Muse Wonder, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+        match: {
+          or: [
+            {
+              equals: 'muse-wonder-1.0',
+            },
+            {
+              ends_with: '/muse-wonder-1.0',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. The same rate applies at every prompt length. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-wonder-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-wonder-1-0",
+        prices: {
+          input_mtok: 4,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
         },
       },
     ],
