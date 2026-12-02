@@ -1,0 +1,9 @@
+# Pydantic AI from the `cdp-browser-driver` branch (https://github.com/pydantic/pydantic-ai/pull/15921), which adds the
+# CDPBrowser options the price-check agent uses. The gh-aw workflows install these over the engine's released packages,
+# and CI tests the agent against them. Replace them with released versions once that PR is released.
+pydantic-ai-harness[coder,cdp-browser] @ git+https://github.com/pydantic/pydantic-ai.git@fa85115ff7a687d088ae39b5d3801cbfc2b1d3b1#subdirectory=src/pydantic_ai_harness
+pydantic-ai-slim[anthropic,openai,mcp,spec] @ git+https://github.com/pydantic/pydantic-ai.git@fa85115ff7a687d088ae39b5d3801cbfc2b1d3b1#subdirectory=pydantic_ai_slim
+pydantic-graph @ git+https://github.com/pydantic/pydantic-ai.git@fa85115ff7a687d088ae39b5d3801cbfc2b1d3b1#subdirectory=pydantic_graph
+# The engine launcher runs `python -m pydantic_clai2`, which on this branch is a shim for pydantic-ai-pax.
+pydantic-ai-pax @ git+https://github.com/pydantic/pydantic-ai.git@fa85115ff7a687d088ae39b5d3801cbfc2b1d3b1#subdirectory=src/pydantic_ai_pax
+pydantic-clai2 @ git+https://github.com/pydantic/pydantic-ai.git@fa85115ff7a687d088ae39b5d3801cbfc2b1d3b1#subdirectory=src/pydantic_clai2

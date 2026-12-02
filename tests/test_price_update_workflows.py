@@ -31,7 +31,7 @@ def read_workflow(filename: str) -> dict[str, Any]:
 def test_price_updates_create_pr_before_notifying_slack() -> None:
     source = read_workflow('agentic-price-check.md')
     compiled = read_workflow('agentic-price-check.lock.yml')
-    expected_schedule = [{'cron': '0 6 * * 1', 'timezone': 'UTC'}]
+    expected_schedule = [{'cron': '0 6 * * *', 'timezone': 'UTC'}]
     assert source['on']['schedule'] == expected_schedule
     assert compiled['on']['schedule'] == expected_schedule
     assert 'workflow_dispatch' in source['on']
@@ -160,6 +160,7 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert source['imports'] == [
         'shared/price-check-engine.md',
         f'pydantic/pydantic-ai/src/pydantic_ai_harness/gh-aw/pydantic.md@{ENGINE_IMPORT_PIN}',
+        'shared/price-check-browser.md',
         'shared/price-update.md',
         'shared/price-check-runtime.md',
         'shared/price-check-observability.md',
@@ -182,7 +183,7 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     backfill = source['jobs']['report_backfill']
     assert backfill['needs'] == ['backfill_requests', 'agent', 'safe_outputs']
     assert "needs.backfill_requests.outputs.pending != '[]'" in backfill['if']
-    assert source['jobs']['agent']['needs'] == ['backfill_requests']
+    assert source['jobs']['agent']['needs'] == ['backfill_requests', 'source_changes']
     backfill_text = (
         (WORKFLOWS / 'agentic-price-check.md').read_text().split('## Requested-model rollout backfill\n', maxsplit=1)[1]
     )
@@ -190,7 +191,7 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'without sweeping unrelated models at those providers' in backfill_text
     assert 'SLACK_WEBHOOK_URL' not in json.dumps(compiled['jobs']['agent'])
     assert 'PRICE_UPDATE_APP_PRIVATE_KEY' not in json.dumps(compiled['jobs']['agent'])
-    assert compiled['jobs']['agent']['needs'] == ['activation', 'backfill_requests']
+    assert compiled['jobs']['agent']['needs'] == ['activation', 'backfill_requests', 'source_changes']
     assert 'notify_slack' not in compiled['jobs']['safe_outputs']['needs']
     assert 'created_pr_url' in compiled['jobs']['safe_outputs']['outputs']
     notify = compiled['jobs']['notify_slack']
@@ -203,14 +204,83 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'notify_auth_failure' not in compiled['jobs']
 
 
+def _unordered(value: object) -> object:
+    return sorted(cast('list[str]', value)) if isinstance(value, list) else value
+
+
+def test_price_check_only_runs_the_agent_for_providers_whose_sources_changed() -> None:
+    source = read_workflow('agentic-price-check.md')
+    compiled = read_workflow('agentic-price-check.lock.yml')
+    jobs = compiled['jobs']
+    for name in ('source_changes', 'record_sources'):
+        for key in ('needs', 'permissions', 'timeout-minutes'):
+            assert _unordered(jobs[name][key]) == _unordered(source['jobs'][name][key])
+        assert [step.get('run') for step in source['jobs'][name]['steps'] if 'run' in step] == [
+            step['run'] for step in jobs[name]['steps'] if 'scripts.price_check_changes' in step.get('run', '')
+        ] + [step['run'] for step in jobs[name]['steps'] if step.get('name') == 'Report the sources that were not read']
+
+    plan = jobs['source_changes']
+    assert plan['permissions'] == {'contents': 'read'}
+    assert plan['outputs'] == {'due': '${{ steps.plan.outputs.due }}'}
+    restore = next(step for step in plan['steps'] if step.get('uses', '').startswith('actions/cache/restore@'))
+    assert restore['with']['restore-keys'] == 'price-check-sources-'
+    assert 'scripts.price_check_changes plan' in next(step for step in plan['steps'] if step.get('id') == 'plan')['run']
+
+    agent = jobs['agent']
+    assert {'backfill_requests', 'source_changes'} <= set(agent['needs'])
+    assert agent['if'].strip() == (
+        "${{ needs.source_changes.outputs.due != '0' || (needs.backfill_requests.outputs.pending != '' && "
+        "needs.backfill_requests.outputs.pending != '[]') }}"
+    )
+    step_names = [step.get('name') for step in agent['steps']]
+    download = agent['steps'][step_names.index('Download the list of providers whose sources changed')]
+    assert download['with'] == {
+        'name': 'price-check-source-changes',
+        'path': '${{ runner.temp }}/gh-aw/price-check/source-changes',
+    }
+    assert step_names.index('Download the list of providers whose sources changed') < step_names.index(
+        'Execute Pydantic AI CLI'
+    )
+    assert step_names.index('Execute Pydantic AI CLI') < step_names.index('Upload the unread-sources report')
+
+    record = jobs['record_sources']
+    assert set(record['needs']) == {'source_changes', 'agent'}
+    assert record['if'] == "${{ always() && needs.source_changes.result == 'success' }}"
+    assert record['permissions'] == {'contents': 'read', 'issues': 'write'}
+    save = next(step for step in record['steps'] if step.get('uses', '').startswith('actions/cache/save@'))
+    assert save['with']['key'] == restore['with']['key']
+    assert save['with']['path'] == restore['with']['path']
+    record_step = next(step for step in record['steps'] if step.get('name') == 'Record which providers were read')
+    assert record_step['env']['AGENT_RESULT'] == '${{ needs.agent.result }}'
+    assert 'AGENT_RESULT' not in record_step['run'].replace('"$AGENT_RESULT"', '')
+
+    prompt = (WORKFLOWS / 'agentic-price-check.md').read_text()
+    assert '$RUNNER_TEMP/gh-aw/price-check/source-changes/changed-sources.json' in prompt
+    assert '/tmp/gh-aw/agent/unread-sources.json' in prompt
+
+
+def test_every_agent_workflow_installs_the_browser_build_after_the_engine() -> None:
+    requirements = (ROOT / 'scripts/price_check_requirements.txt').read_text()
+    pins = {line.split('@', 2)[2].split('#')[0] for line in requirements.splitlines() if ' @ git+' in line}
+    assert len(pins) == 1 and len(next(iter(pins))) == 40
+    for filename in ('agentic-price-check', 'agentic-model-price-check', 'repair-price-update'):
+        assert 'shared/price-check-browser.md' in read_workflow(f'{filename}.md')['imports']
+        steps = read_workflow(f'{filename}.lock.yml')['jobs']['agent']['steps']
+        names = [step.get('name') for step in steps]
+        install = names.index('Install the Pydantic AI build with the browser capability')
+        assert names.index('Preinstall Pydantic AI coder agent') < install < names.index('Execute Pydantic AI CLI')
+        assert '-r scripts/price_check_requirements.txt' in steps[install]['run']
+        assert 'CHROME_PATH=' in steps[install]['run']
+
+
 def test_provider_allowlist_matches_manifest() -> None:
     manifest = read_workflow('../agentic-price-check-providers.yml')
     source = read_workflow('agentic-price-check.md')
     allowed = source['safe-outputs']['create-pull-request']['allowed-files']
     manifest_files = {provider['file'] for provider in manifest['providers']}
     assert manifest_files <= {path for path in allowed if path.endswith('.yml')}
-    assert len(manifest['providers']) == 26
-    assert len({provider['file'] for provider in manifest['providers']}) == 26
+    assert len(manifest['providers']) == 29
+    assert len({provider['file'] for provider in manifest['providers']}) == 29
     provider_names = {provider['name'] for provider in manifest['providers']}
     required_names = {
         'OpenAI',
@@ -521,7 +591,7 @@ def test_price_checks_use_one_scheduled_workflow() -> None:
     assert {name for name, workflow in source_workflows.items() if 'schedule' in workflow['on']} == {
         'agentic-price-check.md'
     }
-    assert source_workflows['agentic-price-check.md']['on']['schedule'] == [{'cron': '0 6 * * 1', 'timezone': 'UTC'}]
+    assert source_workflows['agentic-price-check.md']['on']['schedule'] == [{'cron': '0 6 * * *', 'timezone': 'UTC'}]
     targeted = source_workflows['agentic-model-price-check.md']
     assert targeted['on']['repository_dispatch']['types'] == ['genie-pricer-model-request']
     assert targeted['on']['bots'] == ['pydanty']

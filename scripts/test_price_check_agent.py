@@ -19,12 +19,42 @@ class PriceCheckAgentTests(unittest.TestCase):
             del messages
             self.assertEqual(
                 {tool.name for tool in info.function_tools},
-                {'read_file', 'write_file', 'edit_file', 'list_files', 'grep', 'shell', 'web_fetch'},
+                {'read_file', 'write_file', 'edit_file', 'list_files', 'grep', 'shell', 'web_fetch', 'load_capability'},
             )
             yield 'checked'
 
         result = price_check_agent.agent.run_sync('Check tools.', model=FunctionModel(stream_function=inspect_tools))
         self.assertEqual(result.output, 'checked')
+
+    def test_browser_is_limited_to_official_hosts_and_starts_on_demand(self) -> None:
+        browser = price_check_agent.browser()
+        self.assertTrue(browser.defer_loading)
+        self.assertEqual(browser.allowed_domains, list(price_check_agent.allowed_hosts))
+        self.assertIn('developers.openai.com', browser.allowed_domains or [])
+        self.assertFalse(browser.chrome_sandbox)
+        self.assertIsNone(browser.driver)
+
+    def test_browser_tools_load_without_starting_chrome(self) -> None:
+        async def load_browser(
+            messages: list[ModelMessage], info: AgentInfo
+        ) -> AsyncIterator[str | dict[int, DeltaToolCall]]:
+            names = {tool.name for tool in info.function_tools}
+            if 'browser_cdp' not in names:
+                yield {0: DeltaToolCall(name='load_capability', json_args=json.dumps({'id': 'cdp_browser'}))}
+            else:
+                yield ','.join(sorted(names & {'browser_cdp', 'drive'}))
+
+        # Chrome would only start on a browser tool call, so a path that does not exist is never run.
+        with patch.dict(os.environ, {'CHROME_PATH': '/nonexistent/chrome'}):
+            result = price_check_agent.agent.run_sync('Load.', model=FunctionModel(stream_function=load_browser))
+            self.assertEqual(result.output, 'browser_cdp')
+
+            with patch.dict(os.environ, {'PRICE_CHECK_BROWSER_DRIVER': 'test', 'PRICE_CHECK_CHROME_SANDBOX': '1'}):
+                agent = importlib.reload(price_check_agent).agent
+                self.assertTrue(price_check_agent.browser().chrome_sandbox)
+            result = agent.run_sync('Load.', model=FunctionModel(stream_function=load_browser))
+            self.assertEqual(result.output, 'browser_cdp,drive')
+        importlib.reload(price_check_agent)
 
     def test_shell_environment(self) -> None:
         with patch.dict(

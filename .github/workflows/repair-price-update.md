@@ -23,6 +23,7 @@ checkout:
 imports:
   - shared/price-check-engine.md
   - pydantic/pydantic-ai/src/pydantic_ai_harness/gh-aw/pydantic.md@94fc592c15981441d462ee213859da0a18170d15
+  - shared/price-check-browser.md
   - shared/price-check-network.md
   - shared/price-check-observability.md
 tools:

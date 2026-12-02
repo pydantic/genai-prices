@@ -43,16 +43,16 @@ def test_weekly_scope_keeps_25_manifest_files_and_non_provider_paths() -> None:
         path for path in allowed_files if not path.startswith('prices/providers/') or path in expected_weekly_files
     ]
     assert 'prices/providers/quicksilverpro.yml' not in filtered
-    assert 'prices/providers/aws.yml' not in filtered
+    assert 'prices/providers/together.yml' not in filtered
     assert 'README.md' in filtered
     assert 'tests/test_price_calc.py' in filtered
 
 
 def test_pending_provider_adds_only_that_provider_to_weekly_scope() -> None:
-    filtered = allowed_price_check_files(ROOT, _all_provider_files(), 'agentic-price-check.md', _pending('aws'))
+    filtered = allowed_price_check_files(ROOT, _all_provider_files(), 'agentic-price-check.md', _pending('together'))
 
-    assert 'prices/providers/aws.yml' in filtered
-    assert 'prices/providers/azure.yml' not in filtered
+    assert 'prices/providers/together.yml' in filtered
+    assert 'prices/providers/fireworks.yml' not in filtered
     assert 'prices/providers/quicksilverpro.yml' not in filtered
 
 

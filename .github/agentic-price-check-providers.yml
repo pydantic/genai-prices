@@ -1,4 +1,7 @@
 # Providers covered by agentic-price-check.md.
+# `sources` are fetched and hashed before each run (scripts/price_check_changes.py); a provider is only checked when one
+# of them changed. List a source under `browser_sources` too when its prices appear only after JavaScript has run: it is
+# then rendered with headless Chrome before hashing, and the agent reads it with the browser.
 providers:
   - name: OpenAI
     file: prices/providers/openai.yml
@@ -18,10 +21,12 @@ providers:
       - https://developers.openai.com/api/docs/guides/decisions
       - https://developers.openai.com/api/docs/models/gpt-6-luna
     notes: >-
-      The Decisions guide lists the models available through this endpoint; currently, only gpt-6-luna is in scope. Its $0.10
-      per 1M total input tokens includes cached and write subsets; do not record separate cache or output rates. Above 272000
-      total input tokens, input is priced at 2x; the YAML tier start is 272000 because the engines apply tiers only above
-      start. Exclude generic Chat and Responses pricing and regional premiums. Do not infer removals from the model page.
+      The Decisions guide lists the models available through this endpoint; currently, only gpt-6-luna is in scope. Input is
+      $0.10 per 1M tokens and output is not billed. Since general availability on 2026-10-22 the guide also bills cached
+      input tokens ($0.01 per 1M, cache_read_mtok) and cache writes ($0.125 per 1M, cache_write_mtok); compare both.
+      Above 272000 total input tokens every rate is priced at 2x; the YAML tier start is 272000 because the engines
+      apply tiers only above start. Exclude generic Chat and Responses pricing and regional premiums. Do not infer
+      removals from the model page.
 
   - name: Anthropic
     file: prices/providers/anthropic.yml
@@ -40,10 +45,12 @@ providers:
     sources:
       - https://ai.google.dev/gemini-api/docs/pricing
       - https://cloud.google.com/vertex-ai/generative-ai/pricing
+      - https://cloud.google.com/model-garden/partner-models/pricing
       - https://cloud.google.com/text-to-speech/pricing#gemini-tts
     notes: >-
-      Match each model's price_comments source and endpoint scope. Use the Gemini API page for Gemini API models, the
-      Vertex AI page for Vertex-hosted Gemini and partner models, and the Gemini-TTS section for Gemini TTS. Do not substitute
+      Match each model's price_comments source and endpoint scope. Use the Gemini API page for Gemini API models, including
+      Gemini Decision models, the Vertex AI page for Vertex-hosted Gemini, the partner-models page for partner models
+      such as Claude, Grok and Muse on Vertex AI, and the Gemini-TTS section for Gemini TTS. Do not substitute
       native Anthropic rates for Vertex-hosted Claude or regional rates for a recorded global endpoint. Compare the paid
       tier in USD per 1M tokens. Map text input to input_mtok, audio input to input_audio_mtok, cached text to cache_read_mtok,
       and cached audio to cache_audio_read_mtok. Preserve separately quoted image, video, and image-output rates with their
@@ -130,12 +137,17 @@ providers:
 
   - name: Perplexity
     file: prices/providers/perplexity.yml
-    scope: Public Sonar API models and their search, reasoning, and citation charges.
+    scope: >-
+      Public Sonar API models and their search, reasoning, and citation charges, and the Decider (pplx-decider-*) decision
+      models.
     sources:
       - https://docs.perplexity.ai/docs/getting-started/pricing
+      - https://docs.perplexity.ai/docs/agent-api/models
     notes: >-
       The YAML intentionally records the highest published request-band price in requests_kcount. Compare reasoning and citation
-      token rates separately for Sonar Deep Research.
+      token rates separately for Sonar Deep Research. Decider models bill input tokens only. Check which version the
+      pplx-decider-latest and pplx-decider-flash-latest aliases name in the pricing table, and that the YAML entry for that
+      version, and no other, matches each alias.
 
   - name: Cohere
     file: prices/providers/cohere.yml
@@ -158,10 +170,13 @@ providers:
     scope: Token-priced models in Cloudflare's public catalog. Exclude image and audio models.
     sources:
       - https://developers.cloudflare.com/workers-ai/platform/pricing/index.md
+      - https://developers.cloudflare.com/workers-ai/models/index.md
     notes: >-
       Compare per-million input, cached-input, and output token prices with input_mtok, cache_read_mtok, and output_mtok. Ignore
       the account-wide free Neuron allocation. This YAML deliberately covers only token-priced models. Do not add image, tile,
-      step, character, or audio-minute prices during this check.
+      step, character, or audio-minute prices during this check. The pricing page has no context windows: read each
+      in-scope model's own page, https://developers.cloudflare.com/workers-ai/models/<model-name>/index.md, for its
+      context window.
 
   - name: Cursor
     file: prices/providers/cursor.yml
@@ -281,3 +296,44 @@ providers:
       rows as unchecked. The page publishes no cached-input rate, so leave the recorded cache_read_mtok unchecked. Exclude
       burst pricing, included minutes, plan fees, and every non-Realtime product. The pricing page is not a complete catalog,
       so do not infer removals from it.
+
+  - name: Azure
+    file: prices/providers/azure.yml
+    scope: >-
+      Azure OpenAI and Microsoft Foundry models sold directly by Azure with Global Standard pay-as-you-go token prices,
+      including Microsoft's own decision models.
+    sources:
+      - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      - https://prices.azure.com/api/retail/prices?$filter=contains(productName,'Decision')
+    browser_sources:
+      - https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+    notes: >-
+      The pricing page fills in its prices with JavaScript, so read it with the browser. Compare Global Standard rates in USD
+      per 1M tokens; do not substitute Data Zone, Regional, Provisioned, Batch or Priority rates for them. The retail prices
+      API is the source for Microsoft decision models the page does not list: its unitPrice is USD per unitOfMeasure, and
+      1M means per 1M tokens. It returns one row per region; use the rows whose meter is the Global deployment.
+      This is a pricing page, not a complete catalog; do not infer removals from it.
+
+  - name: AWS Bedrock
+    file: prices/providers/aws.yml
+    scope: Amazon Bedrock on-demand text models, by the global and regional inference-profile prices the YAML records.
+    sources:
+      - https://aws.amazon.com/bedrock/pricing/
+    notes: >-
+      Compare on-demand Standard-tier prices per 1M input, cached-input and output tokens. The YAML records global
+      cross-region prices on the model and regional prices as a separate entry or variant; compare each with the same
+      column of the page and never substitute one for the other. Exclude Batch, Flex, Priority, Provisioned Throughput,
+      custom-model and Marketplace prices. A model the page lists without a numeric token price is unchecked, not removed.
+
+  - name: OpenRouter decision models
+    file: prices/providers/openrouter.yml
+    scope: >-
+      Only models OpenRouter lists with the output modality `decisions`. The hourly importer maintains every other
+      OpenRouter model; do not check or edit those.
+    sources:
+      - https://openrouter.ai/api/v1/models?output_modalities=decisions
+    notes: >-
+      pricing.prompt, pricing.input_cache_read and pricing.completion are USD per token; multiply by 1,000,000 for input_mtok,
+      cache_read_mtok and output_mtok. pricing.request is USD per request; multiply by 1,000 for requests_kcount. Decision
+      models bill no output tokens. context_length is the context window. A model ID ending in :free is a separate entry
+      from its paid ID. OpenRouter's price is evidence only for OpenRouter's own listing, never for the model vendor's API.

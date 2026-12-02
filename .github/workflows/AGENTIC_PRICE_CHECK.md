@@ -10,8 +10,9 @@ gh variable set AGENTIC_WORKFLOWS_ENABLED --body true
 gh workflow run agentic-price-check.lock.yml
 ```
 
-This [gh-aw](https://github.com/github/gh-aw) workflow schedules a check of all twenty-six covered provider records
-each Monday at 06:00 UTC and supports manual dispatch. The same invocation also revisits pending requested-model rollouts from Genie Pricer. See the [gh-aw schedule syntax] and
+This [gh-aw](https://github.com/github/gh-aw) workflow runs daily at 06:00 UTC and supports manual dispatch. It hashes
+the official sources of all twenty-nine covered provider records and checks only the providers whose sources changed
+(see [Source hashes](#source-hashes)). The same invocation also revisits pending requested-model rollouts from Genie Pricer. See the [gh-aw schedule syntax] and
 [GitHub Actions schedule syntax]. The workflow combines
 verified new models and rate changes into one ready-for-review PR titled `Update provider prices`. Scheduled runs target
 `main`. Manual dispatch uses `main` unless you select a branch with `--ref`.
@@ -122,9 +123,13 @@ no personal-token expiry to monitor.
 
 ## Coverage
 
-The weekly workflow is `.github/workflows/agentic-price-check.md`. [Genie Pricer](GENIE_PRICER.md) provides a separate targeted Slack entrypoint. It covers OpenAI, OpenAI Decisions, Anthropic, Google
+The scheduled workflow is `.github/workflows/agentic-price-check.md`. [Genie Pricer](GENIE_PRICER.md) provides a separate targeted Slack entrypoint. It covers OpenAI, OpenAI Decisions, Anthropic, Google
 (Gemini), Mistral, DeepSeek, xAI, Groq, Cerebras, MiniMax, MoonshotAI, Avian, Perplexity, Cohere, Voyage AI, Cloudflare
-Workers AI, Cursor, Arcee, Baseten, GitHub Copilot, Databricks, TypeSafe, Z.AI, Meta, Modal, and ElevenLabs.
+Workers AI, Cursor, Arcee, Baseten, GitHub Copilot, Databricks, TypeSafe, Z.AI, Meta, Modal, ElevenLabs, Azure, AWS Bedrock,
+and OpenRouter's decision models. The hourly importer maintains the rest of OpenRouter.
+
+Besides prices and new models, the check compares each model's context window, name and moving aliases such as `-latest`
+with the official source, and the provider's `model_match` with the model-ID prefixes it owns.
 
 You define each provider's scope, official URLs, and pricing mappings in `.github/agentic-price-check-providers.yml`.
 Each run reads that manifest once, completes research provider by provider, and starts one full validation pass after edits
@@ -231,15 +236,58 @@ The canonical session and usage artifacts remain available without an exporter. 
 provider usage fields do not prove zero consumption. Compare only runs that reached the agent, and distinguish
 reported tokens from Mistral plan quota consumption.
 
-To add a provider to the ordinary weekly sweep, update `.github/agentic-price-check-providers.yml`, update the shared network policy if needed, and
+To add a provider to the scheduled check, update `.github/agentic-price-check-providers.yml`, update the shared network policy if needed, and
 add its YAML path to `create-pull-request.allowed-files` in both `agentic-price-check.md` and
 `agentic-model-price-check.md`. Then recompile both workflows.
 
+## Source hashes
+
+The `source_changes` job runs `scripts/price_check_changes.py plan` on the runner, before the agent and with no model.
+It fetches every manifest source, reduces it to its text (HTML without markup and scripts, JSON with sorted keys) and
+compares the SHA-256 of that text with the one stored by the last run. A provider is due when:
+
+- one of its sources changed, is new, or could not be fetched;
+- its manifest entry changed;
+- its last check left a source unread or did not finish; it is then retried on the next run, and after that every 7 days;
+- its last check is 30 or more days old, which catches an error on a page that never changes.
+
+The agent reads the due list from `changed-sources.json` and checks only those providers. When nothing is due and no
+requested-model rollout is pending, the agent job is skipped and the run makes no model request.
+
+The `record_sources` job then runs `price_check_changes.py record`. It saves the store with `actions/cache` under
+`price-check-sources-<run id>-<attempt>`; the next run restores the newest one by prefix. GitHub evicts a cache that is not
+read for 7 days, and the only cost of a lost store is one run that checks every provider. To force that run, delete the
+`price-check-sources-` caches with `gh cache delete`.
+
+## Unread sources
+
+The agent writes the sources it could not read to `/tmp/gh-aw/agent/unread-sources.json`. `record_sources` lists them, the
+sources the hash step could not fetch, and any agent run that failed or was cancelled, in one issue titled
+`Price check: sources not read`. A run that reads everything closes the issue. The agent's text reaches the issue only
+as inline code, with a length limit, so it cannot mention users or add links.
+
+## Browser
+
+`scripts/price_check_agent.py` gives the agent Pydantic AI's `CDPBrowser` capability next to `web-fetch`. The agent loads
+it for a source the manifest lists under `browser_sources`, and to retry a page that `web-fetch` returned refused,
+truncated or without prices. Chrome starts on the first browser call and may open only the official hosts `web-fetch` may
+fetch. Chrome's own sandbox is off because the AWF container cannot start it; the container is the isolation boundary.
+Sources under `browser_sources` are also rendered with `chrome --headless --dump-dom` before they are hashed, because
+their static HTML does not change when their prices do.
+
+The capability's options come from the Pydantic AI `cdp-browser-driver` branch
+([pydantic/pydantic-ai#15921](https://github.com/pydantic/pydantic-ai/pull/15921)), which is not released.
+`scripts/price_check_requirements.txt` pins that branch by commit, and `shared/price-check-browser.md` installs it over
+the engine's released packages in all three agent workflows. Replace both with a released version once the PR ships.
+`PRICE_CHECK_BROWSER_DRIVER` adds the decision-model `drive` tool (for example `typesafe:jev-latest`). It is unset in the
+workflows: the decision model's API key would have to be readable inside the sandbox, which AWF's API proxy exists to
+avoid.
+
 ## Source limitations
 
-`web-fetch` does not execute JavaScript. A pricing page rendered entirely in JavaScript can appear empty. Point the workflow
-at an official static documentation page when one exists. Never replace an unreadable official source with cached snippets,
-aggregator prices, or remembered values.
+`web-fetch` does not execute JavaScript. List a page whose prices appear only after JavaScript has run under
+`browser_sources` in the manifest, or point the workflow at an official static documentation page when one exists. Never
+replace an unreadable official source with cached snippets, aggregator prices, or remembered values.
 
 [gh-aw schedule syntax]: https://github.com/github/gh-aw/blob/main/docs/src/content/docs/reference/schedule-syntax.md
 [GitHub Actions schedule syntax]: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule

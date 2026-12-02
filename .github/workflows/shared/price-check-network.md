@@ -50,6 +50,7 @@ network:
     - platform.kimi.ai
     - platform.minimax.io
     - platform.openai.com
+    - prices.azure.com
     - quicksilverpro.io
     - router.huggingface.co
     - www.anthropic.com
