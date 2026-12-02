@@ -9287,7 +9287,8 @@ export const data: Provider[] = [
     name: 'Doubleword',
     pricing_urls: ['https://docs.doubleword.ai/inference-api/models'],
     api_pattern: 'https://api\\.doubleword\\.ai',
-    price_comments: 'Doubleword publishes Realtime, Async, and Batch prices. This provider currently encodes only Realtime pricing.',
+    price_comments:
+      'Doubleword publishes Realtime, Async, and Batch prices. The standard prices are the Realtime prices. The `processing: batch` variants are the Batch (24h) prices, verified on 2026-12-02. Earlier batch requests get the Realtime estimate. This provider does not encode Async pricing.',
     extractors: [
       {
         api_flavor: 'chat',
@@ -9377,6 +9378,20 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.04,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.02,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'Qwen/Qwen3-VL-235B-A22B-Instruct-FP8',
@@ -9401,6 +9416,22 @@ export const data: Provider[] = [
               input_mtok: 0.21,
               cache_read_mtok: 0.12,
               output_mtok: 1.9,
+            },
+          },
+        ],
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.11,
+              cache_read_mtok: 0.06,
+              output_mtok: 0.95,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
             },
           },
         ],
@@ -9438,6 +9469,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.2,
           output_mtok: 1.2,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.1,
+              cache_read_mtok: 0.06,
+              output_mtok: 0.4,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'Qwen/Qwen3.5-397B-A17B',
@@ -9485,6 +9532,21 @@ export const data: Provider[] = [
             },
           },
         ],
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.07,
+              output_mtok: 0.5,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'Qwen/Qwen3.8-27B-FP8',
@@ -9499,6 +9561,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.04,
           output_mtok: 3,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.25,
+              cache_read_mtok: 0.02,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-ai/DeepSeek-V4-Flash',
@@ -9523,6 +9601,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.02,
           output_mtok: 0.18,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.05,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.09,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-ai/DeepSeek-V4-Pro',
@@ -9546,6 +9640,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.13,
           output_mtok: 3.96,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.66,
+              cache_read_mtok: 0.07,
+              output_mtok: 1.98,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-ai/DeepSeek-V4.1-Flash',
@@ -9566,6 +9676,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.01,
           output_mtok: 0.6,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.3,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'google/gemma-4-31B-it',
@@ -9591,6 +9717,21 @@ export const data: Provider[] = [
             },
           },
         ],
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.06,
+              output_mtok: 0.18,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'meta-models/Muse-Glimmer-30B',
@@ -9603,6 +9744,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.01,
           output_mtok: 0.32,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.05,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.15,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'meta/muse-spark-open',
@@ -9615,6 +9772,18 @@ export const data: Provider[] = [
           cache_read_mtok: 0.15,
           output_mtok: 4.25,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {},
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'mistralai/Devstral-2-123B-Instruct-2512',
@@ -9649,6 +9818,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.2,
           output_mtok: 10,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.1,
+              output_mtok: 5,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'moonshotai/kimi-k3',
@@ -9663,6 +9848,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.3,
           output_mtok: 15,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 7.5,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4',
@@ -9686,6 +9887,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.13,
           output_mtok: 2.2,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.25,
+              cache_read_mtok: 0.06,
+              output_mtok: 1.1,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'openai/gpt-oss-20b',
@@ -9722,6 +9939,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.19,
           output_mtok: 3,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.47,
+              cache_read_mtok: 0.09,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'zai-org/GLM-5.3',
@@ -9734,6 +9967,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.28,
           output_mtok: 4.4,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.7,
+              cache_read_mtok: 0.14,
+              output_mtok: 2.2,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'zai-org/GLM-5.3-Flash',
@@ -9746,6 +9995,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.03,
           output_mtok: 0.5,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.02,
+              output_mtok: 0.25,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
       },
     ],
   },

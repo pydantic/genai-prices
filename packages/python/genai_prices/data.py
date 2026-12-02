@@ -5387,7 +5387,7 @@ providers: list[Provider] = [
         name='Doubleword',
         api_pattern='https://api\\.doubleword\\.ai',
         pricing_urls=['https://docs.doubleword.ai/inference-api/models'],
-        price_comments='Doubleword publishes Realtime, Async, and Batch prices. This provider currently encodes only Realtime pricing.',
+        price_comments='Doubleword publishes Realtime, Async, and Batch prices. The standard prices are the Realtime prices. The `processing: batch` variants are the Batch (24h) prices, verified on 2026-12-02. Earlier batch requests get the Realtime estimate. This provider does not encode Async pricing.',
         extractors=[
             UsageExtractor(
                 root='usage',
@@ -5440,6 +5440,13 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='Qwen/Qwen3-Embedding-8B'),
                 name='Qwen3 Embedding 8B',
                 prices=ModelPrice(input_mtok=Decimal('0.04')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.02')),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='Qwen/Qwen3-VL-235B-A22B-Instruct-FP8',
@@ -5456,6 +5463,15 @@ providers: list[Provider] = [
                             input_mtok=Decimal('0.21'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('1.9')
                         ),
                     ),
+                ],
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.11'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.95')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
                 ],
             ),
             ModelInfo(
@@ -5477,6 +5493,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('1.2')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.4')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='Qwen/Qwen3.5-397B-A17B',
@@ -5503,6 +5528,13 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.14'), output_mtok=Decimal('1')),
                     ),
                 ],
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.07'), output_mtok=Decimal('0.5')),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='Qwen/Qwen3.8-27B-FP8',
@@ -5513,6 +5545,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.45'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('3')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('1.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4-Flash',
@@ -5528,6 +5569,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.09'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('0.18')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.09')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4-Pro',
@@ -5542,6 +5592,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1.32'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('3.96')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.66'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.98')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4.1-Flash',
@@ -5556,6 +5615,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='google/gemma-4-31B-it',
@@ -5570,6 +5638,13 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.12'), output_mtok=Decimal('0.35')),
                     ),
                 ],
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.18')),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='meta-models/Muse-Glimmer-30B',
@@ -5578,6 +5653,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.11'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.32')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.15')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='meta/muse-spark-open',
@@ -5586,6 +5670,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='mistralai/Devstral-2-123B-Instruct-2512',
@@ -5604,6 +5695,15 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='moonshotai/Kimi-K3.1-Pro'),
                 name='Kimi K3.1 Pro',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='moonshotai/kimi-k3',
@@ -5612,6 +5712,15 @@ providers: list[Provider] = [
                 context_window=1048576,
                 price_comments='Realtime pricing. See https://docs.doubleword.ai/inference-api/models/moonshotai-kimi-k3.',
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4',
@@ -5626,6 +5735,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('1.1')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='openai/gpt-oss-20b',
@@ -5648,6 +5766,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.93'), cache_read_mtok=Decimal('0.19'), output_mtok=Decimal('3')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.47'), cache_read_mtok=Decimal('0.09'), output_mtok=Decimal('1.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='zai-org/GLM-5.3',
@@ -5656,6 +5783,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.28'), output_mtok=Decimal('4.4')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.2')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='zai-org/GLM-5.3-Flash',
@@ -5664,6 +5800,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('0.25')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
             ),
         ],
     ),
