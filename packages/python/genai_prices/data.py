@@ -12547,6 +12547,388 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='iteracompute',
+        name='IteraCompute',
+        api_pattern='https://api\\.iteracompute\\.com',
+        pricing_urls=[
+            'https://iteracompute.com/pricing/',
+            'https://iteracompute.com/models/',
+            'https://api.iteracompute.com/v1/models',
+        ],
+        price_comments='Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-02.',
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cache_write_tokens'], dest='cache_write_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cache_write_tokens'], dest='cache_write_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='responses',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(path='cache_creation_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(
+                        path='cache_creation_input_tokens', dest='cache_write_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['cache_creation', 'ephemeral_5m_input_tokens'],
+                        dest='cache_write_5m_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(
+                        path=['cache_creation', 'ephemeral_1h_input_tokens'],
+                        dest='cache_write_1h_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='cache_read_tokens', required=False),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='anthropic',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='Auto',
+                match=ClauseEquals(equals='Auto'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-fable-5-1',
+                match=ClauseEquals(equals='anthropic/claude-fable-5-1'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('10'),
+                    cache_write_mtok=Decimal('12.5'),
+                    cache_read_mtok=Decimal('0.25'),
+                    output_mtok=Decimal('50'),
+                    cache_write_1h_mtok=Decimal('20'),
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-fable-5-2',
+                match=ClauseEquals(equals='anthropic/claude-fable-5-2'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('8'),
+                    cache_write_mtok=Decimal('10'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('40'),
+                    cache_write_1h_mtok=Decimal('16'),
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-haiku-5-5',
+                match=ClauseEquals(equals='anthropic/claude-haiku-5-5'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=100000, price=Decimal('0.5'))]),
+                    cache_write_mtok=TieredPrices(
+                        base=Decimal('0.125'), tiers=[Tier(start=100000, price=Decimal('0.625'))]
+                    ),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.01'), tiers=[Tier(start=100000, price=Decimal('0.05'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=100000, price=Decimal('2.5'))]),
+                    cache_write_1h_mtok=TieredPrices(
+                        base=Decimal('0.2'), tiers=[Tier(start=100000, price=Decimal('1'))]
+                    ),
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-opus-5-5',
+                match=ClauseEquals(equals='anthropic/claude-opus-5-5'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-sonnet-5-5',
+                match=ClauseEquals(equals='anthropic/claude-sonnet-5-5'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4-pro-0813',
+                match=ClauseEquals(equals='deepseek/deepseek-v4-pro-0813'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.044'), output_mtok=Decimal('1.79')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash',
+                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('0.55')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1017',
+                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('0.55')
+                ),
+            ),
+            ModelInfo(
+                id='gemini/gemini-3.8-flash',
+                match=ClauseEquals(equals='gemini/gemini-3.8-flash'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
+                ),
+            ),
+            ModelInfo(
+                id='gemini/gemini-4-argon',
+                match=ClauseEquals(equals='gemini/gemini-4-argon'),
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
+            ),
+            ModelInfo(
+                id='gemini/gemini-4-hydrogen',
+                match=ClauseEquals(equals='gemini/gemini-4-hydrogen'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='gemini/gemini-nano-banana-2.1',
+                match=ClauseEquals(equals='gemini/gemini-nano-banana-2.1'),
+                context_window=131072,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='minimax/minimax-m3',
+                match=ClauseEquals(equals='minimax/minimax-m3'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('1.19')
+                ),
+            ),
+            ModelInfo(
+                id='moonshotai/kimi-k2.5',
+                match=ClauseEquals(equals='moonshotai/kimi-k2.5'),
+                context_window=262144,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.54'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('2.78')
+                ),
+            ),
+            ModelInfo(
+                id='moonshotai/kimi-k2.6',
+                match=ClauseEquals(equals='moonshotai/kimi-k2.6'),
+                context_window=262144,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.87'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('3.51')
+                ),
+            ),
+            ModelInfo(
+                id='moonshotai/kimi-k2.7-code',
+                match=ClauseEquals(equals='moonshotai/kimi-k2.7-code'),
+                context_window=262144,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.69'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('3.29')
+                ),
+            ),
+            ModelInfo(
+                id='moonshotai/kimi-k3',
+                match=ClauseEquals(equals='moonshotai/kimi-k3'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.35'), cache_read_mtok=Decimal('0.23'), output_mtok=Decimal('11.76')
+                ),
+            ),
+            ModelInfo(
+                id='moonshotai/kimi-k3.1-pro',
+                match=ClauseEquals(equals='moonshotai/kimi-k3.1-pro'),
+                context_window=917504,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.6'),
+                    cache_write_mtok=Decimal('1.6'),
+                    cache_read_mtok=Decimal('0.16'),
+                    output_mtok=Decimal('8'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6-astra',
+                match=ClauseEquals(equals='openai/gpt-6-astra'),
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('10'),
+                    cache_write_mtok=Decimal('12.5'),
+                    cache_read_mtok=Decimal('1'),
+                    output_mtok=Decimal('50'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6-luna',
+                match=ClauseEquals(equals='openai/gpt-6-luna'),
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'),
+                    cache_write_mtok=Decimal('0.125'),
+                    cache_read_mtok=Decimal('0.01'),
+                    output_mtok=Decimal('0.5'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-sol',
+                match=ClauseEquals(equals='openai/gpt-6.1-sol'),
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-terra',
+                match=ClauseEquals(equals='openai/gpt-6.1-terra'),
+                context_window=922000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-astra',
+                match=ClauseEquals(equals='openai/gpt-6.2-astra'),
+                context_window=922000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-sol',
+                match=ClauseEquals(equals='openai/gpt-6.2-sol'),
+                context_window=922000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=272000, price=Decimal('4'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
+                id='qwen/qwen3.7-plus',
+                match=ClauseEquals(equals='qwen/qwen3.7-plus'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('0.384'), tiers=[Tier(start=256000, price=Decimal('1.152'))]),
+                    cache_write_mtok=TieredPrices(
+                        base=Decimal('0.48'), tiers=[Tier(start=256000, price=Decimal('1.44'))]
+                    ),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.0768'), tiers=[Tier(start=256000, price=Decimal('0.2304'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('1.536'), tiers=[Tier(start=256000, price=Decimal('4.608'))]),
+                ),
+            ),
+            ModelInfo(
+                id='qwen/qwen3.8-flash',
+                match=ClauseEquals(equals='qwen/qwen3.8-flash'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.11'), cache_read_mtok=Decimal('0.016'), output_mtok=Decimal('0.38')
+                ),
+            ),
+            ModelInfo(
+                id='qwen/qwen3.8-max',
+                match=ClauseEquals(equals='qwen/qwen3.8-max'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.95'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('5.7')
+                ),
+            ),
+            ModelInfo(
+                id='qwen/qwen4-max',
+                match=ClauseEquals(equals='qwen/qwen4-max'),
+                context_window=983616,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_write_mtok=Decimal('1.875'),
+                    cache_read_mtok=Decimal('0.075'),
+                    output_mtok=Decimal('4.5'),
+                    cache_write_1h_mtok=Decimal('3'),
+                ),
+            ),
+            ModelInfo(
+                id='z-ai/glm-5.3',
+                match=ClauseEquals(equals='z-ai/glm-5.3'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.82'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.88')
+                ),
+            ),
+            ModelInfo(
+                id='z-ai/glm-5.3-flash',
+                match=ClauseEquals(equals='z-ai/glm-5.3-flash'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.023'), output_mtok=Decimal('0.28')
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='meta',
         name='Meta',
         api_pattern='https://api\\.meta\\.ai(?:/|$)',

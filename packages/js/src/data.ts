@@ -21691,6 +21691,639 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'iteracompute',
+    name: 'IteraCompute',
+    pricing_urls: ['https://iteracompute.com/pricing/', 'https://iteracompute.com/models/', 'https://api.iteracompute.com/v1/models'],
+    api_pattern: 'https://api\\.iteracompute\\.com',
+    price_comments:
+      'Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-02.',
+    extractors: [
+      {
+        api_flavor: 'chat',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['prompt_tokens_details', 'cache_write_tokens'],
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'responses',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['input_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['input_tokens_details', 'cache_write_tokens'],
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'anthropic',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['cache_creation', 'ephemeral_5m_input_tokens'],
+            dest: 'cache_write_5m_tokens',
+            required: false,
+          },
+          {
+            path: ['cache_creation', 'ephemeral_1h_input_tokens'],
+            dest: 'cache_write_1h_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 'Auto',
+        match: {
+          equals: 'Auto',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.1,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'anthropic/claude-fable-5-1',
+        match: {
+          equals: 'anthropic/claude-fable-5-1',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 10,
+          cache_write_mtok: 12.5,
+          cache_read_mtok: 0.25,
+          output_mtok: 50,
+          cache_write_1h_mtok: 20,
+        },
+      },
+      {
+        id: 'anthropic/claude-fable-5-2',
+        match: {
+          equals: 'anthropic/claude-fable-5-2',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 8,
+          cache_write_mtok: 10,
+          cache_read_mtok: 0.2,
+          output_mtok: 40,
+          cache_write_1h_mtok: 16,
+        },
+      },
+      {
+        id: 'anthropic/claude-haiku-5-5',
+        match: {
+          equals: 'anthropic/claude-haiku-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: {
+            base: 0.1,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.5,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 0.125,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.625,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.01,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.05,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 0.5,
+            tiers: [
+              {
+                start: 100000,
+                price: 2.5,
+              },
+            ],
+          },
+          cache_write_1h_mtok: {
+            base: 0.2,
+            tiers: [
+              {
+                start: 100000,
+                price: 1,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'anthropic/claude-opus-5-5',
+        match: {
+          equals: 'anthropic/claude-opus-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+          cache_write_1h_mtok: 8,
+        },
+      },
+      {
+        id: 'anthropic/claude-sonnet-5-5',
+        match: {
+          equals: 'anthropic/claude-sonnet-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+          cache_write_1h_mtok: 4,
+        },
+      },
+      {
+        id: 'deepseek/deepseek-v4-pro-0813',
+        match: {
+          equals: 'deepseek/deepseek-v4-pro-0813',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.6,
+          cache_read_mtok: 0.044,
+          output_mtok: 1.79,
+        },
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash',
+        match: {
+          equals: 'deepseek/deepseek-v4.1-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.14,
+          cache_read_mtok: 0.006,
+          output_mtok: 0.55,
+        },
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1017',
+        match: {
+          equals: 'deepseek/deepseek-v4.1-flash-1017',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.14,
+          cache_read_mtok: 0.006,
+          output_mtok: 0.55,
+        },
+      },
+      {
+        id: 'gemini/gemini-3.8-flash',
+        match: {
+          equals: 'gemini/gemini-3.8-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.075,
+          output_mtok: 3.75,
+        },
+      },
+      {
+        id: 'gemini/gemini-4-argon',
+        match: {
+          equals: 'gemini/gemini-4-argon',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 4,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+        },
+      },
+      {
+        id: 'gemini/gemini-4-hydrogen',
+        match: {
+          equals: 'gemini/gemini-4-hydrogen',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'gemini/gemini-nano-banana-2.1',
+        match: {
+          equals: 'gemini/gemini-nano-banana-2.1',
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.15,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'minimax/minimax-m3',
+        match: {
+          equals: 'minimax/minimax-m3',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.05,
+          output_mtok: 1.19,
+        },
+      },
+      {
+        id: 'moonshotai/kimi-k2.5',
+        match: {
+          equals: 'moonshotai/kimi-k2.5',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.54,
+          cache_read_mtok: 0.06,
+          output_mtok: 2.78,
+        },
+      },
+      {
+        id: 'moonshotai/kimi-k2.6',
+        match: {
+          equals: 'moonshotai/kimi-k2.6',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.87,
+          cache_read_mtok: 0.07,
+          output_mtok: 3.51,
+        },
+      },
+      {
+        id: 'moonshotai/kimi-k2.7-code',
+        match: {
+          equals: 'moonshotai/kimi-k2.7-code',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.69,
+          cache_read_mtok: 0.15,
+          output_mtok: 3.29,
+        },
+      },
+      {
+        id: 'moonshotai/kimi-k3',
+        match: {
+          equals: 'moonshotai/kimi-k3',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 2.35,
+          cache_read_mtok: 0.23,
+          output_mtok: 11.76,
+        },
+      },
+      {
+        id: 'moonshotai/kimi-k3.1-pro',
+        match: {
+          equals: 'moonshotai/kimi-k3.1-pro',
+        },
+        context_window: 917504,
+        prices: {
+          input_mtok: 1.6,
+          cache_write_mtok: 1.6,
+          cache_read_mtok: 0.16,
+          output_mtok: 8,
+        },
+      },
+      {
+        id: 'openai/gpt-6-astra',
+        match: {
+          equals: 'openai/gpt-6-astra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 10,
+          cache_write_mtok: 12.5,
+          cache_read_mtok: 1,
+          output_mtok: 50,
+        },
+      },
+      {
+        id: 'openai/gpt-6-luna',
+        match: {
+          equals: 'openai/gpt-6-luna',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.1,
+          cache_write_mtok: 0.125,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'openai/gpt-6.1-sol',
+        match: {
+          equals: 'openai/gpt-6.1-sol',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+        },
+      },
+      {
+        id: 'openai/gpt-6.1-terra',
+        match: {
+          equals: 'openai/gpt-6.1-terra',
+        },
+        context_window: 922000,
+        prices: {
+          input_mtok: 1,
+          cache_write_mtok: 1.25,
+          cache_read_mtok: 0.05,
+          output_mtok: 5,
+        },
+      },
+      {
+        id: 'openai/gpt-6.2-astra',
+        match: {
+          equals: 'openai/gpt-6.2-astra',
+        },
+        context_window: 922000,
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'openai/gpt-6.2-sol',
+        match: {
+          equals: 'openai/gpt-6.2-sol',
+        },
+        context_window: 922000,
+        prices: {
+          input_mtok: {
+            base: 2,
+            tiers: [
+              {
+                start: 272000,
+                price: 4,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.1,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.2,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 15,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'qwen/qwen3.7-plus',
+        match: {
+          equals: 'qwen/qwen3.7-plus',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: {
+            base: 0.384,
+            tiers: [
+              {
+                start: 256000,
+                price: 1.152,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 0.48,
+            tiers: [
+              {
+                start: 256000,
+                price: 1.44,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.0768,
+            tiers: [
+              {
+                start: 256000,
+                price: 0.2304,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 1.536,
+            tiers: [
+              {
+                start: 256000,
+                price: 4.608,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'qwen/qwen3.8-flash',
+        match: {
+          equals: 'qwen/qwen3.8-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.11,
+          cache_read_mtok: 0.016,
+          output_mtok: 0.38,
+        },
+      },
+      {
+        id: 'qwen/qwen3.8-max',
+        match: {
+          equals: 'qwen/qwen3.8-max',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.95,
+          cache_read_mtok: 0.25,
+          output_mtok: 5.7,
+        },
+      },
+      {
+        id: 'qwen/qwen4-max',
+        match: {
+          equals: 'qwen/qwen4-max',
+        },
+        context_window: 983616,
+        prices: {
+          input_mtok: 1.5,
+          cache_write_mtok: 1.875,
+          cache_read_mtok: 0.075,
+          output_mtok: 4.5,
+          cache_write_1h_mtok: 3,
+        },
+      },
+      {
+        id: 'z-ai/glm-5.3',
+        match: {
+          equals: 'z-ai/glm-5.3',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.82,
+          cache_read_mtok: 0.2,
+          output_mtok: 2.88,
+        },
+      },
+      {
+        id: 'z-ai/glm-5.3-flash',
+        match: {
+          equals: 'z-ai/glm-5.3-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.08,
+          cache_read_mtok: 0.023,
+          output_mtok: 0.28,
+        },
+      },
+    ],
+  },
+  {
     id: 'meta',
     name: 'Meta',
     pricing_urls: [
