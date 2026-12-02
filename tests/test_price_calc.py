@@ -132,6 +132,57 @@ def test_muse_spark_standard_and_contributor_prices(
     assert price.total_price == expected_total
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_model_id', 'expected_prices'),
+    [
+        *(
+            (
+                f'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B{suffix}',
+                'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+                ModelPrice(input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('0.5')),
+            )
+            for suffix in ('', '-NVFP4')
+        ),
+        *(
+            (
+                f'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B{suffix}',
+                'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+                ModelPrice(input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')),
+            )
+            for suffix in ('', '-NVFP4')
+        ),
+    ],
+)
+def test_baseten_nemotron_matches_the_served_build_name(
+    model_ref: str, expected_model_id: str, expected_prices: ModelPrice
+):
+    """Baseten's responses name the quantised build, so the name a caller requested gains an `-NVFP4` suffix."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref,
+        provider_id='baseten',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+    assert price.model.id == expected_model_id
+    assert price.model_price == expected_prices
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_provider_id', 'expected_model_id'),
+    [
+        ('muse-ember-1.0', 'meta', 'muse-ember-1.0'),
+        ('pplx-decider-v1.3', 'perplexity', 'pplx-decider-v1.3'),
+        ('pplx-decider-flash-v1.2', 'perplexity', 'pplx-decider-flash-v1.2'),
+        ('pplx-embed-v1-4b', 'perplexity', 'pplx-embed-v1-4b'),
+        ('jev-1.14', 'typesafe', 'jev-1.14.0'),
+    ],
+)
+def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_provider_id: str, expected_model_id: str):
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref)
+    assert price.provider.id == expected_provider_id
+    assert price.model.id == expected_model_id
+
+
 def test_openai_decisions_price_and_usage_extraction():
     pinned = datetime(2026, 10, 18, tzinfo=UTC)
     decisions_usage = Usage(input_tokens=1_000, cache_read_tokens=200, output_tokens=100)

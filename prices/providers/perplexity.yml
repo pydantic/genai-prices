@@ -6,6 +6,9 @@ pricing_urls:
   - https://docs.perplexity.ai/docs/agent-api/models
   - https://docs.perplexity.ai/docs/agent-api/tools/web-search
 api_pattern: 'https://api\.perplexity\.ai'
+# Perplexity's own model IDs. Sonar IDs are not listed: other providers resell them under the same names.
+model_match:
+  starts_with: pplx-
 price_comments: >-
   Sonar Chat Completions prices per request vary based on usage, this is not represented here,
   instead we just take the highest price shown for `requests_kcount`.

@@ -11,6 +11,7 @@ model_match:
   or:
     - equals: muse-wonder-1.0
     - starts_with: muse-spark-
+    - starts_with: muse-ember-
 provider_match:
   equals: meta
 extractors:

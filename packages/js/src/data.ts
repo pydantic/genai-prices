@@ -6638,9 +6638,18 @@ export const data: Provider[] = [
         id: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
         name: 'NVIDIA Nemotron 3 Ultra',
         match: {
-          equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+          or: [
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4',
+            },
+          ],
         },
         context_window: 202000,
+        price_comments:
+          'The `-NVFP4` name is not confirmed from a Baseten response. It is matched because Baseten names its Nemotron 3.5 Super VL build that way in responses, and other hosts serve this model under the same suffix.',
         prices: {
           input_mtok: 0.6,
           cache_read_mtok: 0.12,
@@ -6652,11 +6661,18 @@ export const data: Provider[] = [
         name: 'Nemotron 3.5 Super VL',
         description: "NVIDIA's multimodal Nemotron 3.5 Super model served through Baseten Model APIs.",
         match: {
-          equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+          or: [
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4',
+            },
+          ],
         },
         context_window: 1048000,
         price_comments:
-          'Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview.',
+          "Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview. A response's `model` names the quantised build Baseten serves, `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`. The catalog and `/v1/models` list the name without the suffix.",
         prices: {
           input_mtok: 0.2,
           cache_read_mtok: 0.04,
@@ -21707,6 +21723,9 @@ export const data: Provider[] = [
         },
         {
           starts_with: 'muse-spark-',
+        },
+        {
+          starts_with: 'muse-ember-',
         },
       ],
     },
@@ -52026,6 +52045,9 @@ export const data: Provider[] = [
     api_pattern: 'https://api\\.perplexity\\.ai',
     price_comments:
       'Sonar Chat Completions prices per request vary based on usage, this is not represented here, instead we just take the highest price shown for `requests_kcount`.',
+    model_match: {
+      starts_with: 'pplx-',
+    },
     extractors: [
       {
         api_flavor: 'default',
