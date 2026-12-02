@@ -12547,6 +12547,148 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='maritaca',
+        name='Maritaca AI',
+        api_pattern='https://chat\\.maritaca\\.ai/api(?:/|$)',
+        pricing_urls=['https://docs.maritaca.ai/pt/precos', 'https://docs.maritaca.ai/pt/modelos'],
+        price_comments="Maritaca bills in BRL. These are indicative USD equivalents of the standard input, cached-input and output prices checked on 2026-12-02, not an official USD billing tariff. Divide the published BRL rates by 5.5501 BRL/USD, the Banco Central do Brasil closing PTAX sell rate for 2026-11-30, and round to eight decimal places per million tokens. Source: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='11-30-2026'&$format=json This is a fixed conversion snapshot, not a live exchange-rate feed. Historical BRL prices and exchange rates are not represented. Future rate changes should use dated entries. Nighttime, Flex and Batch discounts and built-in tool charges are not included. The discontinued S5-free model is excluded (retired 2026-11-18).",
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='default',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='s5',
+                match=ClauseEquals(equals='s5'),
+                name='S5',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.09008847'),
+                    cache_read_mtok=Decimal('0.00900885'),
+                    output_mtok=Decimal('0.45044233'),
+                ),
+            ),
+            ModelInfo(
+                id='s5-br-sp',
+                match=ClauseEquals(equals='s5-br-sp'),
+                name='S5 BR-SP',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.11711501'),
+                    cache_read_mtok=Decimal('0.0117115'),
+                    output_mtok=Decimal('0.58557503'),
+                ),
+            ),
+            ModelInfo(
+                id='s5-nano',
+                match=ClauseEquals(equals='s5-nano'),
+                name='S5 Nano',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.01801769'),
+                    cache_read_mtok=Decimal('0.00180177'),
+                    output_mtok=Decimal('0.10810616'),
+                ),
+            ),
+            ModelInfo(
+                id='sabia-4',
+                match=ClauseOr(or_=[ClauseEquals(equals='sabia-4'), ClauseEquals(equals='sabia-4-2026-01-06')]),
+                name='Sabia 4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.90088467'),
+                    cache_read_mtok=Decimal('0.22522117'),
+                    output_mtok=Decimal('3.60353867'),
+                ),
+            ),
+            ModelInfo(
+                id='sabia-4-br-sp',
+                match=ClauseEquals(equals='sabia-4-br-sp'),
+                name='Sabia 4 BR-SP',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.17115007'),
+                    cache_read_mtok=Decimal('0.2936884'),
+                    output_mtok=Decimal('4.68460028'),
+                ),
+            ),
+            ModelInfo(
+                id='sabia-4-thinking',
+                match=ClauseEquals(equals='sabia-4-thinking'),
+                name='Sabia 4 Thinking',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.90088467'),
+                    cache_read_mtok=Decimal('0.22522117'),
+                    output_mtok=Decimal('7.20707735'),
+                ),
+            ),
+            ModelInfo(
+                id='sabia-4-thinking-br-sp',
+                match=ClauseEquals(equals='sabia-4-thinking-br-sp'),
+                name='Sabia 4 Thinking BR-SP',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.17115007'),
+                    cache_read_mtok=Decimal('0.2936884'),
+                    output_mtok=Decimal('9.36920055'),
+                ),
+            ),
+            ModelInfo(
+                id='sabiazinho-4',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='sabiazinho-4'),
+                        ClauseEquals(equals='sabiazinho-4-2026-01-06'),
+                        ClauseEquals(equals='sabia-4-small'),
+                        ClauseEquals(equals='sabiazim-4'),
+                    ]
+                ),
+                name='Sabiazinho 4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.18017693'),
+                    cache_read_mtok=Decimal('0.04504423'),
+                    output_mtok=Decimal('0.72070773'),
+                ),
+            ),
+            ModelInfo(
+                id='sabiazinho-4-br-sp',
+                match=ClauseEquals(equals='sabiazinho-4-br-sp'),
+                name='Sabiazinho 4 BR-SP',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.23423001'),
+                    cache_read_mtok=Decimal('0.05945839'),
+                    output_mtok=Decimal('0.93692006'),
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='meta',
         name='Meta',
         api_pattern='https://api\\.meta\\.ai(?:/|$)',

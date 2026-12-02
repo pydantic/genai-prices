@@ -26,6 +26,7 @@ network:
     - docs.fireworks.ai
     - docs.github.com
     - docs.grok.com
+    - docs.maritaca.ai
     - docs.mistral.ai
     - docs.perplexity.ai
     - docs.together.ai

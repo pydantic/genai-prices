@@ -21691,6 +21691,200 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'maritaca',
+    name: 'Maritaca AI',
+    pricing_urls: ['https://docs.maritaca.ai/pt/precos', 'https://docs.maritaca.ai/pt/modelos'],
+    api_pattern: 'https://chat\\.maritaca\\.ai/api(?:/|$)',
+    price_comments:
+      "Maritaca bills in BRL. These are indicative USD equivalents of the standard input, cached-input and output prices checked on 2026-12-02, not an official USD billing tariff. Divide the published BRL rates by 5.5501 BRL/USD, the Banco Central do Brasil closing PTAX sell rate for 2026-11-30, and round to eight decimal places per million tokens. Source: https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='11-30-2026'&$format=json This is a fixed conversion snapshot, not a live exchange-rate feed. Historical BRL prices and exchange rates are not represented. Future rate changes should use dated entries. Nighttime, Flex and Batch discounts and built-in tool charges are not included. The discontinued S5-free model is excluded (retired 2026-11-18).",
+    extractors: [
+      {
+        api_flavor: 'default',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'chat',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 's5',
+        name: 'S5',
+        match: {
+          equals: 's5',
+        },
+        prices: {
+          input_mtok: 0.09008847,
+          cache_read_mtok: 0.00900885,
+          output_mtok: 0.45044233,
+        },
+      },
+      {
+        id: 's5-br-sp',
+        name: 'S5 BR-SP',
+        match: {
+          equals: 's5-br-sp',
+        },
+        prices: {
+          input_mtok: 0.11711501,
+          cache_read_mtok: 0.0117115,
+          output_mtok: 0.58557503,
+        },
+      },
+      {
+        id: 's5-nano',
+        name: 'S5 Nano',
+        match: {
+          equals: 's5-nano',
+        },
+        prices: {
+          input_mtok: 0.01801769,
+          cache_read_mtok: 0.00180177,
+          output_mtok: 0.10810616,
+        },
+      },
+      {
+        id: 'sabia-4',
+        name: 'Sabia 4',
+        match: {
+          or: [
+            {
+              equals: 'sabia-4',
+            },
+            {
+              equals: 'sabia-4-2026-01-06',
+            },
+          ],
+        },
+        prices: {
+          input_mtok: 0.90088467,
+          cache_read_mtok: 0.22522117,
+          output_mtok: 3.60353867,
+        },
+      },
+      {
+        id: 'sabia-4-br-sp',
+        name: 'Sabia 4 BR-SP',
+        match: {
+          equals: 'sabia-4-br-sp',
+        },
+        prices: {
+          input_mtok: 1.17115007,
+          cache_read_mtok: 0.2936884,
+          output_mtok: 4.68460028,
+        },
+      },
+      {
+        id: 'sabia-4-thinking',
+        name: 'Sabia 4 Thinking',
+        match: {
+          equals: 'sabia-4-thinking',
+        },
+        prices: {
+          input_mtok: 0.90088467,
+          cache_read_mtok: 0.22522117,
+          output_mtok: 7.20707735,
+        },
+      },
+      {
+        id: 'sabia-4-thinking-br-sp',
+        name: 'Sabia 4 Thinking BR-SP',
+        match: {
+          equals: 'sabia-4-thinking-br-sp',
+        },
+        prices: {
+          input_mtok: 1.17115007,
+          cache_read_mtok: 0.2936884,
+          output_mtok: 9.36920055,
+        },
+      },
+      {
+        id: 'sabiazinho-4',
+        name: 'Sabiazinho 4',
+        match: {
+          or: [
+            {
+              equals: 'sabiazinho-4',
+            },
+            {
+              equals: 'sabiazinho-4-2026-01-06',
+            },
+            {
+              equals: 'sabia-4-small',
+            },
+            {
+              equals: 'sabiazim-4',
+            },
+          ],
+        },
+        prices: {
+          input_mtok: 0.18017693,
+          cache_read_mtok: 0.04504423,
+          output_mtok: 0.72070773,
+        },
+      },
+      {
+        id: 'sabiazinho-4-br-sp',
+        name: 'Sabiazinho 4 BR-SP',
+        match: {
+          equals: 'sabiazinho-4-br-sp',
+        },
+        prices: {
+          input_mtok: 0.23423001,
+          cache_read_mtok: 0.05945839,
+          output_mtok: 0.93692006,
+        },
+      },
+    ],
+  },
+  {
     id: 'meta',
     name: 'Meta',
     pricing_urls: [
