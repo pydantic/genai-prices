@@ -5,6 +5,7 @@ import os
 from pydantic_ai import Agent
 from pydantic_ai.capabilities import LocalWorkspace, WebFetch
 from pydantic_ai_harness import CDPBrowser, Coder
+from pydantic_ai_harness.cdp_browser import EgressPolicy
 
 from scripts.price_check_web_fetch import allowed_hosts, web_fetch
 
@@ -46,14 +47,15 @@ SHELL_ENV_NAMES = frozenset(
 def browser() -> CDPBrowser[None]:
     """A headless Chrome for official pages that have no prices until their JavaScript has run.
 
-    Chrome may only open the official hosts `web_fetch` may fetch, and starts on the first browser tool call.
+    Chrome may only open the exact official hosts `web_fetch` may fetch, not their subdomains, and starts on the first
+    browser tool call.
     Chrome's own sandbox needs kernel features the gh-aw container lacks, so the container is the boundary;
     set `PRICE_CHECK_CHROME_SANDBOX=1` to keep it on elsewhere.
     `PRICE_CHECK_BROWSER_DRIVER` names a decision model, such as `typesafe:jev-latest`, and adds the `drive` tool.
     """
     return CDPBrowser(
         defer_loading=True,
-        allowed_domains=list(allowed_hosts),
+        policy=EgressPolicy(allowed_domains=list(allowed_hosts), include_subdomains=False),
         chrome_sandbox=os.environ.get('PRICE_CHECK_CHROME_SANDBOX') == '1',
         driver=os.environ.get('PRICE_CHECK_BROWSER_DRIVER') or None,
     )

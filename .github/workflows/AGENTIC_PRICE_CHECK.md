@@ -246,7 +246,9 @@ The `source_changes` job runs `scripts/price_check_changes.py plan` on the runne
 It fetches every manifest source, reduces it to its text (HTML without markup and scripts, JSON with sorted keys) and
 compares the SHA-256 of that text with the one stored by the last run. A provider is due when:
 
-- one of its sources changed, is new, or could not be fetched;
+- one of its sources changed or is new;
+- one of its sources could not be fetched: on the first run that fails, or fails differently, and then every 7 days
+  while the same failure lasts;
 - its manifest entry changed;
 - its last check left a source unread or did not finish; it is then retried on the next run, and after that every 7 days;
 - its last check is 30 or more days old, which catches an error on a page that never changes.
@@ -262,16 +264,17 @@ read for 7 days, and the only cost of a lost store is one run that checks every 
 ## Unread sources
 
 The agent writes the sources it could not read to `/tmp/gh-aw/agent/unread-sources.json`. `record_sources` lists them, the
-sources the hash step could not fetch, and any agent run that failed or was cancelled, in one issue titled
-`Price check: sources not read`. A run that reads everything closes the issue. The agent's text reaches the issue only
+sources the hash step could not fetch, and any agent run that failed, was cancelled, was skipped with providers due, or
+left no valid report, in one issue titled `Price check: sources not read`. A run with no valid report counts as having
+read nothing, so its providers are retried. A run that reads everything closes the issue. The agent's text reaches the issue only
 as inline code, with a length limit, so it cannot mention users or add links.
 
 ## Browser
 
 `scripts/price_check_agent.py` gives the agent Pydantic AI's `CDPBrowser` capability next to `web-fetch`. The agent loads
 it for a source the manifest lists under `browser_sources`, and to retry a page that `web-fetch` returned refused,
-truncated or without prices. Chrome starts on the first browser call and may open only the official hosts `web-fetch` may
-fetch. Chrome's own sandbox is off because the AWF container cannot start it; the container is the isolation boundary.
+truncated or without prices. Chrome starts on the first browser call and may open only the exact official hosts
+`web-fetch` may fetch, not their subdomains. Chrome's own sandbox is off because the AWF container cannot start it; the container is the isolation boundary.
 Sources under `browser_sources` are also rendered with `chrome --headless --dump-dom` before they are hashed, because
 their static HTML does not change when their prices do.
 

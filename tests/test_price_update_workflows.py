@@ -252,7 +252,15 @@ def test_price_check_only_runs_the_agent_for_providers_whose_sources_changed() -
     assert save['with']['path'] == restore['with']['path']
     record_step = next(step for step in record['steps'] if step.get('name') == 'Record which providers were read')
     assert record_step['env']['AGENT_RESULT'] == '${{ needs.agent.result }}'
+    assert '--agent-result "$AGENT_RESULT"' in record_step['run']
     assert 'AGENT_RESULT' not in record_step['run'].replace('"$AGENT_RESULT"', '')
+    uploads = [
+        step
+        for job in (plan, agent)
+        for step in job['steps']
+        if str(step.get('with', {}).get('name')).startswith('price-check-')
+    ]
+    assert [step['with'].get('overwrite') for step in uploads if 'upload-artifact' in step['uses']] == [True, True]
 
     prompt = (WORKFLOWS / 'agentic-price-check.md').read_text()
     assert '$RUNNER_TEMP/gh-aw/price-check/source-changes/changed-sources.json' in prompt

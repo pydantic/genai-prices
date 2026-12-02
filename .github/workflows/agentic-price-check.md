@@ -66,6 +66,8 @@ post-steps:
       name: price-check-unread-sources
       path: ${{ steps.stage-unread-sources.outputs.path }}
       if-no-files-found: ignore
+      # A rerun of this job uploads under the same name.
+      overwrite: true
 safe-outputs:
   needs: [backfill_requests]
   steps:
@@ -218,6 +220,8 @@ jobs:
           name: price-check-source-changes
           path: ${{ runner.temp }}/price-check-plan
           if-no-files-found: error
+          # A rerun of this job uploads under the same name.
+          overwrite: true
   agent:
     needs: [backfill_requests, source_changes]
     # No model runs when no source changed and no requested model is waiting for a rollout.

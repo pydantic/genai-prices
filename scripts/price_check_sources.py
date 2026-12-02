@@ -53,7 +53,7 @@ _SUPPLEMENTAL_HOST_EVIDENCE = {
 }
 
 
-def _validated_source(source: str, file: str) -> HttpUrl:
+def validated_source(source: str, file: str) -> HttpUrl:
     try:
         url = _http_url_adapter.validate_python(source)
     except ValueError as exc:
@@ -87,7 +87,7 @@ def load_provider_sources(root: Path = DEFAULT_ROOT) -> tuple[ProviderSource, ..
         provider = _ProviderFile.model_validate(_load_document(path))
         sources = set(provider.pricing_urls) | weekly_sources.get(relative_path, set())
         for source in sorted(sources):
-            _validated_source(source, relative_path)
+            validated_source(source, relative_path)
         records.append(
             ProviderSource(
                 id=provider.id,
@@ -104,7 +104,7 @@ def _hosts_for(records: tuple[ProviderSource, ...]) -> tuple[str, ...]:
         url.host
         for provider in records
         for source in provider.sources
-        if (url := _validated_source(source, provider.file)).host is not None
+        if (url := validated_source(source, provider.file)).host is not None
     }
     hosts.update(_SUPPLEMENTAL_HOST_EVIDENCE)
     return tuple(sorted(hosts))

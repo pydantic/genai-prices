@@ -22,7 +22,7 @@ import httpx2
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError
 
-from scripts.price_check_sources import DEFAULT_ROOT
+from scripts.price_check_sources import DEFAULT_ROOT, validated_source
 
 MANIFEST = '.github/agentic-price-check-providers.yml'
 MAX_AGE_DAYS = 30
@@ -36,6 +36,7 @@ REFETCHES = 2
 REFETCH_DELAY = 3.0
 MAX_BYTES = 20_000_000
 CONCURRENCY = 8
+EMPTY_ERROR = 'the page has no text'
 USER_AGENT = 'Mozilla/5.0 (compatible; genai-prices-price-check)'
 CHROME_NAMES = ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser')
 MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -124,6 +125,8 @@ def load_manifest(root: Path = DEFAULT_ROOT) -> list[ManifestProvider]:
     for provider in providers:
         if extra := set(provider.browser_sources) - set(provider.sources):
             raise ValueError(f'{MANIFEST}: {provider.name}: browser_sources not in sources: {sorted(extra)}')
+        for source in provider.sources:
+            validated_source(source, MANIFEST)
     return providers
 
 
@@ -192,6 +195,10 @@ def find_chrome() -> str | None:
     return MAC_CHROME if Path(MAC_CHROME).is_file() else None
 
 
+class TooLargeError(Exception):
+    """A source sent more than `MAX_BYTES`."""
+
+
 async def render(url: str, chrome: str) -> bytes:
     """Return the page's HTML after its JavaScript has run, from a headless Chrome that exits afterwards."""
     process = await asyncio.create_subprocess_exec(
@@ -206,9 +213,13 @@ async def render(url: str, chrome: str) -> bytes:
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.DEVNULL,
     )
+    assert process.stdout is not None
     try:
-        stdout, _ = await asyncio.wait_for(process.communicate(), RENDER_TIMEOUT)
-    except TimeoutError:
+        stdout = await asyncio.wait_for(process.stdout.read(MAX_BYTES + 1), RENDER_TIMEOUT)
+        if len(stdout) > MAX_BYTES:
+            raise TooLargeError
+        await asyncio.wait_for(process.wait(), RENDER_TIMEOUT)
+    except (TimeoutError, TooLargeError):
         process.kill()
         await process.wait()
         raise
@@ -244,7 +255,7 @@ async def _fetch_once(
         if chrome is not None:
             text = page_text(await render(url, chrome), 'text/html')
             if not text:
-                return SourceState(error='the rendered page has no text')
+                return SourceState(error=EMPTY_ERROR)
             return SourceState(hash=_sha256(text.encode()))
         headers: dict[str, str] = {}
         if previous is not None and previous.hash is not None:
@@ -252,19 +263,27 @@ async def _fetch_once(
                 headers['If-None-Match'] = previous.etag
             if previous.last_modified:
                 headers['If-Modified-Since'] = previous.last_modified
-        response = await client.get(url, headers=headers)
-        if response.status_code == 304 and previous is not None:
-            return previous
-        if response.status_code != 200:
-            return SourceState(error=f'HTTP {response.status_code}')
-        if len(response.content) > MAX_BYTES:
-            return SourceState(error='the response is too large to hash')
-        text = page_text(response.content, response.headers.get('content-type', ''))
+        async with client.stream('GET', url, headers=headers) as response:
+            if response.status_code == 304 and previous is not None:
+                return previous
+            if response.status_code != 200:
+                return SourceState(error=f'HTTP {response.status_code}')
+            content = b''
+            async for chunk in response.aiter_bytes():
+                content += chunk
+                if len(content) > MAX_BYTES:
+                    raise TooLargeError
+        text = page_text(content, response.headers.get('content-type', ''))
+        if not text:
+            # A blank page must not become the stored text: later blank responses would then look unchanged.
+            return SourceState(error=EMPTY_ERROR)
         return SourceState(
             hash=_sha256(text.encode()),
             etag=response.headers.get('etag'),
             last_modified=response.headers.get('last-modified'),
         )
+    except TooLargeError:
+        return SourceState(error='the response is too large to hash')
     except (httpx2.HTTPError, OSError, RuntimeError, TimeoutError) as exc:
         return SourceState(error=type(exc).__name__)
 
@@ -336,12 +355,16 @@ async def make_plan(
     return plan, candidate
 
 
-def record(plan: Plan, candidate: Store, agent_result: str, unread: UnreadReport) -> Store:
-    """Return the store to keep. A provider the agent did not finish reading is marked for a retry."""
-    unread_names = {source.provider for source in unread.unread}
+def record(plan: Plan, candidate: Store, agent_result: str, unread: UnreadReport | None) -> Store:
+    """Return the store to keep. A provider the agent did not finish reading is marked for a retry.
+
+    `unread` is None when the agent left no valid report. Nothing then says which sources it read, so every due
+    provider is retried.
+    """
+    unread_names = {source.provider for source in unread.unread} if unread else set[str]()
     for due in plan.due:
         state = candidate.providers[due.name]
-        if agent_result != 'success' or due.name in unread_names:
+        if agent_result != 'success' or unread is None or due.name in unread_names:
             state.unread_runs += 1
         else:
             state.unread_runs = 0
@@ -353,16 +376,22 @@ def _quoted(text: str) -> str:
     return '`' + ' '.join(text.replace('`', "'").split()) + '`'
 
 
-def report(plan: Plan, agent_result: str, unread: UnreadReport, run_url: str) -> str:
+def report(plan: Plan, agent_result: str, unread: UnreadReport | None, run_url: str) -> str:
     """The issue body listing unread sources, or an empty string when everything was read."""
     lines: list[str] = []
-    if agent_result not in ('success', 'skipped'):
-        names = ', '.join(due.name for due in plan.due)
+    names = ', '.join(due.name for due in plan.due)
+    if plan.due and agent_result != 'success':
+        # The agent job is also skipped when a job it needs fails, which leaves the due providers unchecked.
         lines.append(f'- The agent run ended as `{agent_result}`, so these providers were not checked: {names}.')
+    elif plan.due and unread is None:
+        lines.append(
+            '- The agent left no valid `unread-sources.json`, so nothing shows which sources it read. '
+            f'These providers are checked again: {names}.'
+        )
     lines += [f'- Not fetched when hashing: {_quoted(error)}' for error in plan.fetch_errors]
     lines += [
         f'- Not read by the agent: {_quoted(source.provider)} {_quoted(source.url)}: {_quoted(source.reason)}'
-        for source in unread.unread
+        for source in (unread.unread if unread else [])
     ]
     if not lines:
         return ''
@@ -375,13 +404,14 @@ def report(plan: Plan, agent_result: str, unread: UnreadReport, run_url: str) ->
     return header + '\n'.join(lines) + '\n'
 
 
-def _load_unread(path: Path | None) -> UnreadReport:
+def _load_unread(path: Path | None) -> UnreadReport | None:
+    """The agent's report, or None when it is missing or invalid."""
     if path is None:
-        return UnreadReport()
+        return None
     try:
         return UnreadReport.model_validate_json(path.read_bytes())
     except (OSError, ValidationError):
-        return UnreadReport()
+        return None
 
 
 async def _plan_command(args: argparse.Namespace) -> None:

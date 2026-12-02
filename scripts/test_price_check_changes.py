@@ -236,7 +236,7 @@ def test_browser_source_is_rendered_with_chrome(tmp_path: Path) -> None:
     ('script', 'chrome_installed', 'error'),
     [
         ('exit 3', True, 'RuntimeError'),
-        ('printf "<html><body></body></html>"', True, 'the rendered page has no text'),
+        ('printf "<html><body></body></html>"', True, 'the page has no text'),
         ('sleep 5', True, 'TimeoutError'),
         ('', False, 'Chrome is not installed'),
     ],
@@ -291,8 +291,48 @@ def test_report_lists_what_was_not_read_and_quotes_model_text() -> None:
         f'- Not fetched when hashing: `Sample: {PRICES}: HTTP 403`',
         f"- Not read by the agent: `Sample` `{MODELS}`: `ping @someone 'now' # heading`",
     ]
-    assert report(Plan(), 'skipped', UnreadReport(), '') == ''
+    assert report(Plan(), 'skipped', None, '') == ''
     assert report(Plan(due=plan.due), 'success', UnreadReport(), '') == ''
+
+
+def test_skipped_agent_with_due_providers_is_reported_and_retried() -> None:
+    pages = Pages()
+    plan, candidate = pages.plan(Store())
+    assert report(plan, 'skipped', None, '').splitlines()[-1] == (
+        '- The agent run ended as `skipped`, so these providers were not checked: Sample.'
+    )
+    assert record(plan, candidate, 'skipped', None).providers['Sample'].unread_runs == 1
+
+
+def test_missing_unread_report_counts_as_nothing_read() -> None:
+    pages = Pages()
+    plan, candidate = pages.plan(Store())
+    assert report(plan, 'success', None, '').splitlines()[-1] == (
+        '- The agent left no valid `unread-sources.json`, so nothing shows which sources it read. '
+        'These providers are checked again: Sample.'
+    )
+    store = record(plan, candidate, 'success', None)
+    assert store.providers['Sample'].unread_runs == 1
+    assert reasons(pages.plan(store, date(2026, 12, 3))[0]) == ['the last check left a source unread or did not finish']
+
+
+def test_blank_page_is_an_error_not_a_hash() -> None:
+    pages = Pages()
+    store = checked(pages)
+    pages.bodies[PRICES] = '<html><body><script>render()</script></body></html>'
+    plan, candidate = pages.plan(store, date(2026, 12, 3))
+    assert plan.fetch_errors == [f'Sample: {PRICES}: the page has no text']
+    assert candidate.providers['Sample'].sources[PRICES].hash is None
+
+
+def test_oversized_rendered_page_is_an_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(price_check_changes, 'MAX_BYTES', 5)
+    chrome = tmp_path / 'chrome'
+    chrome.write_text('#!/bin/sh\nprintf "<p>more than five bytes</p>"\n')
+    chrome.chmod(0o755)
+    sample = provider(sources=[PRICES], browser_sources=[PRICES])
+    plan, _ = Pages().plan(Store(), sample=sample, chrome=str(chrome))
+    assert plan.fetch_errors == [f'Sample: {PRICES}: the response is too large to hash']
 
 
 def test_stores_and_reports_that_cannot_be_read_are_empty(tmp_path: Path) -> None:
@@ -300,10 +340,12 @@ def test_stores_and_reports_that_cannot_be_read_are_empty(tmp_path: Path) -> Non
     bad = tmp_path / 'bad.json'
     bad.write_text('{"version": 2}')
     assert load_store(bad) == Store()
-    assert price_check_changes._load_unread(bad.with_name('none.json')) == UnreadReport()  # pyright: ignore[reportPrivateUsage]
+    assert price_check_changes._load_unread(bad.with_name('none.json')) is None  # pyright: ignore[reportPrivateUsage]
     bad.write_text(json.dumps({'unread': [{'provider': 'p', 'url': 'u', 'reason': 'r' * 501}]}))
+    assert price_check_changes._load_unread(bad) is None  # pyright: ignore[reportPrivateUsage]
+    assert price_check_changes._load_unread(None) is None  # pyright: ignore[reportPrivateUsage]
+    bad.write_text('{"unread": []}')
     assert price_check_changes._load_unread(bad) == UnreadReport()  # pyright: ignore[reportPrivateUsage]
-    assert price_check_changes._load_unread(None) == UnreadReport()  # pyright: ignore[reportPrivateUsage]
 
 
 def manifest_root(tmp_path: Path, entry: str) -> Path:
@@ -320,6 +362,12 @@ def test_manifest_rejects_duplicate_names_and_unknown_browser_sources(tmp_path: 
         load_manifest(manifest_root(tmp_path / 'a', entry * 2))
     with pytest.raises(ValueError, match='browser_sources not in sources'):
         load_manifest(manifest_root(tmp_path / 'b', entry + f'    browser_sources: [{MODELS}]\n'))
+
+
+def test_manifest_rejects_a_source_that_is_not_plain_https(tmp_path: Path) -> None:
+    entry = '  - name: Sample\n    file: f.yml\n    sources: [http://prices.example/pricing]\n'
+    with pytest.raises(ValueError, match='must use HTTPS without credentials'):
+        load_manifest(manifest_root(tmp_path, entry))
 
 
 def test_repository_manifest_loads() -> None:
@@ -348,6 +396,10 @@ def test_command_line_plans_then_records(tmp_path: Path, monkeypatch: pytest.Mon
     price_check_changes.main([*record_args, '--agent-result', 'failure'])
     assert 'ended as `failure`' in report_path.read_text()
     price_check_changes.main([*record_args, '--agent-result', 'success'])
+    assert 'left no valid `unread-sources.json`' in report_path.read_text()
+    unread_path = tmp_path / 'unread-sources.json'
+    unread_path.write_text('{"unread": []}')
+    price_check_changes.main([*record_args, '--agent-result', 'success', '--unread', str(unread_path)])
     assert report_path.read_text() == ''
 
     monkeypatch.delenv('GITHUB_OUTPUT')

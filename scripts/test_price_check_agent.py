@@ -27,12 +27,19 @@ class PriceCheckAgentTests(unittest.TestCase):
         self.assertEqual(result.output, 'checked')
 
     def test_browser_is_limited_to_official_hosts_and_starts_on_demand(self) -> None:
-        browser = price_check_agent.browser()
+        with patch.dict(os.environ):
+            os.environ.pop('PRICE_CHECK_CHROME_SANDBOX', None)
+            os.environ.pop('PRICE_CHECK_BROWSER_DRIVER', None)
+            browser = price_check_agent.browser()
         self.assertTrue(browser.defer_loading)
-        self.assertEqual(browser.allowed_domains, list(price_check_agent.allowed_hosts))
-        self.assertIn('developers.openai.com', browser.allowed_domains or [])
         self.assertFalse(browser.chrome_sandbox)
         self.assertIsNone(browser.driver)
+        policy = browser.policy
+        assert policy is not None
+        self.assertEqual(policy.allowed_domains, list(price_check_agent.allowed_hosts))
+        self.assertIn('developers.openai.com', policy.allowed_domains or [])
+        self.assertFalse(policy.include_subdomains)
+        self.assertTrue(policy.block_private_addresses)
 
     def test_browser_tools_load_without_starting_chrome(self) -> None:
         async def load_browser(

@@ -143,8 +143,9 @@ has a result, and comparison against the sequential baseline measures coverage, 
 
 ### 4. Reuse evidence and select providers by cadence
 
-Partly built: `scripts/price_check_changes.py` stores a content hash and the HTTP validators of every manifest source and
-skips providers whose sources, manifest entry and last result are unchanged (see "Source hashes" in
+Partly built: `scripts/price_check_changes.py` stores a content hash of every manifest source, with its HTTP validators
+unless the source is rendered in a browser. It skips a provider whose sources and manifest entry are unchanged, unless
+its last check left a source unread, did not finish, or is 30 days old (see "Source hashes" in
 [AGENTIC_PRICE_CHECK.md](AGENTIC_PRICE_CHECK.md)). The run is daily, not per-provider cadences, and the agent still
 re-reads a due provider's sources: verified evidence is not stored or reused.
 
