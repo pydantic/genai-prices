@@ -22591,6 +22591,7 @@ providers: list[Provider] = [
                 ),
                 name='Muse Ember',
                 context_window=1048576,
+                price_comments="Rates of OpenRouter's Meta endpoint. Its API lists a cache-write rate of $0.125, which the importer reads. OpenRouter's model page shows no cache-write price, and Meta's own API has no cache-write charge (https://dev.meta.ai/docs/prompt-caching), so the rate may be an error in OpenRouter's data. https://openrouter.ai/api/v1/models/meta/muse-ember/endpoints",
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'),
                     cache_write_mtok=Decimal('0.125'),
