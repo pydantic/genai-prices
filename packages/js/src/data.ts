@@ -33610,6 +33610,15 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'antdigital/lingdt-decision-fast-1.0:free',
+        name: 'LingDT Decision Fast 1.0 (free)',
+        match: {
+          equals: 'antdigital/lingdt-decision-fast-1.0:free',
+        },
+        context_window: 32768,
+        prices: {},
+      },
+      {
         id: 'anthracite-org/magnum-v2-72b',
         match: {
           equals: 'anthracite-org/magnum-v2-72b',
@@ -34755,6 +34764,96 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'baseten/bison-1',
+        name: 'Bison 1',
+        match: {
+          or: [
+            {
+              equals: 'baseten/bison-1',
+            },
+            {
+              equals: 'baseten/bison-1-20261120',
+            },
+          ],
+        },
+        context_window: 135168,
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
+        id: 'baseten/elephant-1',
+        name: 'Elephant 1',
+        match: {
+          or: [
+            {
+              equals: 'baseten/elephant-1',
+            },
+            {
+              equals: 'baseten/elephant-1-20261021',
+            },
+          ],
+        },
+        context_window: 16384,
+        prices: {
+          input_mtok: 0.035,
+        },
+      },
+      {
+        id: 'baseten/groundhog-1',
+        name: 'Groundhog 1',
+        match: {
+          or: [
+            {
+              equals: 'baseten/groundhog-1',
+            },
+            {
+              equals: 'baseten/groundhog-1-20261120',
+            },
+          ],
+        },
+        context_window: 16384,
+        prices: {
+          input_mtok: 0.035,
+        },
+      },
+      {
+        id: 'baseten/joey-1',
+        name: 'Joey 1',
+        match: {
+          or: [
+            {
+              equals: 'baseten/joey-1',
+            },
+            {
+              equals: 'baseten/joey-1-20261029',
+            },
+          ],
+        },
+        context_window: 16384,
+        prices: {
+          input_mtok: 0.01,
+        },
+      },
+      {
+        id: 'baseten/mammoth-1',
+        name: 'Mammoth 1',
+        match: {
+          or: [
+            {
+              equals: 'baseten/mammoth-1',
+            },
+            {
+              equals: 'baseten/mammoth-1-20261021',
+            },
+          ],
+        },
+        context_window: 16384,
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'bytedance-research/ui-tars-72b:free',
         match: {
           equals: 'bytedance-research/ui-tars-72b:free',
@@ -35165,13 +35264,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'cloudflare/clairic',
+        name: 'Clairic',
+        match: {
+          or: [
+            {
+              equals: 'cloudflare/clairic',
+            },
+            {
+              equals: 'cloudflare/clairic-20261029',
+            },
+          ],
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'cloudflare/clef',
         name: 'Clef',
         match: {
           equals: 'cloudflare/clef',
         },
         context_window: 65536,
-        price_comments: 'Input only. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints',
+        price_comments:
+          "Input only, at the rate of OpenRouter's Cloudflare endpoint. OpenRouter lists the model at $0.192, the discounted rate of its DeepInfra endpoint. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints",
         prices: {
           input_mtok: 0.24,
         },
@@ -35182,10 +35300,42 @@ export const data: Provider[] = [
         match: {
           equals: 'cloudflare/clef-flash',
         },
+        context_window: 24576,
+        price_comments:
+          "Input only, at the rate of OpenRouter's Cloudflare endpoint, which charges Workers AI's price. OpenRouter publishes no date for the change from $0.09, so the entry uses the date Workers AI's price changed. https://openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints",
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.09,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-10-19',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.038,
+            },
+          },
+        ],
+      },
+      {
+        id: 'cloudflare/clef-omni',
+        name: 'Clef Omni',
+        match: {
+          or: [
+            {
+              equals: 'cloudflare/clef-omni',
+            },
+            {
+              equals: 'cloudflare/clef-omni-20261009',
+            },
+          ],
+        },
         context_window: 65536,
-        price_comments: 'Input only. https://openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints',
         prices: {
-          input_mtok: 0.09,
+          input_mtok: 0.15,
         },
       },
       {
@@ -37628,6 +37778,24 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'google/gemini-decision-1',
+        name: 'Gemini Decision 1',
+        match: {
+          or: [
+            {
+              equals: 'google/gemini-decision-1',
+            },
+            {
+              equals: 'google/gemini-decision-1-20261111',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'google/gemini-flash-1.5',
         match: {
           equals: 'google/gemini-flash-1.5',
@@ -38278,6 +38446,42 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'heygen/heygen-decision-1',
+        name: 'HeyGen Decision 1',
+        match: {
+          or: [
+            {
+              equals: 'heygen/heygen-decision-1',
+            },
+            {
+              equals: 'heygen/heygen-decision-1-20261112',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.14,
+        },
+      },
+      {
+        id: 'heygen/heygen-decision-1-turbo',
+        name: 'HeyGen Decision 1 Turbo',
+        match: {
+          or: [
+            {
+              equals: 'heygen/heygen-decision-1-turbo',
+            },
+            {
+              equals: 'heygen/heygen-decision-1-turbo-20261112',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.09,
+        },
+      },
+      {
         id: 'huggingfaceh4/zephyr-7b-beta:free',
         match: {
           equals: 'huggingfaceh4/zephyr-7b-beta:free',
@@ -38643,6 +38847,24 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'jaredpalmer/kev-4b',
+        name: 'Kev 4B',
+        match: {
+          or: [
+            {
+              equals: 'jaredpalmer/kev-4b',
+            },
+            {
+              equals: 'jaredpalmer/kev-4b-20260924',
+            },
+          ],
+        },
+        context_window: 8192,
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
         id: 'jondurbin/airoboros-l2-70b',
         match: {
           equals: 'jondurbin/airoboros-l2-70b',
@@ -38732,6 +38954,78 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.01,
           output_mtok: 0.01,
+        },
+      },
+      {
+        id: 'liquid/d1-ultra',
+        name: 'd1-ultra',
+        match: {
+          or: [
+            {
+              equals: 'liquid/d1-ultra',
+            },
+            {
+              equals: 'liquid/d1-ultra-20261015',
+            },
+          ],
+        },
+        context_window: 32768,
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
+        id: 'liquid/d1.2',
+        name: 'd1.2',
+        match: {
+          or: [
+            {
+              equals: 'liquid/d1.2',
+            },
+            {
+              equals: 'liquid/d1.2-20261116',
+            },
+          ],
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
+        id: 'liquid/d1.2-ultra',
+        name: 'd1.2-ultra',
+        match: {
+          or: [
+            {
+              equals: 'liquid/d1.2-ultra',
+            },
+            {
+              equals: 'liquid/d1.2-ultra-20261116',
+            },
+          ],
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
+        id: 'liquid/d1.3-ultra',
+        name: 'd1.3-ultra',
+        match: {
+          or: [
+            {
+              equals: 'liquid/d1.3-ultra',
+            },
+            {
+              equals: 'liquid/d1.3-ultra-20261130',
+            },
+          ],
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.042,
         },
       },
       {
@@ -39649,6 +39943,27 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'meta/muse-ember',
+        name: 'Muse Ember',
+        match: {
+          or: [
+            {
+              equals: 'meta/muse-ember',
+            },
+            {
+              equals: 'meta/muse-ember-20261109',
+            },
+          ],
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.1,
+          cache_write_mtok: 0.125,
+          cache_read_mtok: 0.004,
+          output_mtok: 0.5,
+        },
+      },
+      {
         id: 'meta/muse-glimmer-30b',
         name: 'Muse Glimmer 30B',
         match: {
@@ -39837,10 +40152,35 @@ export const data: Provider[] = [
         id: 'microsoft/microsoft-decision-1',
         name: 'Microsoft Decision 1',
         match: {
-          equals: 'microsoft/microsoft-decision-1',
+          or: [
+            {
+              equals: 'microsoft/microsoft-decision-1',
+            },
+            {
+              equals: 'microsoft/microsoft-decision-1-20261009',
+            },
+          ],
         },
         context_window: 32768,
         price_comments: 'https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1/endpoints - output tokens are free.',
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
+        id: 'microsoft/microsoft-decision-1.1',
+        name: 'Microsoft Decision 1.1',
+        match: {
+          or: [
+            {
+              equals: 'microsoft/microsoft-decision-1.1',
+            },
+            {
+              equals: 'microsoft/microsoft-decision-1.1-20261117',
+            },
+          ],
+        },
+        context_window: 32768,
         prices: {
           input_mtok: 0.042,
         },
@@ -40217,6 +40557,26 @@ export const data: Provider[] = [
           input_mtok: 0.3,
           cache_read_mtok: 0.06,
           output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'minimax/minimax-m3.1-flash',
+        name: 'MiniMax M3.1 Flash',
+        match: {
+          or: [
+            {
+              equals: 'minimax/minimax-m3.1-flash',
+            },
+            {
+              equals: 'minimax/minimax-m3.1-flash-20261019',
+            },
+          ],
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.6,
         },
       },
       {
@@ -41531,6 +41891,25 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'morph/reflex',
+        name: 'Reflex',
+        match: {
+          or: [
+            {
+              equals: 'morph/reflex',
+            },
+            {
+              equals: 'morph/reflex-20261103',
+            },
+          ],
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.042,
+          cache_read_mtok: 0.002,
+        },
+      },
+      {
         id: 'mythalion-13b',
         name: 'Mythalion 13B',
         match: {
@@ -41539,6 +41918,78 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.8,
           output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'nace-ai/drex-max',
+        name: 'Drex Max',
+        match: {
+          or: [
+            {
+              equals: 'nace-ai/drex-max',
+            },
+            {
+              equals: 'nace-ai/drex-max-20261016',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.06,
+        },
+      },
+      {
+        id: 'nace-ai/drex-max-finance',
+        name: 'Drex Max Finance',
+        match: {
+          or: [
+            {
+              equals: 'nace-ai/drex-max-finance',
+            },
+            {
+              equals: 'nace-ai/drex-max-finance-20261110',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.06,
+        },
+      },
+      {
+        id: 'nace-ai/drex-v1.5',
+        name: 'Drex v1.5',
+        match: {
+          or: [
+            {
+              equals: 'nace-ai/drex-v1.5',
+            },
+            {
+              equals: 'nace-ai/drex-v1.5-20261009',
+            },
+          ],
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.04,
+        },
+      },
+      {
+        id: 'nace-ai/drex-v2.0',
+        name: 'Drex v2.0',
+        match: {
+          or: [
+            {
+              equals: 'nace-ai/drex-v2.0',
+            },
+            {
+              equals: 'nace-ai/drex-v2.0-20261009',
+            },
+          ],
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.06,
         },
       },
       {
@@ -44250,6 +44701,24 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'openai/gpt-6-luna-decisions',
+        name: 'GPT-6 Luna Decisions',
+        match: {
+          or: [
+            {
+              equals: 'openai/gpt-6-luna-decisions',
+            },
+            {
+              equals: 'openai/gpt-6-luna-decisions-20261006',
+            },
+          ],
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'openai/gpt-6-luna:batch',
         name: 'GPT-6 Luna Batch',
         match: {
@@ -45105,6 +45574,22 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'parallel/decisions-fast',
+        name: 'Decisions Fast',
+        match: {
+          or: [
+            {
+              equals: 'parallel/decisions-fast',
+            },
+            {
+              equals: 'parallel/decisions-fast-20261106',
+            },
+          ],
+        },
+        context_window: 32000,
+        prices: {},
+      },
+      {
         id: 'particle-ai/particle-1',
         name: 'Particle-1',
         match: {
@@ -45183,6 +45668,33 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'perplexity/pplx-decider-flash-v1.2',
+        name: 'Decider Flash V1.2',
+        match: {
+          or: [
+            {
+              equals: 'perplexity/pplx-decider-flash-v1.2',
+            },
+            {
+              equals: 'perplexity/pplx-decider-flash-v1.2-20261016',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.01,
+        },
+      },
+      {
+        id: 'perplexity/pplx-decider-flash-v1.3:free',
+        name: 'Decider Flash V1.3 (free)',
+        match: {
+          equals: 'perplexity/pplx-decider-flash-v1.3:free',
+        },
+        context_window: 262144,
+        prices: {},
+      },
+      {
         id: 'perplexity/pplx-decider-v1-27b',
         name: 'Decider V1 27B',
         match: {
@@ -45207,6 +45719,33 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.02,
         },
+      },
+      {
+        id: 'perplexity/pplx-decider-v1.2',
+        name: 'Decider V1.2',
+        match: {
+          or: [
+            {
+              equals: 'perplexity/pplx-decider-v1.2',
+            },
+            {
+              equals: 'perplexity/pplx-decider-v1.2-20261016',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
+        id: 'perplexity/pplx-decider-v1.3:free',
+        name: 'Decider V1.3 (free)',
+        match: {
+          equals: 'perplexity/pplx-decider-v1.3:free',
+        },
+        context_window: 262144,
+        prices: {},
       },
       {
         id: 'perplexity/r1-1776',
@@ -47774,6 +48313,59 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'respan/span-01',
+        name: 'Span-01',
+        match: {
+          or: [
+            {
+              equals: 'respan/span-01',
+            },
+            {
+              equals: 'respan/span-01-20260925',
+            },
+          ],
+        },
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
+        id: 'respan/span-01-lite',
+        name: 'Span-01 Lite',
+        match: {
+          or: [
+            {
+              equals: 'respan/span-01-lite',
+            },
+            {
+              equals: 'respan/span-01-lite-20260925',
+            },
+            {
+              equals: 'respan/span-01-lite:free',
+            },
+          ],
+        },
+        prices: {},
+      },
+      {
+        id: 'respan/span-02',
+        name: 'Span-02',
+        match: {
+          or: [
+            {
+              equals: 'respan/span-02',
+            },
+            {
+              equals: 'respan/span-02-20261015',
+            },
+          ],
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.01,
+        },
+      },
+      {
         id: 'ricursiveai/ripple-65b-preview',
         name: 'Ripple 65B Preview',
         match: {
@@ -48005,6 +48597,24 @@ export const data: Provider[] = [
           equals: 'sarvam-m:free',
         },
         prices: {},
+      },
+      {
+        id: 'scaledown/classify-1',
+        name: 'Classify-1',
+        match: {
+          or: [
+            {
+              equals: 'scaledown/classify-1',
+            },
+            {
+              equals: 'scaledown/classify-1-20260928',
+            },
+          ],
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.04,
+        },
       },
       {
         id: 'scaledown/extract',
@@ -48520,6 +49130,24 @@ export const data: Provider[] = [
         prices: {},
       },
       {
+        id: 'togethercomputer/tev1-4b-experimental',
+        name: 'Tev1 4B Experimental',
+        match: {
+          or: [
+            {
+              equals: 'togethercomputer/tev1-4b-experimental',
+            },
+            {
+              equals: 'togethercomputer/tev1-4b-experimental-20260923',
+            },
+          ],
+        },
+        context_window: 32768,
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
         id: 'toppy-m-7b',
         name: 'Toppy M 7B',
         match: {
@@ -48540,6 +49168,9 @@ export const data: Provider[] = [
             },
             {
               regex: '^typesafe/jev-1\\.13-\\d{8}$',
+            },
+            {
+              equals: 'typesafe/jev-1.13-20260917',
             },
           ],
         },
@@ -48569,6 +49200,9 @@ export const data: Provider[] = [
             },
             {
               equals: 'jev-latest',
+            },
+            {
+              equals: 'typesafe/jev-1.14-20261014',
             },
           ],
         },
@@ -48653,6 +49287,42 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.07,
           output_mtok: 0.07,
+        },
+      },
+      {
+        id: 'upstage/solar-decide',
+        name: 'Solar Decide',
+        match: {
+          or: [
+            {
+              equals: 'upstage/solar-decide',
+            },
+            {
+              equals: 'upstage/solar-decide-20260928',
+            },
+          ],
+        },
+        context_window: 524288,
+        prices: {
+          input_mtok: 0.05,
+        },
+      },
+      {
+        id: 'upstage/solar-decide-flash',
+        name: 'Solar Decide Flash',
+        match: {
+          or: [
+            {
+              equals: 'upstage/solar-decide-flash',
+            },
+            {
+              equals: 'upstage/solar-decide-flash-20261008',
+            },
+          ],
+        },
+        context_window: 524288,
+        prices: {
+          input_mtok: 0.05,
         },
       },
       {

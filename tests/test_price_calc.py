@@ -3809,6 +3809,74 @@ def test_decision_model_input_only_prices(
     assert price.total_price == total
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'context_window', 'total'),
+    [
+        ('google/gemini-decision-1', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
+        ('google/gemini-decision-1-20261111', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
+        ('microsoft/microsoft-decision-1.1', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
+        ('microsoft/microsoft-decision-1.1-20261117', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
+        ('openai/gpt-6-luna-decisions', 'openai/gpt-6-luna-decisions', 1_050_000, Decimal('0.1')),
+        ('liquid/d1-ultra', 'liquid/d1-ultra', 32_768, Decimal('0.042')),
+        ('liquid/d1.2', 'liquid/d1.2', 65_536, Decimal('0.02')),
+        ('liquid/d1.2-ultra', 'liquid/d1.2-ultra', 65_536, Decimal('0.042')),
+        ('liquid/d1.3-ultra', 'liquid/d1.3-ultra', 65_536, Decimal('0.042')),
+        ('perplexity/pplx-decider-v1.2', 'perplexity/pplx-decider-v1.2', 262_144, Decimal('0.02')),
+        ('perplexity/pplx-decider-flash-v1.2', 'perplexity/pplx-decider-flash-v1.2', 262_144, Decimal('0.01')),
+        ('perplexity/pplx-decider-v1.3:free', 'perplexity/pplx-decider-v1.3:free', 262_144, Decimal(0)),
+        ('perplexity/pplx-decider-flash-v1.3:free', 'perplexity/pplx-decider-flash-v1.3:free', 262_144, Decimal(0)),
+        # OpenRouter's Cloudflare endpoint charges $0.24. Its DeepInfra endpoint is discounted to $0.192.
+        ('cloudflare/clef', 'cloudflare/clef', 65_536, Decimal('0.24')),
+        ('cloudflare/clef-flash', 'cloudflare/clef-flash', 24_576, Decimal('0.038')),
+    ],
+)
+def test_openrouter_decision_models(model_ref: str, model_id: str, context_window: int, total: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref=model_ref,
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.output_price == 0
+    assert price.total_price == total
+
+
+@pytest.mark.parametrize(
+    ('day', 'input_mtok'),
+    [(18, Decimal('0.09')), (19, Decimal('0.038'))],
+)
+def test_openrouter_clef_flash_price_follows_workers_ai_from_october_19(day: int, input_mtok: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref='cloudflare/clef-flash',
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 10, day, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(input_mtok=input_mtok)
+
+
+@pytest.mark.parametrize('model_ref', ['minimax/minimax-m3.1-flash', 'minimax/minimax-m3.1-flash-20261019'])
+def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
+    """The paid route had no entry, only `minimax/minimax-m3.1-flash:free`."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == 'minimax/minimax-m3.1-flash'
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.6')
+    )
+    # 0.9M uncached x $0.15 + 0.1M cached x $0.015 + 1M out x $0.60
+    assert price.total_price == Decimal('0.7365')
+
+
 @pytest.mark.parametrize('provider_id', ['openrouter', 'typesafe'])
 @pytest.mark.parametrize(
     'model_ref',

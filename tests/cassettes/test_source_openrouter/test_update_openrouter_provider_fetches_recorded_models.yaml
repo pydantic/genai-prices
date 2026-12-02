@@ -38528,6 +38528,40 @@ interactions:
   recorded_at: 2026-11-03T12:37:33.908322+00:00
 - request:
     method: GET
+    uri: >-
+      https://openrouter.ai/api/v1/models/antdigital/lingdt-decision-fast-1.0:free/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: antdigital/fp8
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/anthracite-org/magnum-v4-72b/endpoints
     headers:
       accept:
@@ -40827,6 +40861,171 @@ interactions:
   recorded_at: 2026-11-03T12:37:19.887360+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/baseten/bison-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: baseten
+            service_tier: null
+            pricing:
+              prompt: "0.0000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/baseten/elephant-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: baseten
+            service_tier: null
+            pricing:
+              prompt: "0.000000035"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/baseten/groundhog-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: baseten
+            service_tier: null
+            pricing:
+              prompt: "0.000000035"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/baseten/joey-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: baseten
+            service_tier: null
+            pricing:
+              prompt: "0.00000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/baseten/mammoth-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: baseten
+            service_tier: null
+            pricing:
+              prompt: "0.0000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/bytedance-seed/seed-1.6-flash/endpoints
     headers:
       accept:
@@ -41077,6 +41276,164 @@ interactions:
               input_cache_read: "0.0000001"
               discount: 0
   recorded_at: 2026-11-03T12:37:30.354567+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/cloudflare/clairic/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: cloudflare
+            service_tier: null
+            pricing:
+              prompt: "0.0000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/fp8
+            service_tier: null
+            pricing:
+              prompt: "0.000000019"
+              completion: "0"
+              discount: 0.5
+          - tag: primeintellect
+            service_tier: null
+            pricing:
+              prompt: "0.000000038"
+              completion: "0"
+              input_cache_read: "0.0000000038"
+              discount: 0
+          - tag: cloudflare
+            service_tier: null
+            pricing:
+              prompt: "0.000000038"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/cloudflare/clef-omni/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: cloudflare
+            service_tier: null
+            pricing:
+              prompt: "0.00000015"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/fp8
+            service_tier: null
+            pricing:
+              prompt: "0.000000192"
+              completion: "0"
+              discount: 0.2
+          - tag: primeintellect
+            service_tier: null
+            pricing:
+              prompt: "0.00000024"
+              completion: "0"
+              input_cache_read: "0.000000024"
+              discount: 0
+          - tag: cloudflare
+            service_tier: null
+            pricing:
+              prompt: "0.00000024"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: >-
@@ -45545,6 +45902,40 @@ interactions:
   recorded_at: 2026-11-03T12:37:13.187089+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/google/gemini-decision-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: google-ai-studio
+            service_tier: null
+            pricing:
+              prompt: "0.0000001"
+              completion: "0"
+              web_search: "0.014"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/google/gemini-nano-banana-2.1/endpoints
     headers:
       accept:
@@ -46206,6 +46597,72 @@ interactions:
   recorded_at: 2026-11-03T12:37:36.043164+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/heygen/heygen-decision-1-turbo/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: heygen
+            service_tier: null
+            pricing:
+              prompt: "0.00000009"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/heygen/heygen-decision-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: heygen
+            service_tier: null
+            pricing:
+              prompt: "0.00000014"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/ibm-granite/granite-4.2-8b/endpoints
     headers:
       accept:
@@ -46545,6 +47002,172 @@ interactions:
               input_cache_read: "0.00000003"
               discount: 0
   recorded_at: 2026-11-03T12:37:15.472157+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/jaredpalmer/kev-4b/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: siliconflow/fp8
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/liquid/d1-ultra/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: liquid
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              input_cache_read: "0.000000042"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/liquid/d1.2-ultra/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: liquid
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/liquid/d1.2/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: liquid
+            service_tier: null
+            pricing:
+              prompt: "0.00000002"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/liquid/d1.3-ultra/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: liquid
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/liquid/lfm-2.5-2.6b/endpoints
@@ -47425,6 +48048,72 @@ interactions:
               input_cache_read: "0.0000002"
               discount: 0
   recorded_at: 2026-11-03T12:37:13.375844+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: azure
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: azure
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/microsoft/phi-4/endpoints
@@ -49865,6 +50554,174 @@ interactions:
               completion: "0.0000019"
               discount: 0
   recorded_at: 2026-11-03T12:37:30.676390+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/morph/reflex/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: morph/bf16
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              input_cache_read: "0.000000002"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/nace-ai/drex-max-finance/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/us
+            service_tier: null
+            pricing:
+              prompt: "0.00000006"
+              completion: "0"
+              input_cache_read: "0.00000006"
+              discount: 0.5
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/nace-ai/drex-max/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/us
+            service_tier: null
+            pricing:
+              prompt: "0.00000006"
+              completion: "0"
+              input_cache_read: "0.00000006"
+              discount: 0.5
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/nace-ai/drex-v1.5/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/us
+            service_tier: null
+            pricing:
+              prompt: "0.00000004"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/nace-ai/drex-v2.0/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: deepinfra/us
+            service_tier: null
+            pricing:
+              prompt: "0.00000006"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/nex-agi/nex-n2.5-mini/endpoints
@@ -54108,6 +54965,42 @@ interactions:
   recorded_at: 2026-11-03T12:37:16.041127+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: openai
+            service_tier: null
+            pricing:
+              prompt: "0.0000001"
+              completion: "0"
+              web_search: "0.01"
+              input_cache_read: "0"
+              input_cache_write: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/openai/gpt-6-luna-pro/endpoints
     headers:
       accept:
@@ -56132,6 +57025,40 @@ interactions:
   recorded_at: 2026-11-03T12:37:31.825099+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/parallel/decisions-fast/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: parallel
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              request: "0.001"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/particle-ai/particle-1/endpoints
     headers:
       accept:
@@ -56230,6 +57157,139 @@ interactions:
               completion: "0.0000015"
               discount: 0
   recorded_at: 2026-11-03T12:37:21.239107+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/perplexity/pplx-decider-flash-v1.2/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: perplexity
+            service_tier: null
+            pricing:
+              prompt: "0.00000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: >-
+      https://openrouter.ai/api/v1/models/perplexity/pplx-decider-flash-v1.3:free/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: perplexity
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/perplexity/pplx-decider-v1.2/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: perplexity
+            service_tier: null
+            pricing:
+              prompt: "0.00000002"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/perplexity/pplx-decider-v1.3:free/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: perplexity
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/perplexity/sonar-deep-research/endpoints
@@ -58800,6 +59860,138 @@ interactions:
   recorded_at: 2026-11-03T12:37:26.749528+00:00
 - request:
     method: GET
+    uri: https://openrouter.ai/api/v1/models/respan/span-01-lite/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: respan
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/respan/span-01-lite:free/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: respan
+            service_tier: null
+            pricing:
+              prompt: "0"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/respan/span-01/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: respan
+            service_tier: null
+            pricing:
+              prompt: "0.00000002"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/respan/span-02/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: respan
+            service_tier: null
+            pricing:
+              prompt: "0.00000001"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/sakana/fugu-max/endpoints
     headers:
       accept:
@@ -59020,6 +60212,39 @@ interactions:
               completion: "0.00000085"
               discount: 0
   recorded_at: 2026-11-03T12:37:34.568926+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/scaledown/classify-1/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: scaledown/us
+            service_tier: null
+            pricing:
+              prompt: "0.00000004"
+              completion: "0"
+              discount: 0.2
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/scaledown/extract/endpoints
@@ -59772,6 +60997,118 @@ interactions:
   recorded_at: 2026-11-03T12:37:18.795812+00:00
 - request:
     method: GET
+    uri: >-
+      https://openrouter.ai/api/v1/models/togethercomputer/tev1-4b-experimental/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: together
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/typesafe/jev-1.13/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: typesafe
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+          - tag: typesafe/zdr
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: typesafe
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+          - tag: typesafe/zdr
+            service_tier: null
+            pricing:
+              prompt: "0.000000042"
+              completion: "0"
+              discount: 0
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
     uri: https://openrouter.ai/api/v1/models/unbiased/pareto-26.10/endpoints
     headers:
       accept:
@@ -59871,6 +61208,88 @@ interactions:
               completion: "0.00000065"
               discount: 0
   recorded_at: 2026-11-03T12:37:35.994540+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/upstage/solar-decide-flash/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: upstage/zdr
+            service_tier: null
+            pricing:
+              prompt: "0.00000005"
+              completion: "0"
+              input_cache_read: "0.00000005"
+              discount: 0.5
+          - tag: upstage
+            service_tier: null
+            pricing:
+              prompt: "0.00000005"
+              completion: "0"
+              input_cache_read: "0.00000005"
+              discount: 0.5
+  recorded_at: 2026-11-25T12:00:00+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models/upstage/solar-decide/endpoints
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      content-type:
+      - application/json
+    body:
+      type: json
+      content:
+        data:
+          endpoints:
+          - tag: upstage/zdr
+            service_tier: null
+            pricing:
+              prompt: "0.00000005"
+              completion: "0"
+              input_cache_read: "0.00000005"
+              discount: 0.5
+          - tag: upstage
+            service_tier: null
+            pricing:
+              prompt: "0.00000005"
+              completion: "0"
+              input_cache_read: "0.00000005"
+              discount: 0.5
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://openrouter.ai/api/v1/models/upstage/solar-mini4/endpoints
@@ -62636,3 +64055,2021 @@ interactions:
               input_cache_read: "0.00000024"
               discount: 0
   recorded_at: 2026-11-03T12:37:23.223175+00:00
+- request:
+    method: GET
+    uri: https://openrouter.ai/api/v1/models?output_modalities=decisions
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - openrouter.ai
+      user-agent:
+      - python-httpx2/2.2.0
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      access-control-allow-origin:
+      - "*"
+      access-control-expose-headers:
+      - >-
+        WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray
+      age:
+      - "109"
+      alt-svc:
+      - h3=":443"; ma=86400
+      cache-control:
+      - public, max-age=120, stale-while-revalidate=3600, stale-if-error=3600
+      cf-cache-status:
+      - HIT
+      cf-ray:
+      - a63c931a79ea7243-LHR
+      connection:
+      - keep-alive
+      content-type:
+      - application/json
+      date:
+      - Wed, 02 Dec 2026 19:00:27 GMT
+      permissions-policy:
+      - >-
+        payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      referrer-policy:
+      - no-referrer, strict-origin-when-cross-origin
+      server:
+      - cloudflare
+      transfer-encoding:
+      - chunked
+      vary:
+      - Host, User-Agent, Originator, Anthropic-Version, Authorization, X-Api-Key
+      x-content-type-options:
+      - nosniff
+    body:
+      type: json
+      content:
+        data:
+        - id: liquid/d1.3-ultra
+          canonical_slug: liquid/d1.3-ultra-20261130
+          hugging_face_id: null
+          name: "LiquidAI: d1.3-ultra"
+          created: 1796082265
+          description: >-
+            d1.3-ultra is Liquid AI's most capable omnimodal decision model. It is suited
+            for complex classification, multimodal understanding, information extraction, and
+            high-stakes automated decision-making.
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/liquid/d1.3-ultra-20261130/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 76
+        - id: antdigital/lingdt-decision-fast-1.0:free
+          canonical_slug: antdigital/lingdt-decision-fast-1.0-20261126
+          hugging_face_id: antdigital-ai/LingDT-Decision-Fast-1.0
+          name: "Ant Digital: LingDT Decision Fast 1.0 (free)"
+          created: 1795713319
+          description: >-
+            LingDT Decision Fast 1.0 is a Ling-based decision model from Ant Digital. It is
+            suited for software engineering decision tasks such as classifying, scoring, and
+            yes/no judgments over code and...
+          context_length: 32768
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+          top_provider:
+            context_length: 32768
+            max_completion_tokens: 29491
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/antdigital/lingdt-decision-fast-1.0-20261126/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+        - id: baseten/groundhog-1
+          canonical_slug: baseten/groundhog-1-20261120
+          hugging_face_id: baselabs/groundhog-1
+          name: "Baseten: Groundhog 1"
+          created: 1795210420
+          description: >-
+            Groundhog 1 is a decision model from Base Labs, Baseten's research team, built
+            on Gemma 4 26B A4B, a mixture-of-experts model with 4B active parameters. Given a
+            state (text, JSON,...
+          context_length: 16384
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000035"
+            completion: "0"
+          top_provider:
+            context_length: 16384
+            max_completion_tokens: 14745
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/baseten/groundhog-1-20261120/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: baseten/bison-1
+          canonical_slug: baseten/bison-1-20261120
+          hugging_face_id: baselabs/bison-1
+          name: "Baseten: Bison 1"
+          created: 1795210416
+          description: >-
+            Bison 1 is a 31B decision model from Base Labs, Baseten's research team, built
+            on Gemma 4 31B. Given a state (text, JSON, or images) and typed questions
+            (yes/no, multiple...
+          context_length: 135168
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.0000001"
+            completion: "0"
+          top_provider:
+            context_length: 135168
+            max_completion_tokens: 121651
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/baseten/bison-1-20261120/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: microsoft/microsoft-decision-1.1
+          canonical_slug: microsoft/microsoft-decision-1.1-20261117
+          hugging_face_id: null
+          name: "Microsoft: Microsoft-Decision-1.1"
+          created: 1794938255
+          description: >-
+            Microsoft-Decision-1.1 is a model from Microsoft built for fast
+            decision-making, and the successor to Microsoft-Decision-1. Instead of generating text, it reads
+            the provided content and returns a calibrated probability for...
+          context_length: 32768
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 32768
+            max_completion_tokens: 29491
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/microsoft/microsoft-decision-1.1-20261117/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 68
+        - id: liquid/d1.2-ultra
+          canonical_slug: liquid/d1.2-ultra-20261116
+          hugging_face_id: null
+          name: "LiquidAI: d1.2-ultra"
+          created: 1794861918
+          description: >-
+            d1.2-ultra is Liquid AI's most capable omnimodal decision model. Designed for
+            complex classification, multimodal understanding, information extraction, and
+            high-stakes automated decision-making.
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/liquid/d1.2-ultra-20261116/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 75
+        - id: liquid/d1.2
+          canonical_slug: liquid/d1.2-20261116
+          hugging_face_id: null
+          name: "LiquidAI: d1.2"
+          created: 1794861505
+          description: >-
+            d1.2 is Liquid AI's fast, cost-efficient omnimodal decision model. Built for
+            classification, routing, information extraction, object detection, and automated
+            decision-making at scale.
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000002"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/liquid/d1.2-20261116/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 69
+        - id: heygen/heygen-decision-1-turbo
+          canonical_slug: heygen/heygen-decision-1-turbo-20261112
+          hugging_face_id: null
+          name: "HeyGen: HeyGen Decision 1 Turbo"
+          created: 1794530513
+          description: >-
+            HeyGen Decision 1 Turbo is a fast, lower-cost multimodal decision model for
+            high-volume moderation, classification, and routing across text, images, audio, and
+            video. Screen each upload against your content policy,...
+          context_length: 262144
+          architecture:
+            modality: text+image+audio+video->decisions
+            input_modalities:
+            - text
+            - image
+            - video
+            - audio
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000009"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/heygen/heygen-decision-1-turbo-20261112/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: heygen/heygen-decision-1
+          canonical_slug: heygen/heygen-decision-1-20261112
+          hugging_face_id: null
+          name: "HeyGen: HeyGen Decision 1"
+          created: 1794530508
+          description: >-
+            HeyGen Decision 1 is a multimodal decision model for complex judgments across
+            text, images, audio, and video. Use it for creative review, training QA, and
+            context-sensitive moderation. Does a localized...
+          context_length: 262144
+          architecture:
+            modality: text+image+audio+video->decisions
+            input_modalities:
+            - text
+            - image
+            - video
+            - audio
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000014"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/heygen/heygen-decision-1-20261112/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: perplexity/pplx-decider-flash-v1.3:free
+          canonical_slug: perplexity/pplx-decider-flash-v1.3-20261112
+          hugging_face_id: null
+          name: "Perplexity: Decider Flash V1.3 (free)"
+          created: 1794507466
+          description: >-
+            Decider Flash V1.3 is a decision model from Perplexity, a smaller, lower-cost
+            sibling of [Decider V1.3](/perplexity/pplx-decider-v1.3) with the same API
+            contract. Instead of generating text, it reads content passed as...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/perplexity/pplx-decider-flash-v1.3-20261112/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 64
+        - id: perplexity/pplx-decider-v1.3:free
+          canonical_slug: perplexity/pplx-decider-v1.3-20261112
+          hugging_face_id: null
+          name: "Perplexity: Decider V1.3 (free)"
+          created: 1794507462
+          description: >-
+            Decider V1.3 is a decision model from Perplexity, succeeding [Decider
+            V1.2](/perplexity/pplx-decider-v1.2). Instead of generating text, it reads content passed
+            as `state` (text, JSON, or images) and returns typed, probabilistic answers...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/perplexity/pplx-decider-v1.3-20261112/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 70
+        - id: google/gemini-decision-1
+          canonical_slug: google/gemini-decision-1-20261111
+          hugging_face_id: null
+          name: "Google: Gemini Decision 1"
+          created: 1794402686
+          description: >-
+            Gemini Decision 1 is Google's model for the Decisions API. It answers
+            structured questions about an input state (true/false, multiple choice with up to 255
+            options, and score with up...
+          context_length: 262144
+          architecture:
+            modality: text+image+file+audio+video->decisions
+            input_modalities:
+            - text
+            - image
+            - audio
+            - video
+            - file
+            output_modalities:
+            - decisions
+            tokenizer: Gemini
+            instruct_type: null
+          pricing:
+            prompt: "0.0000001"
+            completion: "0"
+            web_search: "0.014"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/google/gemini-decision-1-20261111/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 66
+        - id: nace-ai/drex-max-finance
+          canonical_slug: nace-ai/drex-max-finance-20261110
+          hugging_face_id: null
+          name: "Nace.AI: Drex Max Finance"
+          created: 1794275820
+          description: >-
+            Drex Max Finance is a finance-tuned version of Nace.AI's Drex Max, a 27B
+            multimodal decision model. Given a state as text, JSON, or images such as invoices,
+            receipts, and statements,...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000006"
+            completion: "0"
+            input_cache_read: "0.00000006"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/nace-ai/drex-max-finance-20261110/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: parallel/decisions-fast
+          canonical_slug: parallel/decisions-fast-20261106
+          hugging_face_id: null
+          name: "Parallel: Decisions Fast"
+          created: 1793940659
+          description: >-
+            Decisions Fast is Parallel's web-grounded Decisions model. Instead of
+            generating text, it reads the content passed as `state` (text or JSON), researches the
+            live web, and returns typed answers to...
+          context_length: 32000
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+            request: "0.001"
+          top_provider:
+            context_length: 32000
+            max_completion_tokens: 28800
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/parallel/decisions-fast-20261106/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: morph/reflex
+          canonical_slug: morph/reflex-20261103
+          hugging_face_id: null
+          name: "Morph: Reflex"
+          created: 1793741446
+          description: >-
+            Morph's decision model. Answers typed choice, noul and score questions about a
+            state. The state is prefix-cached across requests, so repeat questions on the
+            same state bill at the cached-input...
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+            input_cache_read: "0.000000002"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/morph/reflex-20261103/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: cloudflare/clairic
+          canonical_slug: cloudflare/clairic-20261029
+          hugging_face_id: Cloudflare/clairic
+          name: "Cloudflare: Clairic"
+          created: 1793737067
+          description: >-
+            Clairic is Cloudflare's System One-style extraction model served on Workers AI.
+            Given a text state and optional images plus a schema of typed fields, it
+            extracts, computes, estimates, and forecasts...
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.0000001"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/cloudflare/clairic-20261029/endpoints
+          endpoints:
+          - /api/alpha/extractions
+        - id: baseten/joey-1
+          canonical_slug: baseten/joey-1-20261029
+          hugging_face_id: baselabs/joey-1
+          name: "Baseten: Joey 1"
+          created: 1793301887
+          description: >-
+            Joey 1 is a 2B decision model from Base Labs, Baseten's research team, built on
+            Qwen3.5-2B. Given a state (text or JSON) and typed questions (yes/no, multiple
+            choice, or ordinal...
+          context_length: 16384
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000001"
+            completion: "0"
+          top_provider:
+            context_length: 16384
+            max_completion_tokens: 14745
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/baseten/joey-1-20261029/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: ~liquid/d1-ultra-latest
+          canonical_slug: ~liquid/d1-ultra-latest
+          alias_target:
+            name: "LiquidAI: d1.3-ultra"
+            slug: liquid/d1.3-ultra
+          hugging_face_id: null
+          name: "LiquidAI: d1-ultra Latest"
+          created: 1793127477
+          description: This model always redirects to the latest model in the d1-ultra family.
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Router
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/~liquid/d1-ultra-latest/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: ~liquid/d1-latest
+          canonical_slug: ~liquid/d1-latest
+          alias_target:
+            name: "LiquidAI: d1.2"
+            slug: liquid/d1.2
+          hugging_face_id: null
+          name: "LiquidAI: d1 Latest"
+          created: 1793127475
+          description: This model always redirects to the latest model in the d1 family.
+          context_length: 65536
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Router
+            instruct_type: null
+          pricing:
+            prompt: "0.00000002"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/~liquid/d1-latest/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          - /api/alpha/extractions
+        - id: baseten/mammoth-1
+          canonical_slug: baseten/mammoth-1-20261021
+          hugging_face_id: baselabs/mammoth-1
+          name: "Baseten: Mammoth 1"
+          created: 1792622578
+          description: >-
+            Mammoth 1 is a 27B decision model from Base Labs, Baseten's research team,
+            built on Qwen3.5-27B. Given a state (text or JSON) and typed questions (yes/no,
+            multiple choice, or ordinal...
+          context_length: 16384
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.0000001"
+            completion: "0"
+          top_provider:
+            context_length: 16384
+            max_completion_tokens: 14745
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/baseten/mammoth-1-20261021/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 71
+        - id: baseten/elephant-1
+          canonical_slug: baseten/elephant-1-20261021
+          hugging_face_id: baselabs/elephant-1
+          name: "Baseten: Elephant 1"
+          created: 1792622577
+          description: >-
+            Elephant 1 is a 9B decision model from Base Labs, Baseten's research team,
+            built on Qwen3.5-9B. Given a state (text or JSON) and typed questions (yes/no,
+            multiple choice, or ordinal...
+          context_length: 16384
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000035"
+            completion: "0"
+          top_provider:
+            context_length: 16384
+            max_completion_tokens: 14745
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/baseten/elephant-1-20261021/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 66
+        - id: nace-ai/drex-max
+          canonical_slug: nace-ai/drex-max-20261016
+          hugging_face_id: null
+          name: "Nace.AI: Drex Max"
+          created: 1792607412
+          description: >-
+            Drex Max is the largest decision model from Nace.AI, the successor to [Drex
+            v2.0](https://openrouter.ai/nace-ai/drex-v2.0). Given a state (text, JSON, or up to
+            four images) and typed questions (yes/no, multiple choice,...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000006"
+            completion: "0"
+            input_cache_read: "0.00000006"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/nace-ai/drex-max-20261016/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: perplexity/pplx-decider-flash-v1.2
+          canonical_slug: perplexity/pplx-decider-flash-v1.2-20261016
+          hugging_face_id: perplexity-ai/pplx-decider-flash-v1.2
+          name: "Perplexity: Decider Flash V1.2"
+          created: 1792183496
+          description: >-
+            Decider Flash V1.2 is a 4B-parameter decision model from Perplexity, a smaller,
+            lower-cost sibling of [Decider V1.2](/perplexity/pplx-decider-v1.2) with the
+            same API contract. Instead of generating text, it reads content passed...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000001"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/perplexity/pplx-decider-flash-v1.2-20261016/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 60
+        - id: perplexity/pplx-decider-v1.2
+          canonical_slug: perplexity/pplx-decider-v1.2-20261016
+          hugging_face_id: perplexity-ai/pplx-decider-v1.2
+          name: "Perplexity: Decider V1.2"
+          created: 1792183495
+          description: >-
+            Decider V1.2 is a new 27B checkpoint of Perplexity's decision model, succeeding
+            [Decider V1.1 27B](/perplexity/pplx-decider-v1.1-27b) with the same API
+            contract. Instead of generating text, it reads content passed as `state`...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000002"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/perplexity/pplx-decider-v1.2-20261016/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 70
+        - id: ~perplexity/pplx-decider-flash-latest
+          canonical_slug: ~perplexity/pplx-decider-flash-latest
+          alias_target:
+            name: "Perplexity: Decider Flash V1.3"
+            slug: perplexity/pplx-decider-flash-v1.3
+          hugging_face_id: null
+          name: "Perplexity: Decider Flash Latest"
+          created: 1792173791
+          description: This model always redirects to the latest model in the Decider Flash family.
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Router
+            instruct_type: null
+          pricing:
+            prompt: "0.00000001"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/~perplexity/pplx-decider-flash-latest/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: respan/span-02
+          canonical_slug: respan/span-02-20261015
+          hugging_face_id: null
+          name: "Respan: Span-02"
+          created: 1792108973
+          description: "Span-02 is an open-weight decision model from Respan. It reads a state of text and images and answers the questions you define about it: picking one of several options, a..."
+          context_length: 131072
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000001"
+            completion: "0"
+          top_provider:
+            context_length: 131072
+            max_completion_tokens: 117964
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/respan/span-02-20261015/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: liquid/d1-ultra
+          canonical_slug: liquid/d1-ultra-20261015
+          hugging_face_id: null
+          name: "LiquidAI: d1-ultra"
+          created: 1792108354
+          description: >-
+            d1-ultra is Liquid AI's largest decision model, served as a System One
+            endpoint. Send a state of text and images along with typed questions, and it returns a
+            choice, a...
+          context_length: 32768
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+            input_cache_read: "0.000000042"
+          top_provider:
+            context_length: 32768
+            max_completion_tokens: 29491
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/liquid/d1-ultra-20261015/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 71
+        - id: typesafe/jev-1.14
+          canonical_slug: typesafe/jev-1.14-20261014
+          hugging_face_id: null
+          name: "TypeSafe: Jev 1.14"
+          created: 1792021417
+          description: >-
+            Jev 1.14 is the latest version of Jev, TypeSafe's structured decision model and
+            the first of its System One models. System One models make fast, structured
+            decisions for software, returning...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/typesafe/jev-1.14-20261014/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 66
+        - id: ~perplexity/pplx-decider-latest
+          canonical_slug: ~perplexity/pplx-decider-latest
+          alias_target:
+            name: "Perplexity: Decider V1.3"
+            slug: perplexity/pplx-decider-v1.3
+          hugging_face_id: null
+          name: "Perplexity: Decider Latest"
+          created: 1792003377
+          description: This model always redirects to the latest model in the Decider family.
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Router
+            instruct_type: null
+          pricing:
+            prompt: "0.00000002"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/~perplexity/pplx-decider-latest/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: scaledown/classify-1
+          canonical_slug: scaledown/classify-1-20260928
+          hugging_face_id: null
+          name: "ScaleDown: Classify-1"
+          created: 1791893334
+          description: >-
+            Classify-1 is a structured decision model from ScaleDown, served through
+            OpenRouter's Decisions API. It scores text or a document against caller-defined choice,
+            yes/no, and ordered-scale questions and returns calibrated probabilities...
+          context_length: 1000000
+          architecture:
+            modality: text+image+file->decisions
+            input_modalities:
+            - text
+            - image
+            - file
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000004"
+            completion: "0"
+          top_provider:
+            context_length: 1000000
+            max_completion_tokens: 900000
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/scaledown/classify-1-20260928/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: nace-ai/drex-v2.0
+          canonical_slug: nace-ai/drex-v2.0-20261009
+          hugging_face_id: null
+          name: "Nace.AI: Drex v2.0"
+          created: 1791827066
+          description: >-
+            Drex v2.0 is a 35B mixture-of-experts decision model (3B active) from Nace.AI,
+            the larger successor to [Drex v1.5](https://openrouter.ai/nace-ai/drex-v1.5).
+            Given a state (text or JSON) and typed questions (yes/no, multiple choice,...
+          context_length: 131072
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000006"
+            completion: "0"
+          top_provider:
+            context_length: 131072
+            max_completion_tokens: 117964
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/nace-ai/drex-v2.0-20261009/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 62
+        - id: microsoft/microsoft-decision-1
+          canonical_slug: microsoft/microsoft-decision-1-20261009
+          hugging_face_id: null
+          name: "Microsoft: Microsoft-Decision-1"
+          created: 1791584978
+          description: >-
+            Microsoft-Decision-1 is a small model built for fast decision-making. Instead
+            of generating text, it reads the provided content and returns a calibrated
+            probability for each fixed answer option, so the...
+          context_length: 32768
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 32768
+            max_completion_tokens: 29491
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/microsoft/microsoft-decision-1-20261009/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 62
+        - id: nace-ai/drex-v1.5
+          canonical_slug: nace-ai/drex-v1.5-20261009
+          hugging_face_id: nace-ai/drex-v1.5
+          name: "Nace.AI: Drex v1.5"
+          created: 1791583576
+          description: >-
+            Drex v1.5 is a 9B decision model from Nace.AI. Given a state (text or JSON) and
+            typed questions (yes/no, multiple choice, or ordinal score), it returns a
+            calibrated probability for...
+          context_length: 131072
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000004"
+            completion: "0"
+          top_provider:
+            context_length: 131072
+            max_completion_tokens: 117964
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/nace-ai/drex-v1.5-20261009/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: cloudflare/clef-omni
+          canonical_slug: cloudflare/clef-omni-20261009
+          hugging_face_id: Cloudflare/clef-omni
+          name: "Cloudflare: Clef Omni"
+          created: 1791577078
+          description: >-
+            Clef Omni is the mixture-of-experts member of Cloudflare's open-source Clef
+            decision model family, a fine-tune of Qwen3-Omni-30B-A3B (30B total, 3B active
+            parameters) served on Workers AI. It turns a state...
+          context_length: 65536
+          architecture:
+            modality: text+image+audio+video->decisions
+            input_modalities:
+            - text
+            - image
+            - audio
+            - video
+            output_modalities:
+            - decisions
+            tokenizer: Qwen
+            instruct_type: null
+          pricing:
+            prompt: "0.00000015"
+            completion: "0"
+          top_provider:
+            context_length: 65536
+            max_completion_tokens: 58982
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/cloudflare/clef-omni-20261009/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 58
+        - id: upstage/solar-decide-flash
+          canonical_slug: upstage/solar-decide-flash-20261008
+          hugging_face_id: null
+          name: "Upstage: Solar Decide Flash"
+          created: 1791419983
+          description: >-
+            Solar Decide Flash is Upstage's low-latency structured decision model, a faster
+            variant of [Solar Decide](/upstage/solar-decide) built on Solar Mini 4 and
+            served through the System One (`/v1/systemone`) API. Instead of...
+          context_length: 524288
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000005"
+            completion: "0"
+            input_cache_read: "0.00000005"
+          top_provider:
+            context_length: 524288
+            max_completion_tokens: 471859
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/upstage/solar-decide-flash-20261008/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: openai/gpt-6-luna-decisions
+          canonical_slug: openai/gpt-6-luna-decisions-20261006
+          hugging_face_id: null
+          name: "OpenAI: GPT-6 Luna Decisions"
+          created: 1791321558
+          description: >-
+            GPT-6 Luna Decisions is [GPT-6 Luna](/openai/gpt-6-luna) served through
+            OpenAI's Decisions API. Instead of generating text, it reads the content passed as
+            `state` (text, JSON, or images) and returns typed, probabilistic...
+          context_length: 1050000
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: GPT
+            instruct_type: null
+          pricing:
+            prompt: "0.0000001"
+            completion: "0"
+            web_search: "0.01"
+            input_cache_read: "0"
+            input_cache_write: "0"
+          top_provider:
+            context_length: 1050000
+            max_completion_tokens: 945000
+            is_moderated: true
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/openai/gpt-6-luna-decisions-20261006/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 60
+        - id: cloudflare/clef-flash
+          canonical_slug: cloudflare/clef-flash
+          hugging_face_id: Cloudflare/clef-flash
+          name: "Cloudflare: Clef Flash"
+          created: 1790870973
+          description: >-
+            Clef-flash is the fast 9B member of Cloudflare's open-source Clef decision
+            model family, a fine-tune of Qwen3.5-9B served on Workers AI. It turns a state (text
+            or structured JSON) plus...
+          context_length: 24576
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Qwen
+            instruct_type: null
+          pricing:
+            prompt: "0.000000038"
+            completion: "0"
+          top_provider:
+            context_length: 24576
+            max_completion_tokens: 22118
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/cloudflare/clef-flash/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: cloudflare/clef
+          canonical_slug: cloudflare/clef
+          hugging_face_id: Cloudflare/clef
+          name: "Cloudflare: Clef"
+          created: 1790870972
+          description: >-
+            Clef is Cloudflare's open-source 27B multimodal decision model, a fine-tune of
+            Qwen3.8-27B served on Workers AI. It turns a state (text or structured JSON) plus
+            a schema of typed questions...
+          context_length: 65537
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Qwen
+            instruct_type: null
+          pricing:
+            prompt: "0.000000192"
+            completion: "0"
+          top_provider:
+            context_length: 65537
+            max_completion_tokens: 58983
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/cloudflare/clef/endpoints
+          endpoints:
+          - /api/alpha/decisions
+          benchmarks:
+            design_arena: []
+            artificial_analysis:
+              intelligence_index: null
+              coding_index: null
+              agentic_index: null
+              finance_and_accounting_index: null
+              strategy_and_ops_index: null
+              legal_index: null
+              healthcare_and_medical_index: null
+              engineering_index: null
+              economics_index: null
+              cyber_index: null
+              openness_index: null
+              multilingual_index: null
+              decision_index: 60
+        - id: togethercomputer/tev1-4b-experimental
+          canonical_slug: togethercomputer/tev1-4b-experimental-20260923
+          hugging_face_id: togethercomputer/Tev1-4B-experimental
+          name: "Together: Tev1 4B Experimental"
+          created: 1790795429
+          description: >-
+            Tev1 4B Experimental is an experimental decision model from Together AI, a
+            supervised fine-tune of Qwen3.5-4B trained to choose one option from a structured
+            state, question, and list of 2-24...
+          context_length: 32768
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Qwen3
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 32768
+            max_completion_tokens: 8
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/togethercomputer/tev1-4b-experimental-20260923/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: upstage/solar-decide
+          canonical_slug: upstage/solar-decide-20260928
+          hugging_face_id: null
+          name: "Upstage: Solar Decide"
+          created: 1790592657
+          description: >-
+            Solar Decide is Upstage's structured decision model, served as a System One
+            endpoint on Solar Mini 4. Send a state along with typed questions, and it returns a
+            choice, a...
+          context_length: 524288
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000005"
+            completion: "0"
+            input_cache_read: "0.00000005"
+          top_provider:
+            context_length: 524288
+            max_completion_tokens: 471859
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/upstage/solar-decide-20260928/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: respan/span-01
+          canonical_slug: respan/span-01-20260925
+          hugging_face_id: null
+          name: "Respan: Span-01"
+          created: 1790387550
+          description: >-
+            Span-01 is a behavior scoring model from Respan. It reads a conversation span
+            and returns, for each plain-language behavior you define, the probability that the
+            behavior is present. It is...
+          context_length: 0
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.00000002"
+            completion: "0"
+          top_provider:
+            context_length: 0
+            max_completion_tokens: 0
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/respan/span-01-20260925/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: respan/span-01-lite
+          canonical_slug: respan/span-01-lite-20260925
+          hugging_face_id: null
+          name: "Respan: Span-01 Lite"
+          created: 1790387542
+          description: >-
+            Span-01 Lite is the free, lighter tier of Span-01, a behavior scoring model
+            from Respan. It returns, for each plain-language behavior you define, the
+            probability that the behavior is present...
+          context_length: 0
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+          top_provider:
+            context_length: 0
+            max_completion_tokens: 0
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/respan/span-01-lite-20260925/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: respan/span-01-lite:free
+          canonical_slug: respan/span-01-lite-20260925
+          hugging_face_id: null
+          name: "Respan: Span-01 Lite (free)"
+          created: 1790387542
+          description: >-
+            Span-01 Lite is the free, lighter tier of Span-01, a behavior scoring model
+            from Respan. It returns, for each plain-language behavior you define, the
+            probability that the behavior is present...
+          context_length: 0
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0"
+            completion: "0"
+          top_provider:
+            context_length: 0
+            max_completion_tokens: 0
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/respan/span-01-lite-20260925/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: jaredpalmer/kev-4b
+          canonical_slug: jaredpalmer/kev-4b-20260924
+          hugging_face_id: jaredpalmer/kev-4b
+          name: "Jared Palmer: Kev 4B"
+          created: 1790354233
+          description: >-
+            Kev 4B is a small open-weight decision model from Jared Palmer, built as a LoRA
+            adapter and pointer head on Qwen3.5-4B-Base and served over the same
+            /v1/systemone contract as TypeSafe's...
+          context_length: 8192
+          architecture:
+            modality: text->decisions
+            input_modalities:
+            - text
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 8192
+            max_completion_tokens: 7372
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/jaredpalmer/kev-4b-20260924/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: ~typesafe/jev-latest
+          canonical_slug: ~typesafe/jev-latest
+          alias_target:
+            name: "TypeSafe: Jev 1.14"
+            slug: typesafe/jev-1.14
+          hugging_face_id: null
+          name: "TypeSafe: Jev Latest"
+          created: 1789689685
+          description: This model always redirects to the latest model in the Jev family.
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Router
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/~typesafe/jev-latest/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        - id: typesafe/jev-1.13
+          canonical_slug: typesafe/jev-1.13-20260917
+          hugging_face_id: null
+          name: "TypeSafe: Jev 1.13"
+          created: 1789689684
+          description: >-
+            Jev is a structured decision model from TypeSafe, and the first of its System
+            One models. System One models make fast, structured decisions for software,
+            returning a typed choice rather...
+          context_length: 262144
+          architecture:
+            modality: text+image->decisions
+            input_modalities:
+            - text
+            - image
+            output_modalities:
+            - decisions
+            tokenizer: Other
+            instruct_type: null
+          pricing:
+            prompt: "0.000000042"
+            completion: "0"
+          top_provider:
+            context_length: 262144
+            max_completion_tokens: 235929
+            is_moderated: false
+          per_request_limits: null
+          supported_parameters: []
+          default_parameters: {}
+          supported_voices: null
+          knowledge_cutoff: null
+          expiration_date: null
+          links:
+            details: /api/v1/models/typesafe/jev-1.13-20260917/endpoints
+          endpoints:
+          - /api/alpha/decisions
+        total_count: 46
+        links:
+          next: null
+  recorded_at: 2026-11-25T12:00:00+00:00

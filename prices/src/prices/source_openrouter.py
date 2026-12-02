@@ -16,6 +16,8 @@ from .utils import distinct_mtok, mtok, package_dir
 from .variants import rate_pairs, shape
 
 MODELS_URL = 'https://openrouter.ai/api/v1/models'
+# The default list holds only models that output text. Decision models are listed under their own output modality.
+MODEL_LIST_PARAMS: list[dict[str, str]] = [{}, {'output_modalities': 'decisions'}]
 MIN_MODEL_COUNT = 100
 # Endpoint rates move with discounts and new hosts, so small moves are drift rather than price changes.
 PRICE_TOLERANCE = Decimal('0.05')
@@ -101,7 +103,8 @@ class OpenRouterModel(BaseModel):
             prices=self.pricing.model_price(),
             # Only for the `openrouter` provider's own records: OpenRouter's `context_length` describes
             # their offering, not what the model's native provider enforces.
-            context_window=self.context_length if include_context_window else None,
+            # OpenRouter reports 0 for a model whose context length it doesn't know.
+            context_window=(self.context_length or None) if include_context_window else None,
         )
 
 
@@ -369,10 +372,14 @@ def with_batch_cache_writes(batch: OpenRouterModel, base: OpenRouterModel) -> Op
 def update_openrouter_provider(provider_path: Path | None = None) -> None:
     """Update only the `openrouter` provider's prices, keeping a dated entry for every rate change."""
     with httpx2.Client(timeout=30.0, follow_redirects=True) as client:
-        response = client.get(MODELS_URL)
-        response.raise_for_status()
+        by_id: dict[str, OpenRouterModel] = {}
+        for params in MODEL_LIST_PARAMS:
+            response = client.get(MODELS_URL, params=params)
+            response.raise_for_status()
+            for model in OpenRouterResponse.model_validate_json(response.content).data:
+                by_id.setdefault(model.id, model)
         listed: list[OpenRouterModel] = []
-        for model in OpenRouterResponse.model_validate_json(response.content).data:
+        for model in by_id.values():
             if model.has_fixed_price():
                 response = client.get(f'{MODELS_URL}/{model.id}/endpoints')
                 response.raise_for_status()
