@@ -325,6 +325,17 @@ def test_blank_page_is_an_error_not_a_hash() -> None:
     assert candidate.providers['Sample'].sources[PRICES].hash is None
 
 
+def test_rendered_page_larger_than_one_pipe_read_is_read_to_the_end(tmp_path: Path) -> None:
+    chrome = tmp_path / 'chrome'
+    chrome.write_text(
+        '#!/bin/sh\nprintf "<p>"\ni=0\nwhile [ $i -lt 3000 ]; do printf "%0100d " $i; i=$((i+1)); done\n'
+        'sleep 0.2\nprintf "the end</p>"\n'
+    )
+    chrome.chmod(0o755)
+    html = asyncio.run(price_check_changes.render(PRICES, str(chrome)))
+    assert len(html) > 300_000 and html.endswith(b'the end</p>')
+
+
 def test_oversized_rendered_page_is_an_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(price_check_changes, 'MAX_BYTES', 5)
     chrome = tmp_path / 'chrome'

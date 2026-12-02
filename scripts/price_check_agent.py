@@ -47,8 +47,10 @@ SHELL_ENV_NAMES = frozenset(
 def browser() -> CDPBrowser[None]:
     """A headless Chrome for official pages that have no prices until their JavaScript has run.
 
-    Chrome may only open the exact official hosts `web_fetch` may fetch, not their subdomains, and starts on the first
-    browser tool call.
+    Chrome may only navigate to, and send data to, the exact official hosts `web_fetch` may fetch, not their
+    subdomains. A page's own scripts, styles, fonts and images load from wherever the page names, since most pricing
+    pages need a CDN to render; in the gh-aw container the firewall still limits those to its allowed domains.
+    Chrome starts on the first browser tool call.
     Chrome's own sandbox needs kernel features the gh-aw container lacks, so the container is the boundary;
     set `PRICE_CHECK_CHROME_SANDBOX=1` to keep it on elsewhere.
     `PRICE_CHECK_BROWSER_DRIVER` names a decision model, such as `typesafe:jev-latest`, and adds the `drive` tool.

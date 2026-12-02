@@ -213,12 +213,21 @@ async def render(url: str, chrome: str) -> bytes:
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.DEVNULL,
     )
-    assert process.stdout is not None
+    stream = process.stdout
+    assert stream is not None
+
+    async def read_all() -> bytes:
+        # Read to the end of the stream: a single read can return before Chrome has written everything.
+        output = bytearray()
+        while chunk := await stream.read(65536):
+            output += chunk
+            if len(output) > MAX_BYTES:
+                raise TooLargeError
+        await process.wait()
+        return bytes(output)
+
     try:
-        stdout = await asyncio.wait_for(process.stdout.read(MAX_BYTES + 1), RENDER_TIMEOUT)
-        if len(stdout) > MAX_BYTES:
-            raise TooLargeError
-        await asyncio.wait_for(process.wait(), RENDER_TIMEOUT)
+        stdout = await asyncio.wait_for(read_all(), RENDER_TIMEOUT)
     except (TimeoutError, TooLargeError):
         process.kill()
         await process.wait()
@@ -268,12 +277,12 @@ async def _fetch_once(
                 return previous
             if response.status_code != 200:
                 return SourceState(error=f'HTTP {response.status_code}')
-            content = b''
+            content = bytearray()
             async for chunk in response.aiter_bytes():
                 content += chunk
                 if len(content) > MAX_BYTES:
                     raise TooLargeError
-        text = page_text(content, response.headers.get('content-type', ''))
+        text = page_text(bytes(content), response.headers.get('content-type', ''))
         if not text:
             # A blank page must not become the stored text: later blank responses would then look unchanged.
             return SourceState(error=EMPTY_ERROR)

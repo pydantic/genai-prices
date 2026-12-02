@@ -273,8 +273,9 @@ as inline code, with a length limit, so it cannot mention users or add links.
 
 `scripts/price_check_agent.py` gives the agent Pydantic AI's `CDPBrowser` capability next to `web-fetch`. The agent loads
 it for a source the manifest lists under `browser_sources`, and to retry a page that `web-fetch` returned refused,
-truncated or without prices. Chrome starts on the first browser call and may open only the exact official hosts
-`web-fetch` may fetch, not their subdomains. Chrome's own sandbox is off because the AWF container cannot start it; the container is the isolation boundary.
+truncated or without prices. Chrome starts on the first browser call and may navigate only to the exact official
+hosts `web-fetch` may fetch, not their subdomains. A page's scripts, styles and images load from wherever the page names,
+within the AWF firewall's allowed domains. Chrome's own sandbox is off because the AWF container cannot start it; the container is the isolation boundary.
 Sources under `browser_sources` are also rendered with `chrome --headless --dump-dom` before they are hashed, because
 their static HTML does not change when their prices do.
 
