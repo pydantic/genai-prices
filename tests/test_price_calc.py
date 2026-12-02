@@ -156,7 +156,7 @@ def test_muse_spark_standard_and_contributor_prices(
 def test_baseten_nemotron_matches_the_served_build_name(
     model_ref: str, expected_model_id: str, expected_prices: ModelPrice
 ):
-    """Baseten's responses name the quantised build, so the name a caller requested gains an `-NVFP4` suffix."""
+    """Baseten's Super VL responses name the quantised build with `-NVFP4`. The Ultra suffix is assumed, not observed."""
     price = calc_price(
         Usage(input_tokens=1_000_000),
         model_ref,
