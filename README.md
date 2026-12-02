@@ -37,12 +37,12 @@ The following providers are currently supported:
 - [Anthropic](prices/providers/anthropic.yml) - 29 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 118 models
+- [AWS Bedrock](prices/providers/aws.yml) - 129 models
 - [Microsoft Azure](prices/providers/azure.yml) - 24 models
 - [Baseten](prices/providers/baseten.yml) - 22 models
 - [Cerebras](prices/providers/cerebras.yml) - 8 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 56 models
-- [Cohere](prices/providers/cohere.yml) - 9 models
+- [Cohere](prices/providers/cohere.yml) - 11 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
 - [Databricks](prices/providers/databricks.yml) - 20 models
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
@@ -71,7 +71,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 117 models
 - [OpenAI](prices/providers/openai.yml) - 122 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 926 models
+- [OpenRouter](prices/providers/openrouter.yml) - 927 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 25 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models

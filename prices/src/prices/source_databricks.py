@@ -10,7 +10,7 @@ from typing import Any, cast
 
 import httpx2
 
-from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
+from prices.prices_types import ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
 
@@ -81,7 +81,14 @@ def parse_page_data(page_data: dict[str, Any]) -> list[ModelInfo]:
             input_mtok, output_mtok, cache_read_mtok = (_usd(cell, row) for cell in cells[1:])
             prices = ModelPrice(input_mtok=input_mtok, output_mtok=output_mtok, cache_read_mtok=cache_read_mtok)
             models += [
-                ModelInfo(id=model_id, match=ClauseEquals(equals=model_id), prices=prices, prices_checked=date.today())
+                ModelInfo(
+                    id=model_id,
+                    match=ClauseOr.model_validate(
+                        {'or': [{'equals': model_id}, {'equals': f'system.ai.{model_id.removeprefix("databricks-")}'}]}
+                    ),
+                    prices=prices,
+                    prices_checked=date.today(),
+                )
                 for model_id in MODEL_IDS[name]
             ]
     return models

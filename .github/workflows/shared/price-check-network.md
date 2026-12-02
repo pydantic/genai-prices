@@ -2,7 +2,7 @@
 network:
   allowed:
     - defaults
-    - api.z.ai
+    - api.mistral.ai
     - ai.google.dev
     - api-docs.deepseek.com
     - api.arcee.ai
@@ -25,6 +25,7 @@ network:
     - docs.doubleword.ai
     - docs.fireworks.ai
     - docs.github.com
+    - docs.grok.com
     - docs.mistral.ai
     - docs.perplexity.ai
     - docs.together.ai

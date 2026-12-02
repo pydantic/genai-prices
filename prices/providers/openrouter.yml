@@ -278,6 +278,20 @@ models:
       input_mtok: 1.5
       output_mtok: 2.25
 
+  - id: amazon/ergo-1.0
+    name: Ergo 1.0
+    match:
+      equals: amazon/ergo-1.0
+    prices:
+      input_mtok: 1
+      cache_read_mtok: 0.03
+      output_mtok: 3
+    context_window: 1048568
+    prices_checked: 2026-12-01
+    price_comments: >-
+      OpenRouter serves Ergo from two Amazon Bedrock endpoints, at the global and US Geo rates. These are the global
+      rates, the lower of the two. Ref: https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints
+
   - id: amazon/nova-2-lite-v1
     name: Nova 2 Lite
     match:
