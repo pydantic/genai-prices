@@ -6138,6 +6138,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'microsoft-decision-1.1',
+        name: 'Microsoft Decision 1.1',
+        description:
+          'Microsoft-Decision-1.1 is the successor to Microsoft-Decision-1 for fast, low-cost decision tasks, sold on Microsoft Foundry.',
+        match: {
+          equals: 'microsoft-decision-1.1',
+        },
+        context_window: 32768,
+        price_comments:
+          "Global deployment rate, input only. The Azure retail prices API lists meter `Decision 1.1 Gl 1M Tokens` at $0.042 from 2026-11-01, and Data Zone deployments at $0.046 (US) and $0.05 (EU), which are not modelled. The context window is the one OpenRouter lists for its Azure endpoint. Refs: https://prices.azure.com/api/retail/prices?$filter=productName eq 'Microsoft Decision Models', https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/, https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints",
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
         id: 'o1',
         match: {
           or: [
@@ -7337,8 +7352,9 @@ export const data: Provider[] = [
             },
           ],
         },
-        context_window: 65536,
-        price_comments: 'Input only, $0.09 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/',
+        context_window: 24576,
+        price_comments:
+          'Input only, $0.038 per million tokens, down from $0.09 on 2026-10-19. The model page gives a context window of 24,576 tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/',
         prices: [
           {
             prices: {
@@ -12574,6 +12590,23 @@ export const data: Provider[] = [
           },
         ],
       },
+      {
+        api_flavor: 'decisions',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'total_input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: 'total_output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
     ],
     fallback_model_providers: ['anthropic'],
     models: [
@@ -15141,6 +15174,21 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'gemini-decision-1',
+        name: 'Gemini Decision 1',
+        description:
+          "Google's multimodal decision model. It answers typed questions about text, images, video, audio and PDFs through the Decisions API, and generates no output tokens.",
+        match: {
+          equals: 'gemini-decision-1',
+        },
+        context_window: 262144,
+        price_comments:
+          'Released 2026-11-11 on the Gemini API. Input only: $0.10 per million tokens for every modality, and output is "Not applicable (0 output tokens)". Shared input is billed once per request. There is no context caching rate and no Batch API. Google Cloud\'s pricing pages do not list it. Refs: https://ai.google.dev/gemini-api/docs/pricing#gemini-decision, https://aistudio.google.com/docs/models/gemini-decision-1, https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/',
+        prices: {
+          input_mtok: 0.1,
+        },
       },
       {
         id: 'gemini-embedding-001',
@@ -33138,18 +33186,57 @@ export const data: Provider[] = [
         },
         context_window: 1050000,
         price_comments:
-          'Decisions input is billed at the standard GPT-6 Luna input rate, with the 2x rate applying above 272K input tokens. Cache subsets are included in input pricing and have no separate charge. Regional-processing +10% premiums are not represented here, consistent with the standard OpenAI provider. Refs: https://developers.openai.com/api/docs/guides/decisions, https://developers.openai.com/api/reference/resources/decisions, https://developers.openai.com/api/docs/models/gpt-6-luna',
-        prices: {
-          input_mtok: {
-            base: 0.1,
-            tiers: [
-              {
-                start: 272000,
-                price: 0.2,
+          'Decisions input is billed at the standard GPT-6 Luna input rate, with the 2x rate applying above 272K input tokens. Output tokens are not charged. Until general availability on 2026-10-22 the API had no prompt caching, and cache subsets had no separate charge. From that date cache reads and cache writes bill at the standard GPT-6 Luna prompt caching rates, 10% and 1.25x of the input rate. Regional-processing +10% premiums are not represented here, consistent with the standard OpenAI provider. Refs: https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability, https://developers.openai.com/api/reference/resources/decisions, https://developers.openai.com/api/docs/models/gpt-6-luna',
+        prices: [
+          {
+            prices: {
+              input_mtok: {
+                base: 0.1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.2,
+                  },
+                ],
               },
-            ],
+            },
           },
-        },
+          {
+            constraint: {
+              start_date: '2026-10-22',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 0.1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.2,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 0.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.01,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.02,
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
     ],
   },
@@ -52281,9 +52368,22 @@ export const data: Provider[] = [
         id: 'pplx-decider-flash-v1.2',
         name: 'Decider Flash V1.2',
         match: {
+          equals: 'pplx-decider-flash-v1.2',
+        },
+        context_window: 262144,
+        price_comments:
+          'Decisions API: output tokens are free and there is no per-request fee. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
+        prices: {
+          input_mtok: 0.01,
+        },
+      },
+      {
+        id: 'pplx-decider-flash-v1.3',
+        name: 'Decider Flash V1.3',
+        match: {
           or: [
             {
-              equals: 'pplx-decider-flash-v1.2',
+              equals: 'pplx-decider-flash-v1.3',
             },
             {
               equals: 'pplx-decider-flash-latest',
@@ -52293,17 +52393,9 @@ export const data: Provider[] = [
             },
           ],
         },
+        context_window: 262144,
         price_comments:
-          'Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects this model. https://docs.perplexity.ai/docs/decisions/quickstart',
-        prices: {
-          input_mtok: 0.01,
-        },
-      },
-      {
-        id: 'pplx-decider-flash-v1.3',
-        match: {
-          equals: 'pplx-decider-flash-v1.3',
-        },
+          'Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects this model. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
         prices: {
           input_mtok: 0.01,
         },
@@ -52338,9 +52430,22 @@ export const data: Provider[] = [
         id: 'pplx-decider-v1.2',
         name: 'Decider V1.2',
         match: {
+          equals: 'pplx-decider-v1.2',
+        },
+        context_window: 262144,
+        price_comments:
+          'Decisions API: output tokens are free and there is no per-request fee. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
+        id: 'pplx-decider-v1.3',
+        name: 'Decider V1.3',
+        match: {
           or: [
             {
-              equals: 'pplx-decider-v1.2',
+              equals: 'pplx-decider-v1.3',
             },
             {
               equals: 'pplx-decider-latest',
@@ -52350,17 +52455,9 @@ export const data: Provider[] = [
             },
           ],
         },
+        context_window: 262144,
         price_comments:
-          'Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this model. https://docs.perplexity.ai/docs/decisions/quickstart',
-        prices: {
-          input_mtok: 0.02,
-        },
-      },
-      {
-        id: 'pplx-decider-v1.3',
-        match: {
-          equals: 'pplx-decider-v1.3',
-        },
+          'Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this model. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
         prices: {
           input_mtok: 0.02,
         },

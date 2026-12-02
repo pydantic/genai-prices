@@ -320,6 +320,14 @@ extractors:
         required: false
       - path: completion_tokens
         dest: output_tokens
+  # https://aistudio.google.com/docs/decisions-api: the response has no model field.
+  - api_flavor: decisions
+    root: usage
+    mappings:
+      - path: total_input_tokens
+        dest: input_tokens
+      - path: total_output_tokens
+        dest: output_tokens
 
 fallback_model_providers:
   - anthropic
@@ -2048,6 +2056,25 @@ models:
           input_mtok: 5.4
           cache_read_mtok: 0.27
           output_mtok: 27
+
+  - id: gemini-decision-1
+    name: Gemini Decision 1
+    description: >-
+      Google's multimodal decision model. It answers typed questions about text, images, video, audio and PDFs through
+      the Decisions API, and generates no output tokens.
+    match:
+      equals: gemini-decision-1
+    context_window: 262144
+    prices_checked: 2026-12-02
+    price_comments: >-
+      Released 2026-11-11 on the Gemini API. Input only: $0.10 per million tokens for every modality, and output is
+      "Not applicable (0 output tokens)". Shared input is billed once per request. There is no context caching rate and
+      no Batch API. Google Cloud's pricing pages do not list it. Refs:
+      https://ai.google.dev/gemini-api/docs/pricing#gemini-decision,
+      https://aistudio.google.com/docs/models/gemini-decision-1,
+      https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/
+    prices:
+      input_mtok: 0.1
 
   - id: gemini-embedding-001
     match:

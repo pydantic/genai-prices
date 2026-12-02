@@ -196,6 +196,27 @@ models:
     prices:
       input_mtok: 0.042
 
+  - id: microsoft-decision-1.1
+    name: Microsoft Decision 1.1
+    description: >-
+      Microsoft-Decision-1.1 is the successor to Microsoft-Decision-1 for fast, low-cost decision tasks, sold on Microsoft
+      Foundry.
+    # A later model than Microsoft Decision 1, at the same rate.
+    collapse: false
+    match:
+      equals: microsoft-decision-1.1
+    context_window: 32768
+    prices_checked: 2026-12-02
+    price_comments: >-
+      Global deployment rate, input only. The Azure retail prices API lists meter `Decision 1.1 Gl 1M Tokens` at
+      $0.042 from 2026-11-01, and Data Zone deployments at $0.046 (US) and $0.05 (EU), which are not modelled.
+      The context window is the one OpenRouter lists for its Azure endpoint. Refs:
+      https://prices.azure.com/api/retail/prices?$filter=productName eq 'Microsoft Decision Models',
+      https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/,
+      https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints
+    prices:
+      input_mtok: 0.042
+
   # Azure documents the same limits as OpenAI for these o-series models.
   # Keep o1 and o1-preview separate: the table lists 200,000 vs 128,000 input token limits.
   # https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?pivots=azure-openai

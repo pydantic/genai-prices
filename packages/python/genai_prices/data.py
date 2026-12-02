@@ -3550,6 +3550,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
+                id='microsoft-decision-1.1',
+                match=ClauseEquals(equals='microsoft-decision-1.1'),
+                name='Microsoft Decision 1.1',
+                description='Microsoft-Decision-1.1 is the successor to Microsoft-Decision-1 for fast, low-cost decision tasks, sold on Microsoft Foundry.',
+                context_window=32768,
+                price_comments="Global deployment rate, input only. The Azure retail prices API lists meter `Decision 1.1 Gl 1M Tokens` at $0.042 from 2026-11-01, and Data Zone deployments at $0.046 (US) and $0.05 (EU), which are not modelled. The context window is the one OpenRouter lists for its Azure endpoint. Refs: https://prices.azure.com/api/retail/prices?$filter=productName eq 'Microsoft Decision Models', https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/, https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints",
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
                 id='o1',
                 match=ClauseOr(or_=[ClauseEquals(equals='o1'), ClauseEquals(equals='o1-2024-12-17')]),
                 context_window=200000,
@@ -4270,8 +4279,8 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='@cf/cloudflare/clef-flash'), ClauseEquals(equals='clef-flash')]
                 ),
                 name='Clef Flash',
-                context_window=65536,
-                price_comments='Input only, $0.09 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/',
+                context_window=24576,
+                price_comments='Input only, $0.038 per million tokens, down from $0.09 on 2026-10-19. The model page gives a context window of 24,576 tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/',
                 prices=[
                     ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.09'))),
                     ConditionalPrice(
@@ -7217,6 +7226,15 @@ providers: list[Provider] = [
                 api_flavor='chat',
                 model_path='model',
             ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='total_input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(path='total_output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='decisions',
+                model_path='model',
+            ),
         ],
         fallback_model_providers=['anthropic'],
         models=[
@@ -8732,6 +8750,15 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 19)),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='gemini-decision-1',
+                match=ClauseEquals(equals='gemini-decision-1'),
+                name='Gemini Decision 1',
+                description="Google's multimodal decision model. It answers typed questions about text, images, video, audio and PDFs through the Decisions API, and generates no output tokens.",
+                context_window=262144,
+                price_comments='Released 2026-11-11 on the Gemini API. Input only: $0.10 per million tokens for every modality, and output is "Not applicable (0 output tokens)". Shared input is billed once per request. There is no context caching rate and no Batch API. Google Cloud\'s pricing pages do not list it. Refs: https://ai.google.dev/gemini-api/docs/pricing#gemini-decision, https://aistudio.google.com/docs/models/gemini-decision-1, https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/',
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
             ),
             ModelInfo(
                 id='gemini-embedding-001',
@@ -18380,10 +18407,30 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='gpt-6-luna'),
                 name='GPT-6 Luna Decisions',
                 context_window=1050000,
-                price_comments='Decisions input is billed at the standard GPT-6 Luna input rate, with the 2x rate applying above 272K input tokens. Cache subsets are included in input pricing and have no separate charge. Regional-processing +10% premiums are not represented here, consistent with the standard OpenAI provider. Refs: https://developers.openai.com/api/docs/guides/decisions, https://developers.openai.com/api/reference/resources/decisions, https://developers.openai.com/api/docs/models/gpt-6-luna',
-                prices=ModelPrice(
-                    input_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))])
-                ),
+                price_comments='Decisions input is billed at the standard GPT-6 Luna input rate, with the 2x rate applying above 272K input tokens. Output tokens are not charged. Until general availability on 2026-10-22 the API had no prompt caching, and cache subsets had no separate charge. From that date cache reads and cache writes bill at the standard GPT-6 Luna prompt caching rates, 10% and 1.25x of the input rate. Regional-processing +10% premiums are not represented here, consistent with the standard OpenAI provider. Refs: https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability, https://developers.openai.com/api/reference/resources/decisions, https://developers.openai.com/api/docs/models/gpt-6-luna',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]
+                            )
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 22)),
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('0.125'), tiers=[Tier(start=272000, price=Decimal('0.25'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.01'), tiers=[Tier(start=272000, price=Decimal('0.02'))]
+                            ),
+                        ),
+                    ),
+                ],
             )
         ],
     ),
@@ -29438,20 +29485,24 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='pplx-decider-flash-v1.2',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='pplx-decider-flash-v1.2'),
-                        ClauseEquals(equals='pplx-decider-flash-latest'),
-                        ClauseEquals(equals='perplexity/pplx-decider-flash-latest'),
-                    ]
-                ),
+                match=ClauseEquals(equals='pplx-decider-flash-v1.2'),
                 name='Decider Flash V1.2',
-                price_comments='Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects this model. https://docs.perplexity.ai/docs/decisions/quickstart',
+                context_window=262144,
+                price_comments='Decisions API: output tokens are free and there is no per-request fee. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
                 prices=ModelPrice(input_mtok=Decimal('0.01')),
             ),
             ModelInfo(
                 id='pplx-decider-flash-v1.3',
-                match=ClauseEquals(equals='pplx-decider-flash-v1.3'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='pplx-decider-flash-v1.3'),
+                        ClauseEquals(equals='pplx-decider-flash-latest'),
+                        ClauseEquals(equals='perplexity/pplx-decider-flash-latest'),
+                    ]
+                ),
+                name='Decider Flash V1.3',
+                context_window=262144,
+                price_comments='Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects this model. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
                 prices=ModelPrice(input_mtok=Decimal('0.01')),
             ),
             ModelInfo(
@@ -29472,20 +29523,24 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='pplx-decider-v1.2',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='pplx-decider-v1.2'),
-                        ClauseEquals(equals='pplx-decider-latest'),
-                        ClauseEquals(equals='perplexity/pplx-decider-latest'),
-                    ]
-                ),
+                match=ClauseEquals(equals='pplx-decider-v1.2'),
                 name='Decider V1.2',
-                price_comments='Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this model. https://docs.perplexity.ai/docs/decisions/quickstart',
+                context_window=262144,
+                price_comments='Decisions API: output tokens are free and there is no per-request fee. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
                 prices=ModelPrice(input_mtok=Decimal('0.02')),
             ),
             ModelInfo(
                 id='pplx-decider-v1.3',
-                match=ClauseEquals(equals='pplx-decider-v1.3'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='pplx-decider-v1.3'),
+                        ClauseEquals(equals='pplx-decider-latest'),
+                        ClauseEquals(equals='perplexity/pplx-decider-latest'),
+                    ]
+                ),
+                name='Decider V1.3',
+                context_window=262144,
+                price_comments='Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this model. 256K-token context window. https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/decisions',
                 prices=ModelPrice(input_mtok=Decimal('0.02')),
             ),
             ModelInfo(
