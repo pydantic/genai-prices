@@ -10397,6 +10397,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -10666,6 +10674,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -10983,6 +10999,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -11249,6 +11273,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -11505,6 +11537,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -11798,6 +11838,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -12077,6 +12125,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -12363,6 +12419,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -12632,6 +12696,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -12923,6 +12995,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -13202,6 +13282,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -13479,6 +13567,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -13762,6 +13858,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -14018,6 +14122,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -14315,6 +14427,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -14616,6 +14736,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -14915,6 +15043,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -15204,6 +15340,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -15484,6 +15628,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -15760,6 +15912,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -16028,6 +16188,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -16311,6 +16479,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -16579,6 +16755,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -16852,6 +17036,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -17145,6 +17337,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -17450,6 +17650,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -17751,6 +17959,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -18012,6 +18228,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -18301,6 +18525,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -18598,6 +18830,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -30032,6 +30272,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -30550,6 +30798,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -30825,6 +31081,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -31131,6 +31395,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -31442,6 +31714,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -31989,6 +32269,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -32298,6 +32586,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -32912,6 +33208,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -33541,6 +33845,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -33820,6 +34132,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -34237,6 +34557,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -34635,6 +34963,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -34934,6 +35270,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -35228,6 +35572,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -35490,6 +35842,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -35798,6 +36158,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -36091,6 +36459,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -36353,6 +36729,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -36648,6 +37032,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -36925,6 +37317,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -37196,6 +37596,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -37503,6 +37911,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -37899,6 +38315,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -38927,6 +39351,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -39392,6 +39824,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -39850,6 +40290,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -40288,6 +40736,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -40567,6 +41023,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -41495,6 +41959,14 @@
             "provider_id": "groq"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -41902,6 +42374,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -42168,6 +42648,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -42859,6 +43347,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -43126,6 +43622,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -43587,6 +44091,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -43884,6 +44396,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -44537,6 +45057,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -44799,6 +45327,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -45572,6 +46108,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -45834,6 +46378,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -46240,6 +46792,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -46502,6 +47062,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -48340,6 +48908,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -48774,6 +49350,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -49036,6 +49620,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -49877,6 +50469,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -50362,6 +50962,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -51221,6 +51829,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -52054,6 +52670,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -52325,6 +52949,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -52626,6 +53258,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -52893,6 +53533,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -53307,6 +53955,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -53679,6 +54335,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -53950,6 +54614,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -54384,6 +55056,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -55640,6 +56320,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -55902,6 +56590,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -56729,6 +57425,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -56998,6 +57702,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -57265,6 +57977,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -57841,6 +58561,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -58118,6 +58846,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -58389,6 +59125,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -59116,6 +59860,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -59387,6 +60139,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -59715,6 +60475,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -60437,6 +61205,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -61128,6 +61904,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -62287,6 +63071,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -63334,6 +64126,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -63751,6 +64551,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -64022,6 +64830,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -64331,6 +65147,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -64602,6 +65426,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -66088,6 +66920,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -66357,6 +67197,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -66624,6 +67472,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -66923,6 +67779,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -67404,6 +68268,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -67666,6 +68538,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -68567,6 +69447,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -69076,6 +69964,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -69397,6 +70293,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -69821,6 +70725,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -70088,6 +71000,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -70605,6 +71525,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -71743,6 +72671,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -72167,6 +73103,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -72876,6 +73820,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -73147,6 +74099,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -73448,6 +74408,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -73715,6 +74683,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -73992,6 +74968,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -74354,6 +75338,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -74625,6 +75617,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -75042,6 +76042,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -75388,6 +76396,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -75652,6 +76668,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -76264,6 +77288,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -77323,6 +78355,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -77585,6 +78625,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -78078,6 +79126,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -78340,6 +79396,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -78782,6 +79846,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -81093,6 +82165,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -82120,6 +83200,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -82875,6 +83963,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -83137,6 +84233,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -83499,6 +84603,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -83770,6 +84882,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -84182,6 +85302,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -84444,6 +85572,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -85800,6 +86936,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -86097,6 +87241,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -86755,6 +87907,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -87022,6 +88182,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -87315,6 +88483,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -87862,6 +89038,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -88124,6 +89308,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -89283,6 +90475,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -89545,6 +90745,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -90891,6 +92099,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -91193,6 +92409,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -91464,6 +92688,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -91765,6 +92997,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -92034,6 +93274,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -92301,6 +93549,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -92848,6 +94104,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -93920,6 +95184,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -94191,6 +95463,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -94680,6 +95960,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -94942,6 +96230,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -95213,6 +96509,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -95475,6 +96779,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -96557,6 +97869,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -96819,6 +98139,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -99031,6 +100359,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -99293,6 +100629,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -99622,6 +100966,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -99889,6 +101241,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -100452,6 +101812,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -100718,6 +102086,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -100987,6 +102363,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -101345,6 +102729,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -101616,6 +103008,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -102012,6 +103412,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -102283,6 +103691,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -102629,6 +104045,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -102891,6 +104315,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -103620,6 +105052,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -103898,6 +105338,14 @@
             "input_price": "0.000057",
             "output_price": "0.000203",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -104183,6 +105631,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -104466,6 +105922,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -104747,6 +106211,14 @@
             "input_price": "0.000048",
             "output_price": "0.001512",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -105033,6 +106505,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -105310,6 +106790,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -105584,6 +107072,14 @@
             "input_price": "0.000012",
             "output_price": "0.001806",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -105869,6 +107365,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -106150,6 +107654,14 @@
             "input_price": "0.000096",
             "output_price": "0.009975",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -107784,6 +109296,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -108043,6 +109563,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -108306,6 +109834,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -108567,6 +110103,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -108826,6 +110370,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -109103,6 +110655,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -109372,6 +110932,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -109813,6 +111381,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -110082,6 +111658,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -110527,6 +112111,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -110808,6 +112400,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -111077,6 +112677,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -111338,6 +112946,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -111613,6 +113229,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -111787,6 +113411,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "github-copilot"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -112175,6 +113807,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -112480,6 +114120,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -112759,6 +114407,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -113042,6 +114698,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -113319,6 +114983,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -113600,6 +115272,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -113877,6 +115557,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -114160,6 +115848,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -114439,6 +116135,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -114722,6 +116426,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -115001,6 +116713,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -115284,6 +117004,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -115556,6 +117284,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -115845,6 +117581,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -116126,6 +117870,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -116405,6 +118157,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -116821,6 +118581,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -117116,6 +118884,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -117425,6 +119201,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -117697,6 +119481,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -117961,6 +119753,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -118236,6 +120036,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -118519,6 +120327,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -118798,6 +120614,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -119081,6 +120905,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -119360,6 +121192,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -119643,6 +121483,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -119922,6 +121770,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -120205,6 +122061,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -120484,6 +122348,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -120767,6 +122639,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -121046,6 +122926,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -121316,6 +123204,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -121725,6 +123621,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -122004,6 +123908,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -122287,6 +124199,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -122568,6 +124488,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -122847,6 +124775,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -123116,6 +125052,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -123511,6 +125455,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -123792,6 +125744,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -124061,6 +126021,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -124506,6 +126474,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -124785,6 +126761,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -125095,6 +127079,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "github-copilot"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -127696,6 +129688,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -127960,6 +129960,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -128228,6 +130236,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -128491,6 +130507,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -128752,6 +130776,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -129018,6 +131050,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -129300,6 +131340,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -129699,6 +131747,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -147923,6 +149979,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -148186,6 +150250,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -148465,6 +150537,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -148778,6 +150858,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -149049,6 +151137,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -149326,6 +151422,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -149613,6 +151717,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -149880,6 +151992,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -150161,6 +152281,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -150430,6 +152558,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -150697,6 +152833,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -151010,6 +153154,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -151316,6 +153468,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -151607,6 +153767,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -151911,6 +154079,14 @@
             "input_price": "0.00004515",
             "output_price": "0.0000312",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -152257,6 +154433,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -152570,6 +154754,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -152876,6 +155068,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -153178,6 +155378,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -153486,6 +155694,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -153771,6 +155987,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -154062,6 +156286,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -154351,6 +156583,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -154638,6 +156878,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -154940,6 +157188,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -155238,6 +157494,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -155525,6 +157789,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -156531,6 +158803,14 @@
             "provider_id": "groq"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -156835,6 +159115,14 @@
           {
             "api_flavor": "default",
             "provider_id": "groq"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -157217,6 +159505,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -157496,6 +159792,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -157779,6 +160083,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -158058,6 +160370,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -158341,6 +160661,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -158612,6 +160940,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -158921,6 +161257,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -159200,6 +161544,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -159483,6 +161835,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -159762,6 +162122,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -160045,6 +162413,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -160324,6 +162700,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -160607,6 +162991,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -160790,6 +163182,14 @@
           {
             "api_flavor": "default",
             "provider_id": "groq"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -161098,6 +163498,14 @@
             "provider_id": "groq"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -161396,6 +163804,14 @@
           {
             "api_flavor": "default",
             "provider_id": "groq"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -161778,6 +164194,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -162057,6 +164481,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -162340,6 +164772,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -162621,6 +165061,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -162900,6 +165348,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -163757,6 +166213,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -164036,6 +166500,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -164319,6 +166791,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -164598,6 +167078,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -164881,6 +167369,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -165160,6 +167656,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -165443,6 +167947,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -165722,6 +168234,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -166005,6 +168525,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -166284,6 +168812,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -166567,6 +169103,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -166846,6 +169390,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -167129,6 +169681,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -167408,6 +169968,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -167691,6 +170259,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -167972,6 +170548,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -168251,6 +170835,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -168540,6 +171132,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -169007,6 +171607,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -169326,6 +171934,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -169592,6 +172208,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -169856,6 +172480,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -170162,6 +172794,14 @@
             "input_price": "0.0000126",
             "output_price": "0.0000348",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -170496,6 +173136,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -170793,6 +173441,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -171097,6 +173753,14 @@
             "input_price": "0.0000126",
             "output_price": "0.0000282",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -171418,6 +174082,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -171722,6 +174394,14 @@
             "input_price": "0.0000126",
             "output_price": "0.0000432",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -172056,6 +174736,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -172386,6 +175074,14 @@
             "input_price": "0.0000126",
             "output_price": "0.0000252",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -172720,6 +175416,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -173011,6 +175715,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -173313,6 +176025,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -173619,6 +176339,14 @@
             "input_price": "0.0000126",
             "output_price": "0.0000246",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -173938,6 +176666,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -174269,6 +177005,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -174533,6 +177277,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -174810,6 +177562,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -175093,6 +177853,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -175372,6 +178140,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -175655,6 +178431,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -175934,6 +178718,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -176217,6 +179009,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -176498,6 +179298,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -176777,6 +179585,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -177201,6 +180017,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -177646,6 +180470,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -177925,6 +180757,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -178208,6 +181048,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -178487,6 +181335,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -178770,6 +181626,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -179049,6 +181913,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -179332,6 +182204,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -179611,6 +182491,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -179894,6 +182782,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -180173,6 +183069,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -180456,6 +183360,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -180735,6 +183647,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -181018,6 +183938,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -181297,6 +184225,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -184533,6 +187469,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -184812,6 +187756,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -185095,6 +188047,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -185374,6 +188334,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -185657,6 +188625,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -185936,6 +188912,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -186219,6 +189203,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -186498,6 +189490,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -194333,6 +197333,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -194637,6 +197645,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -194996,6 +198012,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -195867,6 +198891,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -196146,6 +199178,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -196429,6 +199469,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -196708,6 +199756,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -197897,6 +200953,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -198176,6 +201240,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -198459,6 +201531,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -198738,6 +201818,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -201712,6 +204800,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -201991,6 +205087,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -202274,6 +205378,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -202553,6 +205665,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -202836,6 +205956,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -203115,6 +206243,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -203398,6 +206534,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -203677,6 +206821,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -203960,6 +207112,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -204239,6 +207399,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -204522,6 +207690,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -204801,6 +207977,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -205084,6 +208268,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -205363,6 +208555,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -205646,6 +208846,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -205927,6 +209135,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -206196,6 +209412,14 @@
             "provider_id": "huggingface_together"
           },
           {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
+          },
+          {
             "api_flavor": "chat",
             "provider_id": "meta"
           },
@@ -206463,6 +209687,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -206741,6 +209973,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
@@ -207093,6 +210333,14 @@
           {
             "api_flavor": "chat",
             "provider_id": "huggingface_together"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "maritaca"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "maritaca"
           },
           {
             "api_flavor": "chat",
