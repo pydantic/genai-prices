@@ -3555,7 +3555,7 @@ providers: list[Provider] = [
                 name='Microsoft Decision 1.1',
                 description='Microsoft-Decision-1.1 is the successor to Microsoft-Decision-1 for fast, low-cost decision tasks, sold on Microsoft Foundry.',
                 context_window=32768,
-                price_comments="Global deployment rate, input only. The Azure retail prices API lists meter `Decision 1.1 Gl 1M Tokens` at $0.042 from 2026-11-01, and Data Zone deployments at $0.046 (US) and $0.05 (EU), which are not modelled. The context window is the one OpenRouter lists for its Azure endpoint. Refs: https://prices.azure.com/api/retail/prices?$filter=productName eq 'Microsoft Decision Models', https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/, https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints",
+                price_comments="Global deployment rate, input only. The Azure retail prices API lists meter `Decision 1.1 Gl 1M Tokens` at $0.042 from 2026-11-01, and Data Zone deployments at $0.046 (US) and $0.05 (EU), which are not modelled. Microsoft's pricing page listed only Microsoft-Decision-1 on 2026-12-02. The context window is the one OpenRouter lists for its Azure endpoint. Refs: https://prices.azure.com/api/retail/prices?$filter=productName eq 'Microsoft Decision Models', https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1.1/endpoints",
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
