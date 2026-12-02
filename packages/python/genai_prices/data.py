@@ -25613,7 +25613,8 @@ providers: list[Provider] = [
                 ),
                 name='Decisions Fast',
                 context_window=32000,
-                prices=ModelPrice(),
+                price_comments="$0.001 per request. Tokens are free. The importer does not read OpenRouter's `request` rate, so this is set by hand. https://openrouter.ai/api/v1/models/parallel/decisions-fast/endpoints",
+                prices=ModelPrice(requests_kcount=Decimal('1')),
             ),
             ModelInfo(
                 id='particle-ai/particle-1',

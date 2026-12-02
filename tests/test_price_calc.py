@@ -3859,6 +3859,19 @@ def test_openrouter_clef_flash_price_follows_workers_ai_from_october_19(day: int
     assert price.model_price == ModelPrice(input_mtok=input_mtok)
 
 
+def test_openrouter_parallel_decisions_fast_bills_per_request() -> None:
+    """OpenRouter lists this model with free tokens and a `request` rate of $0.001."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref='parallel/decisions-fast',
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(requests_kcount=Decimal(1))
+    assert price.total_price == Decimal('0.001')
+
+
 @pytest.mark.parametrize('model_ref', ['minimax/minimax-m3.1-flash', 'minimax/minimax-m3.1-flash-20261019'])
 def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
     """The paid route had no entry, only `minimax/minimax-m3.1-flash:free`."""
