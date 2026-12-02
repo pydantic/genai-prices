@@ -3950,25 +3950,67 @@ def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ('provider_id', 'model_ref', 'model_id', 'context_window', 'input_mtok'),
+    ('provider_id', 'model_ref', 'model_id', 'name', 'context_window', 'input_mtok'),
     [
-        ('google', 'gemini-decision-1', 'gemini-decision-1', 262_144, Decimal('0.1')),
-        (None, 'gemini-decision-1', 'gemini-decision-1', 262_144, Decimal('0.1')),
-        ('azure', 'microsoft-decision-1', 'microsoft-decision-1', 32_768, Decimal('0.042')),
-        ('azure', 'microsoft-decision-1.1', 'microsoft-decision-1.1', 32_768, Decimal('0.042')),
-        ('cloudflare', '@cf/cloudflare/clef-flash', '@cf/cloudflare/clef-flash', 24_576, Decimal('0.038')),
-        ('perplexity', 'pplx-decider-v1.2', 'pplx-decider-v1.2', 262_144, Decimal('0.02')),
-        ('perplexity', 'pplx-decider-v1.3', 'pplx-decider-v1.3', 262_144, Decimal('0.02')),
-        ('perplexity', 'pplx-decider-latest', 'pplx-decider-v1.3', 262_144, Decimal('0.02')),
-        ('perplexity', 'perplexity/pplx-decider-latest', 'pplx-decider-v1.3', 262_144, Decimal('0.02')),
-        ('perplexity', 'pplx-decider-flash-v1.2', 'pplx-decider-flash-v1.2', 262_144, Decimal('0.01')),
-        ('perplexity', 'pplx-decider-flash-v1.3', 'pplx-decider-flash-v1.3', 262_144, Decimal('0.01')),
-        ('perplexity', 'pplx-decider-flash-latest', 'pplx-decider-flash-v1.3', 262_144, Decimal('0.01')),
-        ('perplexity', 'perplexity/pplx-decider-flash-latest', 'pplx-decider-flash-v1.3', 262_144, Decimal('0.01')),
+        ('google', 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        (None, 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        ('azure', 'microsoft-decision-1', 'microsoft-decision-1', 'Microsoft Decision 1', 32_768, Decimal('0.042')),
+        (
+            'azure',
+            'microsoft-decision-1.1',
+            'microsoft-decision-1.1',
+            'Microsoft Decision 1.1',
+            32_768,
+            Decimal('0.042'),
+        ),
+        (
+            'cloudflare',
+            '@cf/cloudflare/clef-flash',
+            '@cf/cloudflare/clef-flash',
+            'Clef Flash',
+            24_576,
+            Decimal('0.038'),
+        ),
+        ('perplexity', 'pplx-decider-v1.2', 'pplx-decider-v1.2', 'Decider V1.2', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-v1.3', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'perplexity/pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.2',
+            'pplx-decider-flash-v1.2',
+            'Decider Flash V1.2',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.3',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'perplexity/pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
     ],
 )
 def test_vendor_decision_models(
-    provider_id: str | None, model_ref: str, model_id: str, context_window: int, input_mtok: Decimal
+    provider_id: str | None, model_ref: str, model_id: str, name: str, context_window: int, input_mtok: Decimal
 ) -> None:
     price = calc_price(
         Usage(input_tokens=1_000_000, output_tokens=70),
@@ -3978,7 +4020,7 @@ def test_vendor_decision_models(
     )
 
     assert price.model.id == model_id
-    assert price.model.name is not None
+    assert price.model.name == name
     assert price.model.context_window == context_window
     assert price.model_price == ModelPrice(input_mtok=input_mtok)
     assert price.output_price == 0
