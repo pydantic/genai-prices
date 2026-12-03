@@ -9010,6 +9010,23 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gemini-4-live',
+                match=ClauseEquals(equals='gemini-4-live'),
+                name='Gemini 4 Live',
+                description="Google's low-latency audio-to-audio Live API model for real-time voice agents and live dialogue, with thinking levels from a fast mode to deeper reasoning on the same model id.",
+                context_window=131072,
+                price_comments="See https://ai.google.dev/gemini-api/docs/pricing - Gemini 4 Live's token prices match Gemini 3.8 Live's, with thinking tokens included in the output price. Audio and image/video are also offered per minute, which has no unit here; the per-token prices are shown.",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'),
+                    output_mtok=Decimal('4.5'),
+                    input_audio_mtok=Decimal('3'),
+                    output_audio_mtok=Decimal('12'),
+                    input_image_mtok=Decimal('1'),
+                    input_video_mtok=Decimal('1'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+            ),
+            ModelInfo(
                 id='gemini-4-neon',
                 match=ClauseOr(
                     or_=[
