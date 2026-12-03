@@ -180,6 +180,20 @@ models:
       cache_read_mtok: 0.3
       output_mtok: 15
 
+  - id: moonshotai/Kimi-K3.1-Pro
+    name: Kimi K3.1 Pro
+    match:
+      equals: moonshotai/Kimi-K3.1-Pro
+    context_window: 1000000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Rates from https://www.baseten.co/pricing/. The catalog at https://docs.baseten.co/inference/model-apis/overview
+      lists a 1000k context window and a 1048k max output for this model.
+    prices:
+      input_mtok: 2
+      cache_read_mtok: 0.2
+      output_mtok: 10
+
   - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
     name: NVIDIA Nemotron 3 Ultra
     match:
@@ -352,3 +366,17 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
+
+  - id: zai-org/GLM-5.4
+    name: GLM 5.4
+    match:
+      equals: zai-org/GLM-5.4
+    context_window: 1048000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Rates from https://www.baseten.co/pricing/; context window from
+      https://docs.baseten.co/inference/model-apis/overview.
+    prices:
+      input_mtok: 1.4
+      cache_read_mtok: 0.14
+      output_mtok: 4.4

@@ -273,6 +273,22 @@ models:
       cache_read_mtok: 0.30
       output_mtok: 15.00
 
+  # The separate databricks-kimi-k3-1-pro-fast endpoint has no rate of its own on the pricing page, so it is not listed.
+  # https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  - id: databricks-kimi-k3-1-pro
+    name: Kimi K3.1 Pro
+    match:
+      or:
+        - equals: databricks-kimi-k3-1-pro
+        - equals: system.ai.kimi-k3-1-pro
+    context_window: 1048576
+    prices_checked: 2026-12-03
+    price_comments: 28.571 input, 142.857 output and 2.857 cache-read DBU per 1M tokens.
+    prices:
+      input_mtok: 2.00
+      cache_read_mtok: 0.20
+      output_mtok: 10.00
+
   - id: databricks-llama-4-maverick
     name: Llama 4 Maverick
     match:
