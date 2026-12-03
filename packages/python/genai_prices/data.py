@@ -3834,20 +3834,35 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
-                match=ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4'),
+                    ]
+                ),
                 name='NVIDIA Nemotron 3 Ultra',
                 context_window=202000,
+                price_comments="A precision suffix (`-BF16`, `-FP8`, `-NVFP4`) is not confirmed from a Baseten response for this model. It is matched because Baseten names its Nemotron 3.5 Super VL build `-NVFP4` in responses, and NVIDIA publishes this model's builds under those three suffixes. Other suffixes are not matched: `-Base-BF16` and `-GenRM` are different models, and other hosts price a `-Fast` build separately.",
                 prices=ModelPrice(
                     input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')
                 ),
             ),
             ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
-                match=ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-FP8'),
+                        ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4'),
+                    ]
+                ),
                 name='Nemotron 3.5 Super VL',
                 description="NVIDIA's multimodal Nemotron 3.5 Super model served through Baseten Model APIs.",
                 context_window=1048000,
-                price_comments='Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview.',
+                price_comments="Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview. A response's `model` names the quantised build Baseten serves, `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`. The catalog and `/v1/models` list the name without the suffix.",
                 prices=ModelPrice(
                     input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('0.5')
                 ),
@@ -12556,7 +12571,13 @@ providers: list[Provider] = [
             'https://dev.meta.ai/docs/protocols/responses',
             'https://dev.meta.ai/docs/prompt-caching',
         ],
-        model_match=ClauseOr(or_=[ClauseEquals(equals='muse-wonder-1.0'), ClauseStartsWith(starts_with='muse-spark-')]),
+        model_match=ClauseOr(
+            or_=[
+                ClauseStartsWith(starts_with='muse-wonder-'),
+                ClauseStartsWith(starts_with='muse-spark-'),
+                ClauseStartsWith(starts_with='muse-ember-'),
+            ]
+        ),
         provider_match=ClauseEquals(equals='meta'),
         extractors=[
             UsageExtractor(
@@ -29298,6 +29319,7 @@ providers: list[Provider] = [
             'https://docs.perplexity.ai/docs/agent-api/tools/web-search',
         ],
         price_comments='Sonar Chat Completions prices per request vary based on usage, this is not represented here, instead we just take the highest price shown for `requests_kcount`.',
+        model_match=ClauseStartsWith(starts_with='pplx-'),
         extractors=[
             UsageExtractor(
                 root='usage',

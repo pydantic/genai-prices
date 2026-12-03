@@ -6638,9 +6638,24 @@ export const data: Provider[] = [
         id: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
         name: 'NVIDIA Nemotron 3 Ultra',
         match: {
-          equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+          or: [
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4',
+            },
+          ],
         },
         context_window: 202000,
+        price_comments:
+          "A precision suffix (`-BF16`, `-FP8`, `-NVFP4`) is not confirmed from a Baseten response for this model. It is matched because Baseten names its Nemotron 3.5 Super VL build `-NVFP4` in responses, and NVIDIA publishes this model's builds under those three suffixes. Other suffixes are not matched: `-Base-BF16` and `-GenRM` are different models, and other hosts price a `-Fast` build separately.",
         prices: {
           input_mtok: 0.6,
           cache_read_mtok: 0.12,
@@ -6652,11 +6667,24 @@ export const data: Provider[] = [
         name: 'Nemotron 3.5 Super VL',
         description: "NVIDIA's multimodal Nemotron 3.5 Super model served through Baseten Model APIs.",
         match: {
-          equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+          or: [
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-FP8',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4',
+            },
+          ],
         },
         context_window: 1048000,
         price_comments:
-          'Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview.',
+          "Rates and context window from https://www.baseten.co/pricing/ and https://docs.baseten.co/inference/model-apis/overview. A response's `model` names the quantised build Baseten serves, `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`. The catalog and `/v1/models` list the name without the suffix.",
         prices: {
           input_mtok: 0.2,
           cache_read_mtok: 0.04,
@@ -21703,10 +21731,13 @@ export const data: Provider[] = [
     model_match: {
       or: [
         {
-          equals: 'muse-wonder-1.0',
+          starts_with: 'muse-wonder-',
         },
         {
           starts_with: 'muse-spark-',
+        },
+        {
+          starts_with: 'muse-ember-',
         },
       ],
     },
@@ -52026,6 +52057,9 @@ export const data: Provider[] = [
     api_pattern: 'https://api\\.perplexity\\.ai',
     price_comments:
       'Sonar Chat Completions prices per request vary based on usage, this is not represented here, instead we just take the highest price shown for `requests_kcount`.',
+    model_match: {
+      starts_with: 'pplx-',
+    },
     extractors: [
       {
         api_flavor: 'default',
