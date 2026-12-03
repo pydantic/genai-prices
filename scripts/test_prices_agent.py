@@ -162,6 +162,11 @@ def test_fetch_reads_the_body_of_a_page_with_an_unclosed_head(monkeypatch: pytes
         ('http://prices.example/pricing', 'it is not an https:// URL'),
         ('https://user:secret@prices.example/pricing', 'it contains credentials'),
         ('https://prices.example:8443/pricing', 'it names a port other than 443'),
+        (
+            'https://prices.example:abc/pricing',
+            "it is not a valid URL (Port could not be cast to integer value as 'abc')",
+        ),
+        ('https://[prices.example/pricing', 'it is not a valid URL (Invalid IPv6 URL)'),
         ('https://internal.example/admin', 'internal.example resolves to 10.0.0.5, which is not a public address'),
         ('https://loopback.example/', 'loopback.example resolves to 127.0.0.1, which is not a public address'),
         ('https://metadata.example/', 'metadata.example resolves to 169.254.169.254, which is not a public address'),
@@ -198,6 +203,23 @@ def test_fetch_checks_every_redirect_target(monkeypatch: pytest.MonkeyPatch, tmp
     requested.clear()
     assert 'internal.example resolves to 10.0.0.5' in fetch('https://prices.example/moved')
     assert requested == ['https://prices.example/moved']
+
+
+def test_fetch_refuses_a_response_from_a_private_address(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The name passed the check, then resolved to a private address when the connection was made."""
+    serve(monkeypatch, tmp_path, respond('internal admin page', 'text/plain'))
+    monkeypatch.setattr(prices_agent, '_peer_address', lambda response: '10.0.0.5')
+    assert fetch() == f'Not fetched: {URL!r}: it connected to 10.0.0.5, which is not a public address.'
+    assert not (tmp_path / 'scratch').exists()
+    monkeypatch.setattr(prices_agent, '_peer_address', lambda response: PUBLIC)
+    assert fetch().endswith('internal admin page')
+
+
+def test_fetch_treats_a_negative_limit_as_zero(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    serve(monkeypatch, tmp_path, respond('sample-1 $0.10', 'text/plain'))
+    result = fetch(max_chars=-5)
+    assert 'Truncated: the first 0 of 14 characters follow.' in result
+    assert result.endswith('\n\n')
 
 
 def test_fetch_stops_after_too_many_redirects(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

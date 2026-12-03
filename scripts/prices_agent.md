@@ -37,7 +37,7 @@ Read these once per run. They hold the rules that are not repeated here.
 ## Fetching
 
 `fetch` gets a public HTTPS URL without a browser.
-It refuses URLs with credentials or a port, and hosts that are not on the public internet.
+It refuses URLs with credentials or a port other than 443, and hosts that are not on the public internet.
 It returns the visible text, saves the whole response under `scratch/fetch/`, and tells you when the result was
 truncated.
 For a large JSON response, do not read the whole file: search the saved file for the IDs or fields you need, then

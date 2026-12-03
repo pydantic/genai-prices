@@ -116,18 +116,29 @@ async def _addresses(host: str) -> list[str]:
 async def check_url(url: str) -> None:
     """Refuse anything but a plain HTTPS URL on port 443 whose host resolves only to public addresses.
 
-    The connection resolves the name again, so a name that changes its answer between the two lookups is not caught.
+    The connection resolves the name again, so `_get` also checks the address it connected to.
     """
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url)
+        port = parts.port
+    except ValueError as exc:
+        raise FetchRefusedError(f'it is not a valid URL ({exc})') from exc
     if parts.scheme != 'https' or not parts.hostname:
         raise FetchRefusedError('it is not an https:// URL')
     if parts.username is not None or parts.password is not None:
         raise FetchRefusedError('it contains credentials')
-    if parts.port not in (None, 443):
+    if port not in (None, 443):
         raise FetchRefusedError('it names a port other than 443')
     for address in await _addresses(parts.hostname):
         if not ipaddress.ip_address(address.split('%')[0]).is_global:
             raise FetchRefusedError(f'{parts.hostname} resolves to {address}, which is not a public address')
+
+
+def _peer_address(response: httpx2.Response) -> str | None:
+    """The IP address the response came from, or None when the transport does not report one."""
+    stream = response.extensions.get('network_stream')
+    address = stream.get_extra_info('server_addr') if stream is not None else None
+    return str(address[0]) if address else None
 
 
 @dataclass
@@ -156,6 +167,10 @@ async def _get(url: str) -> Fetched:
                 if response.is_redirect and 'location' in response.headers:
                     url = str(response.url.join(response.headers['location']))
                     continue
+                # The name was resolved again to connect, and may have answered differently.
+                peer = _peer_address(response)
+                if peer is not None and not ipaddress.ip_address(peer.split('%')[0]).is_global:
+                    raise FetchRefusedError(f'it connected to {peer}, which is not a public address')
                 body = bytearray()
                 async for chunk in response.aiter_bytes():
                     body += chunk
@@ -180,6 +195,7 @@ async def fetch(url: str, max_chars: int = DEFAULT_MAX_CHARS) -> str:
         url: An `https://` URL on a public host, with no credentials and no port.
         max_chars: The most characters of content to return. The saved file is never truncated.
     """
+    max_chars = max(0, max_chars)
     try:
         response = await asyncio.wait_for(_get(url), TOTAL_TIMEOUT)
     except FetchRefusedError as exc:
