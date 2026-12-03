@@ -227,6 +227,96 @@ def test_muse_on_vertex_ai(
     assert price.total_price == expected_total
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'input_tokens', 'expected_model_id', 'expected_total'),
+    [
+        # At 200K input tokens: 0.1M uncached x $2 + 0.1M cached x $0.50 + 1M out x $6
+        ('grok-4.7', 200_000, 'grok-4.7', Decimal('6.25')),
+        # Above 200K input tokens: 0.9M uncached x $4 + 0.1M cached x $1 + 1M out x $12
+        ('xai/grok-4.7', 1_000_000, 'grok-4.7', Decimal('15.7')),
+        ('grok-4.6', 1_000_000, 'grok-4.6', Decimal('15.7')),
+        # 0.9M uncached x $2.50 + 0.1M cached x $0.40 + 1M out x $5
+        ('grok-4.3', 1_000_000, 'grok-4.3', Decimal('7.29')),
+        ('grok-4.20-reasoning', 1_000_000, 'grok-4.20-reasoning', Decimal('7.29')),
+        # 0.1M uncached x $1.25 + 0.1M cached x $0.20 + 1M out x $2.50
+        ('grok-4.20-non-reasoning', 200_000, 'grok-4.20-non-reasoning', Decimal('2.645')),
+        # 0.9M uncached x $0.30 + 0.1M cached x $0.03 + 1M out x $1.20
+        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-v4.1-flash-maas', Decimal('1.473')),
+        # 0.9M uncached x $0.30 + 0.1M cached x $0.006 + 1M out x $1.20
+        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
+        # 0.9M uncached x $1.40 + 0.1M cached x $0.14 + 1M out x $4.40
+        ('zai-org/glm-5.2-maas', 1_000_000, 'glm-5.2-maas', Decimal('5.674')),
+        # No cache hit rate, so cached tokens bill as input: 1M x $0.09 + 1M out x $0.36
+        ('openai/gpt-oss-120b-maas', 1_000_000, 'gpt-oss-120b-maas', Decimal('0.45')),
+        (
+            'meta/llama-4-maverick-17b-128e-instruct-maas',
+            1_000_000,
+            'llama-4-maverick-17b-128e-instruct-maas',
+            Decimal('1.5'),
+        ),
+        ('llama-4-scout-17b-16e-instruct-maas', 1_000_000, 'llama-4-scout-17b-16e-instruct-maas', Decimal('0.95')),
+        ('mistral-medium-3', 1_000_000, 'mistral-medium-3', Decimal('2.4')),
+        ('mistral-small-2503', 1_000_000, 'mistral-small-2503', Decimal('0.4')),
+        ('publishers/mistralai/models/codestral-2', 1_000_000, 'codestral-2', Decimal('1.2')),
+    ],
+)
+def test_partner_models_on_vertex_ai(
+    model_ref: str, input_tokens: int, expected_model_id: str, expected_total: Decimal
+):
+    """Rates from https://cloud.google.com/model-garden/partner-models/pricing on 2026-12-03."""
+    price = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref,
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert price.model.id == expected_model_id
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_total'),
+    [
+        # 1M x $0.045 + 1M out x $0.18
+        ('gpt-oss-120b-maas', Decimal('0.225')),
+        # 1M x $0.175 + 1M out x $0.575
+        ('llama-4-maverick-17b-128e-instruct-maas', Decimal('0.75')),
+        # 1M x $0.125 + 1M out x $0.35
+        ('llama-4-scout-17b-16e-instruct-maas', Decimal('0.475')),
+    ],
+)
+def test_partner_model_batch_rates_on_vertex_ai(model_ref: str, expected_total: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref,
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+        price_context={'processing': 'batch'},
+    )
+    assert price.total_price == expected_total
+
+
+def test_mistral_ocr_on_vertex_ai_bills_per_page():
+    """Google lists $0.0005 per page."""
+    price = calc_price(
+        Usage(input_document_pages=1_000),
+        'mistral-ocr-2505',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert price.total_price == Decimal('0.5')
+
+
+@pytest.mark.parametrize('model_ref', ['grok-4.7', 'mistral-medium-3', 'llama-4-scout-17b-16e-instruct-maas'])
+def test_partner_model_names_do_not_select_google_without_a_provider(model_ref: str):
+    """Google's `model_match` does not claim partner model names, so a bare name still finds its vendor or nothing."""
+    try:
+        price = calc_price(Usage(input_tokens=1), model_ref)
+    except LookupError:
+        return
+    assert price.provider.id != 'google'
+
+
 def test_a_bare_muse_id_still_finds_meta():
     price = calc_price(Usage(input_tokens=1_000_000), 'muse-wonder-1.0')
     assert price.provider.id == 'meta'
