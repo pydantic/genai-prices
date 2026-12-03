@@ -7074,6 +7074,7 @@ providers: list[Provider] = [
         pricing_urls=[
             'https://ai.google.dev/gemini-api/docs/pricing',
             'https://cloud.google.com/vertex-ai/generative-ai/pricing',
+            'https://cloud.google.com/model-garden/partner-models/pricing',
         ],
         model_match=ClauseOr(or_=[ClauseContains(contains='gemini'), ClauseStartsWith(starts_with='genie-')]),
         provider_match=ClauseOr(
@@ -7769,6 +7770,44 @@ providers: list[Provider] = [
                     cache_read_mtok=Decimal('0.1'),
                     output_mtok=Decimal('10'),
                     cache_write_1h_mtok=Decimal('4'),
+                ),
+            ),
+            ModelInfo(
+                id='codestral-2',
+                match=ClauseOr(or_=[ClauseEquals(equals='codestral-2'), ClauseEndsWith(ends_with='/codestral-2')]),
+                name='Codestral 2',
+                description="Mistral AI's Codestral 2, served on Vertex AI as a managed partner model.",
+                price_comments="Google lists no cache hit or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Mistral AI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral/codestral-2",
+                prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('0.9')),
+            ),
+            ModelInfo(
+                id='deepseek-v4.1-flash-1017-maas',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-v4.1-flash-1017-maas'),
+                        ClauseEndsWith(ends_with='/deepseek-v4.1-flash-1017-maas'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash-1017',
+                description="DeepSeek-V4.1-Flash-1017, served on Vertex AI's global endpoint as a managed open model.",
+                price_comments="In Preview on Vertex AI, on the global endpoint only. Google lists the cache hit rate as $0.006, a fifth of the $0.03 it lists for DeepSeek-V4.1-Flash. Google lists no batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Deepseek's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4.1-flash-maas',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-v4.1-flash-maas'),
+                        ClauseEndsWith(ends_with='/deepseek-v4.1-flash-maas'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash',
+                description="DeepSeek-V4.1-Flash, served on Vertex AI's global endpoint as a managed open model.",
+                price_comments="In Preview on Vertex AI, on the global endpoint only. Google lists no batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Deepseek's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1.2')
                 ),
             ),
             ModelInfo(
@@ -9164,6 +9203,210 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('1.5'), output_mtok=Decimal('9'), output_video_mtok=Decimal('17.5')
                 ),
+            ),
+            ModelInfo(
+                id='glm-5.2-maas',
+                match=ClauseOr(or_=[ClauseEquals(equals='glm-5.2-maas'), ClauseEndsWith(ends_with='/glm-5.2-maas')]),
+                name='GLM 5.2',
+                description="Z.ai's GLM 5.2, served on Vertex AI's global endpoint as a managed open model.",
+                context_window=1000000,
+                price_comments="In Preview on Vertex AI, on the global endpoint only. Google does not offer batch inference for this model. The context window is the 1M tokens Google's model page states. Refs: https://cloud.google.com/model-garden/partner-models/pricing (GLM's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52",
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
+                ),
+            ),
+            ModelInfo(
+                id='gpt-oss-120b-maas',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='gpt-oss-120b-maas'), ClauseEndsWith(ends_with='/gpt-oss-120b-maas')]
+                ),
+                name='gpt-oss 120B',
+                description="OpenAI's open-weight gpt-oss 120B, served on Vertex AI's global endpoint as a managed open model.",
+                price_comments="Google lists no cache hit rate for this model. Refs: https://cloud.google.com/model-garden/partner-models/pricing (OpenAI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b",
+                prices=ModelPrice(input_mtok=Decimal('0.09'), output_mtok=Decimal('0.36')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.045'), output_mtok=Decimal('0.18')),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='grok-4.20-non-reasoning',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='grok-4.20-non-reasoning'),
+                        ClauseEndsWith(ends_with='/grok-4.20-non-reasoning'),
+                    ]
+                ),
+                name='Grok 4.20 Non-Reasoning',
+                description="xAI's Grok 4.20 Non-Reasoning, served on Vertex AI as a managed partner model.",
+                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=200000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=200000, price=Decimal('5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='grok-4.20-reasoning',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='grok-4.20-reasoning'), ClauseEndsWith(ends_with='/grok-4.20-reasoning')]
+                ),
+                name='Grok 4.20 Reasoning',
+                description="xAI's Grok 4.20 Reasoning, served on Vertex AI as a managed partner model.",
+                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=200000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=200000, price=Decimal('5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='grok-4.3',
+                match=ClauseOr(or_=[ClauseEquals(equals='grok-4.3'), ClauseEndsWith(ends_with='/grok-4.3')]),
+                name='Grok 4.3',
+                description="xAI's Grok 4.3, served on Vertex AI as a managed partner model.",
+                price_comments="In Preview on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-3",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=200000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=200000, price=Decimal('5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='grok-4.6',
+                match=ClauseOr(or_=[ClauseEquals(equals='grok-4.6'), ClauseEndsWith(ends_with='/grok-4.6')]),
+                name='Grok 4.6',
+                description="xAI's Grok 4.6, served on Vertex AI as a managed partner model.",
+                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-6",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=200000, price=Decimal('4'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1'))]),
+                    output_mtok=TieredPrices(base=Decimal('6'), tiers=[Tier(start=200000, price=Decimal('12'))]),
+                ),
+            ),
+            ModelInfo(
+                id='grok-4.7',
+                match=ClauseOr(or_=[ClauseEquals(equals='grok-4.7'), ClauseEndsWith(ends_with='/grok-4.7')]),
+                name='Grok 4.7',
+                description="xAI's Grok 4.7, served on Vertex AI as a managed partner model.",
+                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-7",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=200000, price=Decimal('4'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1'))]),
+                    output_mtok=TieredPrices(base=Decimal('6'), tiers=[Tier(start=200000, price=Decimal('12'))]),
+                ),
+            ),
+            ModelInfo(
+                id='llama-4-maverick-17b-128e-instruct-maas',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='llama-4-maverick-17b-128e-instruct-maas'),
+                        ClauseEndsWith(ends_with='/llama-4-maverick-17b-128e-instruct-maas'),
+                    ]
+                ),
+                name='Llama 4 Maverick',
+                description="Meta's Llama 4 Maverick, served on Vertex AI as a managed model.",
+                price_comments="Google lists no cache hit rate for this model. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-maverick",
+                prices=ModelPrice(input_mtok=Decimal('0.35'), output_mtok=Decimal('1.15')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.175'), output_mtok=Decimal('0.575')),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='llama-4-scout-17b-16e-instruct-maas',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='llama-4-scout-17b-16e-instruct-maas'),
+                        ClauseEndsWith(ends_with='/llama-4-scout-17b-16e-instruct-maas'),
+                    ]
+                ),
+                name='Llama 4 Scout',
+                description="Meta's Llama 4 Scout, served on Vertex AI as a managed model.",
+                price_comments="Google lists no cache hit rate for this model. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-scout",
+                prices=ModelPrice(input_mtok=Decimal('0.25'), output_mtok=Decimal('0.7')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.125'), output_mtok=Decimal('0.35')),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='mistral-medium-3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='mistral-medium-3'), ClauseEndsWith(ends_with='/mistral-medium-3')]
+                ),
+                name='Mistral Medium 3',
+                description="Mistral AI's Mistral Medium 3, served on Vertex AI as a managed partner model.",
+                price_comments="Google lists no cache hit or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Mistral AI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral/mistral-medium-3",
+                prices=ModelPrice(input_mtok=Decimal('0.4'), output_mtok=Decimal('2')),
+            ),
+            ModelInfo(
+                id='mistral-ocr-2505',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='mistral-ocr-2505'), ClauseEndsWith(ends_with='/mistral-ocr-2505')]
+                ),
+                name='Mistral OCR (25.05)',
+                description="Mistral AI's OCR model, served on Vertex AI as a managed partner model.",
+                price_comments="Google bills $0.0005 per page, which is $0.50 per 1,000 pages. `google` has no extractor for OCR responses, so callers pass the page count as `input_document_pages`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Mistral AI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral/mistral-ocr",
+                prices=ModelPrice(input_document_kpages=Decimal('0.5')),
+            ),
+            ModelInfo(
+                id='mistral-small-2503',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='mistral-small-2503'), ClauseEndsWith(ends_with='/mistral-small-2503')]
+                ),
+                name='Mistral Small 3.1 (25.03)',
+                description="Mistral AI's Mistral Small 3.1 (25.03), served on Vertex AI as a managed partner model.",
+                context_window=128000,
+                price_comments="The context window is the 128,000 tokens Google's model page states. Google lists no cache hit or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Mistral AI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral/mistral-small-3-1",
+                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.3')),
+            ),
+            ModelInfo(
+                id='muse-ember-1.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-ember-1.0'), ClauseEndsWith(ends_with='/muse-ember-1.0')]
+                ),
+                name='Muse Ember 1.0',
+                description="Meta's Muse Ember, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. Requests with more than 200K input tokens bill at the long-context rates. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-0",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=200000, price=Decimal('0.3'))]),
+                    cache_read_mtok=TieredPrices(
+                        base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
+                    ),
+                    output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='muse-spark-1.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-spark-1.3'), ClauseEndsWith(ends_with='/muse-spark-1.3')]
+                ),
+                name='Muse Spark 1.3',
+                description="Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-09-24, on the global endpoint only, at Meta's Standard mode rates. The same rate applies at every prompt length. Google does not offer Meta's Contributor mode, and lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-spark-1.3`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-spark-1-3",
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
+                ),
+            ),
+            ModelInfo(
+                id='muse-wonder-1.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-wonder-1.0'), ClauseEndsWith(ends_with='/muse-wonder-1.0')]
+                ),
+                name='Muse Wonder 1.0',
+                description="Meta's Muse Wonder, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. The same rate applies at every prompt length. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-wonder-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-wonder-1-0",
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
         ],
     ),
