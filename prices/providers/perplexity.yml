@@ -6,6 +6,9 @@ pricing_urls:
   - https://docs.perplexity.ai/docs/agent-api/models
   - https://docs.perplexity.ai/docs/agent-api/tools/web-search
 api_pattern: 'https://api\.perplexity\.ai'
+# Perplexity's own model IDs. Sonar IDs are not listed: other providers resell them under the same names.
+model_match:
+  starts_with: pplx-
 price_comments: >-
   Sonar Chat Completions prices per request vary based on usage, this is not represented here,
   instead we just take the highest price shown for `requests_kcount`.
@@ -166,23 +169,35 @@ models:
   - id: pplx-decider-flash-v1.2
     name: Decider Flash V1.2
     match:
-      or:
-        - equals: pplx-decider-flash-v1.2
-        - equals: pplx-decider-flash-latest
-        - equals: perplexity/pplx-decider-flash-latest
+      equals: pplx-decider-flash-v1.2
+    context_window: 262144
     prices:
       input_mtok: 0.01
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-02
     price_comments: >-
-      Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects
-      this model. https://docs.perplexity.ai/docs/decisions/quickstart
+      Decisions API: output tokens are free and there is no per-request fee. 256K-token context window.
+      https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
+      https://docs.perplexity.ai/docs/decisions/decisions
 
   - id: pplx-decider-flash-v1.3
+    name: Decider Flash V1.3
+    # A later model than Decider Flash V1.2, at the same rate.
+    collapse: false
     match:
-      equals: pplx-decider-flash-v1.3
+      or:
+        - equals: pplx-decider-flash-v1.3
+        # Move these with each release: the pricing page names the model the aliases select.
+        - equals: pplx-decider-flash-latest
+        - equals: perplexity/pplx-decider-flash-latest
+    context_window: 262144
     prices:
       input_mtok: 0.01
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-02
+    price_comments: >-
+      Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects
+      this model. 256K-token context window.
+      https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
+      https://docs.perplexity.ai/docs/decisions/decisions
 
   - id: pplx-decider-v1-27b
     name: Decider V1 27B
@@ -211,23 +226,35 @@ models:
   - id: pplx-decider-v1.2
     name: Decider V1.2
     match:
-      or:
-        - equals: pplx-decider-v1.2
-        - equals: pplx-decider-latest
-        - equals: perplexity/pplx-decider-latest
+      equals: pplx-decider-v1.2
+    context_window: 262144
     prices:
       input_mtok: 0.02
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-02
     price_comments: >-
-      Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this
-      model. https://docs.perplexity.ai/docs/decisions/quickstart
+      Decisions API: output tokens are free and there is no per-request fee. 256K-token context window.
+      https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
+      https://docs.perplexity.ai/docs/decisions/decisions
 
   - id: pplx-decider-v1.3
+    name: Decider V1.3
+    # A later model than Decider V1.2, at the same rate.
+    collapse: false
     match:
-      equals: pplx-decider-v1.3
+      or:
+        - equals: pplx-decider-v1.3
+        # Move these with each release: the pricing page names the model the aliases select.
+        - equals: pplx-decider-latest
+        - equals: perplexity/pplx-decider-latest
+    context_window: 262144
     prices:
       input_mtok: 0.02
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-02
+    price_comments: >-
+      Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this
+      model. 256K-token context window.
+      https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
+      https://docs.perplexity.ai/docs/decisions/decisions
 
   - id: pplx-embed-context-v1-0.6b
     name: Embed Context V1 0.6B
