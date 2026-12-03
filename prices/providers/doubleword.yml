@@ -315,6 +315,8 @@ models:
     match:
       equals: mistralai/Devstral-2-123B-Instruct-2512
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 404 for this model as of 2026-12-03.
     prices:
       input_mtok: 0.40
       output_mtok: 2.00
@@ -370,6 +372,8 @@ models:
     match:
       equals: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 410, shut down on 2026-10-30.
     prices:
       input_mtok: 0.30
       output_mtok: 0.75
@@ -396,6 +400,8 @@ models:
     match:
       equals: openai/gpt-oss-20b
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 410, shut down on 2026-10-30.
     prices:
       input_mtok: 0.04
       output_mtok: 0.30
