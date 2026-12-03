@@ -32428,6 +32428,144 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='uncensoredlabs',
+        name='UncensoredLabs',
+        api_pattern='https://uncensoredlabs\\.dev(?:[:/?#]|$)',
+        pricing_urls=['https://uncensoredlabs.dev/models', 'https://uncensoredlabs.dev/v1/models'],
+        provider_match=ClauseContains(contains='uncensoredlabs'),
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='responses',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(path='cache_creation_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='cache_read_tokens', required=False),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'thinking_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='anthropic',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='deepseek-v4.1-flash-1017-abliterated',
+                match=ClauseEquals(equals='deepseek-v4.1-flash-1017-abliterated'),
+                name='DeepSeek V4.1 Flash 1017 Abliterated',
+                description='Abliterated DeepSeek V4.1 Flash (1017) with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.12'), cache_read_mtok=Decimal('0.019'), output_mtok=Decimal('0.45')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4.1-flash-abliterated-fast',
+                match=ClauseEquals(equals='deepseek-v4.1-flash-abliterated-fast'),
+                name='DeepSeek V4.1 Flash Abliterated Fast',
+                description='Low-latency abliterated DeepSeek V4.1 Flash with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.12'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('0.45')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4.1-flash-fast',
+                match=ClauseEquals(equals='deepseek-v4.1-flash-fast'),
+                name='DeepSeek V4.1 Flash Fast',
+                description='High-speed DeepSeek V4.1 Flash variant with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.01'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.08')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5.3-abliterated',
+                match=ClauseEquals(equals='glm-5.3-abliterated'),
+                name='GLM 5.3 Abliterated',
+                description='Abliterated GLM-5.3 reasoning model with 1M context window, tool calling, and configurable reasoning effort (low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('2')),
+            ),
+            ModelInfo(
+                id='glm-5.3-flash-abliterated',
+                match=ClauseEquals(equals='glm-5.3-flash-abliterated'),
+                name='GLM 5.3 Flash Abliterated',
+                description='Abliterated GLM-5.3 Flash with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.12'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3.1-pro',
+                match=ClauseEquals(equals='kimi-k3.1-pro'),
+                name='Kimi K3.1 Pro',
+                description='Kimi K3.1 Pro with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('2.5')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3.1-pro-abliterated',
+                match=ClauseEquals(equals='kimi-k3.1-pro-abliterated'),
+                name='Kimi K3.1 Pro Abliterated',
+                description='Abliterated Kimi K3.1 Pro with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('3')),
+            ),
+            ModelInfo(
+                id='minimax-m3.1-flash',
+                match=ClauseEquals(equals='minimax-m3.1-flash'),
+                name='MiniMax M3.1 Flash',
+                description='MiniMax M3.1 Flash with 1M context window, 512K max output tokens, vision, tool calling, and configurable reasoning effort (low, high, max).',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.02'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.08')
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='voyageai',
         name='Voyage AI',
         api_pattern='https://api\\.voyageai\\.com',
