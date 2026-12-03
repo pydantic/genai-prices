@@ -12569,7 +12569,7 @@ providers: list[Provider] = [
         ],
         model_match=ClauseOr(
             or_=[
-                ClauseEquals(equals='muse-wonder-1.0'),
+                ClauseStartsWith(starts_with='muse-wonder-'),
                 ClauseStartsWith(starts_with='muse-spark-'),
                 ClauseStartsWith(starts_with='muse-ember-'),
             ]

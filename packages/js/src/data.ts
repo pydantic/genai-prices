@@ -21719,7 +21719,7 @@ export const data: Provider[] = [
     model_match: {
       or: [
         {
-          equals: 'muse-wonder-1.0',
+          starts_with: 'muse-wonder-',
         },
         {
           starts_with: 'muse-spark-',
