@@ -18644,6 +18644,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('3.2')),
             ),
             ModelInfo(
+                id='antdigital/lingdt-decision-fast-1.0:free',
+                match=ClauseEquals(equals='antdigital/lingdt-decision-fast-1.0:free'),
+                name='LingDT Decision Fast 1.0 (free)',
+                context_window=32768,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='anthracite-org/magnum-v2-72b',
                 match=ClauseEquals(equals='anthracite-org/magnum-v2-72b'),
                 prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('3')),
@@ -19365,6 +19372,54 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.42'), output_mtok=Decimal('1.25')),
             ),
             ModelInfo(
+                id='baseten/bison-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='baseten/bison-1'), ClauseEquals(equals='baseten/bison-1-20261120')]
+                ),
+                name='Bison 1',
+                context_window=135168,
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
+                id='baseten/elephant-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='baseten/elephant-1'), ClauseEquals(equals='baseten/elephant-1-20261021')]
+                ),
+                name='Elephant 1',
+                context_window=16384,
+                prices=ModelPrice(input_mtok=Decimal('0.035')),
+            ),
+            ModelInfo(
+                id='baseten/groundhog-1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='baseten/groundhog-1'),
+                        ClauseEquals(equals='baseten/groundhog-1-20261120'),
+                    ]
+                ),
+                name='Groundhog 1',
+                context_window=16384,
+                prices=ModelPrice(input_mtok=Decimal('0.035')),
+            ),
+            ModelInfo(
+                id='baseten/joey-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='baseten/joey-1'), ClauseEquals(equals='baseten/joey-1-20261029')]
+                ),
+                name='Joey 1',
+                context_window=16384,
+                prices=ModelPrice(input_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
+                id='baseten/mammoth-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='baseten/mammoth-1'), ClauseEquals(equals='baseten/mammoth-1-20261021')]
+                ),
+                name='Mammoth 1',
+                context_window=16384,
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='bytedance-research/ui-tars-72b:free',
                 match=ClauseEquals(equals='bytedance-research/ui-tars-72b:free'),
                 prices=ModelPrice(),
@@ -19594,20 +19649,47 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='cloudflare/clairic',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='cloudflare/clairic'), ClauseEquals(equals='cloudflare/clairic-20261029')]
+                ),
+                name='Clairic',
+                context_window=65536,
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='cloudflare/clef',
                 match=ClauseEquals(equals='cloudflare/clef'),
                 name='Clef',
                 context_window=65536,
-                price_comments='Input only. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints',
+                price_comments="Input only, at the rate of OpenRouter's Cloudflare endpoint. OpenRouter lists the model at $0.192, the discounted rate of its DeepInfra endpoint. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints",
                 prices=ModelPrice(input_mtok=Decimal('0.24')),
             ),
             ModelInfo(
                 id='cloudflare/clef-flash',
                 match=ClauseEquals(equals='cloudflare/clef-flash'),
                 name='Clef Flash',
+                context_window=24576,
+                price_comments="Input only, at the rate of OpenRouter's Cloudflare endpoint, which charges Workers AI's price. OpenRouter publishes no date for the change from $0.09, so the entry uses the date Workers AI's price changed. https://openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints",
+                prices=[
+                    ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.09'))),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 19)),
+                        prices=ModelPrice(input_mtok=Decimal('0.038')),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='cloudflare/clef-omni',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='cloudflare/clef-omni'),
+                        ClauseEquals(equals='cloudflare/clef-omni-20261009'),
+                    ]
+                ),
+                name='Clef Omni',
                 context_window=65536,
-                price_comments='Input only. https://openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints',
-                prices=ModelPrice(input_mtok=Decimal('0.09')),
+                prices=ModelPrice(input_mtok=Decimal('0.15')),
             ),
             ModelInfo(
                 id='codellama-7b-instruct-solidity',
@@ -21200,6 +21282,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='google/gemini-decision-1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-decision-1'),
+                        ClauseEquals(equals='google/gemini-decision-1-20261111'),
+                    ]
+                ),
+                name='Gemini Decision 1',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='google/gemini-flash-1.5',
                 match=ClauseEquals(equals='google/gemini-flash-1.5'),
                 prices=ModelPrice(input_mtok=Decimal('0.075'), output_mtok=Decimal('0.3')),
@@ -21585,6 +21679,30 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.025'), output_mtok=Decimal('0.04')),
             ),
             ModelInfo(
+                id='heygen/heygen-decision-1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='heygen/heygen-decision-1'),
+                        ClauseEquals(equals='heygen/heygen-decision-1-20261112'),
+                    ]
+                ),
+                name='HeyGen Decision 1',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.14')),
+            ),
+            ModelInfo(
+                id='heygen/heygen-decision-1-turbo',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='heygen/heygen-decision-1-turbo'),
+                        ClauseEquals(equals='heygen/heygen-decision-1-turbo-20261112'),
+                    ]
+                ),
+                name='HeyGen Decision 1 Turbo',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.09')),
+            ),
+            ModelInfo(
                 id='huggingfaceh4/zephyr-7b-beta:free',
                 match=ClauseEquals(equals='huggingfaceh4/zephyr-7b-beta:free'),
                 prices=ModelPrice(),
@@ -21825,6 +21943,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.4')),
             ),
             ModelInfo(
+                id='jaredpalmer/kev-4b',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='jaredpalmer/kev-4b'), ClauseEquals(equals='jaredpalmer/kev-4b-20260924')]
+                ),
+                name='Kev 4B',
+                context_window=8192,
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
                 id='jondurbin/airoboros-l2-70b',
                 match=ClauseEquals(equals='jondurbin/airoboros-l2-70b'),
                 prices=ModelPrice(input_mtok=Decimal('0.5'), output_mtok=Decimal('0.5')),
@@ -21877,6 +22004,40 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='lfm-7b'),
                 name='LFM 7B',
                 prices=ModelPrice(input_mtok=Decimal('0.01'), output_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
+                id='liquid/d1-ultra',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='liquid/d1-ultra'), ClauseEquals(equals='liquid/d1-ultra-20261015')]
+                ),
+                name='d1-ultra',
+                context_window=32768,
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='liquid/d1.2',
+                match=ClauseOr(or_=[ClauseEquals(equals='liquid/d1.2'), ClauseEquals(equals='liquid/d1.2-20261116')]),
+                name='d1.2',
+                context_window=65536,
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='liquid/d1.2-ultra',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='liquid/d1.2-ultra'), ClauseEquals(equals='liquid/d1.2-ultra-20261116')]
+                ),
+                name='d1.2-ultra',
+                context_window=65536,
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='liquid/d1.3-ultra',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='liquid/d1.3-ultra'), ClauseEquals(equals='liquid/d1.3-ultra-20261130')]
+                ),
+                name='d1.3-ultra',
+                context_window=65536,
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
                 id='liquid/lfm-2-24b-a2b',
@@ -22424,6 +22585,21 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='meta/muse-ember',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='meta/muse-ember'), ClauseEquals(equals='meta/muse-ember-20261109')]
+                ),
+                name='Muse Ember',
+                context_window=1048576,
+                price_comments="Rates of OpenRouter's Meta endpoint. Its API lists a cache-write rate of $0.125, which the importer reads. OpenRouter's model page shows no cache-write price, and Meta's own API has no cache-write charge (https://dev.meta.ai/docs/prompt-caching), so the rate may be an error in OpenRouter's data. https://openrouter.ai/api/v1/models/meta/muse-ember/endpoints",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'),
+                    cache_write_mtok=Decimal('0.125'),
+                    cache_read_mtok=Decimal('0.004'),
+                    output_mtok=Decimal('0.5'),
+                ),
+            ),
+            ModelInfo(
                 id='meta/muse-glimmer-30b',
                 match=ClauseOr(
                     or_=[
@@ -22567,10 +22743,27 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='microsoft/microsoft-decision-1',
-                match=ClauseEquals(equals='microsoft/microsoft-decision-1'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='microsoft/microsoft-decision-1'),
+                        ClauseEquals(equals='microsoft/microsoft-decision-1-20261009'),
+                    ]
+                ),
                 name='Microsoft Decision 1',
                 context_window=32768,
                 price_comments='https://openrouter.ai/api/v1/models/microsoft/microsoft-decision-1/endpoints - output tokens are free.',
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='microsoft/microsoft-decision-1.1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='microsoft/microsoft-decision-1.1'),
+                        ClauseEquals(equals='microsoft/microsoft-decision-1.1-20261117'),
+                    ]
+                ),
+                name='Microsoft Decision 1.1',
+                context_window=32768,
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
@@ -22791,6 +22984,20 @@ providers: list[Provider] = [
                 name='MiniMax M3',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='minimax/minimax-m3.1-flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='minimax/minimax-m3.1-flash'),
+                        ClauseEquals(equals='minimax/minimax-m3.1-flash-20261019'),
+                    ]
+                ),
+                name='MiniMax M3.1 Flash',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(
@@ -23594,10 +23801,56 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.45'), output_mtok=Decimal('0.95')),
             ),
             ModelInfo(
+                id='morph/reflex',
+                match=ClauseOr(or_=[ClauseEquals(equals='morph/reflex'), ClauseEquals(equals='morph/reflex-20261103')]),
+                name='Reflex',
+                context_window=65536,
+                prices=ModelPrice(input_mtok=Decimal('0.042'), cache_read_mtok=Decimal('0.002')),
+            ),
+            ModelInfo(
                 id='mythalion-13b',
                 match=ClauseEquals(equals='mythalion-13b'),
                 name='Mythalion 13B',
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('1.2')),
+            ),
+            ModelInfo(
+                id='nace-ai/drex-max',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='nace-ai/drex-max'), ClauseEquals(equals='nace-ai/drex-max-20261016')]
+                ),
+                name='Drex Max',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.06')),
+            ),
+            ModelInfo(
+                id='nace-ai/drex-max-finance',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nace-ai/drex-max-finance'),
+                        ClauseEquals(equals='nace-ai/drex-max-finance-20261110'),
+                    ]
+                ),
+                name='Drex Max Finance',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.06')),
+            ),
+            ModelInfo(
+                id='nace-ai/drex-v1.5',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='nace-ai/drex-v1.5'), ClauseEquals(equals='nace-ai/drex-v1.5-20261009')]
+                ),
+                name='Drex v1.5',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.04')),
+            ),
+            ModelInfo(
+                id='nace-ai/drex-v2.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='nace-ai/drex-v2.0'), ClauseEquals(equals='nace-ai/drex-v2.0-20261009')]
+                ),
+                name='Drex v2.0',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.06')),
             ),
             ModelInfo(
                 id='neversleep/llama-3-lumimaid-70b',
@@ -24940,6 +25193,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='openai/gpt-6-luna-decisions',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-6-luna-decisions'),
+                        ClauseEquals(equals='openai/gpt-6-luna-decisions-20261006'),
+                    ]
+                ),
+                name='GPT-6 Luna Decisions',
+                context_window=1050000,
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='openai/gpt-6-luna:batch',
                 match=ClauseOr(
                     or_=[
@@ -25340,6 +25605,19 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2.6'), output_mtok=Decimal('3.4')),
             ),
             ModelInfo(
+                id='parallel/decisions-fast',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='parallel/decisions-fast'),
+                        ClauseEquals(equals='parallel/decisions-fast-20261106'),
+                    ]
+                ),
+                name='Decisions Fast',
+                context_window=32000,
+                price_comments="$0.001 per request. Tokens are free. The importer does not read OpenRouter's `request` rate, so this is set by hand. https://openrouter.ai/api/v1/models/parallel/decisions-fast/endpoints",
+                prices=ModelPrice(requests_kcount=Decimal('1')),
+            ),
+            ModelInfo(
                 id='particle-ai/particle-1',
                 match=ClauseOr(
                     or_=[
@@ -25388,6 +25666,25 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.2')),
             ),
             ModelInfo(
+                id='perplexity/pplx-decider-flash-v1.2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='perplexity/pplx-decider-flash-v1.2'),
+                        ClauseEquals(equals='perplexity/pplx-decider-flash-v1.2-20261016'),
+                    ]
+                ),
+                name='Decider Flash V1.2',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
+                id='perplexity/pplx-decider-flash-v1.3:free',
+                match=ClauseEquals(equals='perplexity/pplx-decider-flash-v1.3:free'),
+                name='Decider Flash V1.3 (free)',
+                context_window=262144,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='perplexity/pplx-decider-v1-27b',
                 match=ClauseEquals(equals='perplexity/pplx-decider-v1-27b'),
                 name='Decider V1 27B',
@@ -25402,6 +25699,25 @@ providers: list[Provider] = [
                 context_window=262144,
                 price_comments="Same $0.02 input rate as Perplexity's API. Output is free. https://openrouter.ai/api/v1/models/perplexity/pplx-decider-v1.1-27b/endpoints",
                 prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='perplexity/pplx-decider-v1.2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='perplexity/pplx-decider-v1.2'),
+                        ClauseEquals(equals='perplexity/pplx-decider-v1.2-20261016'),
+                    ]
+                ),
+                name='Decider V1.2',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='perplexity/pplx-decider-v1.3:free',
+                match=ClauseEquals(equals='perplexity/pplx-decider-v1.3:free'),
+                name='Decider V1.3 (free)',
+                context_window=262144,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='perplexity/r1-1776',
@@ -26910,6 +27226,35 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
+                id='respan/span-01',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='respan/span-01'), ClauseEquals(equals='respan/span-01-20260925')]
+                ),
+                name='Span-01',
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='respan/span-01-lite',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='respan/span-01-lite'),
+                        ClauseEquals(equals='respan/span-01-lite-20260925'),
+                        ClauseEquals(equals='respan/span-01-lite:free'),
+                    ]
+                ),
+                name='Span-01 Lite',
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
+                id='respan/span-02',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='respan/span-02'), ClauseEquals(equals='respan/span-02-20261015')]
+                ),
+                name='Span-02',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
                 id='ricursiveai/ripple-65b-preview',
                 match=ClauseOr(
                     or_=[
@@ -27031,6 +27376,18 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='sarvam-m:free'),
                 name='Sarvam-M (free)',
                 prices=ModelPrice(),
+            ),
+            ModelInfo(
+                id='scaledown/classify-1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='scaledown/classify-1'),
+                        ClauseEquals(equals='scaledown/classify-1-20260928'),
+                    ]
+                ),
+                name='Classify-1',
+                context_window=1000000,
+                prices=ModelPrice(input_mtok=Decimal('0.04')),
             ),
             ModelInfo(
                 id='scaledown/extract',
@@ -27346,6 +27703,18 @@ providers: list[Provider] = [
                 id='thudm/glm-z1-32b:free', match=ClauseEquals(equals='thudm/glm-z1-32b:free'), prices=ModelPrice()
             ),
             ModelInfo(
+                id='togethercomputer/tev1-4b-experimental',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='togethercomputer/tev1-4b-experimental'),
+                        ClauseEquals(equals='togethercomputer/tev1-4b-experimental-20260923'),
+                    ]
+                ),
+                name='Tev1 4B Experimental',
+                context_window=32768,
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
                 id='toppy-m-7b',
                 match=ClauseEquals(equals='toppy-m-7b'),
                 name='Toppy M 7B',
@@ -27354,7 +27723,11 @@ providers: list[Provider] = [
             ModelInfo(
                 id='typesafe/jev-1.13',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='typesafe/jev-1.13'), ClauseRegex(regex='^typesafe/jev-1\\.13-\\d{8}$')]
+                    or_=[
+                        ClauseEquals(equals='typesafe/jev-1.13'),
+                        ClauseRegex(regex='^typesafe/jev-1\\.13-\\d{8}$'),
+                        ClauseEquals(equals='typesafe/jev-1.13-20260917'),
+                    ]
                 ),
                 name='Jev 1.13',
                 context_window=32000,
@@ -27370,6 +27743,7 @@ providers: list[Provider] = [
                         ClauseRegex(regex='^typesafe/jev-1\\.14-\\d{8}$'),
                         ClauseEquals(equals='jev-1.14'),
                         ClauseEquals(equals='jev-latest'),
+                        ClauseEquals(equals='typesafe/jev-1.14-20261014'),
                     ]
                 ),
                 name='Jev 1.14',
@@ -27424,6 +27798,30 @@ providers: list[Provider] = [
                 id='undi95/toppy-m-7b',
                 match=ClauseEquals(equals='undi95/toppy-m-7b'),
                 prices=ModelPrice(input_mtok=Decimal('0.07'), output_mtok=Decimal('0.07')),
+            ),
+            ModelInfo(
+                id='upstage/solar-decide',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='upstage/solar-decide'),
+                        ClauseEquals(equals='upstage/solar-decide-20260928'),
+                    ]
+                ),
+                name='Solar Decide',
+                context_window=524288,
+                prices=ModelPrice(input_mtok=Decimal('0.05')),
+            ),
+            ModelInfo(
+                id='upstage/solar-decide-flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='upstage/solar-decide-flash'),
+                        ClauseEquals(equals='upstage/solar-decide-flash-20261008'),
+                    ]
+                ),
+                name='Solar Decide Flash',
+                context_window=524288,
+                prices=ModelPrice(input_mtok=Decimal('0.05')),
             ),
             ModelInfo(
                 id='upstage/solar-mini4',
