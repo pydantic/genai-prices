@@ -141,7 +141,7 @@ def test_muse_spark_standard_and_contributor_prices(
                 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
                 ModelPrice(input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('0.5')),
             )
-            for suffix in ('', '-NVFP4')
+            for suffix in ('', '-NVFP4', '-BF16', '-FP8')
         ),
         *(
             (
@@ -149,14 +149,14 @@ def test_muse_spark_standard_and_contributor_prices(
                 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
                 ModelPrice(input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')),
             )
-            for suffix in ('', '-NVFP4')
+            for suffix in ('', '-NVFP4', '-BF16', '-FP8')
         ),
     ],
 )
 def test_baseten_nemotron_matches_the_served_build_name(
     model_ref: str, expected_model_id: str, expected_prices: ModelPrice
 ):
-    """Baseten's Super VL responses name the quantised build with `-NVFP4`. The Ultra suffix is assumed, not observed."""
+    """Baseten's Super VL responses name the build `-NVFP4`. The other precision suffixes are assumed, not observed."""
     price = calc_price(
         Usage(input_tokens=1_000_000),
         model_ref,
@@ -165,6 +165,14 @@ def test_baseten_nemotron_matches_the_served_build_name(
     )
     assert price.model.id == expected_model_id
     assert price.model_price == expected_prices
+
+
+@pytest.mark.parametrize('suffix', ['-Base-BF16', '-NVFP4-Fast', '-GenRM'])
+def test_baseten_nemotron_does_not_match_other_suffixes(suffix: str):
+    """These name different models or a separately priced build, so they must not get the base model's price."""
+    for model_id in ('nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B', 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B'):
+        with pytest.raises(LookupError):
+            calc_price(Usage(input_tokens=1), model_id + suffix, provider_id='baseten')
 
 
 @pytest.mark.parametrize(

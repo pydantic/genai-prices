@@ -6643,13 +6643,19 @@ export const data: Provider[] = [
               equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
             },
             {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-FP8',
+            },
+            {
               equals: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4',
             },
           ],
         },
         context_window: 202000,
         price_comments:
-          'The `-NVFP4` name is not confirmed from a Baseten response. It is matched because Baseten names its Nemotron 3.5 Super VL build that way in responses, and other hosts serve this model under the same suffix.',
+          "A precision suffix (`-BF16`, `-FP8`, `-NVFP4`) is not confirmed from a Baseten response for this model. It is matched because Baseten names its Nemotron 3.5 Super VL build `-NVFP4` in responses, and NVIDIA publishes this model's builds under those three suffixes. Other suffixes are not matched: `-Base-BF16` and `-GenRM` are different models, and other hosts price a `-Fast` build separately.",
         prices: {
           input_mtok: 0.6,
           cache_read_mtok: 0.12,
@@ -6664,6 +6670,12 @@ export const data: Provider[] = [
           or: [
             {
               equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
+            },
+            {
+              equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-FP8',
             },
             {
               equals: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4',
