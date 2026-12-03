@@ -52,6 +52,7 @@ network:
     - platform.openai.com
     - quicksilverpro.io
     - router.huggingface.co
+    - uncensoredlabs.dev
     - www.anthropic.com
     - www.baseten.co
     - www.cerebras.ai
