@@ -291,6 +291,26 @@ models:
       cache_read_mtok: 0.075
       output_mtok: 1.25
 
+  - id: GLM-5.4
+    name: GLM-5.4
+    description: >-
+      Z.AI flagship model built on a Loop Transformer architecture, with a 1,000,000 token
+      context window, context caching, structured output, function calling, and always-on
+      reasoning.
+    match:
+      or:
+        - equals: GLM-5.4
+        - equals: glm-5.4
+    context_window: 1000000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      https://docs.z.ai/guides/overview/pricing. Model code and 1M context from
+      https://docs.z.ai/guides/llm/glm-5.4.
+    prices:
+      input_mtok: 1.4
+      cache_read_mtok: 0.26
+      output_mtok: 4.4
+
   - id: GLM-OCR
     name: GLM-OCR
     description: Z.AI optical character recognition model with uniform input and output pricing.

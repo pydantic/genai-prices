@@ -659,6 +659,26 @@ def test_perplexity_decisions_usage() -> None:
     assert extracted_usage.calc_price().total_price == Decimal('0.00000734')
 
 
+def test_google_decisions_usage() -> None:
+    # https://aistudio.google.com/docs/decisions-api
+    response_data = {
+        'answers': {'is_damaged': {'type': 'noul', 'noul': 0.99, 'confidence': 0.99}},
+        'usage': {
+            'total_input_tokens': 324,
+            'input_tokens_by_modality': [{'modality': 'text', 'tokens': 324}],
+            'total_output_tokens': 0,
+            'total_tokens': 324,
+        },
+    }
+
+    extracted_usage = extract_usage(response_data, provider_id='google', api_flavor='decisions')
+
+    assert extracted_usage.model is None
+    assert extracted_usage.usage == Usage(input_tokens=324, output_tokens=0)
+    price = calc_price(extracted_usage.usage, model_ref='gemini-decision-1', provider_id='google')
+    assert price.total_price == Decimal('0.0000324')
+
+
 def test_perplexity_agent_api_usage() -> None:
     response_data = {
         'model': 'perplexity/sonar',
@@ -1548,7 +1568,9 @@ def test_google_caching():
         ),
     )
     assert model is not None
-    assert calc_price(usage, model).total_price == snapshot(Decimal('0.0012873'))
+    assert calc_price(usage, model, genai_request_timestamp=datetime(2026, 11, 30, tzinfo=UTC)).total_price == snapshot(
+        Decimal('0.0012873')
+    )
 
 
 def test_google_caching_public_extraction_parity():
@@ -1930,7 +1952,7 @@ def test_accumulate_extracted_usage():
     assert repr(double_extracted) == snapshot(
         "ExtractedUsage(usage=Usage(input_tokens=200, output_tokens=324, input_text_tokens=150, output_text_tokens=36, input_tool_tokens=50, output_reasoning_tokens=288), model=Model(id='gemini-2.5-flash', name='Gemini 2.5 Flash', ...), provider=Provider(id='google', name='Google', ...), auto_update_timestamp=None)"
     )
-    assert repr(double_extracted.calc_price()) == snapshot(
+    assert repr(double_extracted.calc_price(genai_request_timestamp=datetime(2026, 11, 30, tzinfo=UTC))) == snapshot(
         "PriceCalculation(input_price=Decimal('0.00006'), output_price=Decimal('0.00081'), total_price=Decimal('0.00087'), model=Model(id='gemini-2.5-flash', name='Gemini 2.5 Flash', ...), provider=Provider(id='google', name='Google', ...), model_price=ModelPrice($0.3/input MTok, $2.5/output MTok, $0.03/input cache read MTok, $1/input audio MTok, $0.1/input audio cache read MTok, $35/web searches K), auto_update_timestamp=None)"
     )
     assert Usage(input_tokens=10, output_tokens=10) + Usage(output_tokens=10) == Usage(

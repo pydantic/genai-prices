@@ -26,6 +26,7 @@ network:
     - docs.doubleword.ai
     - docs.fireworks.ai
     - docs.github.com
+    - docs.grok.com
     - docs.mistral.ai
     - docs.perplexity.ai
     - docs.together.ai
