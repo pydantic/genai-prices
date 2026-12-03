@@ -280,6 +280,10 @@ test-rust: ## Test the Rust crate; fails below 95% line coverage
 	cd packages/rust && cargo llvm-cov --locked --fail-under-lines 95
 	cd packages/rust && cargo test --locked --no-default-features
 
+.PHONY: prices-agent
+prices-agent: ## Run the prices agent (usage: make prices-agent PROMPT="check all the google prices")
+	PYTHONPATH=. uv run --with pydantic-ai-pax pax -a scripts.prices_agent:agent $(if $(PROMPT),-p "$(PROMPT)")
+
 .PHONY: all
 all: build package-data format format-go format-rust lint lint-go lint-rust typecheck testcov test-js test-go test-rust ## Run all builds, checks, and tests
 
