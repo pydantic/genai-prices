@@ -259,17 +259,17 @@ def test_muse_on_vertex_ai(
         ('grok-4.6', 1_000_000, 'grok-4.6', Decimal('15.7')),
         # 0.9M uncached x $2.50 + 0.1M cached x $0.40 + 1M out x $5
         ('grok-4.3', 1_000_000, 'grok-4.3', Decimal('7.29')),
-        ('grok-4.20-reasoning', 1_000_000, 'grok-4.20-reasoning', Decimal('7.29')),
+        ('grok-4.20-reasoning', 1_000_000, 'xai/grok-4.20-reasoning', Decimal('7.29')),
         # 0.1M uncached x $1.25 + 0.1M cached x $0.20 + 1M out x $2.50
         ('grok-4.20-non-reasoning', 200_000, 'grok-4.20-non-reasoning', Decimal('2.645')),
         # 0.9M uncached x $0.30 + 0.1M cached x $0.03 + 1M out x $1.20
-        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-v4.1-flash-maas', Decimal('1.473')),
+        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-ai/deepseek-v4.1-flash-maas', Decimal('1.473')),
         # 0.9M uncached x $0.30 + 0.1M cached x $0.006 + 1M out x $1.20
-        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
+        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-ai/deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
         # 0.9M uncached x $1.40 + 0.1M cached x $0.14 + 1M out x $4.40
-        ('zai-org/glm-5.2-maas', 1_000_000, 'glm-5.2-maas', Decimal('5.674')),
+        ('zai-org/glm-5.2-maas', 1_000_000, 'zai-org/glm-5.2-maas', Decimal('5.674')),
         # No cache hit rate, so cached tokens bill as input: 1M x $0.09 + 1M out x $0.36
-        ('openai/gpt-oss-120b-maas', 1_000_000, 'gpt-oss-120b-maas', Decimal('0.45')),
+        ('openai/gpt-oss-120b-maas', 1_000_000, 'openai/gpt-oss-120b-maas', Decimal('0.45')),
         (
             'meta/llama-4-maverick-17b-128e-instruct-maas',
             1_000_000,

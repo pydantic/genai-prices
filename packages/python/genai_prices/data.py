@@ -2284,7 +2284,7 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.3')),
             ),
             ModelInfo(
-                id='nvidia.nemotron-nano-3-30b:0',
+                id='nvidia.nemotron-nano-3-30b',
                 match=ClauseContains(contains='nvidia.nemotron-nano-3-30b'),
                 name='Nemotron 3 Nano 30B',
                 context_window=256000,
@@ -2298,7 +2298,7 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.23')),
             ),
             ModelInfo(
-                id='nvidia.nemotron-super-3-120b:0',
+                id='nvidia.nemotron-super-3-120b',
                 match=ClauseContains(contains='nvidia.nemotron-super-3-120b'),
                 name='Nemotron 3 Super 120B',
                 context_window=256000,
@@ -2356,7 +2356,7 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.45'), output_mtok=Decimal('1.8')),
             ),
             ModelInfo(
-                id='qwen.qwen3-vl-235b-a22b-v1:0',
+                id='qwen.qwen3-vl-235b-a22b',
                 match=ClauseContains(contains='qwen.qwen3-vl-235b-a22b'),
                 name='Qwen3-VL-235B-A22B-Instruct',
                 context_window=256000,
@@ -5792,6 +5792,8 @@ providers: list[Provider] = [
                 id='mistralai/Devstral-2-123B-Instruct-2512',
                 match=ClauseEquals(equals='mistralai/Devstral-2-123B-Instruct-2512'),
                 name='Devstral 2 123B Instruct 2512',
+                price_comments='Doubleword answers 404 for this model as of 2026-12-03.',
+                deprecated=True,
                 prices=ModelPrice(input_mtok=Decimal('0.4'), output_mtok=Decimal('2')),
             ),
             ModelInfo(
@@ -5836,6 +5838,8 @@ providers: list[Provider] = [
                 id='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4',
                 match=ClauseEquals(equals='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4'),
                 name='Nemotron 3 Super 120B A12B',
+                price_comments='Doubleword answers 410, shut down on 2026-10-30.',
+                deprecated=True,
                 prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('0.75')),
             ),
             ModelInfo(
@@ -5859,6 +5863,8 @@ providers: list[Provider] = [
                 id='openai/gpt-oss-20b',
                 match=ClauseEquals(equals='openai/gpt-oss-20b'),
                 name='GPT OSS 20B',
+                price_comments='Doubleword answers 410, shut down on 2026-10-30.',
+                deprecated=True,
                 prices=ModelPrice(input_mtok=Decimal('0.04'), output_mtok=Decimal('0.3')),
             ),
             ModelInfo(
@@ -7892,7 +7898,7 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('0.9')),
             ),
             ModelInfo(
-                id='deepseek-v4.1-flash-1017-maas',
+                id='deepseek-ai/deepseek-v4.1-flash-1017-maas',
                 match=ClauseOr(
                     or_=[
                         ClauseEquals(equals='deepseek-v4.1-flash-1017-maas'),
@@ -7907,7 +7913,7 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='deepseek-v4.1-flash-maas',
+                id='deepseek-ai/deepseek-v4.1-flash-maas',
                 match=ClauseOr(
                     or_=[
                         ClauseEquals(equals='deepseek-v4.1-flash-maas'),
@@ -9316,33 +9322,6 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='glm-5.2-maas',
-                match=ClauseOr(or_=[ClauseEquals(equals='glm-5.2-maas'), ClauseEndsWith(ends_with='/glm-5.2-maas')]),
-                name='GLM 5.2',
-                description="Z.ai's GLM 5.2, served on Vertex AI's global endpoint as a managed open model.",
-                context_window=1000000,
-                price_comments="In Preview on Vertex AI, on the global endpoint only. Google does not offer batch inference for this model. The context window is the 1M tokens Google's model page states. Refs: https://cloud.google.com/model-garden/partner-models/pricing (GLM's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52",
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
-                ),
-            ),
-            ModelInfo(
-                id='gpt-oss-120b-maas',
-                match=ClauseOr(
-                    or_=[ClauseEquals(equals='gpt-oss-120b-maas'), ClauseEndsWith(ends_with='/gpt-oss-120b-maas')]
-                ),
-                name='gpt-oss 120B',
-                description="OpenAI's open-weight gpt-oss 120B, served on Vertex AI's global endpoint as a managed open model.",
-                price_comments="Google lists no cache hit rate for this model. Refs: https://cloud.google.com/model-garden/partner-models/pricing (OpenAI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b",
-                prices=ModelPrice(input_mtok=Decimal('0.09'), output_mtok=Decimal('0.36')),
-                price_variants=[
-                    PriceVariant(
-                        when={'processing': 'batch'},
-                        prices=ModelPrice(input_mtok=Decimal('0.045'), output_mtok=Decimal('0.18')),
-                    )
-                ],
-            ),
-            ModelInfo(
                 id='grok-4.20-non-reasoning',
                 match=ClauseOr(
                     or_=[
@@ -9352,20 +9331,6 @@ providers: list[Provider] = [
                 ),
                 name='Grok 4.20 Non-Reasoning',
                 description="xAI's Grok 4.20 Non-Reasoning, served on Vertex AI as a managed partner model.",
-                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20",
-                prices=ModelPrice(
-                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
-                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=200000, price=Decimal('0.4'))]),
-                    output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=200000, price=Decimal('5'))]),
-                ),
-            ),
-            ModelInfo(
-                id='grok-4.20-reasoning',
-                match=ClauseOr(
-                    or_=[ClauseEquals(equals='grok-4.20-reasoning'), ClauseEndsWith(ends_with='/grok-4.20-reasoning')]
-                ),
-                name='Grok 4.20 Reasoning',
-                description="xAI's Grok 4.20 Reasoning, served on Vertex AI as a managed partner model.",
                 price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20",
                 prices=ModelPrice(
                     input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
@@ -9518,6 +9483,47 @@ providers: list[Provider] = [
                 context_window=1048576,
                 price_comments="In Preview on Vertex AI since 2026-11-09, on the global endpoint only, at Meta's own rates. The same rate applies at every prompt length. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-wonder-1.0`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-wonder-1-0",
                 prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
+            ),
+            ModelInfo(
+                id='openai/gpt-oss-120b-maas',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='gpt-oss-120b-maas'), ClauseEndsWith(ends_with='/gpt-oss-120b-maas')]
+                ),
+                name='gpt-oss 120B',
+                description="OpenAI's open-weight gpt-oss 120B, served on Vertex AI's global endpoint as a managed open model.",
+                price_comments="Google lists no cache hit rate for this model. Refs: https://cloud.google.com/model-garden/partner-models/pricing (OpenAI's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b",
+                prices=ModelPrice(input_mtok=Decimal('0.09'), output_mtok=Decimal('0.36')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(input_mtok=Decimal('0.045'), output_mtok=Decimal('0.18')),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='xai/grok-4.20-reasoning',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='grok-4.20-reasoning'), ClauseEndsWith(ends_with='/grok-4.20-reasoning')]
+                ),
+                name='Grok 4.20 Reasoning',
+                description="xAI's Grok 4.20 Reasoning, served on Vertex AI as a managed partner model.",
+                price_comments="Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates. Google lists no cache-write or batch rate. Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1.25'), tiers=[Tier(start=200000, price=Decimal('2.5'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=200000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=200000, price=Decimal('5'))]),
+                ),
+            ),
+            ModelInfo(
+                id='zai-org/glm-5.2-maas',
+                match=ClauseOr(or_=[ClauseEquals(equals='glm-5.2-maas'), ClauseEndsWith(ends_with='/glm-5.2-maas')]),
+                name='GLM 5.2',
+                description="Z.ai's GLM 5.2, served on Vertex AI's global endpoint as a managed open model.",
+                context_window=1000000,
+                price_comments="In Preview on Vertex AI, on the global endpoint only. Google does not offer batch inference for this model. The context window is the 1M tokens Google's model page states. Refs: https://cloud.google.com/model-garden/partner-models/pricing (GLM's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52",
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
+                ),
             ),
         ],
     ),
