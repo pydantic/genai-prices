@@ -15,13 +15,18 @@ or directly:
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
+import ipaddress
 import json
 import os
 import re
+import socket
+from dataclasses import dataclass
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx2
 from pydantic_ai import Agent
@@ -34,8 +39,12 @@ INSTRUCTIONS = Path(__file__).with_suffix('.md')
 FETCH_DIR = ROOT / 'scratch' / 'fetch'
 USER_AGENT = 'Mozilla/5.0 (compatible; genai-prices-agent/1.0)'
 TIMEOUT = 60.0
+TOTAL_TIMEOUT = 180.0
+MAX_REDIRECTS = 5
 MAX_BYTES = 50_000_000
 DEFAULT_MAX_CHARS = 20_000
+READ_TOOLS = ('read_file', 'list_directory', 'search_files', 'find_files', 'file_info')
+WRITE_TOOLS = ('write_file', 'edit_file')
 
 _SKIPPED_TAGS = frozenset({'script', 'style', 'noscript', 'svg', 'template', 'head'})
 _CELL_TAGS = frozenset({'td', 'th'})
@@ -51,7 +60,10 @@ class _TextExtractor(HTMLParser):
         self._skipped = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in _SKIPPED_TAGS:
+        if tag == 'body':
+            # A page may leave `<head>` unclosed, and the parser does not close it.
+            self._skipped = 0
+        elif tag in _SKIPPED_TAGS:
             self._skipped += 1
         elif tag in _BLOCK_TAGS:
             self.parts.append('\n')
@@ -91,11 +103,68 @@ def readable(body: bytes, content_type: str) -> tuple[str, str]:
     return text, 'xml' if kind.endswith('xml') else 'txt'
 
 
-async def _get(url: str) -> httpx2.Response:
+class FetchRefusedError(Exception):
+    """The URL, a redirect target or the response is one `fetch` does not accept."""
+
+
+async def _addresses(host: str) -> list[str]:
+    """The IP addresses `host` resolves to."""
+    infos = await asyncio.get_running_loop().getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    return [str(info[4][0]) for info in infos]
+
+
+async def check_url(url: str) -> None:
+    """Refuse anything but a plain HTTPS URL on port 443 whose host resolves only to public addresses.
+
+    The connection resolves the name again, so a name that changes its answer between the two lookups is not caught.
+    """
+    parts = urlsplit(url)
+    if parts.scheme != 'https' or not parts.hostname:
+        raise FetchRefusedError('it is not an https:// URL')
+    if parts.username is not None or parts.password is not None:
+        raise FetchRefusedError('it contains credentials')
+    if parts.port not in (None, 443):
+        raise FetchRefusedError('it names a port other than 443')
+    for address in await _addresses(parts.hostname):
+        if not ipaddress.ip_address(address.split('%')[0]).is_global:
+            raise FetchRefusedError(f'{parts.hostname} resolves to {address}, which is not a public address')
+
+
+@dataclass
+class Fetched:
+    url: str
+    status: int
+    content_type: str
+    body: bytes
+
+
+# Tests replace this with a mock transport.
+_transport: httpx2.AsyncBaseTransport | None = None
+
+
+async def _get(url: str) -> Fetched:
+    """GET `url`, checking it and every redirect target, and stopping once the body passes `MAX_BYTES`."""
     async with httpx2.AsyncClient(
-        follow_redirects=True, timeout=TIMEOUT, headers={'User-Agent': USER_AGENT, 'Accept': '*/*'}
+        transport=_transport,
+        follow_redirects=False,
+        timeout=TIMEOUT,
+        headers={'User-Agent': USER_AGENT, 'Accept': '*/*'},
     ) as client:
-        return await client.get(url)
+        for _ in range(MAX_REDIRECTS + 1):
+            await check_url(url)
+            async with client.stream('GET', url) as response:
+                if response.is_redirect and 'location' in response.headers:
+                    url = str(response.url.join(response.headers['location']))
+                    continue
+                body = bytearray()
+                async for chunk in response.aiter_bytes():
+                    body += chunk
+                    if len(body) > MAX_BYTES:
+                        raise FetchRefusedError(f'the response is over the {MAX_BYTES} byte limit')
+                return Fetched(
+                    str(response.url), response.status_code, response.headers.get('content-type', ''), bytes(body)
+                )
+        raise FetchRefusedError(f'it redirects more than {MAX_REDIRECTS} times')
 
 
 async def fetch(url: str, max_chars: int = DEFAULT_MAX_CHARS) -> str:
@@ -108,20 +177,20 @@ async def fetch(url: str, max_chars: int = DEFAULT_MAX_CHARS) -> str:
     script comes back without them.
 
     Args:
-        url: An `https://` URL.
+        url: An `https://` URL on a public host, with no credentials and no port.
         max_chars: The most characters of content to return. The saved file is never truncated.
     """
-    if not url.startswith('https://'):
-        return f'Not fetched: {url!r} is not an https:// URL.'
     try:
-        response = await _get(url)
-    except httpx2.HTTPError as exc:
+        response = await asyncio.wait_for(_get(url), TOTAL_TIMEOUT)
+    except FetchRefusedError as exc:
+        return f'Not fetched: {url!r}: {exc}.'
+    except TimeoutError:
+        return f'Not fetched: {url}: no complete response within {TOTAL_TIMEOUT:g} seconds.'
+    except (httpx2.HTTPError, OSError) as exc:
         return f'Not fetched: {url}: {type(exc).__name__}: {exc}'
-    if len(response.content) > MAX_BYTES:
-        return f'Not fetched: {url}: the response is {len(response.content)} bytes, over the {MAX_BYTES} limit.'
 
-    content_type = response.headers.get('content-type', '')
-    text, extension = readable(response.content, content_type)
+    content_type = response.content_type
+    text, extension = readable(response.body, content_type)
     FETCH_DIR.mkdir(parents=True, exist_ok=True)
     name = re.sub(r'[^a-z0-9]+', '-', url.removeprefix('https://').lower()).strip('-')[:80]
     path = FETCH_DIR / f'{name}-{hashlib.sha256(url.encode()).hexdigest()[:8]}.{extension}'
@@ -129,11 +198,11 @@ async def fetch(url: str, max_chars: int = DEFAULT_MAX_CHARS) -> str:
 
     lines = [
         f'URL: {response.url}',
-        f'Status: {response.status_code}',
+        f'Status: {response.status}',
         f'Content-Type: {content_type or "unknown"}',
         f'Saved to: {path.relative_to(ROOT)} ({len(text)} characters)',
     ]
-    if response.status_code >= 400:
+    if response.status >= 400:
         lines.append(
             'The server refused or failed the request. Report this source as unread; do not guess its content.'
         )
@@ -151,6 +220,16 @@ agent = Agent(
     name='prices',
     instructions=[INSTRUCTIONS.read_text(), today],
     tools=[fetch],
-    # File tools only, bounded to the checkout. There is no shell: `LocalWorkspace` does not confine commands.
-    capabilities=[LocalWorkspace(ROOT), FileSystem(root_dir=ROOT)],
+    # File tools only: `LocalWorkspace` does not confine a shell's commands, so there is none.
+    # The agent reads anywhere in the checkout and writes only provider YAML.
+    capabilities=[
+        LocalWorkspace(ROOT),
+        FileSystem(root_dir=ROOT, tools=READ_TOOLS, id='checkout'),
+        FileSystem(
+            root_dir=ROOT,
+            tools=WRITE_TOOLS,
+            allowed_patterns=['prices/providers/*.yml'],
+            id='provider_files',
+        ),
+    ],
 )
