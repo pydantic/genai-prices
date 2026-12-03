@@ -4531,3 +4531,26 @@ def test_december_2026_model_prices(
     assert price.provider.id == provider_id
     assert price.model.id == expected_model
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'price_context', 'expected_total'),
+    [
+        ('mistral', 'zai-glm-5-4', None, Decimal('5.8')),
+        ('mistral', 'zai-glm-5-4', {'processing': 'batch'}, Decimal('2.9')),
+        ('fireworks', 'accounts/fireworks/models/inkling-2-mini', None, Decimal('0.65')),
+        ('fireworks', 'accounts/fireworks/models/inkling-2-mini', {'service_tier': 'priority'}, Decimal('0.8125')),
+    ],
+)
+def test_december_2026_model_price_variants(
+    provider_id: str, model_ref: str, price_context: dict[str, str] | None, expected_total: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+        price_context=price_context,
+    )
+
+    assert price.total_price == expected_total

@@ -1009,7 +1009,14 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.14
       output_mtok: 4.4
+    price_variants:
+      - when: { processing: batch }
+        prices:
+          input_mtok: 0.7
+          cache_read_mtok: 0.07
+          output_mtok: 2.2
     prices_checked: 2026-12-03
     price_comments: >-
       Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and its model catalog;
-      the page labels the cached-input rate "Cached" rather than "Cached input" for this model.
+      the page labels the cached-input rate "Cached" rather than "Cached input" for this model. The catalog lists
+      batching for this model, and batch is the provider-wide 50% discount.

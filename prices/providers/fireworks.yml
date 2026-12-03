@@ -368,12 +368,19 @@ models:
       equals: accounts/fireworks/models/inkling-2-mini
     context_window: 1040000
     price_comments: >-
-      Standard serverless pricing from https://docs.fireworks.ai/serverless/pricing.md. Context window from
-      https://fireworks.ai/models/fireworks/inkling-2-mini.
+      Standard and Priority serverless pricing from https://docs.fireworks.ai/serverless/pricing.md; Priority is
+      selected with `service_tier: "priority"` (https://docs.fireworks.ai/serverless/serverless-modes.md). Context
+      window from https://fireworks.ai/models/fireworks/inkling-2-mini.
     prices:
       input_mtok: 0.15
       cache_read_mtok: 0.015
       output_mtok: 0.5
+    price_variants:
+      - when: { service_tier: priority }
+        prices:
+          input_mtok: 0.1875
+          cache_read_mtok: 0.01875
+          output_mtok: 0.625
     prices_checked: 2026-12-03
 
   - id: inkling-2-small

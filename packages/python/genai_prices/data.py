@@ -6251,10 +6251,20 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='accounts/fireworks/models/inkling-2-mini'),
                 name='Inkling 2 Mini',
                 context_window=1040000,
-                price_comments='Standard serverless pricing from https://docs.fireworks.ai/serverless/pricing.md. Context window from https://fireworks.ai/models/fireworks/inkling-2-mini.',
+                price_comments='Standard and Priority serverless pricing from https://docs.fireworks.ai/serverless/pricing.md; Priority is selected with `service_tier: "priority"` (https://docs.fireworks.ai/serverless/serverless-modes.md). Context window from https://fireworks.ai/models/fireworks/inkling-2-mini.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.5')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.1875'),
+                            cache_read_mtok=Decimal('0.01875'),
+                            output_mtok=Decimal('0.625'),
+                        ),
+                    )
+                ],
             ),
             ModelInfo(
                 id='inkling-2-small',
@@ -14223,10 +14233,18 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='zai-glm-5-4'),
                 name='Z.ai GLM 5.4',
                 context_window=1000000,
-                price_comments='Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and its model catalog; the page labels the cached-input rate "Cached" rather than "Cached input" for this model.',
+                price_comments='Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and its model catalog; the page labels the cached-input rate "Cached" rather than "Cached input" for this model. The catalog lists batching for this model, and batch is the provider-wide 50% discount.',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('2.2')
+                        ),
+                    )
+                ],
             ),
         ],
     ),
