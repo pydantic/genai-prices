@@ -165,10 +165,11 @@ models:
       or:
         - equals: "@cf/cloudflare/clef-flash"
         - equals: clef-flash
-    context_window: 65536
-    prices_checked: 2026-11-24
+    context_window: 24576
+    prices_checked: 2026-12-02
     price_comments: >-
-      Input only, $0.09 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/
+      Input only, $0.038 per million tokens, down from $0.09 on 2026-10-19. The model page gives a context window of
+      24,576 tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/
     prices:
       - prices:
           input_mtok: 0.09

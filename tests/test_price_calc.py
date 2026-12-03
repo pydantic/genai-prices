@@ -3949,6 +3949,116 @@ def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
     assert price.total_price == Decimal('0.7365')
 
 
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'name', 'context_window', 'input_mtok'),
+    [
+        ('google', 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        (None, 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        ('azure', 'microsoft-decision-1', 'microsoft-decision-1', 'Microsoft Decision 1', 32_768, Decimal('0.042')),
+        (
+            'azure',
+            'microsoft-decision-1.1',
+            'microsoft-decision-1.1',
+            'Microsoft Decision 1.1',
+            32_768,
+            Decimal('0.042'),
+        ),
+        (
+            'cloudflare',
+            '@cf/cloudflare/clef-flash',
+            '@cf/cloudflare/clef-flash',
+            'Clef Flash',
+            24_576,
+            Decimal('0.038'),
+        ),
+        ('perplexity', 'pplx-decider-v1.2', 'pplx-decider-v1.2', 'Decider V1.2', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-v1.3', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'perplexity/pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.2',
+            'pplx-decider-flash-v1.2',
+            'Decider Flash V1.2',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.3',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'perplexity/pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+    ],
+)
+def test_vendor_decision_models(
+    provider_id: str | None, model_ref: str, model_id: str, name: str, context_window: int, input_mtok: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_id
+    assert price.model.name == name
+    assert price.model.context_window == context_window
+    assert price.model_price == ModelPrice(input_mtok=input_mtok)
+    assert price.output_price == 0
+    assert price.total_price == input_mtok
+
+
+@pytest.mark.parametrize(
+    ('day', 'input_tokens', 'expected'),
+    [
+        # Before general availability, cached tokens bill at the input rate: 200K x $0.10.
+        (21, 200_000, Decimal('0.02')),
+        # From 2026-10-22: 140K uncached x $0.10 + 40K cache reads x $0.01 + 20K cache writes x $0.125.
+        (22, 200_000, Decimal('0.0169')),
+        # Above 272K input tokens every rate doubles: 1M x $0.20.
+        (21, 1_000_000, Decimal('0.2')),
+        # 700K uncached x $0.20 + 200K cache reads x $0.02 + 100K cache writes x $0.25.
+        (22, 1_000_000, Decimal('0.169')),
+    ],
+)
+def test_openai_decisions_bills_cache_tokens_from_general_availability(
+    day: int, input_tokens: int, expected: Decimal
+) -> None:
+    price = calc_price(
+        Usage(
+            input_tokens=input_tokens,
+            cache_read_tokens=input_tokens // 5,
+            cache_write_tokens=input_tokens // 10,
+            output_tokens=100,
+        ),
+        model_ref='gpt-6-luna',
+        provider_id='openai-decisions',
+        genai_request_timestamp=datetime(2026, 10, day, tzinfo=UTC),
+    )
+
+    assert price.output_price == 0
+    assert price.total_price == expected
+
+
 @pytest.mark.parametrize('provider_id', ['openrouter', 'typesafe'])
 @pytest.mark.parametrize(
     'model_ref',
