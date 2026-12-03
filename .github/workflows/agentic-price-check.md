@@ -125,6 +125,8 @@ safe-outputs:
       - packages/js/src/dataUnits.ts
       - packages/go/internal/data/prices.json
       - packages/go/data_units.go
+      - packages/rust/data/prices.json
+      - packages/rust/src/data_units.rs
       - README.md
       - tests/test_price_calc.py
       - tests/test_price_regressions.py
