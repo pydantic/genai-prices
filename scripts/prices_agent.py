@@ -158,6 +158,8 @@ async def _get(url: str) -> Fetched:
     async with httpx2.AsyncClient(
         transport=_transport,
         follow_redirects=False,
+        # Through a proxy from the environment, the peer checked below would be the proxy, not the host.
+        trust_env=False,
         timeout=TIMEOUT,
         headers={'User-Agent': USER_AGENT, 'Accept': '*/*'},
     ) as client:
