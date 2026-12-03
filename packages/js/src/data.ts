@@ -5030,6 +5030,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'regional.openai.gpt-5.6-cyber',
+        name: 'Daybreak Red GPT-5.6 Cyber (regional)',
+        match: {
+          or: [
+            {
+              starts_with: 'openai.gpt-5.6-cyber',
+            },
+            {
+              starts_with: 'gpt-5.6-cyber',
+            },
+            {
+              contains: 'us.openai.gpt-5.6-cyber',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          "In-Region (`openai.gpt-5.6-cyber`, bedrock-mantle only) and US Geo (`us.openai.gpt-5.6-cyber`) inference, 10% above OpenAI's rates. The model card lists only the commercial In-Region rate; Geo is priced the same as In-Region on every OpenAI model card, including this card's GovCloud table. Cache writes use the 30-minute TTL. The card publishes no long-context rate. `global.openai.gpt-5.6-cyber` is not priced: the card lists no Global rate and the AWS price list has no GPT-5.6 Cyber SKUs. GovCloud (`us-gov.`) rates are not modeled. Access requires OpenAI's Trusted Access for Cyber. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-cyber.html",
+        prices: {
+          input_mtok: 13.75,
+          cache_write_mtok: 17.1875,
+          cache_read_mtok: 1.375,
+          output_mtok: 82.5,
+        },
+      },
+      {
         id: 'regional.openai.gpt-5.6-luna',
         name: 'GPT-5.6 Luna (regional)',
         match: {
@@ -6650,6 +6676,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'moonshotai/Kimi-K3.1-Pro',
+        name: 'Kimi K3.1 Pro',
+        match: {
+          equals: 'moonshotai/Kimi-K3.1-Pro',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates from https://www.baseten.co/pricing/. The catalog at https://docs.baseten.co/inference/model-apis/overview lists a 1000k context window and a 1048k max output for this model.',
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.2,
+          output_mtok: 10,
+        },
+      },
+      {
         id: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
         name: 'NVIDIA Nemotron 3 Ultra',
         match: {
@@ -6858,6 +6899,21 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.03,
           output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'zai-org/GLM-5.4',
+        name: 'GLM 5.4',
+        match: {
+          equals: 'zai-org/GLM-5.4',
+        },
+        context_window: 1048000,
+        price_comments:
+          'Rates from https://www.baseten.co/pricing/; context window from https://docs.baseten.co/inference/model-apis/overview.',
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.14,
+          output_mtok: 4.4,
         },
       },
     ],
@@ -8172,6 +8228,62 @@ export const data: Provider[] = [
           input_mtok: 0.12,
         },
       },
+      {
+        id: 'embed-v5.0-fast',
+        name: 'Embed 5 Fast',
+        description: 'A lightweight embedding model for latency-sensitive retrieval, sharing an embedding space with Embed 5 Pro.',
+        match: {
+          equals: 'embed-v5.0-fast',
+        },
+        context_window: 128000,
+        price_comments:
+          'https://cohere.com/pricing lists Embed 5 Fast at $0.08/1M tokens. Model ID and 128k context from https://docs.cohere.com/docs/models.',
+        prices: {
+          input_mtok: 0.08,
+        },
+      },
+      {
+        id: 'embed-v5.0-pro',
+        name: 'Embed 5 Pro',
+        description: "Cohere's most capable embedding model, for text, images and mixed text/image inputs across 100+ languages.",
+        match: {
+          equals: 'embed-v5.0-pro',
+        },
+        context_window: 128000,
+        price_comments:
+          'https://cohere.com/pricing lists Embed 5 Pro at $0.12/1M tokens. Model ID and 128k context from https://docs.cohere.com/docs/models.',
+        prices: {
+          input_mtok: 0.12,
+        },
+      },
+      {
+        id: 'rerank-v5.0-fast',
+        name: 'Rerank 5 Fast',
+        description: 'A low-latency multilingual reranking model for high-throughput retrieval.',
+        match: {
+          equals: 'rerank-v5.0-fast',
+        },
+        context_window: 32768,
+        price_comments:
+          'https://cohere.com/pricing lists Rerank 5 Fast at $0.02/1M tokens. Model ID and 32k context from https://docs.cohere.com/docs/models.',
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
+        id: 'rerank-v5.0-pro',
+        name: 'Rerank 5 Pro',
+        description: "Cohere's highest-quality multilingual reranker, with Context Focus and calibrated relevance scores.",
+        match: {
+          equals: 'rerank-v5.0-pro',
+        },
+        context_window: 32768,
+        price_comments:
+          'https://cohere.com/pricing lists Rerank 5 Pro at $0.05/1M tokens. Model ID and 32,768 token context from https://cohere.com/pricing and https://docs.cohere.com/docs/models.',
+        prices: {
+          input_mtok: 0.05,
+        },
+      },
     ],
   },
   {
@@ -8861,6 +8973,27 @@ export const data: Provider[] = [
           input_mtok: 3,
           cache_read_mtok: 0.3,
           output_mtok: 15,
+        },
+      },
+      {
+        id: 'databricks-kimi-k3-1-pro',
+        name: 'Kimi K3.1 Pro',
+        match: {
+          or: [
+            {
+              equals: 'databricks-kimi-k3-1-pro',
+            },
+            {
+              equals: 'system.ai.kimi-k3-1-pro',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments: '28.571 input, 142.857 output and 2.857 cache-read DBU per 1M tokens.',
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.2,
+          output_mtok: 10,
         },
       },
       {
@@ -10547,6 +10680,33 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'inkling-2-mini',
+        name: 'Inkling 2 Mini',
+        match: {
+          equals: 'accounts/fireworks/models/inkling-2-mini',
+        },
+        context_window: 1040000,
+        price_comments:
+          'Standard and Priority serverless pricing from https://docs.fireworks.ai/serverless/pricing.md; Priority is selected with `service_tier: "priority"` (https://docs.fireworks.ai/serverless/serverless-modes.md). Context window from https://fireworks.ai/models/fireworks/inkling-2-mini.',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.5,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.1875,
+              cache_read_mtok: 0.01875,
+              output_mtok: 0.625,
+            },
+          },
+        ],
+      },
+      {
         id: 'inkling-2-small',
         name: 'Inkling 2 Small',
         match: {
@@ -10904,7 +11064,14 @@ export const data: Provider[] = [
         id: 'ultramarine-1-flash-us',
         name: 'Ultramarine 1 Flash US',
         match: {
-          equals: 'accounts/fireworks/routers/ultramarine-1-flash-us',
+          or: [
+            {
+              equals: 'accounts/fireworks/routers/ultramarine-1-flash-us',
+            },
+            {
+              equals: 'accounts/fireworks/models/ultramarine-1-flash-us',
+            },
+          ],
         },
         prices: [
           {
@@ -16960,6 +17127,21 @@ export const data: Provider[] = [
           input_mtok: 0.29,
           output_mtok: 0.59,
         },
+      },
+      {
+        id: 'qwen/qwen3.6-27b',
+        name: 'Qwen 3.6 27B',
+        match: {
+          equals: 'qwen/qwen3.6-27b',
+        },
+        context_window: 131072,
+        price_comments:
+          'Shut down 2026-09-14 for free and developer-tier usage in favour of qwen/qwen3.8-27b, see https://console.groq.com/docs/deprecations. Last published price kept for historical usage, from https://groq.com/pricing as archived on 2026-07-25 (https://web.archive.org/web/20260725222114/https://groq.com/pricing). Groq listed no cached-input rate.',
+        prices: {
+          input_mtok: 0.6,
+          output_mtok: 3,
+        },
+        deprecated: true,
       },
       {
         id: 'qwen/qwen3.8-27b',
@@ -24599,6 +24781,33 @@ export const data: Provider[] = [
           cache_read_mtok: 0.03,
           output_mtok: 0.5,
         },
+      },
+      {
+        id: 'zai-glm-5-4',
+        name: 'Z.ai GLM 5.4',
+        match: {
+          equals: 'zai-glm-5-4',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and its model catalog; the page labels the cached-input rate "Cached" rather than "Cached input" for this model. The catalog lists batching for this model, and batch is the provider-wide 50% discount.',
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.14,
+          output_mtok: 4.4,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.7,
+              cache_read_mtok: 0.07,
+              output_mtok: 2.2,
+            },
+          },
+        ],
       },
     ],
   },
@@ -33190,10 +33399,17 @@ export const data: Provider[] = [
       {
         id: 'gpt-live-1',
         match: {
-          equals: 'gpt-live-1',
+          or: [
+            {
+              equals: 'gpt-live-1',
+            },
+            {
+              equals: 'gpt-live-1.1',
+            },
+          ],
         },
         price_comments:
-          "Voice sessions are billed per second of session duration, covering both input and output audio. The Responses backend a session delegates to is billed separately, at that model's own prices. See https://developers.openai.com/api/docs/models/gpt-live-1.",
+          "Voice sessions are billed per second of session duration, covering both input and output audio, at $0.05/minute active = $3/hour (0.05 x 60). GPT-Live-1.1 (released 2026-11-19) has the same rates. The $0.02/minute standby rate for paused WebRTC sessions is not modeled. The Responses backend a session delegates to is billed separately, at that model's own prices. See https://developers.openai.com/api/docs/models/gpt-live-1, https://developers.openai.com/api/docs/models/gpt-live-1.1, https://developers.openai.com/api/docs/pricing#live-session-duration.",
         prices: {
           audio_hours: 3,
         },
@@ -39682,6 +39898,26 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'inclusionai/ling-3.2-air',
+        name: 'Ling 3.2 Air',
+        match: {
+          or: [
+            {
+              equals: 'inclusionai/ling-3.2-air',
+            },
+            {
+              equals: 'inclusionai/ling-3.2-air-20261125',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.5,
+          cache_read_mtok: 0.05,
+          output_mtok: 1,
+        },
       },
       {
         id: 'inclusionai/ring-2.6-1t',
@@ -49153,6 +49389,15 @@ export const data: Provider[] = [
         prices: {},
       },
       {
+        id: 'recursive/flint-v1.1:free',
+        name: 'Flint 1.1 (free)',
+        match: {
+          equals: 'recursive/flint-v1.1:free',
+        },
+        context_window: 262144,
+        prices: {},
+      },
+      {
         id: 'reflection/beam-1.0-501b-a23b',
         name: 'Beam 1.0 501B A23B',
         match: {
@@ -49616,6 +49861,15 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'scaledown/toolcall:free',
+        name: 'Toolcall (free)',
+        match: {
+          equals: 'scaledown/toolcall:free',
+        },
+        context_window: 1000000,
+        prices: {},
+      },
+      {
         id: 'scb10x/llama3.1-typhoon2-70b-instruct',
         match: {
           equals: 'scb10x/llama3.1-typhoon2-70b-instruct',
@@ -49764,6 +50018,26 @@ export const data: Provider[] = [
           input_mtok: 0.2,
           cache_read_mtok: 0.04,
           output_mtok: 1.15,
+        },
+      },
+      {
+        id: 'stepfun/step-5',
+        name: 'Step 5',
+        match: {
+          or: [
+            {
+              equals: 'stepfun/step-5',
+            },
+            {
+              equals: 'stepfun/step-5-20261130',
+            },
+          ],
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 2.7,
         },
       },
       {
@@ -51783,6 +52057,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'z-ai/glm-5.4',
+        name: 'GLM 5.4',
+        match: {
+          or: [
+            {
+              equals: 'z-ai/glm-5.4',
+            },
+            {
+              equals: 'z-ai/glm-5.4-20261202',
+            },
+          ],
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
+        },
+      },
+      {
         id: 'z-ai/glm-5v-turbo',
         name: 'GLM 5V Turbo',
         match: {
@@ -53339,6 +53633,34 @@ export const data: Provider[] = [
         },
         prices: {
           input_mtok: 0.03,
+        },
+      },
+      {
+        id: 'pplx-embed-v2-context-0.6b',
+        name: 'Embed V2 Context 0.6B',
+        match: {
+          equals: 'pplx-embed-v2-context-0.6b',
+        },
+        context_window: 32768,
+        price_comments:
+          'Text inputs bill at $0.02 and image inputs at $0.40 per 1M tokens; a request holds text or images, not both. The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document. https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing, https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings',
+        prices: {
+          input_mtok: 0.02,
+          input_image_mtok: 0.4,
+        },
+      },
+      {
+        id: 'pplx-embed-v2-context-9b',
+        name: 'Embed V2 Context 9B',
+        match: {
+          equals: 'pplx-embed-v2-context-9b',
+        },
+        context_window: 32768,
+        price_comments:
+          'Text inputs bill at $0.12 and image inputs at $0.42 per 1M tokens; a request holds text or images, not both. The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document. https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing, https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings',
+        prices: {
+          input_mtok: 0.12,
+          input_image_mtok: 0.42,
         },
       },
       {
@@ -56306,6 +56628,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'stepfun-ai/Step-5',
+        name: 'Step 5',
+        match: {
+          equals: 'stepfun-ai/Step-5',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates, API model string and 1M context window from https://www.together.ai/models/step-5 and https://www.together.ai/pricing. The serverless catalog (https://docs.together.ai/docs/serverless/models) does not list this model yet.',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 2.7,
+        },
+      },
+      {
         id: 'teknium/OpenHermes-2-Mistral-7B',
         match: {
           equals: 'teknium/OpenHermes-2-Mistral-7B',
@@ -58427,6 +58764,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'GLM-5.4',
+        name: 'GLM-5.4',
+        description:
+          'Z.AI flagship model built on a Loop Transformer architecture, with a 1,000,000 token context window, context caching, structured output, function calling, and always-on reasoning.',
+        match: {
+          or: [
+            {
+              equals: 'GLM-5.4',
+            },
+            {
+              equals: 'glm-5.4',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments: 'https://docs.z.ai/guides/overview/pricing. Model code and 1M context from https://docs.z.ai/guides/llm/glm-5.4.',
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
+        },
+      },
+      {
         id: 'GLM-OCR',
         name: 'GLM-OCR',
         description: 'Z.AI optical character recognition model with uniform input and output pricing.',
@@ -58847,6 +59207,30 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'GLM-5.4',
+        name: 'GLM-5.4',
+        description:
+          'Zhipu AI flagship model built on a Loop Transformer architecture, with a 1,000,000 token context window, image, video and file input, function calling, and context caching.',
+        match: {
+          or: [
+            {
+              equals: 'GLM-5.4',
+            },
+            {
+              equals: 'glm-5.4',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Standard API rates are 8 CNY input, 2 CNY cached input, and 28 CNY output per million tokens (https://docs.bigmodel.cn/cn/guide/start/pricing), converted to USD at 1 USD = 7.25 CNY. Model code and 1M context from https://docs.bigmodel.cn/cn/guide/models/glm-5.4.',
+        prices: {
+          input_mtok: 1.103,
+          cache_read_mtok: 0.276,
+          output_mtok: 3.862,
+        },
       },
     ],
   },

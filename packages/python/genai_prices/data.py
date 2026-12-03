@@ -3000,6 +3000,25 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='regional.openai.gpt-5.6-cyber',
+                match=ClauseOr(
+                    or_=[
+                        ClauseStartsWith(starts_with='openai.gpt-5.6-cyber'),
+                        ClauseStartsWith(starts_with='gpt-5.6-cyber'),
+                        ClauseContains(contains='us.openai.gpt-5.6-cyber'),
+                    ]
+                ),
+                name='Daybreak Red GPT-5.6 Cyber (regional)',
+                context_window=1050000,
+                price_comments="In-Region (`openai.gpt-5.6-cyber`, bedrock-mantle only) and US Geo (`us.openai.gpt-5.6-cyber`) inference, 10% above OpenAI's rates. The model card lists only the commercial In-Region rate; Geo is priced the same as In-Region on every OpenAI model card, including this card's GovCloud table. Cache writes use the 30-minute TTL. The card publishes no long-context rate. `global.openai.gpt-5.6-cyber` is not priced: the card lists no Global rate and the AWS price list has no GPT-5.6 Cyber SKUs. GovCloud (`us-gov.`) rates are not modeled. Access requires OpenAI's Trusted Access for Cyber. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-cyber.html",
+                prices=ModelPrice(
+                    input_mtok=Decimal('13.75'),
+                    cache_write_mtok=Decimal('17.1875'),
+                    cache_read_mtok=Decimal('1.375'),
+                    output_mtok=Decimal('82.5'),
+                ),
+            ),
+            ModelInfo(
                 id='regional.openai.gpt-5.6-luna',
                 match=ClauseOr(
                     or_=[
@@ -3842,6 +3861,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
             ),
             ModelInfo(
+                id='moonshotai/Kimi-K3.1-Pro',
+                match=ClauseEquals(equals='moonshotai/Kimi-K3.1-Pro'),
+                name='Kimi K3.1 Pro',
+                context_window=1000000,
+                price_comments='Rates from https://www.baseten.co/pricing/. The catalog at https://docs.baseten.co/inference/model-apis/overview lists a 1000k context window and a 1048k max output for this model.',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
                 match=ClauseOr(
                     or_=[
@@ -3979,6 +4006,16 @@ providers: list[Provider] = [
                 context_window=1048000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.4',
+                match=ClauseEquals(equals='zai-org/GLM-5.4'),
+                name='GLM 5.4',
+                context_window=1048000,
+                price_comments='Rates from https://www.baseten.co/pricing/; context window from https://docs.baseten.co/inference/model-apis/overview.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
                 ),
             ),
         ],
@@ -4736,6 +4773,42 @@ providers: list[Provider] = [
                 context_window=128000,
                 prices=ModelPrice(input_mtok=Decimal('0.12')),
             ),
+            ModelInfo(
+                id='embed-v5.0-fast',
+                match=ClauseEquals(equals='embed-v5.0-fast'),
+                name='Embed 5 Fast',
+                description='A lightweight embedding model for latency-sensitive retrieval, sharing an embedding space with Embed 5 Pro.',
+                context_window=128000,
+                price_comments='https://cohere.com/pricing lists Embed 5 Fast at $0.08/1M tokens. Model ID and 128k context from https://docs.cohere.com/docs/models.',
+                prices=ModelPrice(input_mtok=Decimal('0.08')),
+            ),
+            ModelInfo(
+                id='embed-v5.0-pro',
+                match=ClauseEquals(equals='embed-v5.0-pro'),
+                name='Embed 5 Pro',
+                description="Cohere's most capable embedding model, for text, images and mixed text/image inputs across 100+ languages.",
+                context_window=128000,
+                price_comments='https://cohere.com/pricing lists Embed 5 Pro at $0.12/1M tokens. Model ID and 128k context from https://docs.cohere.com/docs/models.',
+                prices=ModelPrice(input_mtok=Decimal('0.12')),
+            ),
+            ModelInfo(
+                id='rerank-v5.0-fast',
+                match=ClauseEquals(equals='rerank-v5.0-fast'),
+                name='Rerank 5 Fast',
+                description='A low-latency multilingual reranking model for high-throughput retrieval.',
+                context_window=32768,
+                price_comments='https://cohere.com/pricing lists Rerank 5 Fast at $0.02/1M tokens. Model ID and 32k context from https://docs.cohere.com/docs/models.',
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
+                id='rerank-v5.0-pro',
+                match=ClauseEquals(equals='rerank-v5.0-pro'),
+                name='Rerank 5 Pro',
+                description="Cohere's highest-quality multilingual reranker, with Context Focus and calibrated relevance scores.",
+                context_window=32768,
+                price_comments='https://cohere.com/pricing lists Rerank 5 Pro at $0.05/1M tokens. Model ID and 32,768 token context from https://cohere.com/pricing and https://docs.cohere.com/docs/models.',
+                prices=ModelPrice(input_mtok=Decimal('0.05')),
+            ),
         ],
     ),
     Provider(
@@ -5097,6 +5170,19 @@ providers: list[Provider] = [
                 context_window=1000000,
                 price_comments='42.857 input, 214.286 output and 4.286 cache-read DBU per 1M tokens.',
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
+            ),
+            ModelInfo(
+                id='databricks-kimi-k3-1-pro',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-kimi-k3-1-pro'),
+                        ClauseEquals(equals='system.ai.kimi-k3-1-pro'),
+                    ]
+                ),
+                name='Kimi K3.1 Pro',
+                context_window=1048576,
+                price_comments='28.571 input, 142.857 output and 2.857 cache-read DBU per 1M tokens.',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
                 id='databricks-llama-4-maverick',
@@ -6161,6 +6247,26 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='inkling-2-mini',
+                match=ClauseEquals(equals='accounts/fireworks/models/inkling-2-mini'),
+                name='Inkling 2 Mini',
+                context_window=1040000,
+                price_comments='Standard and Priority serverless pricing from https://docs.fireworks.ai/serverless/pricing.md; Priority is selected with `service_tier: "priority"` (https://docs.fireworks.ai/serverless/serverless-modes.md). Context window from https://fireworks.ai/models/fireworks/inkling-2-mini.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.5')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.1875'),
+                            cache_read_mtok=Decimal('0.01875'),
+                            output_mtok=Decimal('0.625'),
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
                 id='inkling-2-small',
                 match=ClauseEquals(equals='accounts/fireworks/models/inkling-2-small'),
                 name='Inkling 2 Small',
@@ -6379,7 +6485,12 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='ultramarine-1-flash-us',
-                match=ClauseEquals(equals='accounts/fireworks/routers/ultramarine-1-flash-us'),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='accounts/fireworks/routers/ultramarine-1-flash-us'),
+                        ClauseEquals(equals='accounts/fireworks/models/ultramarine-1-flash-us'),
+                    ]
+                ),
                 name='Ultramarine 1 Flash US',
                 prices=[
                     ConditionalPrice(
@@ -9676,6 +9787,15 @@ providers: list[Provider] = [
                 name='Qwen3 32B 131k',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.29'), output_mtok=Decimal('0.59')),
+            ),
+            ModelInfo(
+                id='qwen/qwen3.6-27b',
+                match=ClauseEquals(equals='qwen/qwen3.6-27b'),
+                name='Qwen 3.6 27B',
+                context_window=131072,
+                price_comments='Shut down 2026-09-14 for free and developer-tier usage in favour of qwen/qwen3.8-27b, see https://console.groq.com/docs/deprecations. Last published price kept for historical usage, from https://groq.com/pricing as archived on 2026-07-25 (https://web.archive.org/web/20260725222114/https://groq.com/pricing). Groq listed no cached-input rate.',
+                deprecated=True,
+                prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
                 id='qwen/qwen3.8-27b',
@@ -14108,6 +14228,24 @@ providers: list[Provider] = [
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
                 ),
             ),
+            ModelInfo(
+                id='zai-glm-5-4',
+                match=ClauseEquals(equals='zai-glm-5-4'),
+                name='Z.ai GLM 5.4',
+                context_window=1000000,
+                price_comments='Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and its model catalog; the page labels the cached-input rate "Cached" rather than "Cached input" for this model. The catalog lists batching for this model, and batch is the provider-wide 50% discount.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('2.2')
+                        ),
+                    )
+                ],
+            ),
         ],
     ),
     Provider(
@@ -18314,8 +18452,8 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='gpt-live-1',
-                match=ClauseEquals(equals='gpt-live-1'),
-                price_comments="Voice sessions are billed per second of session duration, covering both input and output audio. The Responses backend a session delegates to is billed separately, at that model's own prices. See https://developers.openai.com/api/docs/models/gpt-live-1.",
+                match=ClauseOr(or_=[ClauseEquals(equals='gpt-live-1'), ClauseEquals(equals='gpt-live-1.1')]),
+                price_comments="Voice sessions are billed per second of session duration, covering both input and output audio, at $0.05/minute active = $3/hour (0.05 x 60). GPT-Live-1.1 (released 2026-11-19) has the same rates. The $0.02/minute standby rate for paused WebRTC sessions is not modeled. The Responses backend a session delegates to is billed separately, at that model's own prices. See https://developers.openai.com/api/docs/models/gpt-live-1, https://developers.openai.com/api/docs/models/gpt-live-1.1, https://developers.openai.com/api/docs/pricing#live-session-duration.",
                 prices=ModelPrice(audio_hours=Decimal('3')),
             ),
             ModelInfo(
@@ -22324,6 +22462,18 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='inclusionai/ling-3.2-air',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='inclusionai/ling-3.2-air'),
+                        ClauseEquals(equals='inclusionai/ling-3.2-air-20261125'),
+                    ]
+                ),
+                name='Ling 3.2 Air',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('1')),
             ),
             ModelInfo(
                 id='inclusionai/ring-2.6-1t',
@@ -27606,6 +27756,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(),
             ),
             ModelInfo(
+                id='recursive/flint-v1.1:free',
+                match=ClauseEquals(equals='recursive/flint-v1.1:free'),
+                name='Flint 1.1 (free)',
+                context_window=262144,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='reflection/beam-1.0-501b-a23b',
                 match=ClauseOr(
                     or_=[
@@ -27867,6 +28024,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.04')),
             ),
             ModelInfo(
+                id='scaledown/toolcall:free',
+                match=ClauseEquals(equals='scaledown/toolcall:free'),
+                name='Toolcall (free)',
+                context_window=1000000,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='scb10x/llama3.1-typhoon2-70b-instruct',
                 match=ClauseEquals(equals='scb10x/llama3.1-typhoon2-70b-instruct'),
                 prices=ModelPrice(input_mtok=Decimal('0.88'), output_mtok=Decimal('0.88')),
@@ -27958,6 +28122,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.15')
                 ),
+            ),
+            ModelInfo(
+                id='stepfun/step-5',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='stepfun/step-5'), ClauseEquals(equals='stepfun/step-5-20261130')]
+                ),
+                name='Step 5',
+                context_window=1000000,
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2.7')),
             ),
             ModelInfo(
                 id='stepfun/step-5-preview',
@@ -29073,6 +29246,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.45'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2')),
             ),
             ModelInfo(
+                id='z-ai/glm-5.4',
+                match=ClauseOr(or_=[ClauseEquals(equals='z-ai/glm-5.4'), ClauseEquals(equals='z-ai/glm-5.4-20261202')]),
+                name='GLM 5.4',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                ),
+            ),
+            ModelInfo(
                 id='z-ai/glm-5v-turbo',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='z-ai/glm-5v-turbo'), ClauseEquals(equals='z-ai/glm-5v-turbo-20260401')]
@@ -29954,6 +30136,22 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='pplx-embed-v1-4b'),
                 name='Embed V1 4B',
                 prices=ModelPrice(input_mtok=Decimal('0.03')),
+            ),
+            ModelInfo(
+                id='pplx-embed-v2-context-0.6b',
+                match=ClauseEquals(equals='pplx-embed-v2-context-0.6b'),
+                name='Embed V2 Context 0.6B',
+                context_window=32768,
+                price_comments='Text inputs bill at $0.02 and image inputs at $0.40 per 1M tokens; a request holds text or images, not both. The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document. https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing, https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings',
+                prices=ModelPrice(input_mtok=Decimal('0.02'), input_image_mtok=Decimal('0.4')),
+            ),
+            ModelInfo(
+                id='pplx-embed-v2-context-9b',
+                match=ClauseEquals(equals='pplx-embed-v2-context-9b'),
+                name='Embed V2 Context 9B',
+                context_window=32768,
+                price_comments='Text inputs bill at $0.12 and image inputs at $0.42 per 1M tokens; a request holds text or images, not both. The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document. https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing, https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings',
+                prices=ModelPrice(input_mtok=Decimal('0.12'), input_image_mtok=Decimal('0.42')),
             ),
             ModelInfo(
                 id='r1-1776',
@@ -31681,6 +31879,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.2')),
             ),
             ModelInfo(
+                id='stepfun-ai/Step-5',
+                match=ClauseEquals(equals='stepfun-ai/Step-5'),
+                name='Step 5',
+                context_window=1000000,
+                price_comments='Rates, API model string and 1M context window from https://www.together.ai/models/step-5 and https://www.together.ai/pricing. The serverless catalog (https://docs.together.ai/docs/serverless/models) does not list this model yet.',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2.7')),
+            ),
+            ModelInfo(
                 id='teknium/OpenHermes-2-Mistral-7B',
                 match=ClauseEquals(equals='teknium/OpenHermes-2-Mistral-7B'),
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.2')),
@@ -32778,6 +32984,17 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='GLM-5.4',
+                match=ClauseOr(or_=[ClauseEquals(equals='GLM-5.4'), ClauseEquals(equals='glm-5.4')]),
+                name='GLM-5.4',
+                description='Z.AI flagship model built on a Loop Transformer architecture, with a 1,000,000 token context window, context caching, structured output, function calling, and always-on reasoning.',
+                context_window=1000000,
+                price_comments='https://docs.z.ai/guides/overview/pricing. Model code and 1M context from https://docs.z.ai/guides/llm/glm-5.4.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                ),
+            ),
+            ModelInfo(
                 id='GLM-OCR',
                 match=ClauseOr(or_=[ClauseEquals(equals='GLM-OCR'), ClauseEquals(equals='glm-ocr')]),
                 name='GLM-OCR',
@@ -32980,6 +33197,17 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='GLM-5.4',
+                match=ClauseOr(or_=[ClauseEquals(equals='GLM-5.4'), ClauseEquals(equals='glm-5.4')]),
+                name='GLM-5.4',
+                description='Zhipu AI flagship model built on a Loop Transformer architecture, with a 1,000,000 token context window, image, video and file input, function calling, and context caching.',
+                context_window=1000000,
+                price_comments='Standard API rates are 8 CNY input, 2 CNY cached input, and 28 CNY output per million tokens (https://docs.bigmodel.cn/cn/guide/start/pricing), converted to USD at 1 USD = 7.25 CNY. Model code and 1M context from https://docs.bigmodel.cn/cn/guide/models/glm-5.4.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.103'), cache_read_mtok=Decimal('0.276'), output_mtok=Decimal('3.862')
+                ),
             ),
         ],
     ),
