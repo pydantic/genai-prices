@@ -21803,6 +21803,11 @@ export const data: Provider[] = [
             required: false,
           },
           {
+            path: ['output_tokens_details', 'thinking_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
             path: 'output_tokens',
             dest: 'output_tokens',
             required: true,

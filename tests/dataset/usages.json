@@ -19427,6 +19427,10 @@
             "input_price": "0.000065",
             "output_price": "0.0011",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -19485,10 +19489,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -19959,6 +19959,10 @@
             "input_price": "0.00478",
             "output_price": "0.00121",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -20017,10 +20021,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -26163,6 +26163,10 @@
             "input_price": "0.004834",
             "output_price": "0.00133",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -26221,10 +26225,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -26986,6 +26986,10 @@
             "input_price": "0.004964",
             "output_price": "0.00166",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -27044,10 +27048,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -200402,6 +200402,10 @@
             "input_price": "0.000153",
             "output_price": "0.00243",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -200458,10 +200462,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -200561,6 +200561,10 @@
             "input_price": "0.000321",
             "output_price": "0.000465",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -200617,10 +200621,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -200720,6 +200720,10 @@
             "input_price": "0.000321",
             "output_price": "0.00048",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -200776,10 +200780,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202019,6 +202019,10 @@
             "input_price": "0.000153",
             "output_price": "0.00252",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202075,10 +202079,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202178,6 +202178,10 @@
             "input_price": "0.000342",
             "output_price": "0.000465",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202234,10 +202238,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202337,6 +202337,10 @@
             "input_price": "0.000342",
             "output_price": "0.00048",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202393,10 +202397,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202496,6 +202496,10 @@
             "input_price": "0.000153",
             "output_price": "0.002415",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202552,10 +202556,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202655,6 +202655,10 @@
             "input_price": "0.000345",
             "output_price": "0.000465",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202711,10 +202715,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -202814,6 +202814,10 @@
             "input_price": "0.000345",
             "output_price": "0.00048",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -202870,10 +202874,6 @@
           },
           {
             "api_flavor": "responses",
-            "provider_id": "iteracompute"
-          },
-          {
-            "api_flavor": "anthropic",
             "provider_id": "iteracompute"
           },
           {
@@ -204117,6 +204117,10 @@
             "input_price": "0.0055356",
             "output_price": "0.00489",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -204147,10 +204151,6 @@
             "input_price": "0.0055356",
             "output_price": "0.00489",
             "provider_id": "google"
-          },
-          {
-            "api_flavor": "anthropic",
-            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -204317,6 +204317,10 @@
             "input_price": "0.0038983",
             "output_price": "0.0029",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -204347,10 +204351,6 @@
             "input_price": "0.0038983",
             "output_price": "0.0029",
             "provider_id": "google"
-          },
-          {
-            "api_flavor": "anthropic",
-            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -204883,6 +204883,10 @@
             "input_price": "0.0203819",
             "output_price": "0.00344",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -204913,10 +204917,6 @@
             "input_price": "0.0203819",
             "output_price": "0.00344",
             "provider_id": "google"
-          },
-          {
-            "api_flavor": "anthropic",
-            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -205083,6 +205083,10 @@
             "input_price": "0.003915",
             "output_price": "0.0029",
             "provider_id": "anthropic"
+          },
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -205113,10 +205117,6 @@
             "input_price": "0.003915",
             "output_price": "0.0029",
             "provider_id": "google"
-          },
-          {
-            "api_flavor": "anthropic",
-            "provider_id": "iteracompute"
           }
         ],
         "usage": {
@@ -206358,10 +206358,6 @@
             "provider_id": "iteracompute"
           },
           {
-            "api_flavor": "anthropic",
-            "provider_id": "iteracompute"
-          },
-          {
             "api_flavor": "responses",
             "provider_id": "meta"
           },
@@ -206424,6 +206420,19 @@
         ],
         "usage": {
           "input_tokens": 7744,
+          "output_tokens": 353
+        }
+      },
+      {
+        "extractors": [
+          {
+            "api_flavor": "anthropic",
+            "provider_id": "iteracompute"
+          }
+        ],
+        "usage": {
+          "input_tokens": 7744,
+          "output_reasoning_tokens": 80,
           "output_tokens": 353
         }
       }
