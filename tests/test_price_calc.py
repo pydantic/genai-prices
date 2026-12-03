@@ -132,6 +132,196 @@ def test_muse_spark_standard_and_contributor_prices(
     assert price.total_price == expected_total
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_model_id', 'expected_prices'),
+    [
+        *(
+            (
+                f'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B{suffix}',
+                'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B',
+                ModelPrice(input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('0.5')),
+            )
+            for suffix in ('', '-NVFP4', '-BF16', '-FP8')
+        ),
+        *(
+            (
+                f'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B{suffix}',
+                'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B',
+                ModelPrice(input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')),
+            )
+            for suffix in ('', '-NVFP4', '-BF16', '-FP8')
+        ),
+    ],
+)
+def test_baseten_nemotron_matches_the_served_build_name(
+    model_ref: str, expected_model_id: str, expected_prices: ModelPrice
+):
+    """Baseten's Super VL responses name the build `-NVFP4`. The other precision suffixes are assumed, not observed."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref,
+        provider_id='baseten',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+    assert price.model.id == expected_model_id
+    assert price.model_price == expected_prices
+
+
+@pytest.mark.parametrize('suffix', ['-Base-BF16', '-NVFP4-Fast', '-GenRM'])
+def test_baseten_nemotron_does_not_match_other_suffixes(suffix: str):
+    """These name different models or a separately priced build, so they must not get the base model's price."""
+    for model_id in ('nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B', 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B'):
+        with pytest.raises(LookupError):
+            calc_price(Usage(input_tokens=1), model_id + suffix, provider_id='baseten')
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_provider_id', 'expected_model_id'),
+    [
+        ('muse-ember-1.0', 'meta', 'muse-ember-1.0'),
+        ('pplx-decider-v1.3', 'perplexity', 'pplx-decider-v1.3'),
+        ('pplx-decider-flash-v1.2', 'perplexity', 'pplx-decider-flash-v1.2'),
+        ('pplx-embed-v1-4b', 'perplexity', 'pplx-embed-v1-4b'),
+        ('jev-1.14', 'typesafe', 'jev-1.14.0'),
+    ],
+)
+def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_provider_id: str, expected_model_id: str):
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref)
+    assert price.provider.id == expected_provider_id
+    assert price.model.id == expected_model_id
+
+
+VERTEX_MUSE_URL = 'https://aiplatform.googleapis.com/v1/projects/p/locations/global/publishers/meta/v1/responses'
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_tokens', 'expected_model_id', 'expected_total'),
+    [
+        # 0.9M uncached x $4 + 0.1M cached x $0.20 + 1M out x $20
+        ('muse-wonder-1.0', 1_000_000, 'muse-wonder-1.0', Decimal('23.62')),
+        ('meta/muse-wonder-1.0', 1_000_000, 'muse-wonder-1.0', Decimal('23.62')),
+        # 0.9M uncached x $1.25 + 0.1M cached x $0.15 + 1M out x $4.25
+        ('muse-spark-1.3', 1_000_000, 'muse-spark-1.3', Decimal('5.39')),
+        ('publishers/meta/models/muse-spark-1.3', 1_000_000, 'muse-spark-1.3', Decimal('5.39')),
+        # At 200K input tokens: 0.1M uncached x $0.10 + 0.1M cached x $0.004 + 1M out x $0.50
+        ('muse-ember-1.0', 200_000, 'muse-ember-1.0', Decimal('0.5104')),
+        # Above 200K input tokens: 0.9M uncached x $0.30 + 0.1M cached x $0.012 + 1M out x $1.50
+        ('muse-ember-1.0', 1_000_000, 'muse-ember-1.0', Decimal('1.7712')),
+        ('meta/muse-ember-1.0', 1_000_000, 'muse-ember-1.0', Decimal('1.7712')),
+    ],
+)
+@pytest.mark.parametrize('by_url', [False, True])
+def test_muse_on_vertex_ai(
+    model_ref: str, input_tokens: int, expected_model_id: str, expected_total: Decimal, by_url: bool
+):
+    """Google serves three Muse models at Meta's rates, without Meta's web search charge."""
+    usage = Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000, web_searches=1)
+    timestamp = datetime(2026, 12, 2, tzinfo=UTC)
+    if by_url:
+        price = calc_price(usage, model_ref, provider_api_url=VERTEX_MUSE_URL, genai_request_timestamp=timestamp)
+    else:
+        price = calc_price(usage, model_ref, provider_id='google', genai_request_timestamp=timestamp)
+    assert price.provider.id == 'google'
+    assert price.model.id == expected_model_id
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_tokens', 'expected_model_id', 'expected_total'),
+    [
+        # At 200K input tokens: 0.1M uncached x $2 + 0.1M cached x $0.50 + 1M out x $6
+        ('grok-4.7', 200_000, 'grok-4.7', Decimal('6.25')),
+        # Above 200K input tokens: 0.9M uncached x $4 + 0.1M cached x $1 + 1M out x $12
+        ('xai/grok-4.7', 1_000_000, 'grok-4.7', Decimal('15.7')),
+        ('grok-4.6', 1_000_000, 'grok-4.6', Decimal('15.7')),
+        # 0.9M uncached x $2.50 + 0.1M cached x $0.40 + 1M out x $5
+        ('grok-4.3', 1_000_000, 'grok-4.3', Decimal('7.29')),
+        ('grok-4.20-reasoning', 1_000_000, 'grok-4.20-reasoning', Decimal('7.29')),
+        # 0.1M uncached x $1.25 + 0.1M cached x $0.20 + 1M out x $2.50
+        ('grok-4.20-non-reasoning', 200_000, 'grok-4.20-non-reasoning', Decimal('2.645')),
+        # 0.9M uncached x $0.30 + 0.1M cached x $0.03 + 1M out x $1.20
+        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-v4.1-flash-maas', Decimal('1.473')),
+        # 0.9M uncached x $0.30 + 0.1M cached x $0.006 + 1M out x $1.20
+        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
+        # 0.9M uncached x $1.40 + 0.1M cached x $0.14 + 1M out x $4.40
+        ('zai-org/glm-5.2-maas', 1_000_000, 'glm-5.2-maas', Decimal('5.674')),
+        # No cache hit rate, so cached tokens bill as input: 1M x $0.09 + 1M out x $0.36
+        ('openai/gpt-oss-120b-maas', 1_000_000, 'gpt-oss-120b-maas', Decimal('0.45')),
+        (
+            'meta/llama-4-maverick-17b-128e-instruct-maas',
+            1_000_000,
+            'llama-4-maverick-17b-128e-instruct-maas',
+            Decimal('1.5'),
+        ),
+        ('llama-4-scout-17b-16e-instruct-maas', 1_000_000, 'llama-4-scout-17b-16e-instruct-maas', Decimal('0.95')),
+        ('mistral-medium-3', 1_000_000, 'mistral-medium-3', Decimal('2.4')),
+        ('mistral-small-2503', 1_000_000, 'mistral-small-2503', Decimal('0.4')),
+        ('publishers/mistralai/models/codestral-2', 1_000_000, 'codestral-2', Decimal('1.2')),
+    ],
+)
+def test_partner_models_on_vertex_ai(
+    model_ref: str, input_tokens: int, expected_model_id: str, expected_total: Decimal
+):
+    """Rates from https://cloud.google.com/model-garden/partner-models/pricing on 2026-12-03."""
+    price = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref,
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert price.model.id == expected_model_id
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_total'),
+    [
+        # 1M x $0.045 + 1M out x $0.18
+        ('gpt-oss-120b-maas', Decimal('0.225')),
+        # 1M x $0.175 + 1M out x $0.575
+        ('llama-4-maverick-17b-128e-instruct-maas', Decimal('0.75')),
+        # 1M x $0.125 + 1M out x $0.35
+        ('llama-4-scout-17b-16e-instruct-maas', Decimal('0.475')),
+    ],
+)
+def test_partner_model_batch_rates_on_vertex_ai(model_ref: str, expected_total: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref,
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+        price_context={'processing': 'batch'},
+    )
+    assert price.total_price == expected_total
+
+
+def test_mistral_ocr_on_vertex_ai_bills_per_page():
+    """Google lists $0.0005 per page."""
+    price = calc_price(
+        Usage(input_document_pages=1_000),
+        'mistral-ocr-2505',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+    assert price.total_price == Decimal('0.5')
+
+
+@pytest.mark.parametrize('model_ref', ['grok-4.7', 'mistral-medium-3', 'llama-4-scout-17b-16e-instruct-maas'])
+def test_partner_model_names_do_not_select_google_without_a_provider(model_ref: str):
+    """Google's `model_match` does not claim partner model names, so a bare name still finds its vendor or nothing."""
+    try:
+        price = calc_price(Usage(input_tokens=1), model_ref)
+    except LookupError:
+        return
+    assert price.provider.id != 'google'
+
+
+def test_a_bare_muse_id_still_finds_meta():
+    price = calc_price(Usage(input_tokens=1_000_000), 'muse-wonder-1.0')
+    assert price.provider.id == 'meta'
+
+
 def test_openai_decisions_price_and_usage_extraction():
     pinned = datetime(2026, 10, 18, tzinfo=UTC)
     decisions_usage = Usage(input_tokens=1_000, cache_read_tokens=200, output_tokens=100)
@@ -3807,6 +3997,197 @@ def test_decision_model_input_only_prices(
     assert price.model.id == model_id
     assert price.output_price == 0
     assert price.total_price == total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'model_id', 'context_window', 'total'),
+    [
+        ('google/gemini-decision-1', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
+        ('google/gemini-decision-1-20261111', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
+        ('microsoft/microsoft-decision-1.1', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
+        ('microsoft/microsoft-decision-1.1-20261117', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
+        ('openai/gpt-6-luna-decisions', 'openai/gpt-6-luna-decisions', 1_050_000, Decimal('0.1')),
+        ('liquid/d1-ultra', 'liquid/d1-ultra', 32_768, Decimal('0.042')),
+        ('liquid/d1.2', 'liquid/d1.2', 65_536, Decimal('0.02')),
+        ('liquid/d1.2-ultra', 'liquid/d1.2-ultra', 65_536, Decimal('0.042')),
+        ('liquid/d1.3-ultra', 'liquid/d1.3-ultra', 65_536, Decimal('0.042')),
+        ('perplexity/pplx-decider-v1.2', 'perplexity/pplx-decider-v1.2', 262_144, Decimal('0.02')),
+        ('perplexity/pplx-decider-flash-v1.2', 'perplexity/pplx-decider-flash-v1.2', 262_144, Decimal('0.01')),
+        ('perplexity/pplx-decider-v1.3:free', 'perplexity/pplx-decider-v1.3:free', 262_144, Decimal(0)),
+        ('perplexity/pplx-decider-flash-v1.3:free', 'perplexity/pplx-decider-flash-v1.3:free', 262_144, Decimal(0)),
+        # OpenRouter's Cloudflare endpoint charges $0.24. Its DeepInfra endpoint is discounted to $0.192.
+        ('cloudflare/clef', 'cloudflare/clef', 65_536, Decimal('0.24')),
+        ('cloudflare/clef-flash', 'cloudflare/clef-flash', 24_576, Decimal('0.038')),
+    ],
+)
+def test_openrouter_decision_models(model_ref: str, model_id: str, context_window: int, total: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref=model_ref,
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.output_price == 0
+    assert price.total_price == total
+
+
+@pytest.mark.parametrize(
+    ('day', 'input_mtok'),
+    [(18, Decimal('0.09')), (19, Decimal('0.038'))],
+)
+def test_openrouter_clef_flash_price_follows_workers_ai_from_october_19(day: int, input_mtok: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref='cloudflare/clef-flash',
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 10, day, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(input_mtok=input_mtok)
+
+
+def test_openrouter_parallel_decisions_fast_bills_per_request() -> None:
+    """OpenRouter lists this model with free tokens and a `request` rate of $0.001."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref='parallel/decisions-fast',
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(requests_kcount=Decimal(1))
+    assert price.total_price == Decimal('0.001')
+
+
+@pytest.mark.parametrize('model_ref', ['minimax/minimax-m3.1-flash', 'minimax/minimax-m3.1-flash-20261019'])
+def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
+    """The paid route had no entry, only `minimax/minimax-m3.1-flash:free`."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == 'minimax/minimax-m3.1-flash'
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.6')
+    )
+    # 0.9M uncached x $0.15 + 0.1M cached x $0.015 + 1M out x $0.60
+    assert price.total_price == Decimal('0.7365')
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'name', 'context_window', 'input_mtok'),
+    [
+        ('google', 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        (None, 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        ('azure', 'microsoft-decision-1', 'microsoft-decision-1', 'Microsoft Decision 1', 32_768, Decimal('0.042')),
+        (
+            'azure',
+            'microsoft-decision-1.1',
+            'microsoft-decision-1.1',
+            'Microsoft Decision 1.1',
+            32_768,
+            Decimal('0.042'),
+        ),
+        (
+            'cloudflare',
+            '@cf/cloudflare/clef-flash',
+            '@cf/cloudflare/clef-flash',
+            'Clef Flash',
+            24_576,
+            Decimal('0.038'),
+        ),
+        ('perplexity', 'pplx-decider-v1.2', 'pplx-decider-v1.2', 'Decider V1.2', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-v1.3', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        ('perplexity', 'perplexity/pplx-decider-latest', 'pplx-decider-v1.3', 'Decider V1.3', 262_144, Decimal('0.02')),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.2',
+            'pplx-decider-flash-v1.2',
+            'Decider Flash V1.2',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-v1.3',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+        (
+            'perplexity',
+            'perplexity/pplx-decider-flash-latest',
+            'pplx-decider-flash-v1.3',
+            'Decider Flash V1.3',
+            262_144,
+            Decimal('0.01'),
+        ),
+    ],
+)
+def test_vendor_decision_models(
+    provider_id: str | None, model_ref: str, model_id: str, name: str, context_window: int, input_mtok: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 2, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_id
+    assert price.model.name == name
+    assert price.model.context_window == context_window
+    assert price.model_price == ModelPrice(input_mtok=input_mtok)
+    assert price.output_price == 0
+    assert price.total_price == input_mtok
+
+
+@pytest.mark.parametrize(
+    ('day', 'input_tokens', 'expected'),
+    [
+        # Before general availability, cached tokens bill at the input rate: 200K x $0.10.
+        (21, 200_000, Decimal('0.02')),
+        # From 2026-10-22: 140K uncached x $0.10 + 40K cache reads x $0.01 + 20K cache writes x $0.125.
+        (22, 200_000, Decimal('0.0169')),
+        # Above 272K input tokens every rate doubles: 1M x $0.20.
+        (21, 1_000_000, Decimal('0.2')),
+        # 700K uncached x $0.20 + 200K cache reads x $0.02 + 100K cache writes x $0.25.
+        (22, 1_000_000, Decimal('0.169')),
+    ],
+)
+def test_openai_decisions_bills_cache_tokens_from_general_availability(
+    day: int, input_tokens: int, expected: Decimal
+) -> None:
+    price = calc_price(
+        Usage(
+            input_tokens=input_tokens,
+            cache_read_tokens=input_tokens // 5,
+            cache_write_tokens=input_tokens // 10,
+            output_tokens=100,
+        ),
+        model_ref='gpt-6-luna',
+        provider_id='openai-decisions',
+        genai_request_timestamp=datetime(2026, 10, day, tzinfo=UTC),
+    )
+
+    assert price.output_price == 0
+    assert price.total_price == expected
 
 
 @pytest.mark.parametrize('provider_id', ['openrouter', 'typesafe'])

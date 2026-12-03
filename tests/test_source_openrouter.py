@@ -134,6 +134,15 @@ def test_model_info_carries_context_window_only_when_requested():
     assert native_record.context_window is None
 
 
+def test_model_info_drops_a_zero_context_length():
+    """OpenRouter lists some decision models, such as `respan/span-01`, with `context_length` 0."""
+    model = openrouter_model('respan/span-01').model_copy(update={'context_length': 0})
+
+    record = model.model_info(inc_description=False, strip_provider=False, include_context_window=True)
+
+    assert record.context_window is None
+
+
 @pytest.mark.parametrize(
     ('reasoning_per_token', 'expected_reasoning_mtok'),
     [
@@ -868,4 +877,4 @@ def test_update_openrouter_provider_fetches_recorded_models(
 
     source_openrouter.update_openrouter_provider(provider_path)
 
-    assert capsys.readouterr().out == snapshot('OpenRouter prices updated: 0 added, 399 updated\n')
+    assert capsys.readouterr().out == snapshot('OpenRouter prices updated: 36 added, 404 updated\n')
