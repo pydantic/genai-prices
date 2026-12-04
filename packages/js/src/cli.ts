@@ -22,7 +22,7 @@ Options:
   --cache-audio-read-tokens <number>
   --output-audio-tokens <number>
   --provider <id>
-  --auto-update                 Enable auto-update from GitHub
+  --auto-update                 Enable auto-update of price data
   --timestamp <RFC3339>
   -v, --version                 Show version number
   -h, --help                    Show help`

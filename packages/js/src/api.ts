@@ -15,7 +15,7 @@ import { utcTimeOfDaySeconds } from './timeOfDay'
 import { validateUsageValue } from './usage'
 import { warnUnsupportedExtractorDestinations } from './validation'
 
-export const REMOTE_DATA_JSON_URL = 'https://raw.githubusercontent.com/pydantic/genai-prices/main/prices/new_data/v2/data.json'
+export const REMOTE_DATA_JSON_URL = 'https://genai-prices.pydantic.dev/v1/prices'
 
 let providerData: Provider[] = embeddedData
 let providerDataPromise: Promise<null | Provider[]> = Promise.resolve(embeddedData)
