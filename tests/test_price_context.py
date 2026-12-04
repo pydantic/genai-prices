@@ -22,7 +22,7 @@ FIXTURE: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/price_co
 
 @pytest.fixture
 def context_prices(monkeypatch: pytest.MonkeyPatch) -> None:
-    def get(url: str, timeout: httpx2.Timeout) -> httpx2.Response:
+    def get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert timeout is not None
         return httpx2.Response(200, json=FIXTURE['providers'], request=httpx2.Request('GET', url))
 
