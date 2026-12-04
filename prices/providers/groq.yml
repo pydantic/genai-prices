@@ -359,6 +359,23 @@ models:
       input_mtok: 0.29
       output_mtok: 0.59
 
+  # https://console.groq.com/docs/model/qwen/qwen3.6-27b
+  - id: qwen/qwen3.6-27b
+    name: Qwen 3.6 27B
+    match:
+      equals: qwen/qwen3.6-27b
+    context_window: 131072
+    deprecated: true
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Shut down 2026-09-14 for free and developer-tier usage in favour of qwen/qwen3.8-27b, see
+      https://console.groq.com/docs/deprecations. Last published price kept for historical usage, from
+      https://groq.com/pricing as archived on 2026-07-25
+      (https://web.archive.org/web/20260725222114/https://groq.com/pricing). Groq listed no cached-input rate.
+    prices:
+      input_mtok: 0.60
+      output_mtok: 3.00
+
   # https://console.groq.com/docs/model/qwen/qwen3.8-27b
   - id: qwen/qwen3.8-27b
     name: Qwen 3.8 27B
