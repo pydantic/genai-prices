@@ -5,7 +5,7 @@ import type { Provider } from './types'
 
 import { version } from '../package.json'
 import { data as embeddedData } from './data'
-import { calcPrice } from './index'
+import { calcPrice, updatePrices, waitForUpdate } from './index'
 
 const HELP = `genai-prices <command>
 
@@ -60,7 +60,7 @@ function parseCliArgs(): ReturnType<typeof parseArgs<typeof PARSE_ARGS_CONFIG>> 
   }
 }
 
-function main(): never {
+async function main(): Promise<never> {
   const parsed = parseCliArgs()
   const { positionals, values } = parsed
   if (values.version) {
@@ -100,6 +100,27 @@ function main(): never {
   const models = isCalcCommand ? positionals.slice(1) : positionals
 
   if (models.length > 0) {
+    if (values['auto-update']) {
+      updatePrices(({ remoteDataUrl, setProviderData }) => {
+        setProviderData(
+          fetch(remoteDataUrl, {
+            cache: 'no-store',
+            headers: { 'User-Agent': `genai-prices-js/${version}` },
+          }).then(async (response) => {
+            if (!response.ok) {
+              throw new Error(`genai-prices data download failed: ${String(response.status)}`)
+            }
+            return (await response.json()) as Provider[]
+          })
+        )
+      })
+      try {
+        await waitForUpdate()
+      } catch (error: unknown) {
+        console.error('Failed to update genai-prices data:', error instanceof Error ? error.message : String(error))
+        process.exit(1)
+      }
+    }
     const usage = {
       cache_audio_read_tokens: values['cache-audio-read-tokens'] === undefined ? undefined : Number(values['cache-audio-read-tokens']),
       cache_read_tokens: values['cache-read-tokens'] === undefined ? undefined : Number(values['cache-read-tokens']),
@@ -154,4 +175,4 @@ function main(): never {
   process.exit(1)
 }
 
-main()
+await main()
