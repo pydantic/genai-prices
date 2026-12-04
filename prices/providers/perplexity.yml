@@ -288,6 +288,38 @@ models:
       input_mtok: 0.03
     prices_checked: 2026-11-24
 
+  - id: pplx-embed-v2-context-0.6b
+    name: Embed V2 Context 0.6B
+    match:
+      equals: pplx-embed-v2-context-0.6b
+    context_window: 32768
+    prices:
+      input_mtok: 0.02
+      input_image_mtok: 0.4
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Text inputs bill at $0.02 and image inputs at $0.40 per 1M tokens; a request holds text or images, not both.
+      The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text
+      rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document.
+      https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing,
+      https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings
+
+  - id: pplx-embed-v2-context-9b
+    name: Embed V2 Context 9B
+    match:
+      equals: pplx-embed-v2-context-9b
+    context_window: 32768
+    prices:
+      input_mtok: 0.12
+      input_image_mtok: 0.42
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Text inputs bill at $0.12 and image inputs at $0.42 per 1M tokens; a request holds text or images, not both.
+      The response reports either kind as `usage.prompt_tokens`, so the extractor prices image requests at the text
+      rate. Pass the count as input_image_tokens to apply the image rate. 32,768 tokens per text or document.
+      https://docs.perplexity.ai/docs/getting-started/pricing#embeddings-api-pricing,
+      https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings
+
   - id: r1-1776
     name: R1 1776
     description: >-

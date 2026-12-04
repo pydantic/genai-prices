@@ -22,7 +22,7 @@ FIXTURE: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/price_co
 
 @pytest.fixture
 def context_prices(monkeypatch: pytest.MonkeyPatch) -> None:
-    def get(url: str, timeout: httpx2.Timeout) -> httpx2.Response:
+    def get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert timeout is not None
         return httpx2.Response(200, json=FIXTURE['providers'], request=httpx2.Request('GET', url))
 
@@ -92,6 +92,10 @@ def test_openai_service_tiers(model: str, tier: str, total: str) -> None:
         ('doubleword', 'Qwen/Qwen3.6-35B-A3B-FP8', datetime(2026, 12, 2), '0.57'),
         ('doubleword', 'meta/muse-spark-open', datetime(2026, 12, 2), '5.225'),
         ('groq', 'openai/gpt-oss-120b', datetime(2026, 10, 14), '0.375'),
+        ('groq', 'openai/gpt-oss-120b', datetime(2026, 12, 3), '0.375'),
+        ('groq', 'openai/gpt-oss-120b', datetime(2026, 12, 4), '0.52'),
+        ('groq', 'openai/gpt-oss-20b', datetime(2026, 12, 3), '0.1875'),
+        ('groq', 'openai/gpt-oss-20b', datetime(2026, 12, 4), '0.265'),
         ('mistral', 'mistral-small-2603', datetime(2026, 10, 14), '0.358125'),
         ('x-ai', 'grok-4.3', datetime(2026, 10, 14), '5.58'),
     ],

@@ -182,6 +182,7 @@ def test_baseten_nemotron_does_not_match_other_suffixes(suffix: str):
         ('pplx-decider-v1.3', 'perplexity', 'pplx-decider-v1.3'),
         ('pplx-decider-flash-v1.2', 'perplexity', 'pplx-decider-flash-v1.2'),
         ('pplx-embed-v1-4b', 'perplexity', 'pplx-embed-v1-4b'),
+        ('pplx-embed-v2-context-9b', 'perplexity', 'pplx-embed-v2-context-9b'),
         ('jev-1.14', 'typesafe', 'jev-1.14.0'),
     ],
 )
@@ -189,6 +190,27 @@ def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_pr
     price = calc_price(Usage(input_tokens=1_000_000), model_ref)
     assert price.provider.id == expected_provider_id
     assert price.model.id == expected_model_id
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'input_image_tokens', 'expected_total_price'),
+    [
+        # 1M text tokens x $0.02
+        ('pplx-embed-v2-context-0.6b', 0, Decimal('0.02')),
+        # 1M image tokens x $0.40
+        ('pplx-embed-v2-context-0.6b', 1_000_000, Decimal('0.4')),
+        # 1M text tokens x $0.12
+        ('pplx-embed-v2-context-9b', 0, Decimal('0.12')),
+        # 1M image tokens x $0.42
+        ('pplx-embed-v2-context-9b', 1_000_000, Decimal('0.42')),
+    ],
+)
+def test_perplexity_embed_v2_prices(model_ref: str, input_image_tokens: int, expected_total_price: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, input_image_tokens=input_image_tokens), model_ref, provider_id='perplexity'
+    )
+    assert price.model.id == model_ref
+    assert price.total_price == expected_total_price
 
 
 VERTEX_MUSE_URL = 'https://aiplatform.googleapis.com/v1/projects/p/locations/global/publishers/meta/v1/responses'
@@ -237,17 +259,17 @@ def test_muse_on_vertex_ai(
         ('grok-4.6', 1_000_000, 'grok-4.6', Decimal('15.7')),
         # 0.9M uncached x $2.50 + 0.1M cached x $0.40 + 1M out x $5
         ('grok-4.3', 1_000_000, 'grok-4.3', Decimal('7.29')),
-        ('grok-4.20-reasoning', 1_000_000, 'grok-4.20-reasoning', Decimal('7.29')),
+        ('grok-4.20-reasoning', 1_000_000, 'xai/grok-4.20-reasoning', Decimal('7.29')),
         # 0.1M uncached x $1.25 + 0.1M cached x $0.20 + 1M out x $2.50
         ('grok-4.20-non-reasoning', 200_000, 'grok-4.20-non-reasoning', Decimal('2.645')),
         # 0.9M uncached x $0.30 + 0.1M cached x $0.03 + 1M out x $1.20
-        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-v4.1-flash-maas', Decimal('1.473')),
+        ('deepseek-ai/deepseek-v4.1-flash-maas', 1_000_000, 'deepseek-ai/deepseek-v4.1-flash-maas', Decimal('1.473')),
         # 0.9M uncached x $0.30 + 0.1M cached x $0.006 + 1M out x $1.20
-        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
+        ('deepseek-v4.1-flash-1017-maas', 1_000_000, 'deepseek-ai/deepseek-v4.1-flash-1017-maas', Decimal('1.4706')),
         # 0.9M uncached x $1.40 + 0.1M cached x $0.14 + 1M out x $4.40
-        ('zai-org/glm-5.2-maas', 1_000_000, 'glm-5.2-maas', Decimal('5.674')),
+        ('zai-org/glm-5.2-maas', 1_000_000, 'zai-org/glm-5.2-maas', Decimal('5.674')),
         # No cache hit rate, so cached tokens bill as input: 1M x $0.09 + 1M out x $0.36
-        ('openai/gpt-oss-120b-maas', 1_000_000, 'gpt-oss-120b-maas', Decimal('0.45')),
+        ('openai/gpt-oss-120b-maas', 1_000_000, 'openai/gpt-oss-120b-maas', Decimal('0.45')),
         (
             'meta/llama-4-maverick-17b-128e-instruct-maas',
             1_000_000,
@@ -692,6 +714,8 @@ def test_vertex_ai_claude_still_uses_google_provider() -> None:
     ('model_ref', 'expected_total_price'),
     [
         ('databricks-kimi-k3', Decimal('18.3')),
+        ('databricks-kimi-k3-1-pro', Decimal('12.2')),
+        ('system.ai.kimi-k3-1-pro', Decimal('12.2')),
         ('databricks-deepseek-v4-flash-0731', Decimal('0.448')),
         ('databricks-deepseek-v4-pro-0813', Decimal('5.412')),
         ('system.ai.glm-5-3', Decimal('6.06')),
@@ -824,13 +848,14 @@ def test_gpt_5_6_cache_write_price_context_boundary(
         assert price.total_price == expected_input_price
 
 
+@pytest.mark.parametrize('model_ref', ['gpt-live-1', 'gpt-live-1.1'])
 @pytest.mark.parametrize(
     ('audio_seconds', 'total'),
     [(60, Decimal('0.05')), (3_600, Decimal('3')), (90, Decimal('0.075'))],
 )
-def test_gpt_live_1_prices_session_duration(audio_seconds: int, total: Decimal):
+def test_gpt_live_prices_session_duration(model_ref: str, audio_seconds: int, total: Decimal):
     """GPT-Live bills the voice session by the second, one rate for input and output audio."""
-    price = calc_price(Usage(audio_seconds=audio_seconds), model_ref='gpt-live-1', provider_id='openai')
+    price = calc_price(Usage(audio_seconds=audio_seconds), model_ref=model_ref, provider_id='openai')
 
     assert price.model.id == 'gpt-live-1'
     assert price.total_price == total
@@ -1250,6 +1275,34 @@ def test_aws_gpt_5_6_context_boundary(model_ref: str, short_input_rate: Decimal,
         assert price.input_price == expected_input_price
         assert price.output_price == Decimal(0)
         assert price.total_price == expected_input_price
+
+
+@pytest.mark.parametrize(
+    'model_ref',
+    [
+        'us.openai.gpt-5.6-cyber',
+        'openai.gpt-5.6-cyber',
+        'arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.openai.gpt-5.6-cyber',
+    ],
+)
+def test_aws_gpt_5_6_cyber_regional(model_ref: str) -> None:
+    """The Bedrock model card lists In-Region rates only, with no long-context tier."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_write_tokens=200_000, cache_read_tokens=300_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='aws',
+    )
+
+    assert price.model.id == 'regional.openai.gpt-5.6-cyber'
+    # 0.5M uncached input at $13.75, 0.2M cache writes at $17.1875, 0.3M cache reads at $1.375, 1M output at $82.50
+    assert price.input_price == Decimal('6.875') + Decimal('3.4375') + Decimal('0.4125')
+    assert price.output_price == Decimal('82.5')
+
+
+def test_aws_gpt_5_6_cyber_global_is_not_priced() -> None:
+    """AWS publishes no Global cross-Region rate for GPT-5.6 Cyber."""
+    with pytest.raises(LookupError, match='Unable to find model'):
+        calc_price(Usage(input_tokens=1), model_ref='global.openai.gpt-5.6-cyber', provider_id='aws')
 
 
 @pytest.mark.parametrize(
@@ -4356,6 +4409,148 @@ def test_gemini_2_5_rerouted_batch_follows_target_model(
         provider_id='google',
         genai_request_timestamp=request_timestamp,
         price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'context_window', 'model_price', 'total'),
+    [
+        (
+            'groq',
+            'qwen/qwen3.6-27b',
+            'qwen/qwen3.6-27b',
+            131_072,
+            ModelPrice(input_mtok=Decimal('0.60'), output_mtok=Decimal('3.00')),
+            Decimal('3.6'),
+        ),
+        (
+            'cohere',
+            'embed-v5.0-fast',
+            'embed-v5.0-fast',
+            128_000,
+            ModelPrice(input_mtok=Decimal('0.08')),
+            Decimal('0.08'),
+        ),
+        (
+            'cohere',
+            'embed-v5.0-pro',
+            'embed-v5.0-pro',
+            128_000,
+            ModelPrice(input_mtok=Decimal('0.12')),
+            Decimal('0.12'),
+        ),
+        (
+            'cohere',
+            'rerank-v5.0-fast',
+            'rerank-v5.0-fast',
+            32_768,
+            ModelPrice(input_mtok=Decimal('0.02')),
+            Decimal('0.02'),
+        ),
+        (
+            'cohere',
+            'rerank-v5.0-pro',
+            'rerank-v5.0-pro',
+            32_768,
+            ModelPrice(input_mtok=Decimal('0.05')),
+            Decimal('0.05'),
+        ),
+        (
+            'fireworks',
+            'accounts/fireworks/models/inkling-2-mini',
+            'inkling-2-mini',
+            1_040_000,
+            ModelPrice(input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.5')),
+            Decimal('0.665'),
+        ),
+        (
+            'fireworks',
+            'accounts/fireworks/models/ultramarine-1-flash-us',
+            'ultramarine-1-flash-us',
+            None,
+            ModelPrice(input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')),
+            Decimal('0.68'),
+        ),
+    ],
+)
+def test_models_added_2026_12_03(
+    provider_id: str,
+    model_ref: str,
+    model_id: str,
+    context_window: int | None,
+    model_price: ModelPrice,
+    total: Decimal,
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000)
+        if model_price.cache_read_mtok
+        else Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_id
+    assert price.model.context_window == context_window
+    assert price.model_price == model_price
+    assert price.total_price == total
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'expected_model', 'expected_total'),
+    [
+        ('zai', 'glm-5.4', 'GLM-5.4', Decimal('5.686')),
+        ('zhipuai', 'glm-5.4', 'GLM-5.4', Decimal('4.8823')),
+        ('baseten', 'zai-org/GLM-5.4', 'zai-org/GLM-5.4', Decimal('5.674')),
+        ('baseten', 'moonshotai/Kimi-K3.1-Pro', 'moonshotai/Kimi-K3.1-Pro', Decimal('11.82')),
+        ('mistral', 'zai-glm-5-4', 'zai-glm-5-4', Decimal('5.674')),
+        ('together', 'stepfun-ai/Step-5', 'stepfun-ai/Step-5', Decimal('3.61')),
+        ('openrouter', 'z-ai/glm-5.4', 'z-ai/glm-5.4', Decimal('5.686')),
+        ('openrouter', 'z-ai/glm-5.4-20261202', 'z-ai/glm-5.4', Decimal('5.686')),
+        ('openrouter', 'stepfun/step-5', 'stepfun/step-5', Decimal('3.61')),
+        ('openrouter', 'stepfun/step-5-20261130', 'stepfun/step-5', Decimal('3.61')),
+        ('openrouter', 'stepfun/step-5-preview', 'stepfun/step-5-preview', Decimal('3.61')),
+        ('openrouter', 'inclusionai/ling-3.2-air', 'inclusionai/ling-3.2-air', Decimal('1.455')),
+        ('openrouter', 'inclusionai/ling-3.2-air-20261125', 'inclusionai/ling-3.2-air', Decimal('1.455')),
+        ('openrouter', 'recursive/flint-v1.1:free', 'recursive/flint-v1.1:free', Decimal('0')),
+        ('openrouter', 'scaledown/toolcall:free', 'scaledown/toolcall:free', Decimal('0')),
+    ],
+)
+def test_december_2026_model_prices(
+    provider_id: str, model_ref: str, expected_model: str, expected_total: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+    )
+
+    assert price.provider.id == provider_id
+    assert price.model.id == expected_model
+    assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'price_context', 'expected_total'),
+    [
+        ('mistral', 'zai-glm-5-4', None, Decimal('5.8')),
+        ('mistral', 'zai-glm-5-4', {'processing': 'batch'}, Decimal('2.9')),
+        ('fireworks', 'accounts/fireworks/models/inkling-2-mini', None, Decimal('0.65')),
+        ('fireworks', 'accounts/fireworks/models/inkling-2-mini', {'service_tier': 'priority'}, Decimal('0.8125')),
+    ],
+)
+def test_december_2026_model_price_variants(
+    provider_id: str, model_ref: str, price_context: dict[str, str] | None, expected_total: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 12, 3, tzinfo=UTC),
+        price_context=price_context,
     )
 
     assert price.total_price == expected_total

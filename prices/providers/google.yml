@@ -825,7 +825,7 @@ models:
       input_mtok: 0.3
       output_mtok: 0.9
 
-  - id: deepseek-v4.1-flash-1017-maas
+  - id: deepseek-ai/deepseek-v4.1-flash-1017-maas
     name: DeepSeek-V4.1-Flash-1017
     description: DeepSeek-V4.1-Flash-1017, served on Vertex AI's global endpoint as a managed open model.
     match:
@@ -843,7 +843,7 @@ models:
       cache_read_mtok: 0.006
       output_mtok: 1.2
 
-  - id: deepseek-v4.1-flash-maas
+  - id: deepseek-ai/deepseek-v4.1-flash-maas
     name: DeepSeek-V4.1-Flash
     description: DeepSeek-V4.1-Flash, served on Vertex AI's global endpoint as a managed open model.
     match:
@@ -2063,6 +2063,28 @@ models:
           cache_read_mtok: 0.135
           output_mtok: 13.5
 
+  - id: gemini-4-live
+    name: Gemini 4 Live
+    description: >-
+      Google's low-latency audio-to-audio Live API model for real-time voice agents and live dialogue, with
+      thinking levels from a fast mode to deeper reasoning on the same model id.
+    match:
+      equals: gemini-4-live
+    context_window: 131072
+    prices_checked: 2026-12-03
+    price_comments: >-
+      See https://ai.google.dev/gemini-api/docs/pricing - Gemini 4 Live's token prices match Gemini 3.8 Live's, with
+      thinking tokens included in the output price. Audio and image/video are also offered per minute, which has no
+      unit here; the per-token prices are shown.
+    prices:
+      input_mtok: 0.75
+      input_audio_mtok: 3
+      input_image_mtok: 1
+      input_video_mtok: 1
+      output_mtok: 4.5
+      output_audio_mtok: 12
+      web_searches_kcount: 14 # per search query
+
   - id: gemini-4-neon
     name: Gemini 4 Neon
     description: >-
@@ -2506,46 +2528,6 @@ models:
       output_mtok: 9
       output_video_mtok: 17.5
 
-  - id: glm-5.2-maas
-    name: GLM 5.2
-    description: Z.ai's GLM 5.2, served on Vertex AI's global endpoint as a managed open model.
-    match:
-      or:
-        - equals: glm-5.2-maas
-        - ends_with: /glm-5.2-maas
-    context_window: 1000000
-    prices_checked: 2026-12-03
-    price_comments: >-
-      In Preview on Vertex AI, on the global endpoint only. Google does not offer batch inference for this model.
-      The context window is the 1M tokens Google's model page states.
-      Refs: https://cloud.google.com/model-garden/partner-models/pricing (GLM's models),
-      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52
-    prices:
-      input_mtok: 1.4
-      cache_read_mtok: 0.14
-      output_mtok: 4.4
-
-  - id: gpt-oss-120b-maas
-    name: gpt-oss 120B
-    description: OpenAI's open-weight gpt-oss 120B, served on Vertex AI's global endpoint as a managed open model.
-    match:
-      or:
-        - equals: gpt-oss-120b-maas
-        - ends_with: /gpt-oss-120b-maas
-    prices_checked: 2026-12-03
-    price_comments: >-
-      Google lists no cache hit rate for this model.
-      Refs: https://cloud.google.com/model-garden/partner-models/pricing (OpenAI's models),
-      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b
-    prices:
-      input_mtok: 0.09
-      output_mtok: 0.36
-    price_variants:
-      - when: { processing: batch }
-        prices:
-          input_mtok: 0.045
-          output_mtok: 0.18
-
   - id: grok-4.20-non-reasoning
     name: Grok 4.20 Non-Reasoning
     description: xAI's Grok 4.20 Non-Reasoning, served on Vertex AI as a managed partner model.
@@ -2553,36 +2535,6 @@ models:
       or:
         - equals: grok-4.20-non-reasoning
         - ends_with: /grok-4.20-non-reasoning
-    prices_checked: 2026-12-03
-    price_comments: >-
-      Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates.
-      Google lists no cache-write or batch rate.
-      Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models),
-      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20
-    prices:
-      input_mtok:
-        base: 1.25
-        tiers:
-          - start: 200000
-            price: 2.5
-      cache_read_mtok:
-        base: 0.2
-        tiers:
-          - start: 200000
-            price: 0.4
-      output_mtok:
-        base: 2.5
-        tiers:
-          - start: 200000
-            price: 5
-
-  - id: grok-4.20-reasoning
-    name: Grok 4.20 Reasoning
-    description: xAI's Grok 4.20 Reasoning, served on Vertex AI as a managed partner model.
-    match:
-      or:
-        - equals: grok-4.20-reasoning
-        - ends_with: /grok-4.20-reasoning
     prices_checked: 2026-12-03
     price_comments: >-
       Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates.
@@ -2860,3 +2812,73 @@ models:
       input_mtok: 4
       cache_read_mtok: 0.2
       output_mtok: 20
+
+  - id: openai/gpt-oss-120b-maas
+    name: gpt-oss 120B
+    description: OpenAI's open-weight gpt-oss 120B, served on Vertex AI's global endpoint as a managed open model.
+    match:
+      or:
+        - equals: gpt-oss-120b-maas
+        - ends_with: /gpt-oss-120b-maas
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Google lists no cache hit rate for this model.
+      Refs: https://cloud.google.com/model-garden/partner-models/pricing (OpenAI's models),
+      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/openai/gpt-oss-120b
+    prices:
+      input_mtok: 0.09
+      output_mtok: 0.36
+    price_variants:
+      - when: { processing: batch }
+        prices:
+          input_mtok: 0.045
+          output_mtok: 0.18
+
+  - id: xai/grok-4.20-reasoning
+    name: Grok 4.20 Reasoning
+    description: xAI's Grok 4.20 Reasoning, served on Vertex AI as a managed partner model.
+    match:
+      or:
+        - equals: grok-4.20-reasoning
+        - ends_with: /grok-4.20-reasoning
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Generally available on Vertex AI. A request with more than 200K input tokens bills every token at the long-context rates.
+      Google lists no cache-write or batch rate.
+      Refs: https://cloud.google.com/model-garden/partner-models/pricing (xAI's Grok models),
+      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-20
+    prices:
+      input_mtok:
+        base: 1.25
+        tiers:
+          - start: 200000
+            price: 2.5
+      cache_read_mtok:
+        base: 0.2
+        tiers:
+          - start: 200000
+            price: 0.4
+      output_mtok:
+        base: 2.5
+        tiers:
+          - start: 200000
+            price: 5
+
+  - id: zai-org/glm-5.2-maas
+    name: GLM 5.2
+    description: Z.ai's GLM 5.2, served on Vertex AI's global endpoint as a managed open model.
+    match:
+      or:
+        - equals: glm-5.2-maas
+        - ends_with: /glm-5.2-maas
+    context_window: 1000000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      In Preview on Vertex AI, on the global endpoint only. Google does not offer batch inference for this model.
+      The context window is the 1M tokens Google's model page states.
+      Refs: https://cloud.google.com/model-garden/partner-models/pricing (GLM's models),
+      https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52
+    prices:
+      input_mtok: 1.4
+      cache_read_mtok: 0.14
+      output_mtok: 4.4

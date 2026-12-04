@@ -43,6 +43,8 @@ test_cases: list[tuple[str, str, str]] = [
     ('google', 'gemini-3.8-live', snapshot(('google', 'gemini-3.8-live'))),
     ('google', 'gemini-3.8-live-extended-thinking', snapshot(('google', 'gemini-3.8-live'))),
     ('google-vertex', 'gemini-3.8-live', snapshot(('google', 'gemini-3.8-live'))),
+    ('google', 'gemini-4-live', snapshot(('google', 'gemini-4-live'))),
+    ('google-vertex', 'gemini-4-live', snapshot(('google', 'gemini-4-live'))),
     ('google', 'gemini-4-argon', snapshot(('google', 'gemini-4-argon'))),
     ('google', 'gemini-4-argon-preview', snapshot(('google', 'gemini-4-argon'))),
     ('google', 'gemini-4-argon-preview-10-2026', snapshot(('google', 'gemini-4-argon'))),
