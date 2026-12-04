@@ -173,10 +173,10 @@ You can optionally use `updatePrices` to implement logic that can periodically u
 See the `src/examples/browser` directory for an example that implements a local storage-backed auto-update and `src/examples/node-script.ts` for an example of a file-based asynchronous auto-update implementation.
 
 The factory receives `remoteDataUrl`, `https://genai-prices.pydantic.dev/v1/prices`, a service run by Pydantic that
-serves the same `data.json` published in this repository. In Node, send `User-Agent: genai-prices-js/<version>` with
-the request so we can count downloads per client. Browsers can't set that header, and the service doesn't answer the
-CORS preflight that a custom header triggers, so browser code should send none. If a download fails, reject the
-promise passed to `setProviderData`: the data already in use stays in place.
+serves the live v2 `prices/new_data/v2/data.json` published in this repository. In Node, send
+`User-Agent: genai-prices-js/<version>` with the request so we can count downloads per client. Browsers can't set that
+header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
+none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.
 
 `calcPrice` is a synchronous function that uses the currently available data - either the bundled one, or the last data fetched from the `updatePrices` setup. To force `calcPrice` to await potential in-progress data updates that can happen in `enableAutoUpdate`, await the `waitForUpdate()` return value before calling `calcPrice`
 

@@ -221,7 +221,8 @@ print(price.total_price)
 Please note:
 
 - this functionality is explicitly opt-in
-- the URL serves the same `data.json` published in this repository, through a service run by Pydantic
+- the URL serves the live v2 `prices/new_data/v2/data.json` published in this repository, through a service run by
+  Pydantic
 - each request sends `User-Agent: genai-prices-python/<version>`, and we log that client name and version to count
   downloads per client
 - to download straight from GitHub instead, pass

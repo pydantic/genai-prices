@@ -41,8 +41,9 @@ updatePrices(async ({ remoteDataUrl, setProviderData }) => {
       return (await response.json()) as Provider[]
     })
     setProviderData(dataPromise)
+    const freshData = await dataPromise
     try {
-      await fs.promises.writeFile(GENAI_DATA_FILE, JSON.stringify(await dataPromise, null, 2))
+      await fs.promises.writeFile(GENAI_DATA_FILE, JSON.stringify(freshData, null, 2))
     } catch (writeError) {
       console.warn('Failed to write fresh data to file, will use it only in memory:', writeError)
     }

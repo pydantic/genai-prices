@@ -31,7 +31,7 @@ pub use extract::{extract_provider_usage, extract_usage};
 pub use request::{ExtractRequest, ExtractedUsage, PriceCalculation, PriceRequest, ProviderUsage};
 pub use usage::{IntoIter, Iter, Usage, UsageKey};
 
-/// The current provider-data feed, for [`Calculator::from_json`].
+/// The current v2 provider-data feed, for [`Calculator::from_json`].
 pub const REMOTE_DATA_URL: &str = "https://genai-prices.pydantic.dev/v1/prices";
 
 /// The `User-Agent` to send when downloading [`REMOTE_DATA_URL`], so downloads are counted per client version.

@@ -12,7 +12,7 @@ import (
 	"github.com/dlclark/regexp2"
 )
 
-// RemoteDataURL is the current provider-data feed.
+// RemoteDataURL is the current v2 provider-data feed.
 const RemoteDataURL = "https://genai-prices.pydantic.dev/v1/prices"
 
 var (

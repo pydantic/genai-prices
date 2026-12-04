@@ -251,7 +251,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	request.Header.Set("User-Agent", "genai-prices-go/0.2.5")
+	// Replace X.Y.Z with the version of this module you depend on.
+	request.Header.Set("User-Agent", "genai-prices-go/X.Y.Z")
 	client := &http.Client{Timeout: 30 * time.Second}
 	response, err := client.Do(request)
 	if err != nil {
