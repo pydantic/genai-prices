@@ -17072,13 +17072,42 @@ export const data: Provider[] = [
         },
         context_window: 131072,
         price_comments:
-          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.075,
-          output_mtok: 0.6,
-        },
+          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.075,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.33,
+              cache_read_mtok: 0.17,
+              output_mtok: 0.71,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.165,
+              cache_read_mtok: 0.165,
+              output_mtok: 0.355,
+            },
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -17105,13 +17134,42 @@ export const data: Provider[] = [
         },
         context_window: 131072,
         price_comments:
-          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-        prices: {
-          input_mtok: 0.075,
-          cache_read_mtok: 0.0375,
-          output_mtok: 0.3,
-        },
+          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0375,
+              output_mtok: 0.3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.17,
+              cache_read_mtok: 0.09,
+              output_mtok: 0.36,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.085,
+              cache_read_mtok: 0.085,
+              output_mtok: 0.18,
+            },
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -17137,11 +17195,28 @@ export const data: Provider[] = [
           equals: 'openai/gpt-oss-safeguard-20b',
         },
         context_window: 131072,
-        prices: {
-          input_mtok: 0.075,
-          cache_read_mtok: 0.0375,
-          output_mtok: 0.3,
-        },
+        price_comments:
+          'Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0375,
+              output_mtok: 0.3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.17,
+              cache_read_mtok: 0.09,
+              output_mtok: 0.36,
+            },
+          },
+        ],
       },
       {
         id: 'qwen/qwen3-32b',
