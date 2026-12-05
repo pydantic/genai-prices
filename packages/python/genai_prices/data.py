@@ -9760,18 +9760,35 @@ providers: list[Provider] = [
                 name='GPT OSS 120B',
                 description="GPT-OSS 120B is OpenAI's flagship open source model, built on a Mixture-of-Experts (MoE) architecture with\n120 billion parameters and 128 experts.\n",
                 context_window=131072,
-                price_comments='Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
-                ),
+                price_comments='Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 4)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.33'), cache_read_mtok=Decimal('0.17'), output_mtok=Decimal('0.71')
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.165'), cache_read_mtok=Decimal('0.165'), output_mtok=Decimal('0.355')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 4)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.3')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(
@@ -9780,18 +9797,35 @@ providers: list[Provider] = [
                 name='GPT OSS 20B',
                 description="GPT-OSS 20B is OpenAI's flagship open source model, built on a Mixture-of-Experts (MoE) architecture with\n20 billion parameters and 32 experts.\n",
                 context_window=131072,
-                price_comments='Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.3')
-                ),
+                price_comments='Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.3')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 4)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.17'), cache_read_mtok=Decimal('0.09'), output_mtok=Decimal('0.36')
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.085'), cache_read_mtok=Decimal('0.085'), output_mtok=Decimal('0.18')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 4)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.0375'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.15')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(
@@ -9800,9 +9834,20 @@ providers: list[Provider] = [
                 name='GPT-OSS Safeguard 20B',
                 description="GPT-OSS Safeguard 20B is OpenAI's open-weight safety model. It classifies content against a policy supplied\nin the prompt.\n",
                 context_window=131072,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.3')
-                ),
+                price_comments='Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.3')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 4)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.17'), cache_read_mtok=Decimal('0.09'), output_mtok=Decimal('0.36')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='qwen/qwen3-32b',
@@ -13128,7 +13173,7 @@ providers: list[Provider] = [
             'https://iteracompute.com/models/',
             'https://api.iteracompute.com/v1/models',
         ],
-        price_comments='Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-02.',
+        price_comments='Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-05.',
         extractors=[
             UsageExtractor(
                 root='usage',
@@ -13328,35 +13373,19 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='minimax/minimax-m3',
-                match=ClauseEquals(equals='minimax/minimax-m3'),
-                context_window=1048576,
+                id='minimax/minimax-m3.1-flash',
+                match=ClauseEquals(equals='minimax/minimax-m3.1-flash'),
+                context_window=1000000,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('1.19')
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(
-                id='moonshotai/kimi-k2.5',
-                match=ClauseEquals(equals='moonshotai/kimi-k2.5'),
-                context_window=262144,
+                id='minimax/minimax-m4',
+                match=ClauseEquals(equals='minimax/minimax-m4'),
+                context_window=1000000,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.54'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('2.78')
-                ),
-            ),
-            ModelInfo(
-                id='moonshotai/kimi-k2.6',
-                match=ClauseEquals(equals='moonshotai/kimi-k2.6'),
-                context_window=262144,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.87'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('3.51')
-                ),
-            ),
-            ModelInfo(
-                id='moonshotai/kimi-k2.7-code',
-                match=ClauseEquals(equals='moonshotai/kimi-k2.7-code'),
-                context_window=262144,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.69'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('3.29')
+                    input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
                 ),
             ),
             ModelInfo(
@@ -13450,22 +13479,6 @@ providers: list[Provider] = [
                         base=Decimal('0.0768'), tiers=[Tier(start=256000, price=Decimal('0.2304'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('1.536'), tiers=[Tier(start=256000, price=Decimal('4.608'))]),
-                ),
-            ),
-            ModelInfo(
-                id='qwen/qwen3.8-flash',
-                match=ClauseEquals(equals='qwen/qwen3.8-flash'),
-                context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.11'), cache_read_mtok=Decimal('0.016'), output_mtok=Decimal('0.38')
-                ),
-            ),
-            ModelInfo(
-                id='qwen/qwen3.8-max',
-                match=ClauseEquals(equals='qwen/qwen3.8-max'),
-                context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.95'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('5.7')
                 ),
             ),
             ModelInfo(

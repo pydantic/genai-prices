@@ -17072,13 +17072,42 @@ export const data: Provider[] = [
         },
         context_window: 131072,
         price_comments:
-          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.075,
-          output_mtok: 0.6,
-        },
+          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.075,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.33,
+              cache_read_mtok: 0.17,
+              output_mtok: 0.71,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.165,
+              cache_read_mtok: 0.165,
+              output_mtok: 0.355,
+            },
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -17105,13 +17134,42 @@ export const data: Provider[] = [
         },
         context_window: 131072,
         price_comments:
-          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch.',
-        prices: {
-          input_mtok: 0.075,
-          cache_read_mtok: 0.0375,
-          output_mtok: 0.3,
-        },
+          'Batch API is 50% of the synchronous rates and does not stack with prompt caching: cached input is billed at the halved input rate. See https://console.groq.com/docs/batch. Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0375,
+              output_mtok: 0.3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.17,
+              cache_read_mtok: 0.09,
+              output_mtok: 0.36,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.085,
+              cache_read_mtok: 0.085,
+              output_mtok: 0.18,
+            },
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -17137,11 +17195,28 @@ export const data: Provider[] = [
           equals: 'openai/gpt-oss-safeguard-20b',
         },
         context_window: 131072,
-        prices: {
-          input_mtok: 0.075,
-          cache_read_mtok: 0.0375,
-          output_mtok: 0.3,
-        },
+        price_comments:
+          'Groq raised the synchronous rates between 2026-10-19 and 2026-12-04 and published no effective date. So the new rates start on 2026-12-04, the date of the check, and earlier requests keep the old rates.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0375,
+              output_mtok: 0.3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-04',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.17,
+              cache_read_mtok: 0.09,
+              output_mtok: 0.36,
+            },
+          },
+        ],
       },
       {
         id: 'qwen/qwen3-32b',
@@ -22820,7 +22895,7 @@ export const data: Provider[] = [
     pricing_urls: ['https://iteracompute.com/pricing/', 'https://iteracompute.com/models/', 'https://api.iteracompute.com/v1/models'],
     api_pattern: 'https://api\\.iteracompute\\.com',
     price_comments:
-      'Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-02.',
+      'Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models and https://iteracompute.com/api/public/models on 2026-12-05.',
     extractors: [
       {
         api_flavor: 'chat',
@@ -23142,51 +23217,27 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'minimax/minimax-m3',
+        id: 'minimax/minimax-m3.1-flash',
         match: {
-          equals: 'minimax/minimax-m3',
+          equals: 'minimax/minimax-m3.1-flash',
         },
-        context_window: 1048576,
+        context_window: 1000000,
         prices: {
-          input_mtok: 0.3,
+          input_mtok: 0.15,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.6,
+        },
+      },
+      {
+        id: 'minimax/minimax-m4',
+        match: {
+          equals: 'minimax/minimax-m4',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.8,
           cache_read_mtok: 0.05,
-          output_mtok: 1.19,
-        },
-      },
-      {
-        id: 'moonshotai/kimi-k2.5',
-        match: {
-          equals: 'moonshotai/kimi-k2.5',
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.54,
-          cache_read_mtok: 0.06,
-          output_mtok: 2.78,
-        },
-      },
-      {
-        id: 'moonshotai/kimi-k2.6',
-        match: {
-          equals: 'moonshotai/kimi-k2.6',
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.87,
-          cache_read_mtok: 0.07,
-          output_mtok: 3.51,
-        },
-      },
-      {
-        id: 'moonshotai/kimi-k2.7-code',
-        match: {
-          equals: 'moonshotai/kimi-k2.7-code',
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.69,
-          cache_read_mtok: 0.15,
-          output_mtok: 3.29,
+          output_mtok: 3.1,
         },
       },
       {
@@ -23380,30 +23431,6 @@ export const data: Provider[] = [
               },
             ],
           },
-        },
-      },
-      {
-        id: 'qwen/qwen3.8-flash',
-        match: {
-          equals: 'qwen/qwen3.8-flash',
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.11,
-          cache_read_mtok: 0.016,
-          output_mtok: 0.38,
-        },
-      },
-      {
-        id: 'qwen/qwen3.8-max',
-        match: {
-          equals: 'qwen/qwen3.8-max',
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.95,
-          cache_read_mtok: 0.25,
-          output_mtok: 5.7,
         },
       },
       {

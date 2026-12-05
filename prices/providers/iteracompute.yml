@@ -8,7 +8,7 @@ pricing_urls:
 api_pattern: 'https://api\.iteracompute\.com'
 price_comments: >-
   Prices, context windows, and cache/tier rates checked against https://api.iteracompute.com/v1/models
-  and https://iteracompute.com/api/public/models on 2026-12-02.
+  and https://iteracompute.com/api/public/models on 2026-12-05.
 extractors:
   - api_flavor: chat
     root: usage
@@ -75,7 +75,7 @@ models:
     match:
       equals: Auto
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.1
       cache_read_mtok: 0.01
@@ -85,7 +85,7 @@ models:
     match:
       equals: anthropic/claude-fable-5-1
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 10
       cache_read_mtok: 0.25
@@ -97,7 +97,7 @@ models:
     match:
       equals: anthropic/claude-fable-5-2
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 8
       cache_read_mtok: 0.2
@@ -109,7 +109,7 @@ models:
     match:
       equals: anthropic/claude-haiku-5-5
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok:
         base: 0.1
@@ -141,7 +141,7 @@ models:
     match:
       equals: anthropic/claude-opus-5-5
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 4
       cache_read_mtok: 0.2
@@ -153,7 +153,7 @@ models:
     match:
       equals: anthropic/claude-sonnet-5-5
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 2
       cache_read_mtok: 0.1
@@ -165,7 +165,7 @@ models:
     match:
       equals: deepseek/deepseek-v4-pro-0813
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.6
       cache_read_mtok: 0.044
@@ -177,7 +177,7 @@ models:
         - equals: deepseek/deepseek-v4.1-flash
         - equals: deepseek/deepseek-v4.1-flash-1017
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.14
       cache_read_mtok: 0.006
@@ -187,7 +187,7 @@ models:
     match:
       equals: gemini/gemini-3.8-flash
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.75
       cache_read_mtok: 0.075
@@ -197,7 +197,7 @@ models:
     match:
       equals: gemini/gemini-4-argon
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 4
       cache_read_mtok: 0.2
@@ -207,7 +207,7 @@ models:
     match:
       equals: gemini/gemini-4-hydrogen
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 1.5
       cache_read_mtok: 0.075
@@ -217,57 +217,37 @@ models:
     match:
       equals: gemini/gemini-nano-banana-2.1
     context_window: 131072
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 1.5
       cache_read_mtok: 0.15
       output_mtok: 7.5
 
-  - id: minimax/minimax-m3
+  - id: minimax/minimax-m3.1-flash
     match:
-      equals: minimax/minimax-m3
-    context_window: 1048576
-    prices_checked: 2026-12-02
+      equals: minimax/minimax-m3.1-flash
+    context_window: 1000000
+    prices_checked: 2026-12-05
     prices:
-      input_mtok: 0.3
+      input_mtok: 0.15
+      cache_read_mtok: 0.015
+      output_mtok: 0.6
+
+  - id: minimax/minimax-m4
+    match:
+      equals: minimax/minimax-m4
+    context_window: 1000000
+    prices_checked: 2026-12-05
+    prices:
+      input_mtok: 0.8
       cache_read_mtok: 0.05
-      output_mtok: 1.19
-
-  - id: moonshotai/kimi-k2.5
-    match:
-      equals: moonshotai/kimi-k2.5
-    context_window: 262144
-    prices_checked: 2026-12-02
-    prices:
-      input_mtok: 0.54
-      cache_read_mtok: 0.06
-      output_mtok: 2.78
-
-  - id: moonshotai/kimi-k2.6
-    match:
-      equals: moonshotai/kimi-k2.6
-    context_window: 262144
-    prices_checked: 2026-12-02
-    prices:
-      input_mtok: 0.87
-      cache_read_mtok: 0.07
-      output_mtok: 3.51
-
-  - id: moonshotai/kimi-k2.7-code
-    match:
-      equals: moonshotai/kimi-k2.7-code
-    context_window: 262144
-    prices_checked: 2026-12-02
-    prices:
-      input_mtok: 0.69
-      cache_read_mtok: 0.15
-      output_mtok: 3.29
+      output_mtok: 3.1
 
   - id: moonshotai/kimi-k3
     match:
       equals: moonshotai/kimi-k3
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 2.35
       cache_read_mtok: 0.23
@@ -277,7 +257,7 @@ models:
     match:
       equals: moonshotai/kimi-k3.1-pro
     context_window: 917504
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 1.6
       cache_read_mtok: 0.16
@@ -287,7 +267,7 @@ models:
     match:
       equals: openai/gpt-6-astra
     context_window: 1050000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 10
       cache_read_mtok: 1
@@ -298,7 +278,7 @@ models:
     match:
       equals: openai/gpt-6-luna
     context_window: 1050000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.1
       cache_read_mtok: 0.01
@@ -309,7 +289,7 @@ models:
     match:
       equals: openai/gpt-6.1-sol
     context_window: 1050000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 2
       cache_read_mtok: 0.1
@@ -320,7 +300,7 @@ models:
     match:
       equals: openai/gpt-6.1-terra
     context_window: 922000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 1
       cache_read_mtok: 0.05
@@ -331,7 +311,7 @@ models:
     match:
       equals: openai/gpt-6.2-astra
     context_window: 922000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok:
         base: 8
@@ -353,7 +333,7 @@ models:
     match:
       equals: openai/gpt-6.2-sol
     context_window: 922000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok:
         base: 2
@@ -375,7 +355,7 @@ models:
     match:
       equals: qwen/qwen3.7-plus
     context_window: 1000000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok:
         base: 0.384
@@ -398,31 +378,11 @@ models:
           - start: 256000
             price: 4.608
 
-  - id: qwen/qwen3.8-flash
-    match:
-      equals: qwen/qwen3.8-flash
-    context_window: 1048576
-    prices_checked: 2026-12-02
-    prices:
-      input_mtok: 0.11
-      cache_read_mtok: 0.016
-      output_mtok: 0.38
-
-  - id: qwen/qwen3.8-max
-    match:
-      equals: qwen/qwen3.8-max
-    context_window: 1048576
-    prices_checked: 2026-12-02
-    prices:
-      input_mtok: 1.95
-      cache_read_mtok: 0.25
-      output_mtok: 5.7
-
   - id: qwen/qwen4-max
     match:
       equals: qwen/qwen4-max
     context_window: 983616
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 1.5
       cache_read_mtok: 0.075
@@ -434,7 +394,7 @@ models:
     match:
       equals: z-ai/glm-5.3
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.82
       cache_read_mtok: 0.2
@@ -444,7 +404,7 @@ models:
     match:
       equals: z-ai/glm-5.3-flash
     context_window: 1048576
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-05
     prices:
       input_mtok: 0.08
       cache_read_mtok: 0.023
