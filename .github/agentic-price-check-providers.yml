@@ -281,3 +281,12 @@ providers:
       rows as unchecked. The page publishes no cached-input rate, so leave the recorded cache_read_mtok unchecked. Exclude
       burst pricing, included minutes, plan fees, and every non-Realtime product. The pricing page is not a complete catalog,
       so do not infer removals from it.
+
+  - name: Yoob
+    file: prices/providers/yoob.yml
+    scope: Yoob-ASR-Pro v1 and Yoob-ASR-Turbo v1 file transcription on the hosted API.
+    sources:
+      - https://app.yoob.com/public/docs/speech-to-text
+    notes: >-
+      Prices are listed in USD per audio hour. Map them to audio_hours and input_audio_hours. Exclude voice, text-to-speech and
+      plan prices. The docs page is not a complete catalog, so do not infer removals from it.
