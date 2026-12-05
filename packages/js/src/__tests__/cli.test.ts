@@ -2,6 +2,7 @@ import { format } from 'node:util'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { version } from '../../package.json'
+import { REMOTE_DATA_JSON_URL } from '../api'
 import { calcPrice } from '../index'
 
 class CliExit extends Error {
@@ -88,6 +89,48 @@ describe('genai-prices CLI', () => {
     expect(code).toBe(0)
     expect(stdout).toContain('      Provider: OpenAI\n')
     expect(stdout).toContain(`   Total Price: $${String(calcPrice({ input_tokens: 1000 }, 'gpt-4o')?.total_price)}\n`)
+  })
+
+  it('calc --auto-update fetches remote data before calculating', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify([
+          {
+            api_pattern: 'testing',
+            id: 'testing',
+            models: [
+              {
+                id: 'cli-auto-update-only',
+                match: { equals: 'cli-auto-update-only' },
+                prices: { input_mtok: 42 },
+              },
+            ],
+            name: 'Testing',
+          },
+        ]),
+        { status: 200 }
+      )
+    )
+
+    const result = await runCli('calc', 'testing:cli-auto-update-only', '--input-tokens=1000000', '--auto-update')
+
+    expect(result.code).toBe(0)
+    expect(result.stderr).toBe('')
+    expect(fetchMock).toHaveBeenCalledWith(REMOTE_DATA_JSON_URL, {
+      cache: 'no-store',
+      headers: { 'User-Agent': `genai-prices-js/${version}` },
+    })
+    expect(result.stdout).toContain('   Total Price: $42')
+  })
+
+  it('calc without --auto-update makes no network requests and matches embedded output', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+    const usage = { input_tokens: 1000 }
+    const result = await runCli('calc', 'gpt-4o', '--input-tokens=1000')
+
+    expect(result.code).toBe(0)
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(result.stdout).toContain(`   Total Price: $${String(calcPrice(usage, 'gpt-4o')?.total_price)}`)
   })
 
   it('reports every model it cannot price and exits non-zero', async () => {

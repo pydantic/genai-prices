@@ -178,12 +178,12 @@ serves the live v2 `prices/new_data/v2/data.json` published in this repository. 
 header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
 none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.
 
-`calcPrice` is a synchronous function that uses the currently available data - either the bundled one, or the last data fetched from the `updatePrices` setup. To force `calcPrice` to await potential in-progress data updates that can happen in `enableAutoUpdate`, await the `waitForUpdate()` return value before calling `calcPrice`
+The synchronous `calcPrice` uses whichever data is currently active: bundled data or data activated by your `updatePrices` setup. To ensure an in-progress update has completed before calculating, await `waitForUpdate()` after configuring the updater and before calling `calcPrice`:
 
 ```ts
-import { calcPrice, updatePrices } from '@pydantic/genai-prices'
+import { calcPrice, updatePrices, waitForUpdate } from '@pydantic/genai-prices'
 
-enableAutoUpdate(/** auto-update logic */)
+updatePrices(/** auto-update logic */)
 
 // ...
 
@@ -210,7 +210,7 @@ The library uses intelligent provider matching:
 
 - Always specify `providerId` if you know it (e.g., `openai`, `google`, etc.) for best results
 - Use `provider:model` format in CLI for explicit provider selection
-- The async API with `--auto-update` provides the most up-to-date pricing
+- The CLI's `--auto-update` flag fetches the latest pricing before calculating
 
 ### Custom Pricing / New Models
 
