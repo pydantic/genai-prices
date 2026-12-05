@@ -224,6 +224,9 @@ shapes.
 
 ## Load current pricing data
 
+Download `RemoteDataURL` with the HTTP client you already use. Send `User-Agent: genai-prices-go/<version>`, with the
+module version you depend on, so we can count downloads per client:
+
 ```go
 package main
 
@@ -248,6 +251,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	// Replace X.Y.Z with the version of this module you depend on.
+	request.Header.Set("User-Agent", "genai-prices-go/X.Y.Z")
 	client := &http.Client{Timeout: 30 * time.Second}
 	response, err := client.Do(request)
 	if err != nil {

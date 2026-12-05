@@ -165,13 +165,14 @@ providers:
 
   - name: Cursor
     file: prices/providers/cursor.yml
-    scope: Cursor Models pool variants with public on-demand token pricing.
+    scope: Included models (Grok and Composer) with public on-demand token pricing.
     sources:
-      - https://cursor.com/docs/models-and-pricing
+      - https://docs.grok.com/build/agents-window/models-and-pricing
     notes: >-
-      The Cursor Models table is the complete in-scope catalog. Compare Input, Cache Read, and Output with input_mtok,
-      cache_read_mtok, and output_mtok. Cache Write is not priced. Treat each Fast row as a separate variant. Exclude third-party
-      models, the Cursor Token Rate, usage pools, plan allowances, regional uplifts, Legacy Enterprise Auto, and legacy Max Mode.
+      The Included models list is the complete in-scope catalog. Compare input, cache read, and output with input_mtok,
+      cache_read_mtok, and output_mtok. Cache write is not priced. Treat each Fast entry as a separate variant and each 500k
+      entry as the long-context tier of its model. Exclude third-party models, the Grok Build Token Rate, usage pools, plan
+      allowances, regional uplifts, Legacy Enterprise Auto, and legacy Max Mode.
 
   - name: Arcee
     file: prices/providers/arcee.yml
