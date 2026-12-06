@@ -139,12 +139,25 @@ models:
       or:
         - equals: "@cf/cloudflare/clairic"
         - equals: clairic
-        - equals: "@cf/cloudflare/clairic-flash"
-        - equals: clairic-flash
     price_comments: "Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/"
+    context_window: 65536
     prices:
       input_mtok: 0.1
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-06
+
+  - id: "@cf/cloudflare/clairic-flash"
+    name: Clairic Flash
+    # a model of its own, not a version of Clairic: keep its id so a lookup by id finds it
+    collapse: false
+    match:
+      or:
+        - equals: "@cf/cloudflare/clairic-flash"
+        - equals: clairic-flash
+    price_comments: "Input only, $0.10 per million tokens; output is not charged. https://developers.cloudflare.com/workers-ai/models/clairic-flash/"
+    context_window: 65536
+    prices:
+      input_mtok: 0.1
+    prices_checked: 2026-12-06
 
   - id: "@cf/cloudflare/clef"
     name: Clef

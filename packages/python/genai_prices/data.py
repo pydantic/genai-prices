@@ -4290,16 +4290,20 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='@cf/cloudflare/clairic',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='@cf/cloudflare/clairic'),
-                        ClauseEquals(equals='clairic'),
-                        ClauseEquals(equals='@cf/cloudflare/clairic-flash'),
-                        ClauseEquals(equals='clairic-flash'),
-                    ]
-                ),
+                match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clairic'), ClauseEquals(equals='clairic')]),
                 name='clairic',
+                context_window=65536,
                 price_comments='Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
+                id='@cf/cloudflare/clairic-flash',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='@cf/cloudflare/clairic-flash'), ClauseEquals(equals='clairic-flash')]
+                ),
+                name='Clairic Flash',
+                context_window=65536,
+                price_comments='Input only, $0.10 per million tokens; output is not charged. https://developers.cloudflare.com/workers-ai/models/clairic-flash/',
                 prices=ModelPrice(input_mtok=Decimal('0.1')),
             ),
             ModelInfo(

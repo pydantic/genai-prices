@@ -7363,6 +7363,19 @@ export const data: Provider[] = [
             {
               equals: 'clairic',
             },
+          ],
+        },
+        context_window: 65536,
+        price_comments: 'Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
+        id: '@cf/cloudflare/clairic-flash',
+        name: 'Clairic Flash',
+        match: {
+          or: [
             {
               equals: '@cf/cloudflare/clairic-flash',
             },
@@ -7371,7 +7384,9 @@ export const data: Provider[] = [
             },
           ],
         },
-        price_comments: 'Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
+        context_window: 65536,
+        price_comments:
+          'Input only, $0.10 per million tokens; output is not charged. https://developers.cloudflare.com/workers-ai/models/clairic-flash/',
         prices: {
           input_mtok: 0.1,
         },
