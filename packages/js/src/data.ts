@@ -7366,9 +7366,10 @@ export const data: Provider[] = [
           ],
         },
         context_window: 65536,
-        price_comments: 'Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
+        price_comments:
+          'Input only; output is not charged. $0.24 per million tokens from 1 December 2026, when a $0.10 launch promotion ended: https://developers.cloudflare.com/workers-ai/platform/pricing/',
         prices: {
-          input_mtok: 0.1,
+          input_mtok: 0.24,
         },
       },
       {
@@ -7386,7 +7387,7 @@ export const data: Provider[] = [
         },
         context_window: 65536,
         price_comments:
-          'Input only, $0.10 per million tokens; output is not charged. https://developers.cloudflare.com/workers-ai/models/clairic-flash/',
+          'Input only, $0.10 per million tokens; output is not charged. Unlike Clairic, its price did not change on 1 December 2026: https://developers.cloudflare.com/workers-ai/platform/pricing/',
         prices: {
           input_mtok: 0.1,
         },
