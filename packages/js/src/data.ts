@@ -7367,10 +7367,23 @@ export const data: Provider[] = [
         },
         context_window: 65536,
         price_comments:
-          'Input only; output is not charged. $0.24 per million tokens from 1 December 2026, when a $0.10 launch promotion ended: https://developers.cloudflare.com/workers-ai/platform/pricing/',
-        prices: {
-          input_mtok: 0.24,
-        },
+          'Input only; output is not charged. $0.10 per million tokens was a launch promotion until 1 December 2026, then $0.24: https://developers.cloudflare.com/workers-ai/platform/pricing/',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.1,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.24,
+            },
+          },
+        ],
       },
       {
         id: '@cf/cloudflare/clairic-flash',

@@ -4293,8 +4293,14 @@ providers: list[Provider] = [
                 match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clairic'), ClauseEquals(equals='clairic')]),
                 name='clairic',
                 context_window=65536,
-                price_comments='Input only; output is not charged. $0.24 per million tokens from 1 December 2026, when a $0.10 launch promotion ended: https://developers.cloudflare.com/workers-ai/platform/pricing/',
-                prices=ModelPrice(input_mtok=Decimal('0.24')),
+                price_comments='Input only; output is not charged. $0.10 per million tokens was a launch promotion until 1 December 2026, then $0.24: https://developers.cloudflare.com/workers-ai/platform/pricing/',
+                prices=[
+                    ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.1'))),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
+                        prices=ModelPrice(input_mtok=Decimal('0.24')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='@cf/cloudflare/clairic-flash',
