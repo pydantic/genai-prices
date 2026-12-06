@@ -27,10 +27,16 @@ DEEPSEEK_FLASH = {
 def test_inference_net_parses_per_token_prices_and_skips_unpriced_or_bad_rows(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    duplicate_model = {
+        'id': 'duplicate-model',
+        'context_length': 32000,
+        'pricing': {'prompt': '0.0000001', 'completion': '0.0000002'},
+    }
     models = source_inference_net.parse_models(
         [
             DEEPSEEK_FLASH,
-            DEEPSEEK_FLASH,
+            duplicate_model,
+            duplicate_model,
             {'id': '', 'pricing': {'prompt': '0.000001', 'completion': '0.000002'}},
             {'id': 'unpriced', 'pricing': {}},
             {'id': 'no-pricing-dict', 'pricing': None},
@@ -117,9 +123,16 @@ def test_inference_net_refuses_a_suspiciously_small_catalog(provider_snapshot: P
         )
 
 
-@pytest.mark.parametrize('payload', [{'error': 'unexpected'}, ['unexpected']])
+@pytest.mark.parametrize(
+    ('payload', 'expected_error'),
+    [
+        ({'error': 'unexpected'}, 'missing a data list'),
+        (['unexpected'], 'missing a data list'),
+        ({'data': ['bad-entry']}, 'non-object catalog entry'),
+    ],
+)
 def test_inference_net_rejects_unexpected_payload_shape(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, payload: object
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, payload: object, expected_error: str
 ) -> None:
     class BadResponse:
         def raise_for_status(self) -> None:
@@ -132,7 +145,7 @@ def test_inference_net_rejects_unexpected_payload_shape(
         return BadResponse()
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
-    with pytest.raises(RuntimeError, match='missing a data list'):
+    with pytest.raises(RuntimeError, match=expected_error):
         source_inference_net.main(tmp_path / 'inference_net.yml')
 
 
@@ -145,3 +158,19 @@ def test_inference_net_main_fetches_recorded_models(
     source_inference_net.main(provider_path)
 
     assert capsys.readouterr().out == 'Inference.net prices updated: 0 added, 72 updated\n'
+    provider = ProviderYaml(provider_path).provider
+    deepseek = provider.find_model('deepseek-v4.1-flash')
+    assert deepseek is not None
+    assert deepseek.context_window == 1040000
+    assert deepseek.prices == ModelPrice(
+        input_mtok=Decimal('0.103'),
+        cache_read_mtok=Decimal('0.007'),
+        output_mtok=Decimal('0.6'),
+    )
+    schematron = provider.find_model('inference-net/schematron-v2-turbo')
+    assert schematron is not None
+    assert schematron.context_window == 128000
+    assert schematron.prices == ModelPrice(
+        input_mtok=Decimal('0.03'),
+        output_mtok=Decimal('0.15'),
+    )

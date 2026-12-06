@@ -18,9 +18,10 @@ MIN_MODEL_COUNT = 30
 def parse_models(models: list[dict[str, Any]]) -> list[ModelInfo]:
     model_infos: list[ModelInfo] = []
     seen_ids: set[str] = set()
+    unreadable: set[str] = set()
     for model in models:
         model_id = str(model.get('id') or '').strip()
-        with skipping_unreadable_row('Inference.net') as row:
+        with skipping_unreadable_row('Inference.net', unreadable) as row:
             if not model_id:
                 raise UnreadableRowError('missing model id')
             row.model_ids.add(model_id)
@@ -50,7 +51,7 @@ def parse_models(models: list[dict[str, Any]]) -> list[ModelInfo]:
                     prices_checked=date.today(),
                 )
             )
-    return model_infos
+    return [model for model in model_infos if model.id not in unreadable]
 
 
 def main(provider_path: Path | None = None) -> None:
@@ -62,9 +63,10 @@ def main(provider_path: Path | None = None) -> None:
     raw_data = cast(dict[str, Any], payload).get('data')
     if not isinstance(raw_data, list):
         raise RuntimeError('Inference.net /v1/models response is missing a data list')
-    models = parse_models(
-        [cast(dict[str, Any], item) for item in cast(list[object], raw_data) if isinstance(item, dict)]
-    )
+    raw_items = cast(list[object], raw_data)
+    if not all(isinstance(item, dict) for item in raw_items):
+        raise RuntimeError('Inference.net /v1/models response contains a non-object catalog entry')
+    models = parse_models([cast(dict[str, Any], item) for item in raw_items])
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/inference_net.yml')
     added, updated = provider_yaml.upsert_models(models, source='Inference.net', min_count=MIN_MODEL_COUNT)
     print(f'Inference.net prices updated: {added} added, {updated} updated')
