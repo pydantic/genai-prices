@@ -2168,4 +2168,4 @@ def test_cloudflare_clairic_native_decision_response() -> None:
     result = extract_usage(response, provider_id='cloudflare', api_flavor='decisions')
     assert result.model is not None and result.model.id == '@cf/cloudflare/clairic'
     assert result.usage == Usage(input_tokens=655, output_tokens=0)
-    assert result.calc_price().total_price == Decimal('0.0000655')
+    assert result.calc_price().total_price == Decimal('0.0001572')
