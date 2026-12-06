@@ -117,13 +117,16 @@ def test_inference_net_refuses_a_suspiciously_small_catalog(provider_snapshot: P
         )
 
 
-def test_inference_net_rejects_unexpected_payload_shape(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+@pytest.mark.parametrize('payload', [{'error': 'unexpected'}, ['unexpected']])
+def test_inference_net_rejects_unexpected_payload_shape(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, payload: object
+) -> None:
     class BadResponse:
         def raise_for_status(self) -> None:
             return None
 
-        def json(self) -> dict[str, str]:
-            return {'error': 'unexpected'}
+        def json(self) -> object:
+            return payload
 
     def fake_get(*_args: object, **_kwargs: object) -> BadResponse:
         return BadResponse()
