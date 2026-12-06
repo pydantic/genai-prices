@@ -1274,31 +1274,111 @@ def test_aws_gpt_5_6_sol_price_cut(
 
 
 @pytest.mark.parametrize(
-    ('model_ref', 'request_timestamp', 'input_rate', 'output_rate'),
+    ('model_ref', 'request_timestamp', 'input_rate', 'cache_write_rate', 'cache_read_rate', 'output_rate'),
     [
-        ('openai/gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
-        ('openai/gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
-        ('openai/gpt-5.6-sol-pro', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
-        ('openai/gpt-5.6-sol-pro', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
-        ('openai/gpt-5.6-sol:batch', datetime(2026, 11, 30, tzinfo=UTC), Decimal('2'), Decimal('10')),
-        ('openai/gpt-5.6-sol:batch', datetime(2026, 12, 1, tzinfo=UTC), Decimal('2.5'), Decimal('15')),
-        ('openai/gpt-5.6-sol-pro:batch', datetime(2026, 11, 30, tzinfo=UTC), Decimal('2'), Decimal('10')),
-        ('openai/gpt-5.6-sol-pro:batch', datetime(2026, 12, 1, tzinfo=UTC), Decimal('2.5'), Decimal('15')),
+        (
+            'openai/gpt-5.6-sol',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('4'),
+            Decimal('5'),
+            Decimal('0.4'),
+            Decimal('20'),
+        ),
+        (
+            'openai/gpt-5.6-sol',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('5'),
+            Decimal('6.25'),
+            Decimal('0.5'),
+            Decimal('30'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('4'),
+            Decimal('5'),
+            Decimal('0.4'),
+            Decimal('20'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('5'),
+            Decimal('6.25'),
+            Decimal('0.5'),
+            Decimal('30'),
+        ),
+        (
+            'openai/gpt-5.6-sol:batch',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('2'),
+            Decimal('2.5'),
+            Decimal('0.2'),
+            Decimal('10'),
+        ),
+        (
+            'openai/gpt-5.6-sol:batch',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.5'),
+            Decimal('3.125'),
+            Decimal('0.25'),
+            Decimal('15'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro:batch',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('2'),
+            Decimal('2.5'),
+            Decimal('0.2'),
+            Decimal('10'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro:batch',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.5'),
+            Decimal('3.125'),
+            Decimal('0.25'),
+            Decimal('15'),
+        ),
     ],
 )
 def test_openrouter_gpt_5_6_sol_post_promo_pricing(
-    model_ref: str, request_timestamp: datetime, input_rate: Decimal, output_rate: Decimal
+    model_ref: str,
+    request_timestamp: datetime,
+    input_rate: Decimal,
+    cache_write_rate: Decimal,
+    cache_read_rate: Decimal,
+    output_rate: Decimal,
 ) -> None:
     """OpenRouter restored GPT-5.6 Sol and its batch/pro entries on 2026-12-01."""
-    price = calc_price(
-        Usage(input_tokens=1_000, output_tokens=1_000),
-        model_ref=model_ref,
-        provider_id='openrouter',
-        genai_request_timestamp=request_timestamp,
-    )
+    for input_tokens, input_mult, output_mult in (
+        (272_000, Decimal('1'), Decimal('1')),
+        (272_001, Decimal('2'), Decimal('1.5')),
+    ):
+        cache_write_tokens = 10_000
+        cache_read_tokens = 50_000
+        output_tokens = 1_000
+        uncached_tokens = input_tokens - cache_write_tokens - cache_read_tokens
+        price = calc_price(
+            Usage(
+                input_tokens=input_tokens,
+                cache_write_tokens=cache_write_tokens,
+                cache_read_tokens=cache_read_tokens,
+                output_tokens=output_tokens,
+            ),
+            model_ref=model_ref,
+            provider_id='openrouter',
+            genai_request_timestamp=request_timestamp,
+        )
 
-    assert price.input_price == input_rate / 1_000
-    assert price.output_price == output_rate / 1_000
+        expected_input = (
+            uncached_tokens * input_rate * input_mult
+            + cache_write_tokens * cache_write_rate * input_mult
+            + cache_read_tokens * cache_read_rate * input_mult
+        ) / 1_000_000
+        expected_output = output_tokens * output_rate * output_mult / 1_000_000
+        assert price.input_price == expected_input
+        assert price.output_price == expected_output
 
 
 @pytest.mark.parametrize(
