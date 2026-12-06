@@ -43,6 +43,28 @@ extractors:
       - path: prompt_tokens
         dest: input_tokens
 models:
+  - id: Amazon-FMR/Ergo
+    name: Amazon Ergo
+    match:
+      equals: Amazon-FMR/Ergo
+    context_window: 1000000
+    prices:
+      input_mtok: 1
+      cache_read_mtok: 0.3
+      output_mtok: 3
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo.
+      The page states a 1M-token context window and notes that Realtime availability is limited. The batch variant
+      start_date follows the provider-wide 2026-12-02 batch convention; the page does not date the Batch (24h) rates.
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-02 }
+        prices:
+          input_mtok: 0.5
+          cache_read_mtok: 0.15
+          output_mtok: 1.5
+
   - id: Qwen/Qwen3-14B-FP8
     name: Qwen3 14B
     match:
