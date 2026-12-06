@@ -213,7 +213,7 @@ func TestOpenAILongContextBoundary(t *testing.T) {
 		{model: "gpt-5.5", baseRate: 5, longRate: 10},
 		{model: "gpt-5.5-pro", baseRate: 30, longRate: 60},
 		{model: "gpt-5.6-luna", baseRate: 0.2, longRate: 0.4},
-		{model: "gpt-5.6-sol", baseRate: 4, longRate: 8},
+		{model: "gpt-5.6-sol", baseRate: 5, longRate: 10},
 		{model: "gpt-5.6-terra", baseRate: 2, longRate: 4},
 		{model: "gpt-6.1-sol", baseRate: 2, longRate: 4},
 		{model: "gpt-6.1-terra", baseRate: 1, longRate: 2},

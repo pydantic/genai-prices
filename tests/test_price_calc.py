@@ -805,7 +805,7 @@ def test_databricks_provider_inference() -> None:
 @pytest.mark.parametrize(
     ('model_ref', 'expected_input_price'),
     [
-        ('gpt-5.6-sol', Decimal('0.005')),
+        ('gpt-5.6-sol', Decimal('0.00625')),
         ('gpt-5.6-terra', Decimal('0.0025')),
         ('gpt-5.6-luna', Decimal('0.00025')),
     ],
@@ -825,7 +825,7 @@ def test_gpt_5_6_cache_write_price(model_ref: str, expected_input_price: Decimal
 @pytest.mark.parametrize(
     ('model_ref', 'short_write_rate', 'long_write_rate'),
     [
-        ('gpt-5.6-sol', Decimal('5'), Decimal('10')),
+        ('gpt-5.6-sol', Decimal('6.25'), Decimal('12.5')),
         ('gpt-5.6-terra', Decimal('2.5'), Decimal('5')),
         ('gpt-5.6-luna', Decimal('0.25'), Decimal('0.5')),
     ],
@@ -914,7 +914,7 @@ def test_gpt_6_sol_luna_long_context_boundary(model_ref: str, standard_total: De
 @pytest.mark.parametrize(
     ('model_ref', 'input_rate', 'cache_write_rate', 'cache_read_rate', 'output_rate'),
     [
-        ('gpt-5.6-sol', Decimal('8'), Decimal('10'), Decimal('0.8'), Decimal('30')),
+        ('gpt-5.6-sol', Decimal('10'), Decimal('12.5'), Decimal('1'), Decimal('45')),
         ('gpt-5.6-terra', Decimal('4'), Decimal('5'), Decimal('0.4'), Decimal('18')),
         ('gpt-5.6-luna', Decimal('0.4'), Decimal('0.5'), Decimal('0.04'), Decimal('1.8')),
     ],
@@ -999,6 +999,30 @@ def test_gpt_5_5_long_context_price(
                 cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
                 cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272_000, price=Decimal('0.8'))]),
                 output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272_000, price=Decimal('30'))]),
+            ),
+        ),
+        (
+            'gpt-5.6-sol',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            ModelPrice(
+                web_searches_kcount=Decimal('10'),
+                storage_searches_kcount=Decimal('2.5'),
+                input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272_000, price=Decimal('8'))]),
+                cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
+                cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272_000, price=Decimal('0.8'))]),
+                output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272_000, price=Decimal('30'))]),
+            ),
+        ),
+        (
+            'gpt-5.6-sol',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                web_searches_kcount=Decimal('10'),
+                storage_searches_kcount=Decimal('2.5'),
+                input_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
+                cache_write_mtok=TieredPrices(base=Decimal('6.25'), tiers=[Tier(start=272_000, price=Decimal('12.5'))]),
+                cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=272_000, price=Decimal('1'))]),
+                output_mtok=TieredPrices(base=Decimal('30'), tiers=[Tier(start=272_000, price=Decimal('45'))]),
             ),
         ),
         (
@@ -1226,14 +1250,18 @@ def test_aws_gpt_5_6_price_change(model_ref: str, request_timestamp: datetime, e
     [
         ('openai.gpt-5.6-sol', datetime(2026, 8, 20, tzinfo=UTC), Decimal('5.5'), Decimal('33')),
         ('openai.gpt-5.6-sol', datetime(2026, 8, 21, tzinfo=UTC), Decimal('4.4'), Decimal('22')),
+        ('openai.gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4.4'), Decimal('22')),
+        ('openai.gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5.5'), Decimal('33')),
         ('global.openai.gpt-5.6-sol', datetime(2026, 8, 20, tzinfo=UTC), Decimal('5'), Decimal('30')),
         ('global.openai.gpt-5.6-sol', datetime(2026, 8, 21, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('global.openai.gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('global.openai.gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
     ],
 )
 def test_aws_gpt_5_6_sol_price_cut(
     model_ref: str, request_timestamp: datetime, input_rate: Decimal, output_rate: Decimal
 ) -> None:
-    """AWS cut Sol prices on 2026-08-21; the regional and global entries both carry the dated change."""
+    """AWS cut Sol prices on 2026-08-21 and restored the baseline on 2026-12-01."""
     price = calc_price(
         Usage(input_tokens=1_000, output_tokens=1_000),
         model_ref=model_ref,
@@ -1246,18 +1274,46 @@ def test_aws_gpt_5_6_sol_price_cut(
 
 
 @pytest.mark.parametrize(
+    ('model_ref', 'request_timestamp', 'input_rate', 'output_rate'),
+    [
+        ('openai/gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('openai/gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
+        ('openai/gpt-5.6-sol-pro', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('openai/gpt-5.6-sol-pro', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
+        ('openai/gpt-5.6-sol:batch', datetime(2026, 11, 30, tzinfo=UTC), Decimal('2'), Decimal('10')),
+        ('openai/gpt-5.6-sol:batch', datetime(2026, 12, 1, tzinfo=UTC), Decimal('2.5'), Decimal('15')),
+        ('openai/gpt-5.6-sol-pro:batch', datetime(2026, 11, 30, tzinfo=UTC), Decimal('2'), Decimal('10')),
+        ('openai/gpt-5.6-sol-pro:batch', datetime(2026, 12, 1, tzinfo=UTC), Decimal('2.5'), Decimal('15')),
+    ],
+)
+def test_openrouter_gpt_5_6_sol_post_promo_pricing(
+    model_ref: str, request_timestamp: datetime, input_rate: Decimal, output_rate: Decimal
+) -> None:
+    """OpenRouter restored GPT-5.6 Sol and its batch/pro entries on 2026-12-01."""
+    price = calc_price(
+        Usage(input_tokens=1_000, output_tokens=1_000),
+        model_ref=model_ref,
+        provider_id='openrouter',
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.input_price == input_rate / 1_000
+    assert price.output_price == output_rate / 1_000
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'short_input_rate', 'long_input_rate'),
     [
-        ('openai.gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('openai.gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('openai.gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
-        ('global.openai.gpt-5.6-sol', Decimal('4'), Decimal('8')),
+        ('global.openai.gpt-5.6-sol', Decimal('5'), Decimal('10')),
         ('global.openai.gpt-5.6-terra', Decimal('2'), Decimal('4')),
         ('global.openai.gpt-5.6-luna', Decimal('0.2'), Decimal('0.4')),
-        ('us.openai.gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('us.openai.gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('us.openai.gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('in.openai.gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
-        ('gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
     ],
@@ -3443,7 +3499,7 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         ('gpt-5.5', 272_001, Decimal('5'), Decimal('10')),
         ('gpt-5.5-pro', 272_001, Decimal('30'), Decimal('60')),
         ('gpt-5.6-luna', 272_001, Decimal('0.2'), Decimal('0.4')),
-        ('gpt-5.6-sol', 272_001, Decimal('4'), Decimal('8')),
+        ('gpt-5.6-sol', 272_001, Decimal('5'), Decimal('10')),
         ('gpt-5.6-terra', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-sol', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-terra', 272_001, Decimal('1'), Decimal('2')),

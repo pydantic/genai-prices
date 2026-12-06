@@ -1863,16 +1863,17 @@ models:
         - regex: ^gpt-5\.6-sol-\d{4}-\d{2}-\d{2}$
         - regex: ^gpt-5-6-sol-\d{4}-\d{2}-\d{2}$
     context_window: 1050000
-    prices_checked: 2026-11-25
+    prices_checked: 2026-12-06
     price_comments: >-
-      Flex/priority/fast rates verified on 2026-10-12 at https://developers.openai.com/api/docs/pricing.
-      Batch rates verified on 2026-10-14 at https://developers.openai.com/api/docs/pricing.
+      Flex/priority/fast rates verified on 2026-10-12 and 2026-12-06 at https://developers.openai.com/api/docs/pricing.
+      Batch rates verified on 2026-10-14 and 2026-12-06 at https://developers.openai.com/api/docs/pricing.
       Tier history before this verification is not modeled. Flex cached rates retain half-rate precision.
       Cache writes are billed at 1.25x the uncached input rate. The 2x input and 1.5x output long-context rates apply to
       prompts with more than 272K input tokens. Tier starts use 272000 because the pricing engines select a tier when
       the token count is greater than start. OpenAI reduced Sol input prices by 20% and output prices by 33% on
-      2026-08-21. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol,
-      https://developers.openai.com/api/docs/changelog
+      2026-08-21 for a promotional period that ended on 2026-11-30; standard and tier rates returned to the $5/$30
+      baseline on 2026-12-01. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol,
+      https://developers.openai.com/api/docs/pricing, https://developers.openai.com/api/docs/changelog
     prices:
       - prices:
           input_mtok:
@@ -1923,9 +1924,58 @@ models:
                 price: 30
           web_searches_kcount: 10
           storage_searches_kcount: 2.5
+      - constraint:
+          # https://developers.openai.com/api/docs/pricing
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 5
+            tiers:
+              - start: 272000
+                price: 10
+          cache_write_mtok:
+            base: 6.25
+            tiers:
+              - start: 272000
+                price: 12.5
+          cache_read_mtok:
+            base: 0.5
+            tiers:
+              - start: 272000
+                price: 1
+          output_mtok:
+            base: 30
+            tiers:
+              - start: 272000
+                price: 45
+          web_searches_kcount: 10
+          storage_searches_kcount: 2.5
     price_variants:
       - when: { service_tier: default }
         prices: {}
+      - when: { service_tier: flex }
+        constraint: { start_date: 2026-12-01 }
+        prices:
+          input_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_read_mtok:
+            base: 0.25
+            tiers:
+              - start: 272000
+                price: 0.5
+          cache_write_mtok:
+            base: 3.125
+            tiers:
+              - start: 272000
+                price: 6.25
+          output_mtok:
+            base: 15
+            tiers:
+              - start: 272000
+                price: 22.5
       - when: { service_tier: flex }
         constraint: { start_date: 2026-10-12 }
         prices:
@@ -1950,6 +2000,29 @@ models:
               - start: 272000
                 price: 15.00
       - when: { service_tier: priority }
+        constraint: { start_date: 2026-12-01 }
+        prices:
+          input_mtok:
+            base: 10
+            tiers:
+              - start: 272000
+                price: 20
+          cache_read_mtok:
+            base: 1
+            tiers:
+              - start: 272000
+                price: 2
+          cache_write_mtok:
+            base: 12.5
+            tiers:
+              - start: 272000
+                price: 25
+          output_mtok:
+            base: 60
+            tiers:
+              - start: 272000
+                price: 90
+      - when: { service_tier: priority }
         constraint: { start_date: 2026-10-12 }
         prices:
           input_mtok:
@@ -1973,6 +2046,29 @@ models:
               - start: 272000
                 price: 60.00
       - when: { service_tier: fast }
+        constraint: { start_date: 2026-12-01 }
+        prices:
+          input_mtok:
+            base: 10
+            tiers:
+              - start: 272000
+                price: 20
+          cache_read_mtok:
+            base: 1
+            tiers:
+              - start: 272000
+                price: 2
+          cache_write_mtok:
+            base: 12.5
+            tiers:
+              - start: 272000
+                price: 25
+          output_mtok:
+            base: 60
+            tiers:
+              - start: 272000
+                price: 90
+      - when: { service_tier: fast }
         constraint: { start_date: 2026-10-12 }
         prices:
           input_mtok:
@@ -1995,6 +2091,29 @@ models:
             tiers:
               - start: 272000
                 price: 60.00
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-01 }
+        prices:
+          input_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_read_mtok:
+            base: 0.25
+            tiers:
+              - start: 272000
+                price: 0.5
+          cache_write_mtok:
+            base: 3.125
+            tiers:
+              - start: 272000
+                price: 6.25
+          output_mtok:
+            base: 15
+            tiers:
+              - start: 272000
+                price: 22.5
       - when: { processing: batch }
         constraint: { start_date: 2026-10-14 }
         prices:
