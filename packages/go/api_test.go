@@ -1391,3 +1391,104 @@ func TestElevenLabsRealtimeProviderSelectionAndPricing(t *testing.T) {
 		}
 	}
 }
+
+func TestInferenceNetPricesAndExtractors(t *testing.T) {
+	timestamp := time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
+	usage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     1_000_000,
+		genai_prices.UsageCacheReadTokens: 250_000,
+		genai_prices.UsageOutputTokens:    500_000,
+	}
+
+	for _, selection := range []genai_prices.PriceRequest{
+		{ProviderID: "inference-net"},
+		{ProviderID: "inference_net"},
+		{ProviderID: "inference.net"},
+		{ProviderID: "inference"},
+		{ProviderAPIURL: "https://api.inference.net/v1/chat/completions"},
+		{ProviderAPIURL: "https://us.api.inference.net/v1/responses"},
+		{ProviderAPIURL: "https://api.inference.net/v1/messages"},
+	} {
+		selection.Model = "deepseek-v4.1-flash"
+		selection.Usage = usage
+		selection.Timestamp = timestamp
+		calculation, err := genai_prices.Calculate(selection)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if calculation.ProviderID != "inference-net" || math.Abs(calculation.TotalPrice-0.379) > 1e-12 {
+			t.Fatalf("%#v resolved to %q at %g, want inference-net at 0.379", selection, calculation.ProviderID, calculation.TotalPrice)
+		}
+	}
+
+	ownModel, err := genai_prices.Calculate(genai_prices.PriceRequest{
+		Model:     "inference-net/schematron-v2-small",
+		Usage:     genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000, genai_prices.UsageOutputTokens: 1_000_000},
+		Timestamp: timestamp,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ownModel.ProviderID != "inference-net" || math.Abs(ownModel.TotalPrice-0.28) > 1e-12 {
+		t.Fatalf("unexpected own-model price: %#v", ownModel)
+	}
+
+	if calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
+		Model:          "deepseek-v4.1-flash",
+		ProviderAPIURL: "https://api.inference.net.evil.example/v1/chat/completions",
+		Usage:          genai_prices.Usage{genai_prices.UsageInputTokens: 100},
+		Timestamp:      timestamp,
+	}); err == nil {
+		t.Fatalf("spoofed URL unexpectedly priced as %#v", calculation)
+	}
+
+	chat, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+		ProviderID:   "inference-net",
+		APIFlavor:    "chat",
+		ResponseJSON: []byte(`{"model":"deepseek-v4.1-flash","usage":{"prompt_tokens":100,"prompt_tokens_details":{"cached_tokens":30},"completion_tokens":40,"completion_tokens_details":{"reasoning_tokens":10}}}`),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if chat.Model != "deepseek-v4.1-flash" || !maps.Equal(chat.Usage, genai_prices.Usage{
+		genai_prices.UsageInputTokens:           100,
+		genai_prices.UsageCacheReadTokens:       30,
+		genai_prices.UsageOutputTokens:          40,
+		genai_prices.UsageOutputReasoningTokens: 10,
+	}) {
+		t.Fatalf("unexpected chat extraction: %#v", chat)
+	}
+
+	responses, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+		ProviderID:   "inference-net",
+		APIFlavor:    "responses",
+		ResponseJSON: []byte(`{"model":"moonshotai/kimi-k3","usage":{"input_tokens":120,"input_tokens_details":{"cached_tokens":40},"output_tokens":60,"output_tokens_details":{"reasoning_tokens":15}}}`),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if responses.Model != "moonshotai/kimi-k3" || !maps.Equal(responses.Usage, genai_prices.Usage{
+		genai_prices.UsageInputTokens:           120,
+		genai_prices.UsageCacheReadTokens:       40,
+		genai_prices.UsageOutputTokens:          60,
+		genai_prices.UsageOutputReasoningTokens: 15,
+	}) {
+		t.Fatalf("unexpected responses extraction: %#v", responses)
+	}
+
+	anthropic, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+		ProviderID:   "inference-net",
+		APIFlavor:    "anthropic",
+		ResponseJSON: []byte(`{"model":"glm-5.3","usage":{"input_tokens":70,"cache_read_input_tokens":30,"output_tokens":40}}`),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if anthropic.Model != "glm-5.3" || !maps.Equal(anthropic.Usage, genai_prices.Usage{
+		genai_prices.UsageInputTokens:     100,
+		genai_prices.UsageCacheReadTokens: 30,
+		genai_prices.UsageOutputTokens:    40,
+	}) {
+		t.Fatalf("unexpected anthropic extraction: %#v", anthropic)
+	}
+}

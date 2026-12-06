@@ -24,6 +24,7 @@ from .source_github_copilot import get_github_copilot_prices
 from .source_google import get_google_prices
 from .source_groq import get_groq_prices
 from .source_huggingface import get_huggingface_prices
+from .source_inference_net import get_inference_net_prices
 from .source_litellm import get_litellm_prices
 from .source_meta import get_meta_prices
 from .source_minimax import get_minimax_prices
@@ -68,6 +69,7 @@ def main():
         get_google_prices,
         get_groq_prices,
         get_huggingface_prices,
+        get_inference_net_prices,
         get_litellm_prices,
         get_meta_prices,
         get_minimax_prices,
