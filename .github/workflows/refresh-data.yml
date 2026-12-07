@@ -92,6 +92,7 @@ jobs:
         with:
           name: refresh-data-result
           path: ${{ runner.temp }}/refresh-data-result
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 

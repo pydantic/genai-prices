@@ -438,6 +438,54 @@ test('collectBuildArtifact and applyBuildArtifact enforce allowlist and invarian
     }),
   )
   assert.throws(() => applyBuildArtifact(dir, symlinkArtifact), /Refusing symlink/)
+
+  // Extra unexpected keys in usages.json entry are rejected
+  const badUsagesArtifact = makeTempDir(t, 'refresh-data-badusages-')
+  fs.mkdirSync(path.join(badUsagesArtifact, 'files/tests/dataset'), { recursive: true })
+  fs.writeFileSync(
+    path.join(badUsagesArtifact, 'files/tests/dataset/usages.json'),
+    usagesJson([{ body: { id: 1 }, extracted: [], unexpected: true }]),
+  )
+  fs.writeFileSync(
+    path.join(badUsagesArtifact, 'manifest.json'),
+    JSON.stringify({
+      status: 'updated',
+      merged: false,
+      headSha,
+      baseSha: headSha,
+      updatedFiles: ['tests/dataset/usages.json'],
+    }),
+  )
+  assert.throws(() => applyBuildArtifact(dir, badUsagesArtifact), /recorded bodies or entry schema/)
+
+  // Symlinked destination file in repoDir is rejected without modifying its target
+  const validArtifact = makeTempDir(t, 'refresh-data-valid-')
+  fs.mkdirSync(path.join(validArtifact, 'files/prices/new_data/v2'), { recursive: true })
+  fs.writeFileSync(path.join(validArtifact, 'files/prices/new_data/v2/data.json'), '{"v":2}\n')
+  fs.writeFileSync(
+    path.join(validArtifact, 'manifest.json'),
+    JSON.stringify({
+      status: 'updated',
+      merged: false,
+      headSha,
+      baseSha: headSha,
+      updatedFiles: ['prices/new_data/v2/data.json'],
+    }),
+  )
+
+  const targetFile = path.join(dir, 'secret-target.txt')
+  fs.writeFileSync(targetFile, 'untouched\n')
+  fs.rmSync(path.join(dir, 'prices/new_data/v2/data.json'))
+  fs.symlinkSync(targetFile, path.join(dir, 'prices/new_data/v2/data.json'))
+  assert.throws(() => applyBuildArtifact(dir, validArtifact), /Refusing symlink in destination path/)
+  assert.equal(fs.readFileSync(targetFile, 'utf8'), 'untouched\n')
+
+  // Symlinked parent directory in repoDir is rejected without modifying its target
+  const targetDir = makeTempDir(t, 'refresh-data-targetdir-')
+  fs.rmSync(path.join(dir, 'prices/new_data/v2'), { recursive: true, force: true })
+  fs.symlinkSync(targetDir, path.join(dir, 'prices/new_data/v2'))
+  assert.throws(() => applyBuildArtifact(dir, validArtifact), /Refusing symlink in destination path/)
+  assert.equal(fs.existsSync(path.join(targetDir, 'data.json')), false)
 })
 
 test('stripReadmeProvidersSection returns null when markers are missing', () => {
@@ -682,6 +730,7 @@ test('publish commits without merge when base is already merged, and redacts tok
   })
   assert.equal(failGh.comments.length, 1)
   assert.match(failGh.comments[0].body, /Could not push the refreshed commit/)
+  assert.equal(failGh.comments[0].body.includes('super-secret-token-value'), false)
   assert.equal(
     failCore.warnings.some((w) => w.includes('super-secret-token-value')),
     false,

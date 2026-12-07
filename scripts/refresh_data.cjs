@@ -69,6 +69,8 @@ function stripReadmeProvidersSection(content) {
   return content.replace(README_PROVIDERS_RE, '$1\n__PROVIDERS__\n$2')
 }
 
+const USAGES_ALLOWED_KEYS = new Set(['body', 'extracted', 'model'])
+
 function extractUsagesBodies(content) {
   if (typeof content !== 'string') return null
   let parsed
@@ -78,7 +80,15 @@ function extractUsagesBodies(content) {
     return null
   }
   if (!Array.isArray(parsed)) return null
-  return JSON.stringify(parsed.map((entry) => (entry && typeof entry === 'object' ? entry.body : null)))
+  for (const entry of parsed) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null
+    for (const key of Object.keys(entry)) {
+      if (!USAGES_ALLOWED_KEYS.has(key)) return null
+    }
+    if (!Array.isArray(entry.extracted)) return null
+    if ('model' in entry && typeof entry.model !== 'string') return null
+  }
+  return JSON.stringify(parsed.map((entry) => entry.body))
 }
 
 function resolveReadmeConflict(repoDir) {
@@ -138,7 +148,16 @@ function mergeBaseResolvingGenerated(repoDir, baseSha) {
     throw new Error(`git merge-base failed (${isAncestor.status}): ${(isAncestor.stderr || '').trim()}`)
   }
 
-  const mergeResult = git(repoDir, ['merge', '--no-commit', '--no-ff', baseSha])
+  const mergeResult = git(repoDir, [
+    '-c',
+    `user.name=${BOT_NAME}`,
+    '-c',
+    `user.email=${BOT_EMAIL}`,
+    'merge',
+    '--no-commit',
+    '--no-ff',
+    baseSha,
+  ])
   if (mergeResult.status === 0) {
     return { merged: true, conflictingFiles: [] }
   }
@@ -258,6 +277,41 @@ function walkFiles(dir, rootDir = dir) {
   return results.sort()
 }
 
+function assertNoSymlinkPath(rootDir, relPath) {
+  const parts = relPath.split('/')
+  let current = rootDir
+  for (let i = 0; i < parts.length; i += 1) {
+    current = path.join(current, parts[i])
+    let stat
+    try {
+      stat = fs.lstatSync(current)
+    } catch (error) {
+      if (error.code === 'ENOENT') continue
+      throw error
+    }
+    if (stat.isSymbolicLink()) {
+      throw new Error(`Refusing symlink in destination path: ${parts.slice(0, i + 1).join('/')}`)
+    }
+    const isLast = i === parts.length - 1
+    if (isLast && !stat.isFile()) {
+      throw new Error(`Refusing non-regular destination file: ${relPath}`)
+    }
+    if (!isLast && !stat.isDirectory()) {
+      throw new Error(`Refusing non-directory destination parent: ${parts.slice(0, i + 1).join('/')}`)
+    }
+  }
+}
+
+function writeFileNoFollow(filePath, bytes) {
+  const flags = fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_TRUNC | (fs.constants.O_NOFOLLOW || 0)
+  const fd = fs.openSync(filePath, flags, 0o644)
+  try {
+    fs.writeFileSync(fd, bytes)
+  } finally {
+    fs.closeSync(fd)
+  }
+}
+
 function applyBuildArtifact(repoDir, artifactDir) {
   const manifestPath = path.join(artifactDir, 'manifest.json')
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
@@ -289,6 +343,7 @@ function applyBuildArtifact(repoDir, artifactDir) {
   for (const filePath of expectedFiles) {
     const src = path.join(filesDir, filePath)
     const dst = path.join(repoDir, filePath)
+    assertNoSymlinkPath(repoDir, filePath)
     const nextBytes = fs.readFileSync(src)
 
     if (filePath === README_PATH) {
@@ -305,12 +360,13 @@ function applyBuildArtifact(repoDir, artifactDir) {
       const currentBodies = extractUsagesBodies(currentUsages)
       const nextBodies = extractUsagesBodies(nextUsages)
       if (currentBodies === null || nextBodies === null || currentBodies !== nextBodies) {
-        throw new Error('Refusing tests/dataset/usages.json update that alters recorded bodies')
+        throw new Error('Refusing tests/dataset/usages.json update that alters recorded bodies or entry schema')
       }
     }
 
     fs.mkdirSync(path.dirname(dst), { recursive: true })
-    fs.writeFileSync(dst, nextBytes)
+    assertNoSymlinkPath(repoDir, filePath)
+    writeFileNoFollow(dst, nextBytes)
     gitChecked(repoDir, ['add', '--', filePath])
   }
 
