@@ -160,7 +160,8 @@ models:
       or:
         - equals: "@cf/cloudflare/clairic-flash"
         - equals: clairic-flash
-    price_comments: "Input only, $0.10 per million tokens; output is not charged. Unlike Clairic, its price did not change
+    price_comments:
+      "Input only, $0.10 per million tokens; output is not charged. Unlike Clairic, its price did not change
       on 1 December 2026: https://developers.cloudflare.com/workers-ai/platform/pricing/"
     context_window: 65536
     prices:

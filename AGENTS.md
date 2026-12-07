@@ -69,6 +69,7 @@ make test-go      # Run the Go tests with the race detector; fails below 90% cov
 make format-rust  # Format the Rust crate with rustfmt
 make lint-rust    # Check rustfmt and run clippy with warnings as errors
 make test-rust    # Run the Rust tests with cargo-llvm-cov; fails below 95% line coverage
+make test-future-start-dates  # Run the Python, JS, Go and Rust tests as of each future price start_date
 ```
 
 `make all` covers Python, JavaScript, Go and Rust. Run `npm run ci` directly to verify only JavaScript, `make test-go`
