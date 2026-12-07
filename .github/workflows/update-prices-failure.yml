@@ -110,7 +110,7 @@ jobs:
               | [if .displayTitle | endswith(" (weekly)") then "weekly" else "hourly" end, .databaseId, .createdAt, .url]
               | @tsv' \
             > "$RUNNER_TEMP/runs.tsv"
-          summary=()
+          message=''
           run_url=''
           # Hourly and weekly runs run different jobs, so each kind starts from its own latest run.
           for kind in hourly weekly; do
@@ -121,7 +121,6 @@ jobs:
             latest_jobs="$(jobs_of "$latest")"
             mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$latest_jobs" | sort)
             [ "${#open[@]}" -gt 0 ] || continue
-            [ -n "$run_url" ] || run_url="$latest_url"
             unset since
             declare -A since=()
             # Walk back until each failing job last passed. A run where the job didn't run
@@ -140,6 +139,7 @@ jobs:
               done
               open=("${still[@]}")
             done < "$RUNNER_TEMP/$kind.tsv"
+            summary=()
             for job in "${!since[@]}"; do
               start="${since[$job]:0:10} ${since[$job]:11:5} UTC"
               # A job still open failed in every run of the lookback window.
@@ -149,10 +149,18 @@ jobs:
                 summary+=("$job (since $start)")
               fi
             done
+            mapfile -t summary < <(printf '%s\n' "${summary[@]}" | sort)
+            # Each kind's list is followed by a link to its own latest run. Slack appends the last link.
+            if [ -n "$run_url" ]; then
+              message+=" Latest run: $run_url ${kind^} jobs"
+            else
+              message='GenAI Prices jobs'
+            fi
+            message+=" still failing: $(printf '%s, ' "${summary[@]}" | sed 's/, $//')."
+            run_url="$latest_url"
           done
-          [ "${#summary[@]}" -gt 0 ] || exit 0
-          mapfile -t summary < <(printf '%s\n' "${summary[@]}" | sort)
-          echo "message=GenAI Prices jobs still failing: $(printf '%s, ' "${summary[@]}" | sed 's/, $//'). Latest run:" >> "$GITHUB_OUTPUT"
+          [ -n "$run_url" ] || exit 0
+          echo "message=$message Latest run:" >> "$GITHUB_OUTPUT"
           echo "run-url=$run_url" >> "$GITHUB_OUTPUT"
 
   notify-still-failing:

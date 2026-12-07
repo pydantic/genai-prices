@@ -1030,8 +1030,10 @@ def run_still_failing(
                 scheduled_run(2, '2026-11-24T18:18:44Z', 'success'),
             ],
             {4: run_jobs('import openai'), 3: weekly_jobs('import huggingface'), 2: run_jobs()},
-            'import huggingface (since 2026-11-24 18:58 UTC or earlier), import openai (since 2026-11-24 19:18 UTC)',
-            4,
+            'import openai (since 2026-11-24 19:18 UTC).'
+            ' Latest run: https://github.com/pydantic/genai-prices/actions/runs/4'
+            ' Weekly jobs still failing: import huggingface (since 2026-11-24 18:58 UTC or earlier)',
+            3,
         ),
         (
             [scheduled_run(3, '2026-11-24T19:18:44Z'), scheduled_run(2, '2026-11-24T18:18:44Z', 'success')],
