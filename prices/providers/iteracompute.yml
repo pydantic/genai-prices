@@ -217,10 +217,9 @@ models:
     match:
       equals: gemini/gemini-nano-banana-2.1
     context_window: 131072
-    prices_checked: 2026-12-05
+    prices_checked: 2026-12-07
     prices:
       input_mtok: 1.5
-      cache_read_mtok: 0.15
       output_mtok: 7.5
 
   - id: minimax/minimax-m3.1-flash
@@ -257,7 +256,7 @@ models:
     match:
       equals: moonshotai/kimi-k3.1-pro
     context_window: 917504
-    prices_checked: 2026-12-05
+    prices_checked: 2026-12-07
     prices:
       input_mtok: 1.6
       cache_read_mtok: 0.16
