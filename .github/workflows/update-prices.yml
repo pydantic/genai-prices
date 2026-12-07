@@ -1,4 +1,6 @@
 name: Update prices
+# The failure alerts tell hourly and weekly runs apart by this title.
+run-name: Update prices${{ (github.event.schedule == '47 6 * * 1' || inputs.weekly) && ' (weekly)' || '' }}
 
 on:
   schedule:
@@ -80,6 +82,8 @@ jobs:
           if-no-files-found: error
 
   pull-request:
+    # The failure alerts track this job by name, so the weekly one gets a name of its own.
+    name: pull-request${{ (github.event.schedule == '47 6 * * 1' || inputs.weekly) && ' (weekly)' || '' }}
     needs: import
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest

@@ -767,93 +767,168 @@ def test_hourly_importer_failures_alert_slack_once() -> None:
     assert not {'importer-failure', 'notify-failure'} & read_workflow('update-prices.yml')['jobs'].keys()
 
 
-def fake_run_view(tmp_path: Path) -> None:
-    fake_gh = tmp_path / 'gh'
-    fake_gh.write_text(
+def fake_gh(tmp_path: Path) -> None:
+    """Put a `gh` on the path that lists `$RUNS`, shows run N's jobs from `$JOBS_N` and logs each call."""
+    fake = tmp_path / 'gh'
+    fake.write_text(
         '#!/bin/bash\n'
         'echo "$*" >> "$GH_CALLS"\n'
-        'if [ "$2" = list ]; then json="$RUNS"; elif [ "$3" = 99 ]; then json="$CURRENT_JOBS"; else json="$PREVIOUS_JOBS"; fi\n'
+        'if [ "$2" = list ]; then json="$RUNS"; else jobs="JOBS_$3"; json="${!jobs:?unknown run}"; fi\n'
         'while [ "$1" != --jq ]; do shift; done\n'
         'jq -r "$2" <<< "$json"\n'
     )
-    fake_gh.chmod(0o755)
+    fake.chmod(0o755)
 
 
-def run_jobs(*failing: str) -> str:
-    passing = [{'name': 'import openai', 'conclusion': 'success'}, {'name': 'pull-request', 'conclusion': 'success'}]
-    jobs = [job for job in passing if job['name'] not in failing]
-    jobs += [{'name': name, 'conclusion': 'failure'} for name in [*failing, 'manual-updates']]
-    return json.dumps({'jobs': jobs})
+HOURLY = 'Update prices'
+WEEKLY = 'Update prices (weekly)'
+HOURLY_JOBS = ('import baseten', 'import mistral', 'import openai', 'pull-request')
+WEEKLY_JOBS = ('import huggingface', 'pull-request (weekly)')
+
+
+def run_jobs(*failing: str, jobs: tuple[str, ...] = HOURLY_JOBS) -> str:
+    listed = [{'name': name, 'conclusion': 'failure' if name in failing else 'success'} for name in jobs]
+    listed += [{'name': name, 'conclusion': 'failure'} for name in [*failing, 'manual-updates'] if name not in jobs]
+    return json.dumps({'jobs': listed})
+
+
+def weekly_jobs(*failing: str) -> str:
+    return run_jobs(*failing, jobs=WEEKLY_JOBS)
 
 
 # GitHub can drop a run's import matrix entirely, leaving only the jobs that depend on it.
 NO_IMPORT_JOBS = json.dumps({'jobs': [{'name': 'pull-request', 'conclusion': 'success'}]})
+CANCELLED_JOBS = json.dumps({'jobs': [{'name': 'import openai', 'conclusion': 'cancelled'}]})
 
 
-@pytest.mark.parametrize(
-    ('previous_run', 'previous_jobs', 'current_jobs', 'newly_failing'),
-    [
-        ('', run_jobs(), run_jobs('import baseten'), 'import baseten'),
-        ('41', run_jobs(), run_jobs('import baseten'), 'import baseten'),
-        ('41', run_jobs('import baseten'), run_jobs('import baseten'), ''),
-        ('41', run_jobs('import baseten'), run_jobs('import baseten', 'import mistral'), 'import mistral'),
-        ('41', run_jobs('import baseten'), run_jobs('pull-request'), 'pull-request'),
-        ('41', run_jobs('import baseten'), NO_IMPORT_JOBS, 'import: no job started'),
-        ('41', NO_IMPORT_JOBS, NO_IMPORT_JOBS, ''),
-    ],
-)
-def test_importer_failure_alerts_on_each_job_that_was_passing_in_the_previous_run(
-    tmp_path: Path, previous_run: str, previous_jobs: str, current_jobs: str, newly_failing: str
-) -> None:
-    fake_run_view(tmp_path)
-    output = tmp_path / 'output'
-    calls = tmp_path / 'calls'
+def scheduled_run(
+    run_id: int, created: str = '2026-11-09T17:18:44Z', conclusion: str = 'failure', title: str = HOURLY
+) -> dict[str, object]:
+    url = f'https://github.com/pydantic/genai-prices/actions/runs/{run_id}'
+    return {'databaseId': run_id, 'createdAt': created, 'url': url, 'conclusion': conclusion, 'displayTitle': title}
+
+
+def run_importer_failure(
+    tmp_path: Path, title: str, runs: list[dict[str, object]], jobs: dict[int, str]
+) -> subprocess.CompletedProcess[str]:
+    """Run the `importer-failure` step for run 99, titled `title`, against fake earlier `runs`."""
+    fake_gh(tmp_path)
     script = read_workflow('update-prices-failure.yml')['jobs']['importer-failure']['steps'][0]['run']
-    runs = [{'databaseId': int(previous_run)}] if previous_run else []
-
-    subprocess.run(
+    # GitHub runs a step without an explicit `shell` as `bash -e`, without pipefail.
+    return subprocess.run(
         ['bash', '-e', '-c', script],
         env={
             **os.environ,
             'PATH': f'{tmp_path}:{os.environ["PATH"]}',
-            'GITHUB_OUTPUT': str(output),
+            'GITHUB_OUTPUT': str(tmp_path / 'output'),
             'GITHUB_REPOSITORY': 'pydantic/genai-prices',
             'RUN_ID': '99',
             'CREATED_AT': '2026-11-09T18:21:27Z',
-            'GH_CALLS': str(calls),
+            'TITLE': title,
+            'GH_CALLS': str(tmp_path / 'calls'),
             'RUNS': json.dumps(runs),
-            'PREVIOUS_JOBS': previous_jobs,
-            'CURRENT_JOBS': current_jobs,
+            **{f'JOBS_{run_id}': run_jobs for run_id, run_jobs in jobs.items()},
         },
-        check=True,
-    )
-
-    assert output.read_text() == f'newly-failing={newly_failing}\n'
-    assert '--event schedule --status completed --created <2026-11-09T18:21:27Z --limit 1' in calls.read_text()
-    assert ('run view 41 ' in calls.read_text()) == bool(previous_run)
-
-
-def test_importer_failure_lookup_error_fails_instead_of_alerting(tmp_path: Path) -> None:
-    fake_gh = tmp_path / 'gh'
-    fake_gh.write_text('#!/bin/bash\nif [ "$2" = list ]; then printf 41; else exit 1; fi\n')
-    fake_gh.chmod(0o755)
-    output = tmp_path / 'output'
-    script = read_workflow('update-prices-failure.yml')['jobs']['importer-failure']['steps'][0]['run']
-
-    # GitHub runs a step without an explicit `shell` as `bash -e`, without pipefail.
-    result = subprocess.run(
-        ['bash', '-e', '-c', script],
-        env={
-            **os.environ,
-            'PATH': f'{tmp_path}:{os.environ["PATH"]}',
-            'GITHUB_OUTPUT': str(output),
-            'GITHUB_REPOSITORY': 'pydantic/genai-prices',
-        },
+        capture_output=True,
+        text=True,
         check=False,
     )
 
+
+def viewed_runs(tmp_path: Path) -> list[int]:
+    calls = (tmp_path / 'calls').read_text().splitlines()
+    return [int(call.split()[2]) for call in calls if call.startswith('run view ')]
+
+
+@pytest.mark.parametrize(
+    ('title', 'runs', 'jobs', 'newly_failing', 'viewed'),
+    [
+        (HOURLY, [], {99: run_jobs('import baseten')}, 'import baseten', []),
+        (HOURLY, [scheduled_run(41)], {99: run_jobs('import baseten'), 41: run_jobs()}, 'import baseten', [41]),
+        (HOURLY, [scheduled_run(41)], {99: run_jobs('import baseten'), 41: run_jobs('import baseten')}, '', [41]),
+        (
+            HOURLY,
+            [scheduled_run(41)],
+            {99: run_jobs('import baseten', 'import mistral'), 41: run_jobs('import baseten')},
+            'import mistral',
+            [41],
+        ),
+        (
+            HOURLY,
+            [scheduled_run(41)],
+            {99: run_jobs('import openai', 'pull-request'), 41: run_jobs('import openai')},
+            'pull-request',
+            [41],
+        ),
+        (HOURLY, [scheduled_run(41)], {99: NO_IMPORT_JOBS, 41: run_jobs()}, 'import: no job started', [41]),
+        (HOURLY, [scheduled_run(41)], {99: NO_IMPORT_JOBS, 41: NO_IMPORT_JOBS}, '', [41]),
+        (
+            HOURLY,
+            [scheduled_run(43, title=WEEKLY), scheduled_run(42, conclusion='cancelled'), scheduled_run(41)],
+            {99: run_jobs('import openai', 'pull-request'), 41: run_jobs('import openai', 'pull-request')},
+            '',
+            [41],
+        ),
+        (
+            WEEKLY,
+            [scheduled_run(43), scheduled_run(42), scheduled_run(41, title=WEEKLY)],
+            {99: weekly_jobs('import huggingface', 'pull-request (weekly)'), 41: weekly_jobs('pull-request (weekly)')},
+            'import huggingface',
+            [41],
+        ),
+        (
+            HOURLY,
+            [scheduled_run(42), scheduled_run(41)],
+            {99: run_jobs('import openai', 'import baseten'), 42: NO_IMPORT_JOBS, 41: run_jobs('import baseten')},
+            'import openai',
+            [42, 41],
+        ),
+        (
+            HOURLY,
+            [scheduled_run(run_id) for run_id in range(60, 48, -1)],
+            {99: run_jobs('import new'), **{run_id: run_jobs() for run_id in range(60, 48, -1)}},
+            'import new',
+            list(range(60, 50, -1)),
+        ),
+    ],
+    ids=[
+        'no earlier run',
+        'was passing',
+        'was failing',
+        'each job compared',
+        'pull-request',
+        'no import job',
+        'still no import job',
+        'weekly and cancelled runs between',
+        'weekly run skips hourly runs',
+        'run without the job skipped',
+        'never ran in ten runs',
+    ],
+)
+def test_importer_failure_alerts_on_each_job_that_passed_the_last_time_it_ran(
+    tmp_path: Path,
+    title: str,
+    runs: list[dict[str, object]],
+    jobs: dict[int, str],
+    newly_failing: str,
+    viewed: list[int],
+) -> None:
+    result = run_importer_failure(tmp_path, title, runs, jobs)
+
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / 'output').read_text() == f'newly-failing={newly_failing}\n'
+    assert (
+        '--event schedule --status completed --created <2026-11-09T18:21:27Z --limit 200'
+        in (tmp_path / 'calls').read_text()
+    )
+    assert viewed_runs(tmp_path) == [99, *viewed]
+
+
+def test_importer_failure_lookup_error_fails_instead_of_alerting(tmp_path: Path) -> None:
+    result = run_importer_failure(tmp_path, HOURLY, [scheduled_run(41)], {99: run_jobs('import baseten')})
+
     assert result.returncode != 0
-    assert not output.exists()
+    assert not (tmp_path / 'output').exists()
 
 
 def test_still_failing_jobs_get_a_daily_slack_reminder() -> None:
@@ -870,22 +945,10 @@ def test_still_failing_jobs_get_a_daily_slack_reminder() -> None:
     }
 
 
-def scheduled_run(run_id: int, created: str, conclusion: str = 'failure') -> dict[str, object]:
-    url = f'https://github.com/pydantic/genai-prices/actions/runs/{run_id}'
-    return {'databaseId': run_id, 'createdAt': created, 'url': url, 'conclusion': conclusion}
-
-
 def run_still_failing(
     tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str]
 ) -> subprocess.CompletedProcess[str]:
-    fake_gh = tmp_path / 'gh'
-    fake_gh.write_text(
-        '#!/bin/bash\n'
-        'if [ "$2" = list ]; then json="$RUNS"; else jobs="JOBS_$3"; json="${!jobs:?unknown run}"; fi\n'
-        'while [ "$1" != --jq ]; do shift; done\n'
-        'jq -r "$2" <<< "$json"\n'
-    )
-    fake_gh.chmod(0o755)
+    fake_gh(tmp_path)
     script = read_workflow('update-prices-failure.yml')['jobs']['still-failing']['steps'][0]['run']
     return subprocess.run(
         ['bash', '-e', '-c', script],
@@ -896,6 +959,7 @@ def run_still_failing(
             'GITHUB_REPOSITORY': 'pydantic/genai-prices',
             'RUNNER_TEMP': str(tmp_path),
             'LOOKBACK_RUNS': '168',
+            'GH_CALLS': str(tmp_path / 'calls'),
             'RUNS': json.dumps(runs),
             **{f'JOBS_{run_id}': run_jobs for run_id, run_jobs in jobs.items()},
         },
@@ -905,22 +969,11 @@ def run_still_failing(
     )
 
 
-WEEKLY_JOBS = json.dumps(
-    {
-        'jobs': [
-            {'name': 'import huggingface', 'conclusion': 'success'},
-            {'name': 'pull-request', 'conclusion': 'success'},
-        ]
-    }
-)
-CANCELLED_JOBS = json.dumps({'jobs': [{'name': 'import openai', 'conclusion': 'cancelled'}]})
-
-
 @pytest.mark.parametrize(
-    ('runs', 'jobs', 'message'),
+    ('runs', 'jobs', 'message', 'run_url_id'),
     [
-        ([], {}, None),
-        ([scheduled_run(3, '2026-11-24T17:18:44Z', 'success')], {3: run_jobs()}, None),
+        ([], {}, None, None),
+        ([scheduled_run(3, '2026-11-24T17:18:44Z', 'success')], {3: run_jobs()}, None, None),
         (
             [
                 scheduled_run(3, '2026-11-24T19:18:44Z'),
@@ -929,33 +982,82 @@ CANCELLED_JOBS = json.dumps({'jobs': [{'name': 'import openai', 'conclusion': 'c
             ],
             {3: run_jobs('import openai'), 2: run_jobs('import openai'), 1: run_jobs()},
             'import openai (since 2026-11-24 18:18 UTC)',
+            3,
         ),
         (
             [scheduled_run(3, '2026-11-24T19:18:44Z'), scheduled_run(2, '2026-11-24T18:18:44Z')],
             {3: run_jobs('import openai', 'pull-request'), 2: run_jobs('import openai')},
             'import openai (since 2026-11-24 18:18 UTC or earlier), pull-request (since 2026-11-24 19:18 UTC)',
+            3,
         ),
         (
             [
                 scheduled_run(4, '2026-11-24T20:18:44Z', 'cancelled'),
                 scheduled_run(3, '2026-11-24T19:18:44Z'),
-                scheduled_run(2, '2026-11-24T18:18:44Z', 'success'),
+                scheduled_run(2, '2026-11-24T18:18:44Z', 'success', WEEKLY),
                 scheduled_run(1, '2026-11-24T17:18:44Z'),
                 scheduled_run(0, '2026-11-24T16:18:44Z', 'success'),
             ],
-            {3: run_jobs('import openai'), 2: WEEKLY_JOBS, 1: CANCELLED_JOBS, 0: run_jobs()},
+            {3: run_jobs('import openai'), 2: weekly_jobs(), 1: CANCELLED_JOBS, 0: run_jobs()},
             'import openai (since 2026-11-24 19:18 UTC)',
+            3,
+        ),
+        (
+            [
+                scheduled_run(4, '2026-11-24T19:18:44Z'),
+                scheduled_run(3, '2026-11-24T18:58:44Z', 'success', WEEKLY),
+                scheduled_run(2, '2026-11-24T18:18:44Z'),
+                scheduled_run(1, '2026-11-24T17:18:44Z', 'success'),
+            ],
+            {4: run_jobs('pull-request'), 3: weekly_jobs(), 2: run_jobs('pull-request'), 1: run_jobs()},
+            'pull-request (since 2026-11-24 18:18 UTC)',
+            4,
+        ),
+        (
+            [
+                scheduled_run(4, '2026-11-24T19:18:44Z', 'success'),
+                scheduled_run(3, '2026-11-24T18:58:44Z', title=WEEKLY),
+                scheduled_run(2, '2026-11-24T18:18:44Z', 'success'),
+            ],
+            {4: run_jobs(), 3: weekly_jobs('pull-request (weekly)')},
+            'pull-request (weekly) (since 2026-11-24 18:58 UTC or earlier)',
+            3,
+        ),
+        (
+            [
+                scheduled_run(4, '2026-11-24T19:18:44Z'),
+                scheduled_run(3, '2026-11-24T18:58:44Z', title=WEEKLY),
+                scheduled_run(2, '2026-11-24T18:18:44Z', 'success'),
+            ],
+            {4: run_jobs('import openai'), 3: weekly_jobs('import huggingface'), 2: run_jobs()},
+            'import huggingface (since 2026-11-24 18:58 UTC or earlier), import openai (since 2026-11-24 19:18 UTC)',
+            4,
         ),
         (
             [scheduled_run(3, '2026-11-24T19:18:44Z'), scheduled_run(2, '2026-11-24T18:18:44Z', 'success')],
             {3: NO_IMPORT_JOBS, 2: run_jobs()},
             'import: no job started (since 2026-11-24 19:18 UTC)',
+            3,
         ),
     ],
-    ids=['no runs', 'passing', 'since', 'whole window', 'cancelled and weekly runs', 'no import job'],
+    ids=[
+        'no runs',
+        'passing',
+        'since',
+        'whole window',
+        'cancelled and weekly runs',
+        'weekly pass keeps the hourly streak',
+        'weekly failure',
+        'hourly and weekly failures',
+        'no import job',
+    ],
 )
 def test_still_failing_lists_each_failing_job_with_when_it_started_failing(
-    tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str], message: str | None
+    tmp_path: Path,
+    runs: list[dict[str, object]],
+    jobs: dict[int, str],
+    message: str | None,
+    run_url_id: int | None,
 ) -> None:
     result = run_still_failing(tmp_path, runs, jobs)
 
@@ -964,9 +1066,10 @@ def test_still_failing_lists_each_failing_job_with_when_it_started_failing(
     if message is None:
         assert not output.exists()
     else:
-        latest = next(run for run in runs if run['conclusion'] != 'cancelled')
-        assert output.read_text() == (
-            f'message=GenAI Prices jobs still failing: {message}. Latest run:\nrun-url={latest["url"]}\n'
+        run_url = f'https://github.com/pydantic/genai-prices/actions/runs/{run_url_id}'
+        assert (
+            output.read_text()
+            == f'message=GenAI Prices jobs still failing: {message}. Latest run:\nrun-url={run_url}\n'
         )
 
 
@@ -982,6 +1085,11 @@ def test_aggregators_update_weekly_on_their_own_proposal() -> None:
     weekly = "(github.event.schedule == '47 6 * * 1' || inputs.weekly)"
     assert workflow['on']['schedule'] == [{'cron': '17 * * * *'}, {'cron': '47 6 * * 1'}]
     assert workflow['env']['BRANCH'] == f"automation/${{{{ {weekly} && 'weekly' || 'hourly' }}}}-price-update"
+    # The failure alerts tell the weekly run and its proposal job apart from the hourly ones by these names.
+    weekly_suffix = f"${{{{ {weekly} && ' (weekly)' || '' }}}}"
+    assert workflow['run-name'] == f'Update prices{weekly_suffix}'
+    assert workflow['jobs']['pull-request']['name'] == f'pull-request{weekly_suffix}'
+    assert workflow['jobs']['notify']['needs'] == 'pull-request'
     weekly_list, hourly_list = re.findall(
         r"'(\[[^']*\])'", workflow['jobs']['import']['strategy']['matrix']['importer']
     )
