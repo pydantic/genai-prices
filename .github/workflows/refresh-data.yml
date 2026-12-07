@@ -1,13 +1,27 @@
 name: Refresh generated data
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] -- Gated to write-access collaborators; untrusted build runs with no secrets and publish only applies allowlisted generated files using immutable default-branch scripts.
-    types: [labeled]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to refresh
+        required: true
+        type: string
 
 permissions: {}
 
 concurrency:
-  group: refresh-data-${{ github.event.pull_request.number }}
+  group: >-
+    refresh-data-${{
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.pr_number ||
+      (github.ref == 'refs/heads/main' && github.event_name == 'issue_comment' &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+       github.event.issue.pull_request != null &&
+       github.event.comment.body == '/refresh-data' &&
+       github.event.issue.number || format('noop-{0}', github.run_id))
+    }}
   cancel-in-progress: false
 
 env:
@@ -16,7 +30,14 @@ env:
 
 jobs:
   authorize:
-    if: github.event.label.name == 'refresh-data'
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'issue_comment' &&
+         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+         github.event.issue.pull_request != null &&
+         github.event.comment.body == '/refresh-data')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -98,7 +119,7 @@ jobs:
 
   publish:
     needs: [authorize, build]
-    if: ${{ !cancelled() && needs.authorize.outputs.authorized == 'true' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.authorize.outputs.authorized == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

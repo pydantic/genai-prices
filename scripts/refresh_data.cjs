@@ -4,7 +4,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { execFileSync, spawnSync } = require('node:child_process')
 
-const LABEL_NAME = 'refresh-data'
+const COMMAND = '/refresh-data'
+const PR_NUMBER_RE = /^[1-9][0-9]*$/
 const WRITE_PERMISSIONS = new Set(['admin', 'write'])
 const README_PATH = 'README.md'
 const USAGES_PATH = 'tests/dataset/usages.json'
@@ -430,11 +431,12 @@ function formatPushFailedComment({ baseRef, isFork, errorText }) {
   return [reason, '', 'Update locally instead:', '', localFixCommands(baseRef)].join('\n')
 }
 
-async function removeLabelSafely(github, repo, issueNumber) {
+async function reactToCommentSafely(github, repo, commentId, content, core) {
+  if (!commentId || !github.rest.reactions?.createForIssueComment) return
   try {
-    await github.rest.issues.removeLabel({ ...repo, issue_number: issueNumber, name: LABEL_NAME })
+    await github.rest.reactions.createForIssueComment({ ...repo, comment_id: commentId, content })
   } catch (error) {
-    if (error.status !== 404) throw error
+    core?.warning?.(`Could not add ${content} reaction: ${error.message}`)
   }
 }
 
@@ -442,34 +444,50 @@ async function commentOnPr(github, repo, prNumber, body) {
   await github.rest.issues.createComment({ ...repo, issue_number: prNumber, body })
 }
 
+function parseTrigger(context, core) {
+  if (context.eventName === 'workflow_dispatch') {
+    const raw = String(context.payload.inputs?.pr_number ?? '').trim()
+    const prNumber = PR_NUMBER_RE.test(raw) ? Number(raw) : NaN
+    if (!Number.isSafeInteger(prNumber)) {
+      core.setFailed(`Invalid pr_number input "${raw}"; expected a positive safe integer.`)
+      return null
+    }
+    return { prNumber, commentId: null }
+  }
+
+  if (context.eventName === 'issue_comment') {
+    if (!context.payload.issue?.pull_request) return null
+    const body = context.payload.comment?.body
+    if (typeof body !== 'string' || body.trim() !== COMMAND) return null
+    const prNumber = context.payload.issue.number
+    if (!Number.isSafeInteger(prNumber) || prNumber <= 0) return null
+    return { prNumber, commentId: context.payload.comment?.id ?? null }
+  }
+
+  return null
+}
+
 async function authorize({ github, context, core }) {
-  const labelName = context.payload.label?.name
-  if (labelName !== LABEL_NAME) {
+  const trigger = parseTrigger(context, core)
+  if (!trigger) {
     core.setOutput('authorized', 'false')
     return
   }
 
+  const { prNumber, commentId } = trigger
   const repo = context.repo
-  const prNumber = context.payload.pull_request?.number
-  if (!prNumber) {
-    core.setOutput('authorized', 'false')
-    return
-  }
-
   const actor = context.actor
   const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
     ...repo,
     username: actor,
   })
 
-  await removeLabelSafely(github, repo, prNumber)
-
   if (!WRITE_PERMISSIONS.has(perm.permission)) {
     await commentOnPr(
       github,
       repo,
       prNumber,
-      `Only collaborators with write access can trigger \`${LABEL_NAME}\` (\`@${actor}\` has \`${perm.permission}\`).`,
+      `Only collaborators with write access can trigger \`${COMMAND}\` (\`@${actor}\` has \`${perm.permission}\`).`,
     )
     core.setOutput('authorized', 'false')
     return
@@ -503,7 +521,7 @@ async function authorize({ github, context, core }) {
       [
         'Cannot push refreshed generated data files because **Allow edits by maintainers** is disabled on this fork PR.',
         '',
-        'Either enable maintainer edits on the PR and re-apply the `refresh-data` label, or run locally:',
+        `Either enable maintainer edits on the PR and comment \`${COMMAND}\` again, or run locally:`,
         '',
         localFixCommands(pr.base.ref),
       ].join('\n'),
@@ -516,6 +534,8 @@ async function authorize({ github, context, core }) {
     ...repo,
     ref: `heads/${pr.base.ref}`,
   })
+
+  await reactToCommentSafely(github, repo, commentId, 'eyes', core)
 
   core.setOutput('authorized', 'true')
   core.setOutput('pr_number', String(prNumber))
@@ -610,7 +630,7 @@ async function publish({ github, context, core, originUrl, pushRemoteUrl }) {
       github,
       repo,
       prNumber,
-      `Skipped refreshing generated data files because new commits were pushed to this branch while the job was running. Re-apply the \`${LABEL_NAME}\` label to run again.`,
+      `Skipped refreshing generated data files because new commits were pushed to this branch while the job was running. Comment \`${COMMAND}\` again to retry.`,
     )
     return
   }
@@ -725,7 +745,7 @@ if (require.main === module) {
 
 module.exports = {
   ALLOWLISTED_FILES,
-  LABEL_NAME,
+  COMMAND,
   PURE_GENERATED_FILES,
   applyBuildArtifact,
   authorize,
