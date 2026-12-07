@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
+import time_machine
 
 from prices import source_cloudflare
 from prices.prices_types import ModelPrice, StartDateConstraint
@@ -65,6 +66,144 @@ def test_parse_pricing_markdown_reports_a_duplicate_model_and_reads_the_others(
     assert capsys.readouterr().out == (
         'Cloudflare: kept @cf/example/first unchanged, the pricing page lists it more than once; update it by hand\n'
     )
+
+
+def test_parse_pricing_markdown_reads_rates_separated_by_br() -> None:
+    [model] = source_cloudflare.parse_pricing_markdown(
+        '## LLM model pricing\n'
+        '| @cf/example/first | $0.100 per M input tokens <br> $0.020 per M cached input tokens <br> '
+        '$0.300 per M output tokens <br> | 1 |'
+    )
+
+    assert model.prices == ModelPrice(
+        input_mtok=Decimal('0.100'), cache_read_mtok=Decimal('0.020'), output_mtok=Decimal('0.300')
+    )
+
+
+PROMO_MARKDOWN = """\
+## Other model pricing
+
+| Model | Price in Tokens | Price in Neurons |
+| --- | --- | --- |
+| @cf/cloudflare/clairic | $0.100 per M input tokens (promo until Dec 1, 2026; then $0.240) | 9091 neurons per M input tokens (then 21818) |
+"""
+
+
+@pytest.mark.parametrize(
+    ('today', 'promo_end', 'input_mtok'),
+    [
+        ('2026-11-30', 'Dec 1, 2026', '0.100'),
+        ('2026-12-01', 'Dec 1, 2026', '0.240'),
+        ('2026-12-07', 'Dec 1, 2026', '0.240'),
+        ('2026-11-30', 'December 1, 2026', '0.100'),
+        ('2026-12-01', 'December 1, 2026', '0.240'),
+    ],
+)
+def test_parse_pricing_markdown_reads_the_promotional_rate_until_it_ends(
+    today: str, promo_end: str, input_mtok: str
+) -> None:
+    with time_machine.travel(datetime.fromisoformat(f'{today}T12:00+00:00'), tick=False):
+        [model] = source_cloudflare.parse_pricing_markdown(PROMO_MARKDOWN.replace('Dec 1, 2026', promo_end))
+
+    assert model.prices == ModelPrice(input_mtok=Decimal(input_mtok))
+    assert model.prices_checked == date.fromisoformat(today)
+
+
+@pytest.mark.parametrize(
+    ('cell', 'error'),
+    [
+        (
+            '$0.100 per M input tokens (promo until Dec 1, 2026)',
+            "Unreadable Cloudflare rate: '$0.100 per M input tokens (promo until Dec 1, 2026)'",
+        ),
+        (
+            '$0.100 per M input tokens, then $0.240',
+            "Unreadable Cloudflare rate: '$0.100 per M input tokens, then $0.240'",
+        ),
+        (
+            '$0.100 per M input tokens  $0.002 per image',
+            "Unreadable Cloudflare rate: '$0.002 per image'",
+        ),
+        (
+            '$0.100 per M input tokens  $0.200 per M input tokens',
+            "Cloudflare lists input tokens more than once: '$0.100 per M input tokens  $0.200 per M input tokens'",
+        ),
+        (
+            '$0.100 per M input tokens (promo until Smarch 1, 2026; then $0.240)',
+            "Unreadable Cloudflare promotion end date: 'Smarch 1, 2026'",
+        ),
+        (
+            '$0.100 per M input tokens (promo until Dec 41, 2026; then $0.240)',
+            "Unreadable Cloudflare promotion end date: 'Dec 41, 2026'",
+        ),
+    ],
+)
+def test_parse_pricing_markdown_reports_an_unreadable_token_row_and_reads_the_others(
+    cell: str, error: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    models = source_cloudflare.parse_pricing_markdown(PRICING_MARKDOWN.replace('$0.010 per M input tokens', cell))
+
+    assert [model.id for model in models] == ['@cf/example/first', '@cf/example/classifier']
+    assert capsys.readouterr().out == (
+        f'Cloudflare: skipped a row it cannot read for @cf/example/embedding; update it by hand. {error}\n'
+    )
+
+
+def test_parse_pricing_markdown_keeps_a_model_with_an_unreadable_row_unchanged(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    markdown = PRICING_MARKDOWN.replace(
+        '| @cf/example/classifier | $0.020 per M input tokens |', '| @cf/example/embedding | $0.020 per M tokens |'
+    )
+
+    models = source_cloudflare.parse_pricing_markdown(markdown)
+
+    assert [model.id for model in models] == ['@cf/example/first']
+    assert capsys.readouterr().out == (
+        'Cloudflare: skipped a row it cannot read for @cf/example/embedding; update it by hand. '
+        "Unreadable Cloudflare rate: '$0.020 per M tokens'\n"
+    )
+
+
+CLAIRIC_YAML = """\
+id: cloudflare
+name: Cloudflare Workers AI
+api_pattern: cloudflare
+models:
+  - id: "@cf/cloudflare/clairic"
+    name: clairic
+    match:
+      or:
+        - equals: "@cf/cloudflare/clairic"
+        - equals: clairic
+    prices:
+      - prices:
+          input_mtok: 0.1
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok: 0.24
+    prices_checked: 2026-11-24
+"""
+
+
+@pytest.mark.parametrize('today', ['2026-11-30', '2026-12-07'])
+def test_cloudflare_updater_keeps_a_promotion_that_is_already_scheduled(
+    today: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    provider_path = tmp_path / 'cloudflare.yml'
+    provider_path.write_text(CLAIRIC_YAML)
+    monkeypatch.setattr(source_cloudflare, 'MIN_MODEL_COUNT', 1)
+
+    with time_machine.travel(datetime.fromisoformat(f'{today}T12:00+00:00'), tick=False):
+        models = source_cloudflare.parse_pricing_markdown(PROMO_MARKDOWN)
+        source_cloudflare.update_cloudflare_provider(ProviderYaml(provider_path), models)
+
+    clairic = ProviderYaml(provider_path).provider.find_model('clairic')
+    assert clairic is not None
+    assert isinstance(clairic.prices, list)
+    assert [price.prices.input_mtok for price in clairic.prices] == [Decimal('0.1'), Decimal('0.24')]
+    assert capsys.readouterr().out == ''
 
 
 def test_cloudflare_updater_preserves_existing_metadata(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -148,7 +287,7 @@ def test_cloudflare_updater_rejects_suspiciously_small_results(monkeypatch: pyte
     provider_path.write_text('id: cloudflare\nname: Cloudflare\napi_pattern: cloudflare\nmodels: []\n')
     monkeypatch.setattr(source_cloudflare, 'MIN_MODEL_COUNT', 1)
 
-    with pytest.raises(RuntimeError, match='returned only 0 token-priced models; expected at least 1'):
+    with pytest.raises(RuntimeError, match='Cloudflare pricing returned only 0 priced models; expected at least 1'):
         source_cloudflare.update_cloudflare_provider(ProviderYaml(provider_path), [])
 
 
