@@ -170,6 +170,13 @@ jobs:
           # extract_usages.py exits non-zero after rewriting a stale file; a second run fails only on a real error.
           uv run python tests/dataset/extract_usages.py || uv run python tests/dataset/extract_usages.py
       - if: steps.apply.outputs.importers != ''
+        name: Format the proposal as pre-commit does
+        run: |
+          # ruamel.yaml wraps long scalars that prettier keeps on one line. Prettier changes no parsed value, so the
+          # build output stays current.
+          { git diff -z --name-only --diff-filter=d HEAD; git ls-files -z --others --exclude-standard; } |
+            xargs -0 -r node scripts/require_node_modules.cjs node_modules/.bin/prettier --write --ignore-unknown
+      - if: steps.apply.outputs.importers != ''
         name: Validate the proposal before publication
         run: make test test-js test-go
       - id: app-token
