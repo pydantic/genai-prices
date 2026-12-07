@@ -946,7 +946,7 @@ def test_still_failing_jobs_get_a_daily_slack_reminder() -> None:
 
 
 def run_still_failing(
-    tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str]
+    tmp_path: Path, runs: list[dict[str, object]], jobs: dict[int, str], lookback_runs: int = 168
 ) -> subprocess.CompletedProcess[str]:
     fake_gh(tmp_path)
     script = read_workflow('update-prices-failure.yml')['jobs']['still-failing']['steps'][0]['run']
@@ -958,7 +958,8 @@ def run_still_failing(
             'GITHUB_OUTPUT': str(tmp_path / 'output'),
             'GITHUB_REPOSITORY': 'pydantic/genai-prices',
             'RUNNER_TEMP': str(tmp_path),
-            'LOOKBACK_RUNS': '168',
+            'LOOKBACK_RUNS': str(lookback_runs),
+            'RUN_LIST_LIMIT': '1000',
             'GH_CALLS': str(tmp_path / 'calls'),
             'RUNS': json.dumps(runs),
             **{f'JOBS_{run_id}': run_jobs for run_id, run_jobs in jobs.items()},
@@ -1073,6 +1074,36 @@ def test_still_failing_lists_each_failing_job_with_when_it_started_failing(
             output.read_text()
             == f'message=GenAI Prices jobs still failing: {message}. Latest run:\nrun-url={run_url}\n'
         )
+
+
+def test_still_failing_walks_weekly_runs_past_the_hourly_lookback(tmp_path: Path) -> None:
+    runs = [
+        scheduled_run(6, '2026-11-24T19:18:44Z'),
+        scheduled_run(5, '2026-11-24T18:18:44Z'),
+        scheduled_run(4, '2026-11-24T17:18:44Z'),
+        scheduled_run(3, '2026-11-17T06:58:44Z', title=WEEKLY),
+        scheduled_run(2, '2026-11-10T06:58:44Z', title=WEEKLY),
+        scheduled_run(1, '2026-11-03T06:58:44Z', 'success', WEEKLY),
+    ]
+    jobs = {
+        6: run_jobs('import openai'),
+        5: run_jobs('import openai'),
+        3: weekly_jobs('import huggingface'),
+        2: weekly_jobs('import huggingface'),
+        1: weekly_jobs(),
+    }
+
+    result = run_still_failing(tmp_path, runs, jobs, lookback_runs=2)
+
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / 'output').read_text() == (
+        'message=GenAI Prices jobs still failing: import openai (since 2026-11-24 18:18 UTC or earlier).'
+        ' Latest run: https://github.com/pydantic/genai-prices/actions/runs/6'
+        ' Weekly jobs still failing: import huggingface (since 2026-11-10 06:58 UTC). Latest run:\n'
+        'run-url=https://github.com/pydantic/genai-prices/actions/runs/3\n'
+    )
+    assert '--limit 1000 ' in (tmp_path / 'calls').read_text()
+    assert viewed_runs(tmp_path) == [6, 6, 5, 3, 3, 2, 1]
 
 
 def test_still_failing_lookup_error_fails_instead_of_staying_quiet(tmp_path: Path) -> None:
