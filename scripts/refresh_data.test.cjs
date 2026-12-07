@@ -246,19 +246,21 @@ test('authorize reacts with eyes and outputs live base ref SHA for /refresh-data
 })
 
 test('authorize supports workflow_dispatch and rejects invalid pr_number', async () => {
-  const badCore = createCore()
-  await authorize({
-    github: createMockGithub({ pr: {} }),
-    context: {
-      eventName: 'workflow_dispatch',
-      repo: { owner: 'pydantic', repo: 'genai-prices' },
-      actor: 'david',
-      payload: { inputs: { pr_number: 'abc' } },
-    },
-    core: badCore,
-  })
-  assert.equal(badCore.outputs.authorized, 'false')
-  assert.match(badCore.failedMessage, /Invalid pr_number/)
+  for (const raw of ['abc', '9999999999999999999999']) {
+    const badCore = createCore()
+    await authorize({
+      github: createMockGithub({ pr: {} }),
+      context: {
+        eventName: 'workflow_dispatch',
+        repo: { owner: 'pydantic', repo: 'genai-prices' },
+        actor: 'david',
+        payload: { inputs: { pr_number: raw } },
+      },
+      core: badCore,
+    })
+    assert.equal(badCore.outputs.authorized, 'false')
+    assert.match(badCore.failedMessage, /Invalid pr_number/)
+  }
 
   const okCore = createCore()
   const headSha = 'c'.repeat(40)
@@ -288,6 +290,38 @@ test('authorize supports workflow_dispatch and rejects invalid pr_number', async
   assert.equal(okCore.outputs.pr_number, '1032')
   assert.equal(okCore.outputs.is_fork, 'false')
   assert.equal(github.reactions.length, 0)
+})
+
+test('authorize warns instead of aborting when adding eyes reaction fails', async () => {
+  const core = createCore()
+  const headSha = 'a'.repeat(40)
+  const baseSha = 'b'.repeat(40)
+  const github = createMockGithub({
+    permission: 'write',
+    baseSha,
+    pr: {
+      state: 'open',
+      maintainer_can_modify: false,
+      base: { ref: 'main' },
+      head: { ref: 'my-pr', sha: headSha, repo: { full_name: 'pydantic/genai-prices' } },
+    },
+  })
+  github.rest.reactions.createForIssueComment = async () => {
+    throw new Error('rate limited')
+  }
+  await authorize({
+    github,
+    context: {
+      eventName: 'issue_comment',
+      repo: { owner: 'pydantic', repo: 'genai-prices' },
+      actor: 'david',
+      payload: { issue: { number: 77, pull_request: {} }, comment: { id: 88, body: COMMAND } },
+    },
+    core,
+  })
+  assert.equal(core.outputs.authorized, 'true')
+  assert.equal(core.warnings.length, 1)
+  assert.match(core.warnings[0], /Could not add eyes reaction: rate limited/)
 })
 
 test('mergeBaseResolvingGenerated skips merge when base is already an ancestor', (t) => {

@@ -431,12 +431,12 @@ function formatPushFailedComment({ baseRef, isFork, errorText }) {
   return [reason, '', 'Update locally instead:', '', localFixCommands(baseRef)].join('\n')
 }
 
-async function reactToCommentSafely(github, repo, commentId, content) {
+async function reactToCommentSafely(github, repo, commentId, content, core) {
   if (!commentId || !github.rest.reactions?.createForIssueComment) return
   try {
     await github.rest.reactions.createForIssueComment({ ...repo, comment_id: commentId, content })
   } catch (error) {
-    if (error.status !== 404) throw error
+    core?.warning?.(`Could not add ${content} reaction: ${error.message}`)
   }
 }
 
@@ -447,11 +447,12 @@ async function commentOnPr(github, repo, prNumber, body) {
 function parseTrigger(context, core) {
   if (context.eventName === 'workflow_dispatch') {
     const raw = String(context.payload.inputs?.pr_number ?? '').trim()
-    if (!PR_NUMBER_RE.test(raw)) {
-      core.setFailed(`Invalid pr_number input "${raw}"; expected a positive integer.`)
+    const prNumber = PR_NUMBER_RE.test(raw) ? Number(raw) : NaN
+    if (!Number.isSafeInteger(prNumber)) {
+      core.setFailed(`Invalid pr_number input "${raw}"; expected a positive safe integer.`)
       return null
     }
-    return { prNumber: Number(raw), commentId: null }
+    return { prNumber, commentId: null }
   }
 
   if (context.eventName === 'issue_comment') {
@@ -534,7 +535,7 @@ async function authorize({ github, context, core }) {
     ref: `heads/${pr.base.ref}`,
   })
 
-  await reactToCommentSafely(github, repo, commentId, 'eyes')
+  await reactToCommentSafely(github, repo, commentId, 'eyes', core)
 
   core.setOutput('authorized', 'true')
   core.setOutput('pr_number', String(prNumber))
