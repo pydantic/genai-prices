@@ -57,6 +57,7 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
         ),
         'databricks-bge-large-en': ModelPrice(input_mtok=Decimal('0.100')),
     }
+    assert [model.id for model in models if model.match.is_match('system.ai.glm-5-3')] == ['databricks-glm-5-3']
     assert capsys.readouterr().out == (
         "Databricks: skipped 'Brand New Model', it has no known serving endpoint; add it to MODEL_IDS by hand\n"
     )

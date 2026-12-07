@@ -13,7 +13,7 @@ import (
 )
 
 // RemoteDataURL is the current v2 provider-data feed.
-const RemoteDataURL = "https://raw.githubusercontent.com/pydantic/genai-prices/main/prices/new_data/v2/data.json"
+const RemoteDataURL = "https://genai-prices.pydantic.dev/v1/prices"
 
 var (
 	// ErrProviderNotFound means no provider matched the request.

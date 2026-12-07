@@ -635,7 +635,7 @@ describe('extractUsage', () => {
       )
       expect(model).toBe('clairic')
       expect(usage).toEqual({ input_tokens: 655, output_tokens: 0 })
-      expect(calcPrice(usage, model!, { providerId: 'cloudflare' })?.total_price).toBeCloseTo(0.0000655, 12)
+      expect(calcPrice(usage, model!, { providerId: 'cloudflare' })?.total_price).toBeCloseTo(0.0001572, 12)
     })
 
     it('should extract and price OpenAI-compatible chat usage', () => {

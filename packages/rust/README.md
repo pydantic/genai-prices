@@ -203,13 +203,14 @@ for model in provider.models() {
 
 ## Load current pricing data
 
-The crate does not make network requests. Download [`REMOTE_DATA_URL`] with the HTTP client you already use and
-build a `Calculator` from the body:
+The crate does not make network requests. Download [`REMOTE_DATA_URL`] with the HTTP client you already use, sending
+[`USER_AGENT`] as the `User-Agent` header, and build a `Calculator` from the body:
 
 ```rust,ignore
-use genai_prices::{Calculator, PriceRequest, REMOTE_DATA_URL, Usage, UsageKey};
+use genai_prices::{Calculator, PriceRequest, REMOTE_DATA_URL, USER_AGENT, Usage, UsageKey};
 
-let body = reqwest::blocking::get(REMOTE_DATA_URL)?.error_for_status()?.bytes()?;
+let client = reqwest::blocking::Client::builder().user_agent(USER_AGENT).build()?;
+let body = client.get(REMOTE_DATA_URL).send()?.error_for_status()?.bytes()?;
 let calculator = Calculator::from_json(&body)?;
 
 let usage = Usage::from([(UsageKey::INPUT_TOKENS, 1_000.0)]);

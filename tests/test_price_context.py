@@ -22,7 +22,7 @@ FIXTURE: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/price_co
 
 @pytest.fixture
 def context_prices(monkeypatch: pytest.MonkeyPatch) -> None:
-    def get(url: str, timeout: httpx2.Timeout) -> httpx2.Response:
+    def get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert timeout is not None
         return httpx2.Response(200, json=FIXTURE['providers'], request=httpx2.Request('GET', url))
 
@@ -87,7 +87,15 @@ def test_openai_service_tiers(model: str, tier: str, total: str) -> None:
         ('google', 'gemini-4-hydrogen', datetime(2026, 11, 16), '4.321875'),
         ('google', 'gemini-4-neon', datetime(2026, 11, 18), '17.2875'),
         ('google', 'gemini-4-neon', datetime(2026, 11, 19), '8.64375'),
+        ('doubleword', 'moonshotai/Kimi-K3.1-Pro', datetime(2026, 12, 1), '11.55'),
+        ('doubleword', 'moonshotai/Kimi-K3.1-Pro', datetime(2026, 12, 2), '5.775'),
+        ('doubleword', 'Qwen/Qwen3.6-35B-A3B-FP8', datetime(2026, 12, 2), '0.57'),
+        ('doubleword', 'meta/muse-spark-open', datetime(2026, 12, 2), '5.225'),
         ('groq', 'openai/gpt-oss-120b', datetime(2026, 10, 14), '0.375'),
+        ('groq', 'openai/gpt-oss-120b', datetime(2026, 12, 3), '0.375'),
+        ('groq', 'openai/gpt-oss-120b', datetime(2026, 12, 4), '0.52'),
+        ('groq', 'openai/gpt-oss-20b', datetime(2026, 12, 3), '0.1875'),
+        ('groq', 'openai/gpt-oss-20b', datetime(2026, 12, 4), '0.265'),
         ('mistral', 'mistral-small-2603', datetime(2026, 10, 14), '0.358125'),
         ('x-ai', 'grok-4.3', datetime(2026, 10, 14), '5.58'),
     ],
@@ -131,6 +139,45 @@ def test_openai_gpt_6_2_price_variants(model: str, context: dict[str, str], inpu
         model,
         provider_id='openai',
         genai_request_timestamp=datetime(2026, 11, 17),
+        price_context=context,
+    )
+    assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'context,timestamp,input_tokens,total',
+    [
+        ({'service_tier': 'default'}, datetime(2026, 11, 30), 200_000, '2.63'),
+        ({'service_tier': 'default'}, datetime(2026, 12, 1), 200_000, '3.7875'),
+        ({'service_tier': 'default'}, datetime(2026, 11, 30), 1_000_000, '10.66'),
+        ({'service_tier': 'default'}, datetime(2026, 12, 1), 1_000_000, '14.075'),
+        ({'service_tier': 'flex'}, datetime(2026, 11, 30), 200_000, '1.315'),
+        ({'service_tier': 'flex'}, datetime(2026, 12, 1), 200_000, '1.89375'),
+        ({'service_tier': 'flex'}, datetime(2026, 11, 30), 1_000_000, '5.33'),
+        ({'service_tier': 'flex'}, datetime(2026, 12, 1), 1_000_000, '7.0375'),
+        ({'service_tier': 'priority'}, datetime(2026, 11, 30), 200_000, '5.26'),
+        ({'service_tier': 'priority'}, datetime(2026, 12, 1), 200_000, '7.575'),
+        ({'service_tier': 'priority'}, datetime(2026, 11, 30), 1_000_000, '21.32'),
+        ({'service_tier': 'priority'}, datetime(2026, 12, 1), 1_000_000, '28.15'),
+        ({'service_tier': 'fast'}, datetime(2026, 11, 30), 200_000, '5.26'),
+        ({'service_tier': 'fast'}, datetime(2026, 12, 1), 200_000, '7.575'),
+        ({'service_tier': 'fast'}, datetime(2026, 11, 30), 1_000_000, '21.32'),
+        ({'service_tier': 'fast'}, datetime(2026, 12, 1), 1_000_000, '28.15'),
+        ({'processing': 'batch'}, datetime(2026, 11, 30), 200_000, '1.315'),
+        ({'processing': 'batch'}, datetime(2026, 12, 1), 200_000, '1.89375'),
+        ({'processing': 'batch'}, datetime(2026, 11, 30), 1_000_000, '5.33'),
+        ({'processing': 'batch'}, datetime(2026, 12, 1), 1_000_000, '7.0375'),
+    ],
+)
+def test_openai_gpt_5_6_sol_post_promo_price_variants(
+    context: dict[str, str], timestamp: datetime, input_tokens: int, total: str
+) -> None:
+    """GPT-5.6 Sol standard and variant rates return to baseline on 2026-12-01."""
+    result = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=50_000, cache_write_tokens=10_000, output_tokens=100_000),
+        'gpt-5.6-sol',
+        provider_id='openai',
+        genai_request_timestamp=timestamp,
         price_context=context,
     )
     assert result.total_price == Decimal(total)

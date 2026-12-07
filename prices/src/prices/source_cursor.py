@@ -11,15 +11,19 @@ from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Tier, Tiere
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
 
-PRICING_URL = 'https://cursor.com/docs/models-and-pricing.md'
+PRICING_URL = 'https://docs.grok.com/build/agents-window/models-and-pricing.md'
 MIN_MODEL_COUNT = 6
 LONG_CONTEXT_START = 256_000
 PRICE_KEYS = ('input_mtok', 'cache_write_mtok', 'cache_read_mtok', 'output_mtok')
-PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?')
+PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?(?:/M)?')
+ROW = re.compile(
+    r'\* (?P<name>.+?) \([^()]+\): input (?P<input>[^,]+), cache write (?P<cache_write>[^,]+), '
+    r'cache read (?P<cache_read>[^,]+), output (?P<output>.+)'
+)
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
-    section_match = re.search(r'^#+ Cursor Models\s*$\n(.*?)(?=^#|\Z)', markdown, flags=re.M | re.S | re.I)
+    section_match = re.search(r'^#+ Included models\s*$\n(.*?)(?=^#|\Z)', markdown, flags=re.M | re.S | re.I)
     if section_match is None:
         return []
 
@@ -28,19 +32,21 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     unreadable: set[str] = set()
     for line in section_match.group(1).splitlines():
         with skipping_unreadable_row('Cursor', unreadable) as row:
-            cells = line.split('|')
-            if len(cells) < 8 or cells[2].strip() != 'Cursor':
+            if (match := ROW.fullmatch(line.strip())) is None:
                 continue
-            name = re.sub(r'\[([^]]+)]\([^)]*\)', r'\1', cells[1].strip()).replace(' (Fast)', ' Fast')
+            name = re.sub(r'\[([^]]+)]\([^)]*\)', r'\1', match['name']).replace(' (Fast)', ' Fast')
             model_id = name.lower().replace(' ', '-')
             row.model_ids.add(model_id)
             if model_id in rows:
                 duplicates.add(model_id)
                 continue
-            values = [value.strip() for value in cells[3:7]]
+            values = [match[key].strip() for key in ('input', 'cache_write', 'cache_read', 'output')]
             if unexpected := [value for value in values if value != '-' and not PRICE_CELL.fullmatch(value)]:
                 raise UnreadableRowError(f'Unexpected Cursor price {unexpected[0]!r} in row: {line}')
-            rows[model_id] = name, [None if value == '-' else Decimal(value.removeprefix('$')) for value in values]
+            rows[model_id] = (
+                name,
+                [None if value == '-' else Decimal(value.removeprefix('$').removesuffix('/M')) for value in values],
+            )
 
     models: list[ModelInfo] = []
     for model_id, (name, prices) in rows.items():
