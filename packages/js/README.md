@@ -275,14 +275,6 @@ if (result === null) {
 } else {
   console.log(`Total Price: $${result.total_price} (input: $${result.input_price}, output: $${result.output_price})`)
 }
-
-// Async version also returns null
-const asyncResult = await calcPrice(usage, 'non-existent-model', { awaitAutoUpdate: true, providerId: 'unknown-provider' })
-if (asyncResult === null) {
-  console.log('No pricing information available for this model/provider combination')
-} else {
-  console.log(`Total Price: $${asyncResult.total_price} (input: $${asyncResult.input_price}, output: $${asyncResult.output_price})`)
-}
 ```
 
 ## Troubleshooting

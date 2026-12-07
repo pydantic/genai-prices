@@ -22,7 +22,7 @@ Options:
   --cache-audio-read-tokens <number>
   --output-audio-tokens <number>
   --provider <id>
-  --auto-update                 Enable auto-update from GitHub
+  --auto-update                 Fetch the latest prices before running
   --timestamp <RFC3339>
   -v, --version                 Show version number
   -h, --help                    Show help`
@@ -60,6 +60,44 @@ function parseCliArgs(): ReturnType<typeof parseArgs<typeof PARSE_ARGS_CONFIG>> 
   }
 }
 
+const AUTO_UPDATE_TIMEOUT_MS = 10_000
+
+function isProviderArray(value: unknown): value is Provider[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item: unknown) => typeof item === 'object' && item !== null && 'id' in item && 'models' in item && Array.isArray(item.models)
+    )
+  )
+}
+
+async function refreshProviderData(): Promise<Provider[]> {
+  updatePrices(({ remoteDataUrl, setProviderData }) => {
+    setProviderData(
+      fetch(remoteDataUrl, {
+        cache: 'no-store',
+        headers: { 'User-Agent': `genai-prices-js/${version}` },
+        signal: AbortSignal.timeout(AUTO_UPDATE_TIMEOUT_MS),
+      }).then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`genai-prices data download failed: ${String(response.status)}`)
+        }
+        const payload: unknown = await response.json()
+        if (!isProviderArray(payload)) {
+          throw new Error('Expected Provider[] in downloaded genai-prices data')
+        }
+        return payload
+      })
+    )
+  })
+  try {
+    return (await waitForUpdate()) ?? embeddedData
+  } catch (error: unknown) {
+    console.error('Failed to update genai-prices data:', error instanceof Error ? error.message : String(error))
+    process.exit(1)
+  }
+}
+
 async function main(): Promise<never> {
   const parsed = parseCliArgs()
   const { positionals, values } = parsed
@@ -73,7 +111,7 @@ async function main(): Promise<never> {
   }
 
   if (positionals[0] === 'list') {
-    const providers = embeddedData
+    const providers = values['auto-update'] ? await refreshProviderData() : embeddedData
     const providerId = values.provider ?? positionals[1]
     if (providerId) {
       const p = providers.find((p: Provider) => p.id === providerId)
@@ -101,25 +139,7 @@ async function main(): Promise<never> {
 
   if (models.length > 0) {
     if (values['auto-update']) {
-      updatePrices(({ remoteDataUrl, setProviderData }) => {
-        setProviderData(
-          fetch(remoteDataUrl, {
-            cache: 'no-store',
-            headers: { 'User-Agent': `genai-prices-js/${version}` },
-          }).then(async (response) => {
-            if (!response.ok) {
-              throw new Error(`genai-prices data download failed: ${String(response.status)}`)
-            }
-            return (await response.json()) as Provider[]
-          })
-        )
-      })
-      try {
-        await waitForUpdate()
-      } catch (error: unknown) {
-        console.error('Failed to update genai-prices data:', error instanceof Error ? error.message : String(error))
-        process.exit(1)
-      }
+      await refreshProviderData()
     }
     const usage = {
       cache_audio_read_tokens: values['cache-audio-read-tokens'] === undefined ? undefined : Number(values['cache-audio-read-tokens']),

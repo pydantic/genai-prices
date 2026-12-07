@@ -116,11 +116,70 @@ describe('genai-prices CLI', () => {
 
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
-    expect(fetchMock).toHaveBeenCalledWith(REMOTE_DATA_JSON_URL, {
-      cache: 'no-store',
-      headers: { 'User-Agent': `genai-prices-js/${version}` },
-    })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [calcUrl, calcInit] = fetchMock.mock.calls[0] ?? []
+    expect(calcUrl).toBe(REMOTE_DATA_JSON_URL)
+    expect(calcInit?.cache).toBe('no-store')
+    expect(calcInit?.headers).toEqual({ 'User-Agent': `genai-prices-js/${version}` })
+    expect(calcInit?.signal).toBeInstanceOf(AbortSignal)
     expect(result.stdout).toContain('   Total Price: $42')
+  })
+
+  it('list --auto-update fetches remote data before listing', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify([
+          {
+            api_pattern: 'testing',
+            id: 'testing',
+            models: [
+              {
+                id: 'remote-list-model',
+                match: { equals: 'remote-list-model' },
+                name: 'Remote List Model',
+                prices: { input_mtok: 1 },
+              },
+            ],
+            name: 'Testing',
+          },
+        ]),
+        { status: 200 }
+      )
+    )
+
+    const result = await runCli('list', 'testing', '--auto-update')
+
+    expect(result.code).toBe(0)
+    expect(result.stderr).toBe('')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [listUrl, listInit] = fetchMock.mock.calls[0] ?? []
+    expect(listUrl).toBe(REMOTE_DATA_JSON_URL)
+    expect(listInit?.cache).toBe('no-store')
+    expect(listInit?.headers).toEqual({ 'User-Agent': `genai-prices-js/${version}` })
+    expect(listInit?.signal).toBeInstanceOf(AbortSignal)
+    expect(result.stdout).toBe('Testing: (1 models)\n  testing:remote-list-model: Remote List Model')
+  })
+
+  it('exits non-zero when --auto-update download fails or returns invalid data', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('unavailable', { status: 503 }))
+    const httpError = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--auto-update')
+    expect(httpError.code).toBe(1)
+    expect(httpError.stdout).toBe('')
+    expect(httpError.stderr).toBe('Failed to update genai-prices data: genai-prices data download failed: 503')
+
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('network timeout'))
+    const networkError = await runCli('list', '--auto-update')
+    expect(networkError.code).toBe(1)
+    expect(networkError.stdout).toBe('')
+    expect(networkError.stderr).toBe('Failed to update genai-prices data: network timeout')
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(JSON.stringify({ not: 'an array' }), { status: 200 }))
+    const invalidPayload = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--auto-update')
+    expect(invalidPayload.code).toBe(1)
+    expect(invalidPayload.stdout).toBe('')
+    expect(invalidPayload.stderr).toBe('Failed to update genai-prices data: Expected Provider[] in downloaded genai-prices data')
   })
 
   it('calc without --auto-update makes no network requests and matches embedded output', async () => {
