@@ -39,7 +39,12 @@ updatePrices(({ onCalc, remoteDataUrl, setProviderData }) => {
   // at this point, we have no fresh data in the local storage, so we will fetch remote data.
   // we will use the current data (either the embedded one or the stale local storage one) as a temp fallback.
   setProviderData(
-    fetch(remoteDataUrl, { cache: 'no-store' }).then(async (response) => {
+    // 'no-cache' revalidates the browser's cached copy, so an unchanged feed costs a 304. Custom
+    // headers would need a CORS preflight, which the price feed does not answer.
+    fetch(remoteDataUrl, { cache: 'no-cache' }).then(async (response) => {
+      if (!response.ok) {
+        throw new Error(`genai-prices data download failed: ${String(response.status)}`)
+      }
       const freshData = (await response.json()) as Provider[]
       console.log('updated genai-prices data')
       try {

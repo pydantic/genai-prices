@@ -95,7 +95,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07
 
   - id: Qwen/Qwen3-32B
     name: Qwen3-32B
@@ -141,18 +141,6 @@ models:
       input_mtok: 3
       output_mtok: 4.5
 
-  - id: google/gemma-4-31B-it
-    name: gemma-4-31B-it
-    match:
-      or:
-        - equals: google/gemma-4-31b-it
-        - equals: google/gemma-4-31b-it-fast
-    context_window: 131072
-    prices:
-      input_mtok: 0.38
-      output_mtok: 1.15
-    prices_checked: 2026-11-30
-
   - id: meta-llama/Llama-3.1-8B-Instruct
     name: Llama-3.1-8B-Instruct
     match:
@@ -191,7 +179,7 @@ models:
         prices:
           input_mtok: 0.14
           output_mtok: 0.95
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07
 
   - id: tokyotech-llm/Llama-3.3-Swallow-70B-Instruct-v0.4
     name: Llama-3.3-Swallow-70B-Instruct-v0.4
@@ -214,4 +202,4 @@ models:
     prices:
       input_mtok: 1.4
       output_mtok: 4.4
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07

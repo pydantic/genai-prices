@@ -139,12 +139,32 @@ models:
       or:
         - equals: "@cf/cloudflare/clairic"
         - equals: clairic
+    price_comments: >-
+      Input only; output is not charged. $0.10 per million tokens was a launch promotion until 1 December 2026,
+      then $0.24: https://developers.cloudflare.com/workers-ai/platform/pricing/
+    context_window: 65536
+    prices:
+      - prices:
+          input_mtok: 0.1
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok: 0.24
+    prices_checked: 2026-12-06
+
+  - id: "@cf/cloudflare/clairic-flash"
+    name: Clairic Flash
+    # a model of its own, not a version of Clairic: keep its id so a lookup by id finds it
+    collapse: false
+    match:
+      or:
         - equals: "@cf/cloudflare/clairic-flash"
         - equals: clairic-flash
-    price_comments: "Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/"
+    price_comments: "Input only, $0.10 per million tokens; output is not charged. Unlike Clairic, its price did not change on 1 December 2026: https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    context_window: 65536
     prices:
       input_mtok: 0.1
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-06
 
   - id: "@cf/cloudflare/clef"
     name: Clef
@@ -165,10 +185,11 @@ models:
       or:
         - equals: "@cf/cloudflare/clef-flash"
         - equals: clef-flash
-    context_window: 65536
-    prices_checked: 2026-11-24
+    context_window: 24576
+    prices_checked: 2026-12-02
     price_comments: >-
-      Input only, $0.09 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/
+      Input only, $0.038 per million tokens, down from $0.09 on 2026-10-19. The model page gives a context window of
+      24,576 tokens. https://developers.cloudflare.com/workers-ai/models/clef-flash/
     prices:
       - prices:
           input_mtok: 0.09

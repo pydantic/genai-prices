@@ -72,7 +72,7 @@ func TestCloudflareClairicNativeDecisionResponse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if price.ModelID != "@cf/cloudflare/clairic" || math.Abs(price.TotalPrice-.0000655) > 1e-12 {
+	if price.ModelID != "@cf/cloudflare/clairic" || math.Abs(price.TotalPrice-.0001572) > 1e-12 {
 		t.Fatalf("unexpected price: %#v", price)
 	}
 }
@@ -505,6 +505,49 @@ func TestClaude52Prices(t *testing.T) {
 			}
 			if result.ModelID != test.wantModel {
 				t.Fatalf("got model %q, want %q", result.ModelID, test.wantModel)
+			}
+			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)
+			}
+		})
+	}
+}
+
+// From 2026-12-01 the Gemini API bills gemini-2.5-pro and gemini-2.5-flash batch at Gemini 3.8 Flash and
+// Gemini 3.5 Flash-Lite batch rates.
+func TestGemini25ReroutedBatch(t *testing.T) {
+	pro := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens: 1_000_000,
+		genai_prices.UsageOutputTokens:    1_000_000,
+	}
+	flash := genai_prices.Usage{
+		genai_prices.UsageInputTokens:          3_000_000,
+		genai_prices.UsageInputAudioTokens:     1_000_000,
+		genai_prices.UsageCacheReadTokens:      1_000_000,
+		genai_prices.UsageCacheAudioReadTokens: 0,
+		genai_prices.UsageOutputTokens:         1_000_000,
+	}
+	tests := []struct {
+		model string
+		usage genai_prices.Usage
+		day   time.Time
+		want  float64
+	}{
+		{"gemini-2.5-pro", pro, time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 9},
+		{"gemini-2.5-pro", pro, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 2.2875},
+		{"gemini-2.5-pro", pro, time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.575},
+		{"gemini-2.5-flash", flash, time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 1.93},
+		{"gemini-2.5-flash", flash, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 1.57},
+	}
+	for _, test := range tests {
+		t.Run(test.model+"/"+test.day.Format(time.DateOnly), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Timestamp: test.day, Usage: test.usage, Model: test.model, ProviderID: "google",
+				PriceContext: map[string]string{"processing": "batch"},
+			})
+			if err != nil {
+				t.Fatal(err)
 			}
 			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
 				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)

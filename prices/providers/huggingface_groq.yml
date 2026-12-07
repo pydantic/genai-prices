@@ -95,7 +95,7 @@ models:
     prices:
       input_mtok: 0.6
       output_mtok: 1.8
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07
 
   - id: Qwen/Qwen3-32B
     name: Qwen3-32B
@@ -118,7 +118,7 @@ models:
     prices:
       input_mtok: 0.05
       output_mtok: 0.08
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07
 
   - id: meta-llama/Llama-3.3-70B-Instruct
     name: Llama-3.3-70B-Instruct
@@ -130,7 +130,7 @@ models:
     prices:
       input_mtok: 0.59
       output_mtok: 0.79
-    prices_checked: 2026-11-30
+    prices_checked: 2026-12-07
 
   - id: meta-llama/Llama-4-Scout-17B-16E-Instruct
     name: Llama-4-Scout-17B-16E-Instruct
@@ -155,11 +155,11 @@ models:
           input_mtok: 0.15
           output_mtok: 0.75
       - constraint:
-          start_date: 2026-11-30
+          start_date: 2026-12-07
         prices:
-          input_mtok: 0.15
-          output_mtok: 0.6
-    prices_checked: 2026-11-30
+          input_mtok: 0.33
+          output_mtok: 0.71
+    prices_checked: 2026-12-07
 
   - id: openai/gpt-oss-20b
     name: gpt-oss-20b
@@ -173,11 +173,11 @@ models:
           input_mtok: 0.1
           output_mtok: 0.5
       - constraint:
-          start_date: 2026-11-30
+          start_date: 2026-12-07
         prices:
-          input_mtok: 0.075
-          output_mtok: 0.3
-    prices_checked: 2026-11-30
+          input_mtok: 0.17
+          output_mtok: 0.36
+    prices_checked: 2026-12-07
 
   - id: openai/gpt-oss-safeguard-20b
     name: gpt-oss-safeguard-20b
@@ -187,6 +187,6 @@ models:
         - equals: openai/gpt-oss-safeguard-20b-fast
     context_window: 131072
     prices:
-      input_mtok: 0.075
-      output_mtok: 0.3
-    prices_checked: 2026-11-30
+      input_mtok: 0.17
+      output_mtok: 0.36
+    prices_checked: 2026-12-07

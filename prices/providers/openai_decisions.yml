@@ -48,17 +48,39 @@ models:
     match:
       equals: gpt-6-luna
     context_window: 1050000
-    prices_checked: 2026-10-18
+    prices_checked: 2026-12-02
     price_comments: >-
       Decisions input is billed at the standard GPT-6 Luna input rate, with the 2x rate applying above 272K input tokens.
-      Cache subsets are included in input pricing and have no separate charge. Regional-processing +10% premiums are not
-      represented here, consistent with the standard OpenAI provider. Refs:
-      https://developers.openai.com/api/docs/guides/decisions,
+      Output tokens are not charged. Until general availability on 2026-10-22 the API had no prompt caching, and cache
+      subsets had no separate charge. From that date cache reads and cache writes bill at the standard GPT-6 Luna prompt
+      caching rates, 10% and 1.25x of the input rate. Regional-processing +10% premiums are not represented here,
+      consistent with the standard OpenAI provider. Refs:
+      https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability,
       https://developers.openai.com/api/reference/resources/decisions,
       https://developers.openai.com/api/docs/models/gpt-6-luna
     prices:
-      input_mtok:
-        base: 0.1
-        tiers:
-          - start: 272000
-            price: 0.2
+      - prices:
+          input_mtok:
+            base: 0.1
+            tiers:
+              - start: 272000
+                price: 0.2
+      - constraint:
+          # https://developers.openai.com/api/docs/changelog: "Oct 22 ... now generally available ... prompt-cache discounts"
+          start_date: 2026-10-22
+        prices:
+          input_mtok:
+            base: 0.1
+            tiers:
+              - start: 272000
+                price: 0.2
+          cache_write_mtok:
+            base: 0.125
+            tiers:
+              - start: 272000
+                price: 0.25
+          cache_read_mtok:
+            base: 0.01
+            tiers:
+              - start: 272000
+                price: 0.02
