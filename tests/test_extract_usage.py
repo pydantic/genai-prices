@@ -2168,4 +2168,23 @@ def test_cloudflare_clairic_native_decision_response() -> None:
     result = extract_usage(response, provider_id='cloudflare', api_flavor='decisions')
     assert result.model is not None and result.model.id == '@cf/cloudflare/clairic'
     assert result.usage == Usage(input_tokens=655, output_tokens=0)
-    assert result.calc_price().total_price == Decimal('0.0000655')
+    assert result.calc_price().total_price == Decimal('0.0001572')
+
+
+@pytest.mark.parametrize(
+    'model,when,price',
+    [
+        # Clairic's $0.10 was a launch promotion that ended on 1 December 2026
+        ('clairic', datetime(2026, 11, 30, 23, 59, tzinfo=UTC), Decimal('0.1')),
+        ('clairic', datetime(2026, 12, 1, tzinfo=UTC), Decimal('0.24')),
+        # Clairic Flash has its own entry, and its price did not change
+        ('clairic-flash', datetime(2026, 11, 30, tzinfo=UTC), Decimal('0.1')),
+        ('clairic-flash', datetime(2026, 12, 1, tzinfo=UTC), Decimal('0.1')),
+    ],
+)
+def test_cloudflare_clairic_prices_by_date(model: str, when: datetime, price: Decimal) -> None:
+    result = calc_price(
+        Usage(input_tokens=1_000_000), model_ref=model, provider_id='cloudflare', genai_request_timestamp=when
+    )
+    assert result.model.id == f'@cf/cloudflare/{model}'
+    assert result.total_price == price

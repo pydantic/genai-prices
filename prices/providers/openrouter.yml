@@ -5031,6 +5031,22 @@ models:
       output_mtok: 0.88
     prices_checked: 2026-11-09
 
+  - id: minimax/minimax-m4
+    name: MiniMax M4
+    match:
+      or:
+        - equals: minimax/minimax-m4
+        - equals: minimax/minimax-m4-20261203
+    context_window: 1000000
+    prices:
+      input_mtok: 0.8
+      cache_read_mtok: 0.05
+      output_mtok: 3.1
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref:
+      https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints
+
   - id: ministral-3b
     name: Ministral 3B
     match:
@@ -9941,6 +9957,24 @@ models:
       cache_read_mtok: 0.016
       output_mtok: 0.47
     prices_checked: 2026-11-09
+
+  - id: qwen/qwen4-35b-a3b
+    # No context_window: endpoints range from 500,000 to 1,048,576: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints
+    name: Qwen4 35B A3B
+    match:
+      or:
+        - equals: qwen/qwen4-35b-a3b
+        - equals: qwen/qwen4-35b-a3b-20261203
+    prices:
+      input_mtok: 0.06
+      cache_read_mtok: 0.003
+      output_mtok: 0.36
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora,
+      PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice
+      0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref:
+      https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints
 
   - id: qwen/qwq-32b
     match:

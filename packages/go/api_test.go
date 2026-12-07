@@ -72,7 +72,7 @@ func TestCloudflareClairicNativeDecisionResponse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if price.ModelID != "@cf/cloudflare/clairic" || math.Abs(price.TotalPrice-.0000655) > 1e-12 {
+	if price.ModelID != "@cf/cloudflare/clairic" || math.Abs(price.TotalPrice-.0001572) > 1e-12 {
 		t.Fatalf("unexpected price: %#v", price)
 	}
 }

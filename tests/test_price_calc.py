@@ -318,6 +318,26 @@ def test_partner_model_batch_rates_on_vertex_ai(model_ref: str, expected_total: 
     assert price.total_price == expected_total
 
 
+@pytest.mark.parametrize(
+    ('request_date', 'expected_total'),
+    [
+        # Realtime estimate before the batch rates were verified: 1M x $1 + 1M out x $3
+        (datetime(2026, 12, 5, tzinfo=UTC), Decimal('4')),
+        # Batch (24h) from the verification date: 1M x $0.5 + 1M out x $1.5
+        (datetime(2026, 12, 6, tzinfo=UTC), Decimal('2')),
+    ],
+)
+def test_doubleword_ergo_batch_rates_start_on_their_verification_date(request_date: datetime, expected_total: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        'Amazon-FMR/Ergo',
+        provider_id='doubleword',
+        genai_request_timestamp=request_date,
+        price_context={'processing': 'batch'},
+    )
+    assert price.total_price == expected_total
+
+
 def test_mistral_ocr_on_vertex_ai_bills_per_page():
     """Google lists $0.0005 per page."""
     price = calc_price(
