@@ -55,11 +55,12 @@ models:
     prices_checked: 2026-12-06
     price_comments: >-
       Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo.
-      The page states a 1M-token context window and notes that Realtime availability is limited. The batch variant
-      start_date follows the provider-wide 2026-12-02 batch convention; the page does not date the Batch (24h) rates.
+      The page states a 1M-token context window and notes that Realtime availability is limited. The page does not
+      date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier
+      batch requests get the Realtime estimate.
     price_variants:
       - when: { processing: batch }
-        constraint: { start_date: 2026-12-02 }
+        constraint: { start_date: 2026-12-06 }
         prices:
           input_mtok: 0.5
           cache_read_mtok: 0.15
