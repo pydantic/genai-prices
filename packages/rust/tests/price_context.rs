@@ -145,6 +145,48 @@ fn openai_gpt_6_2_price_variants() {
 }
 
 #[test]
+fn openai_gpt_5_6_sol_post_promo_price_variants() {
+    let before = date(2026, 11, 30);
+    let after = date(2026, 12, 1);
+    for (key, value, timestamp, input_tokens, total) in [
+        ("service_tier", "default", before, 200_000.0, 2.63),
+        ("service_tier", "default", after, 200_000.0, 3.7875),
+        ("service_tier", "default", before, 1_000_000.0, 10.66),
+        ("service_tier", "default", after, 1_000_000.0, 14.075),
+        ("service_tier", "flex", before, 200_000.0, 1.315),
+        ("service_tier", "flex", after, 200_000.0, 1.89375),
+        ("service_tier", "flex", before, 1_000_000.0, 5.33),
+        ("service_tier", "flex", after, 1_000_000.0, 7.0375),
+        ("service_tier", "priority", before, 200_000.0, 5.26),
+        ("service_tier", "priority", after, 200_000.0, 7.575),
+        ("service_tier", "priority", before, 1_000_000.0, 21.32),
+        ("service_tier", "priority", after, 1_000_000.0, 28.15),
+        ("service_tier", "fast", before, 200_000.0, 5.26),
+        ("service_tier", "fast", after, 200_000.0, 7.575),
+        ("service_tier", "fast", before, 1_000_000.0, 21.32),
+        ("service_tier", "fast", after, 1_000_000.0, 28.15),
+        ("processing", "batch", before, 200_000.0, 1.315),
+        ("processing", "batch", after, 200_000.0, 1.89375),
+        ("processing", "batch", before, 1_000_000.0, 5.33),
+        ("processing", "batch", after, 1_000_000.0, 7.0375),
+    ] {
+        let usage = usage([
+            (UsageKey::INPUT_TOKENS, input_tokens),
+            (UsageKey::CACHE_READ_TOKENS, 50_000.0),
+            (UsageKey::CACHE_WRITE_TOKENS, 10_000.0),
+            (UsageKey::OUTPUT_TOKENS, 100_000.0),
+        ]);
+        let request = PriceRequest::new("gpt-5.6-sol", &usage)
+            .with_provider_id("openai")
+            .with_timestamp(timestamp)
+            .with_price_context(key, value);
+        let result = genai_prices::calculate(&request).unwrap();
+        assert_close(result.total_price, total, 1e-12);
+        assert!(result.warnings.is_empty(), "gpt-5.6-sol/{value}/{input_tokens}: {:?}", result.warnings);
+    }
+}
+
+#[test]
 fn openai_gpt_6_2_ultrafast() {
     for (model, timestamp, input_tokens, total) in [
         ("gpt-6.2-astra", date(2026, 11, 17), 200_000.0, 15.72),
