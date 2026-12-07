@@ -85,6 +85,18 @@ extractors:
         dest: output_tokens
         required: true
 models:
+  - id: MiniMaxAI/MiniMax-M2.7
+    name: MiniMax-M2.7
+    match:
+      or:
+        - equals: minimaxai/minimax-m2.7
+        - equals: minimaxai/minimax-m2.7-fast
+    context_window: 196608
+    prices:
+      input_mtok: 0.6
+      output_mtok: 1.8
+    prices_checked: 2026-12-07
+
   - id: Qwen/Qwen3-32B
     name: Qwen3-32B
     match:
@@ -96,6 +108,18 @@ models:
       input_mtok: 0.29
       output_mtok: 0.59
 
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    name: Llama-3.1-8B-Instruct
+    match:
+      or:
+        - equals: meta-llama/llama-3.1-8b-instruct
+        - equals: meta-llama/llama-3.1-8b-instruct-fast
+    context_window: 131072
+    prices:
+      input_mtok: 0.05
+      output_mtok: 0.08
+    prices_checked: 2026-12-07
+
   - id: meta-llama/Llama-3.3-70B-Instruct
     name: Llama-3.3-70B-Instruct
     match:
@@ -106,6 +130,7 @@ models:
     prices:
       input_mtok: 0.59
       output_mtok: 0.79
+    prices_checked: 2026-12-07
 
   - id: meta-llama/Llama-4-Scout-17B-16E-Instruct
     name: Llama-4-Scout-17B-16E-Instruct
@@ -126,9 +151,15 @@ models:
         - equals: openai/gpt-oss-120b-fast
     context_window: 131072
     prices:
-      input_mtok: 0.15
-      output_mtok: 0.75
-    prices_checked: 2026-11-09
+      - prices:
+          input_mtok: 0.15
+          output_mtok: 0.75
+      - constraint:
+          start_date: 2026-12-07
+        prices:
+          input_mtok: 0.33
+          output_mtok: 0.71
+    prices_checked: 2026-12-07
 
   - id: openai/gpt-oss-20b
     name: gpt-oss-20b
@@ -138,6 +169,24 @@ models:
         - equals: openai/gpt-oss-20b-fast
     context_window: 131072
     prices:
-      input_mtok: 0.1
-      output_mtok: 0.5
-    prices_checked: 2026-11-09
+      - prices:
+          input_mtok: 0.1
+          output_mtok: 0.5
+      - constraint:
+          start_date: 2026-12-07
+        prices:
+          input_mtok: 0.17
+          output_mtok: 0.36
+    prices_checked: 2026-12-07
+
+  - id: openai/gpt-oss-safeguard-20b
+    name: gpt-oss-safeguard-20b
+    match:
+      or:
+        - equals: openai/gpt-oss-safeguard-20b
+        - equals: openai/gpt-oss-safeguard-20b-fast
+    context_window: 131072
+    prices:
+      input_mtok: 0.17
+      output_mtok: 0.36
+    prices_checked: 2026-12-07

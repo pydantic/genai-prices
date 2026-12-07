@@ -108,6 +108,18 @@ models:
       output_mtok: 1.2
     prices_checked: 2026-10-20
 
+  - id: MiniMaxAI/MiniMax-M3.1-Flash
+    name: MiniMax-M3.1-Flash
+    match:
+      or:
+        - equals: minimaxai/minimax-m3.1-flash
+        - equals: minimaxai/minimax-m3.1-flash-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.15
+      output_mtok: 0.6
+    prices_checked: 2026-12-07
+
   - id: Qwen/Qwen2.5-7B-Instruct
     name: Qwen2.5-7B-Instruct
     match:
@@ -203,7 +215,7 @@ models:
         prices:
           input_mtok: 0.17
           output_mtok: 0.25
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
 
   - id: Qwen/Qwen3.8-2.4T-A95B
     name: Qwen3.8-2.4T-A95B
@@ -300,6 +312,20 @@ models:
       output_mtok: 3.96
     prices_checked: 2026-10-20
 
+  - id: deepseek-ai/DeepSeek-V4.1-Flash
+    name: DeepSeek-V4.1-Flash
+    match:
+      or:
+        - equals: deepseek-ai/deepseek-v4.1-flash
+        - equals: deepseek-ai/deepseek-v4.1-flash-fast
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.3
+      output_mtok: 1.2
+    prices_checked: 2026-12-07
+
   - id: google/gemma-3n-E4B-it
     name: gemma-3n-E4B-it
     match:
@@ -350,7 +376,19 @@ models:
     prices:
       input_mtok: 0.35
       output_mtok: 1.5
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
+
+  - id: meta-models/Muse-Spark-Open-816B-A42B
+    name: Muse-Spark-Open-816B-A42B
+    match:
+      or:
+        - equals: meta-models/muse-spark-open-816b-a42b
+        - equals: meta-models/muse-spark-open-816b-a42b-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 1.25
+      output_mtok: 4.25
+    prices_checked: 2026-12-07
 
   - id: moonshotai/Kimi-K2.5
     name: Kimi-K2.5
@@ -373,7 +411,31 @@ models:
     prices:
       input_mtok: 3
       output_mtok: 15
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
+
+  - id: moonshotai/Kimi-K3.1-Pro
+    name: Kimi-K3.1-Pro
+    match:
+      or:
+        - equals: moonshotai/kimi-k3.1-pro
+        - equals: moonshotai/kimi-k3.1-pro-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+    prices_checked: 2026-12-07
+
+  - id: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
+    name: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
+    match:
+      or:
+        - equals: nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16
+        - equals: nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16-fast
+    context_window: 262144
+    prices:
+      input_mtok: 0.15
+      output_mtok: 0.5
+    prices_checked: 2026-12-07
 
   - id: openai/gpt-oss-120b
     name: gpt-oss-120b
@@ -385,7 +447,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
 
   - id: openai/gpt-oss-20b
     name: gpt-oss-20b
@@ -418,6 +480,30 @@ models:
     prices: {}
     prices_checked: 2026-10-20
 
+  - id: reflection/Beam-1.0-501B-A23B
+    name: Beam-1.0-501B-A23B
+    match:
+      or:
+        - equals: reflection/beam-1.0-501b-a23b
+        - equals: reflection/beam-1.0-501b-a23b-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.4
+      output_mtok: 1.2
+    prices_checked: 2026-12-07
+
+  - id: tencent/Hy4
+    name: Hy4
+    match:
+      or:
+        - equals: tencent/hy4
+        - equals: tencent/hy4-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.834
+      output_mtok: 2.501
+    prices_checked: 2026-12-07
+
   - id: thinkingmachines/Inkling
     name: Inkling
     match:
@@ -428,7 +514,19 @@ models:
     prices:
       input_mtok: 1
       output_mtok: 4.05
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
+
+  - id: thinkingmachines/Inkling-2-Small
+    name: Inkling-2-Small
+    match:
+      or:
+        - equals: thinkingmachines/inkling-2-small
+        - equals: thinkingmachines/inkling-2-small-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.3
+      output_mtok: 1
+    prices_checked: 2026-12-07
 
   - id: zai-org/GLM-4.5-Air-FP8
     name: GLM-4.5-Air-FP8
@@ -484,7 +582,7 @@ models:
     prices:
       input_mtok: 1.4
       output_mtok: 4.4
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
 
   - id: zai-org/GLM-5.3
     name: GLM-5.3
@@ -496,7 +594,7 @@ models:
     prices:
       input_mtok: 1.4
       output_mtok: 4.4
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07
 
   - id: zai-org/GLM-5.3-Flash
     name: GLM-5.3-Flash
@@ -508,4 +606,4 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.5
-    prices_checked: 2026-10-20
+    prices_checked: 2026-12-07

@@ -53,16 +53,16 @@ The following providers are currently supported:
 - [Google](prices/providers/google.yml) - 98 models
 - [Groq](prices/providers/groq.yml) - 38 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
-- [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 6 models
-- [HuggingFace (groq)](prices/providers/huggingface_groq.yml) - 5 models
+- [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 17 models
+- [HuggingFace (groq)](prices/providers/huggingface_groq.yml) - 8 models
 - [HuggingFace (hyperbolic)](prices/providers/huggingface_hyperbolic.yml) - 12 models
-- [HuggingFace (nebius)](prices/providers/huggingface_nebius.yml) - 26 models
+- [HuggingFace (nebius)](prices/providers/huggingface_nebius.yml) - 40 models
 - [HuggingFace (novita)](prices/providers/huggingface_novita.yml) - 85 models
 - [HuggingFace (nscale)](prices/providers/huggingface_nscale.yml) - 24 models
 - [HuggingFace (ovhcloud)](prices/providers/huggingface_ovhcloud.yml) - 11 models
 - [HuggingFace (publicai)](prices/providers/huggingface_publicai.yml) - 13 models
-- [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 8 models
-- [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
+- [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 10 models
+- [HuggingFace (together)](prices/providers/huggingface_together.yml) - 44 models
 - [Meta](prices/providers/meta.yml) - 7 models
 - [MiniMax](prices/providers/minimax.yml) - 10 models
 - [Mistral](prices/providers/mistral.yml) - 53 models
@@ -71,7 +71,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 117 models
 - [OpenAI](prices/providers/openai.yml) - 122 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 969 models
+- [OpenRouter](prices/providers/openrouter.yml) - 1009 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
