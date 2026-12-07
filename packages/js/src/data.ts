@@ -55935,6 +55935,102 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'sambanova',
+    name: 'SambaNova',
+    pricing_urls: ['https://cloud.sambanova.ai/plans/pricing', 'https://docs.sambanova.ai/docs/en/models/sambacloud-models'],
+    api_pattern: 'https://api\\.sambanova\\.ai',
+    price_comments:
+      'SambaCloud lists four models for developer accounts and marks all of them Preview (https://docs.sambanova.ai/docs/en/models/sambacloud-models, checked 2026-12-05). Prices come from the official pricing page and the unauthenticated https://api.sambanova.ai/v1/models endpoint; context windows are from the supported-models page. Vision inputs are converted to 6,432 input tokens per image and billed at the text input rate.',
+    provider_match: {
+      contains: 'sambanova',
+    },
+    extractors: [
+      {
+        api_flavor: 'default',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 'GLM-5.3',
+        name: 'GLM-5.3',
+        description: "Z.ai's GLM-5.3 text model served by SambaNova Cloud.",
+        match: {
+          equals: 'GLM-5.3',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 2.8,
+          cache_read_mtok: 0.14,
+          output_mtok: 8.8,
+        },
+      },
+      {
+        id: 'MiniMax-M3.1-Flash',
+        name: 'MiniMax M3.1 Flash',
+        description: "MiniMax's M3.1 Flash text, image, and video model served by SambaNova Cloud.",
+        match: {
+          equals: 'MiniMax-M3.1-Flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.03,
+          output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'gemma-4-31B-it',
+        name: 'Gemma 4 31B IT',
+        description: "Google's Gemma 4 31B instruction-tuned text and image model served by SambaNova Cloud.",
+        match: {
+          equals: 'gemma-4-31B-it',
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.38,
+          output_mtok: 1.15,
+        },
+      },
+      {
+        id: 'gpt-oss-120b',
+        name: 'GPT-OSS 120B',
+        description: "OpenAI's gpt-oss-120b open-weight text model served by SambaNova Cloud.",
+        match: {
+          equals: 'gpt-oss-120b',
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.22,
+          output_mtok: 0.59,
+        },
+      },
+    ],
+  },
+  {
     id: 'together',
     name: 'Together AI',
     pricing_urls: ['https://www.together.ai/pricing'],
