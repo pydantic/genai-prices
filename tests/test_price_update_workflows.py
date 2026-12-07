@@ -1141,6 +1141,64 @@ def test_hourly_update_regenerates_the_usage_dataset_after_building() -> None:
     )
 
 
+def test_hourly_update_formats_every_file_it_changed_before_validating(tmp_path: Path) -> None:
+    job = read_workflow('update-prices.yml')['jobs']['pull-request']
+    names = [step.get('name') for step in job['steps']]
+    index = names.index('Format the proposal as pre-commit does')
+    build = next(i for i, step in enumerate(job['steps']) if 'make collapse-models build' in step.get('run', ''))
+    assert build < index < names.index('Validate the proposal before publication')
+    step = job['steps'][index]
+    assert step['if'] == "steps.apply.outputs.importers != ''"
+    bin_dir, repo, calls = tmp_path / 'bin', tmp_path / 'repo', tmp_path / 'calls'
+    bin_dir.mkdir()
+    fake_node = bin_dir / 'node'
+    fake_node.write_text('#!/bin/bash\nprintf "%s\\n" node "$@" >> "$CALLS"\n')
+    fake_node.chmod(0o755)
+    env = {**os.environ, 'PATH': f'{bin_dir}:{os.environ["PATH"]}', 'CALLS': str(calls)}
+
+    def run(*command: str) -> None:
+        subprocess.run(command, cwd=repo, env=env, check=True, capture_output=True)
+
+    def git(*args: str) -> None:
+        run('git', '-c', 'user.name=test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', *args)
+
+    def format_step() -> list[str]:
+        calls.write_text('')
+        run('bash', '-e', '-o', 'pipefail', '-c', step['run'])
+        return calls.read_text().splitlines()
+
+    repo.mkdir()
+    git('init', '--quiet')
+    (repo / '.gitignore').write_text('node_modules/\n')
+    for name in ('README.md', 'applied.yml', 'unchanged.yml', 'removed.yml', 'with space.yml'):
+        (repo / name).write_text('a: 1\n')
+    git('add', '--all')
+    git('commit', '--quiet', '-m', 'main')
+    assert format_step() == []
+
+    # `git apply --index` stages a patch, so the file matches the index but not HEAD.
+    (repo / 'applied.yml').write_text('a: 2\n')
+    git('add', 'applied.yml')
+    (repo / 'README.md').write_text('a: 2\n')
+    (repo / 'with space.yml').write_text('a: 2\n')
+    (repo / 'new.yml').write_text('a: 1\n')
+    (repo / 'node_modules').mkdir()
+    (repo / 'node_modules' / 'ignored.js').write_text('')
+    (repo / 'removed.yml').unlink()
+
+    assert format_step() == [
+        'node',
+        'scripts/require_node_modules.cjs',
+        'node_modules/.bin/prettier',
+        '--write',
+        '--ignore-unknown',
+        'README.md',
+        'applied.yml',
+        'with space.yml',
+        'new.yml',
+    ]
+
+
 @pytest.mark.parametrize('open_pr', ['', '843'])
 def test_hourly_update_keeps_the_start_dates_the_open_price_update_proposes(tmp_path: Path, open_pr: str) -> None:
     for tool in ('gh', 'git', 'uv'):
