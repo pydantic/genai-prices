@@ -35,7 +35,7 @@ impl Timestamp {
         {
             static TEST_DATE: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
             let test_date = TEST_DATE.get_or_init(|| {
-                let date = std::env::var("GENAI_PRICES_TEST_DATE").ok()?;
+                let date = std::env::var("GENAI_PRICES_TEST_DATE").ok().filter(|date| !date.is_empty())?;
                 Some(parse_date(&date).expect("GENAI_PRICES_TEST_DATE is a YYYY-MM-DD date"))
             });
             if let Some(seconds) = *test_date {
