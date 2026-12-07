@@ -161,6 +161,46 @@ func TestOpenAIGPT62PriceVariants(t *testing.T) {
 	}
 }
 
+func TestOpenAIGPT56SolPostPromoPriceVariants(t *testing.T) {
+	before := time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC)
+	after := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+	for _, test := range []struct {
+		key, value         string
+		timestamp          time.Time
+		inputTokens, total float64
+	}{
+		{"service_tier", "default", before, 200_000, 2.63}, {"service_tier", "default", after, 200_000, 3.7875},
+		{"service_tier", "default", before, 1_000_000, 10.66}, {"service_tier", "default", after, 1_000_000, 14.075},
+		{"service_tier", "flex", before, 200_000, 1.315}, {"service_tier", "flex", after, 200_000, 1.89375},
+		{"service_tier", "flex", before, 1_000_000, 5.33}, {"service_tier", "flex", after, 1_000_000, 7.0375},
+		{"service_tier", "priority", before, 200_000, 5.26}, {"service_tier", "priority", after, 200_000, 7.575},
+		{"service_tier", "priority", before, 1_000_000, 21.32}, {"service_tier", "priority", after, 1_000_000, 28.15},
+		{"service_tier", "fast", before, 200_000, 5.26}, {"service_tier", "fast", after, 200_000, 7.575},
+		{"service_tier", "fast", before, 1_000_000, 21.32}, {"service_tier", "fast", after, 1_000_000, 28.15},
+		{"processing", "batch", before, 200_000, 1.315}, {"processing", "batch", after, 200_000, 1.89375},
+		{"processing", "batch", before, 1_000_000, 5.33}, {"processing", "batch", after, 1_000_000, 7.0375},
+	} {
+		t.Run(fmt.Sprintf("%s/%s/%g", test.value, test.timestamp.Format(time.DateOnly), test.inputTokens), func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage:        genai_prices.Usage{genai_prices.UsageInputTokens: test.inputTokens, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageCacheWriteTokens: 10_000, genai_prices.UsageOutputTokens: 100_000},
+				Model:        "gpt-5.6-sol",
+				ProviderID:   "openai",
+				Timestamp:    test.timestamp,
+				PriceContext: map[string]string{test.key: test.value},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-test.total) > 1e-12 {
+				t.Fatalf("got %v, want %v", result.TotalPrice, test.total)
+			}
+			if len(result.Warnings) != 0 {
+				t.Fatalf("got warnings %v", result.Warnings)
+			}
+		})
+	}
+}
+
 func TestOpenAIGPT62Ultrafast(t *testing.T) {
 	for _, test := range []struct {
 		model              string
