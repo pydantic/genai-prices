@@ -8,7 +8,7 @@ const path = require('node:path')
 const { test } = require('node:test')
 
 const {
-  LABEL_NAME,
+  COMMAND,
   applyBuildArtifact,
   authorize,
   collectBuildArtifact,
@@ -102,11 +102,11 @@ function createCore() {
   }
 }
 
-function createMockGithub({ permission = 'write', pr, baseSha = 'b'.repeat(40), removeLabelError = null }) {
-  const removedLabels = []
+function createMockGithub({ permission = 'write', pr, baseSha = 'b'.repeat(40) }) {
+  const reactions = []
   const comments = []
   return {
-    removedLabels,
+    reactions,
     comments,
     rest: {
       repos: {
@@ -114,11 +114,12 @@ function createMockGithub({ permission = 'write', pr, baseSha = 'b'.repeat(40), 
           return { data: { permission } }
         },
       },
-      issues: {
-        async removeLabel(params) {
-          removedLabels.push(params)
-          if (removeLabelError) throw removeLabelError
+      reactions: {
+        async createForIssueComment(params) {
+          reactions.push(params)
         },
+      },
+      issues: {
         async createComment(params) {
           comments.push(params)
         },
@@ -137,37 +138,45 @@ function createMockGithub({ permission = 'write', pr, baseSha = 'b'.repeat(40), 
   }
 }
 
-test('authorize ignores unrelated labels', async () => {
-  const core = createCore()
-  const github = createMockGithub({ pr: {} })
-  await authorize({
-    github,
-    context: {
-      repo: { owner: 'pydantic', repo: 'genai-prices' },
-      actor: 'alice',
-      payload: { label: { name: 'bug' }, pull_request: { number: 10 } },
-    },
-    core,
-  })
-  assert.equal(core.outputs.authorized, 'false')
-  assert.equal(github.removedLabels.length, 0)
-  assert.equal(github.comments.length, 0)
+test('authorize ignores non-PR comments and non-exact commands', async () => {
+  for (const payload of [
+    { issue: { number: 10 }, comment: { id: 1, body: COMMAND } },
+    { issue: { number: 10, pull_request: {} }, comment: { id: 2, body: 'please run /refresh-data' } },
+    { issue: { number: 10, pull_request: {} }, comment: { id: 3, body: '/refresh-data-extra' } },
+  ]) {
+    const core = createCore()
+    const github = createMockGithub({ pr: {} })
+    await authorize({
+      github,
+      context: {
+        eventName: 'issue_comment',
+        repo: { owner: 'pydantic', repo: 'genai-prices' },
+        actor: 'alice',
+        payload,
+      },
+      core,
+    })
+    assert.equal(core.outputs.authorized, 'false')
+    assert.equal(github.reactions.length, 0)
+    assert.equal(github.comments.length, 0)
+  }
 })
 
-test('authorize removes label and rejects users without write access', async () => {
+test('authorize rejects commenters without write access', async () => {
   const core = createCore()
   const github = createMockGithub({ permission: 'triage', pr: {} })
   await authorize({
     github,
     context: {
+      eventName: 'issue_comment',
       repo: { owner: 'pydantic', repo: 'genai-prices' },
       actor: 'triager',
-      payload: { label: { name: LABEL_NAME }, pull_request: { number: 12 } },
+      payload: { issue: { number: 12, pull_request: {} }, comment: { id: 4, body: COMMAND } },
     },
     core,
   })
   assert.equal(core.outputs.authorized, 'false')
-  assert.equal(github.removedLabels.length, 1)
+  assert.equal(github.reactions.length, 0)
   assert.equal(github.comments.length, 1)
   assert.match(github.comments[0].body, /Only collaborators with write access/)
 })
@@ -186,9 +195,10 @@ test('authorize rejects fork PRs with maintainer edits disabled', async () => {
   await authorize({
     github,
     context: {
+      eventName: 'issue_comment',
       repo: { owner: 'pydantic', repo: 'genai-prices' },
       actor: 'maintainer',
-      payload: { label: { name: LABEL_NAME }, pull_request: { number: 15 } },
+      payload: { issue: { number: 15, pull_request: {} }, comment: { id: 5, body: COMMAND } },
     },
     core,
   })
@@ -197,7 +207,7 @@ test('authorize rejects fork PRs with maintainer edits disabled', async () => {
   assert.match(github.comments[0].body, /Allow edits by maintainers/)
 })
 
-test('authorize outputs live base ref SHA and PR metadata for authorized collaborators', async () => {
+test('authorize reacts with eyes and outputs live base ref SHA for /refresh-data comments', async () => {
   const core = createCore()
   const headSha = 'a'.repeat(40)
   const baseSha = 'b'.repeat(40)
@@ -214,9 +224,10 @@ test('authorize outputs live base ref SHA and PR metadata for authorized collabo
   await authorize({
     github,
     context: {
+      eventName: 'issue_comment',
       repo: { owner: 'pydantic', repo: 'genai-prices' },
       actor: 'david',
-      payload: { label: { name: LABEL_NAME }, pull_request: { number: 99 } },
+      payload: { issue: { number: 99, pull_request: {} }, comment: { id: 42, body: `${COMMAND}\n` } },
     },
     core,
   })
@@ -230,8 +241,53 @@ test('authorize outputs live base ref SHA and PR metadata for authorized collabo
     head_sha: headSha,
     is_fork: 'true',
   })
-  assert.equal(github.removedLabels.length, 1)
+  assert.deepEqual(github.reactions, [{ owner: 'pydantic', repo: 'genai-prices', comment_id: 42, content: 'eyes' }])
   assert.equal(github.comments.length, 0)
+})
+
+test('authorize supports workflow_dispatch and rejects invalid pr_number', async () => {
+  const badCore = createCore()
+  await authorize({
+    github: createMockGithub({ pr: {} }),
+    context: {
+      eventName: 'workflow_dispatch',
+      repo: { owner: 'pydantic', repo: 'genai-prices' },
+      actor: 'david',
+      payload: { inputs: { pr_number: 'abc' } },
+    },
+    core: badCore,
+  })
+  assert.equal(badCore.outputs.authorized, 'false')
+  assert.match(badCore.failedMessage, /Invalid pr_number/)
+
+  const okCore = createCore()
+  const headSha = 'c'.repeat(40)
+  const baseSha = 'd'.repeat(40)
+  const github = createMockGithub({
+    permission: 'write',
+    baseSha,
+    pr: {
+      state: 'open',
+      maintainer_can_modify: false,
+      base: { ref: 'main' },
+      head: { ref: 'my-pr', sha: headSha, repo: { full_name: 'pydantic/genai-prices' } },
+    },
+  })
+  await authorize({
+    github,
+    context: {
+      eventName: 'workflow_dispatch',
+      repo: { owner: 'pydantic', repo: 'genai-prices' },
+      actor: 'david',
+      payload: { inputs: { pr_number: ' 1032 ' } },
+    },
+    core: okCore,
+  })
+  assert.equal(okCore.failedMessage, null)
+  assert.equal(okCore.outputs.authorized, 'true')
+  assert.equal(okCore.outputs.pr_number, '1032')
+  assert.equal(okCore.outputs.is_fork, 'false')
+  assert.equal(github.reactions.length, 0)
 })
 
 test('mergeBaseResolvingGenerated skips merge when base is already an ancestor', (t) => {
