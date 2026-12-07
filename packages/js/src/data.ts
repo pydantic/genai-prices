@@ -9565,6 +9565,37 @@ export const data: Provider[] = [
     ],
     models: [
       {
+        id: 'Amazon-FMR/Ergo',
+        name: 'Amazon Ergo',
+        match: {
+          equals: 'Amazon-FMR/Ergo',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.3,
+          output_mtok: 3,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-06',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
         id: 'Qwen/Qwen3-14B-FP8',
         name: 'Qwen3 14B',
         match: {
@@ -23415,6 +23446,30 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.015,
           output_mtok: 0.6,
+        },
+      },
+      {
+        id: 'MiniMax-M4',
+        name: 'MiniMax-M4',
+        description:
+          '2.74T-parameter (66B active) natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.',
+        match: {
+          or: [
+            {
+              equals: 'MiniMax-M4',
+            },
+            {
+              equals: 'minimax-m4',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read 2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.',
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
         },
       },
       {
@@ -41928,6 +41983,28 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'minimax/minimax-m4',
+        name: 'MiniMax M4',
+        match: {
+          or: [
+            {
+              equals: 'minimax/minimax-m4',
+            },
+            {
+              equals: 'minimax/minimax-m4-20261203',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref: https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints',
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
+        },
+      },
+      {
         id: 'ministral-3b',
         name: 'Ministral 3B',
         match: {
@@ -49340,6 +49417,27 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.016,
           output_mtok: 0.47,
+        },
+      },
+      {
+        id: 'qwen/qwen4-35b-a3b',
+        name: 'Qwen4 35B A3B',
+        match: {
+          or: [
+            {
+              equals: 'qwen/qwen4-35b-a3b',
+            },
+            {
+              equals: 'qwen/qwen4-35b-a3b-20261203',
+            },
+          ],
+        },
+        price_comments:
+          'Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora, PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice 0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints',
+        prices: {
+          input_mtok: 0.06,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.36,
         },
       },
       {

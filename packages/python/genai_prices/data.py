@@ -5550,6 +5550,23 @@ providers: list[Provider] = [
         ],
         models=[
             ModelInfo(
+                id='Amazon-FMR/Ergo',
+                match=ClauseEquals(equals='Amazon-FMR/Ergo'),
+                name='Amazon Ergo',
+                context_window=1000000,
+                price_comments='Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('3')),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('1.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 6)),
+                    )
+                ],
+            ),
+            ModelInfo(
                 id='Qwen/Qwen3-14B-FP8',
                 match=ClauseEquals(equals='Qwen/Qwen3-14B-FP8'),
                 name='Qwen3 14B',
@@ -13481,6 +13498,17 @@ providers: list[Provider] = [
                 context_window=1000000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
+                id='MiniMax-M4',
+                match=ClauseOr(or_=[ClauseEquals(equals='MiniMax-M4'), ClauseEquals(equals='minimax-m4')]),
+                name='MiniMax-M4',
+                description='2.74T-parameter (66B active) natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.',
+                context_window=1000000,
+                price_comments='Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read 2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
                 ),
             ),
             ModelInfo(
@@ -23701,6 +23729,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='minimax/minimax-m4',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='minimax/minimax-m4'), ClauseEquals(equals='minimax/minimax-m4-20261203')]
+                ),
+                name='MiniMax M4',
+                context_window=1000000,
+                price_comments='Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref: https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
+                ),
+            ),
+            ModelInfo(
                 id='ministral-3b',
                 match=ClauseEquals(equals='ministral-3b'),
                 name='Ministral 3B',
@@ -27722,6 +27762,17 @@ providers: list[Provider] = [
                 context_window=1000000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.016'), output_mtok=Decimal('0.47')
+                ),
+            ),
+            ModelInfo(
+                id='qwen/qwen4-35b-a3b',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='qwen/qwen4-35b-a3b'), ClauseEquals(equals='qwen/qwen4-35b-a3b-20261203')]
+                ),
+                name='Qwen4 35B A3B',
+                price_comments='Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora, PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice 0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.06'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.36')
                 ),
             ),
             ModelInfo(
