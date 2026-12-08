@@ -71,7 +71,7 @@ models:
     match:
       equals: claude-fable-5
     context_window: 264000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 10
       cache_read_mtok: 1
@@ -83,7 +83,7 @@ models:
     match:
       equals: claude-fable-5.1
     context_window: 264000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 10
       cache_read_mtok: 0.25
@@ -94,7 +94,7 @@ models:
     name: Claude Fable 5.2
     match:
       equals: claude-fable-5.2
-    prices_checked: 2026-11-12
+    prices_checked: 2026-12-08
     price_comments: >-
       Rates from https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing. The page
       doesn't list a context window for this model.
@@ -109,7 +109,7 @@ models:
     match:
       equals: claude-haiku-4.5
     context_window: 144000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 1
       cache_read_mtok: 0.10
@@ -120,7 +120,7 @@ models:
     name: Claude Haiku 5.5
     match:
       equals: claude-haiku-5.5
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: >-
       Priced by prompt length: every token in a request whose prompt exceeds 100,000 tokens is billed at the
       higher rate. https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
@@ -163,7 +163,7 @@ models:
     match:
       equals: claude-opus-4.8
     context_window: 264000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 5
       cache_read_mtok: 0.50
@@ -199,7 +199,7 @@ models:
     name: Claude Opus 5.5
     match:
       equals: claude-opus-5.5
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 4
       cache_read_mtok: 0.20
@@ -210,7 +210,7 @@ models:
     name: Claude Sonnet 4
     match:
       equals: claude-sonnet-4
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 3
       cache_read_mtok: 0.30
@@ -222,7 +222,7 @@ models:
     collapse: false
     match:
       equals: claude-sonnet-4.6
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 3
       cache_read_mtok: 0.30
@@ -234,7 +234,7 @@ models:
     match:
       equals: claude-sonnet-5
     context_window: 264000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 2
       cache_read_mtok: 0.20
@@ -246,7 +246,7 @@ models:
     collapse: false
     match:
       equals: claude-sonnet-5.5
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 2
       cache_read_mtok: 0.10
@@ -294,7 +294,7 @@ models:
     match:
       equals: gemini-3.8-flash
     context_window: 265536
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Copilot does not charge for cache writes on the Gemini models.
     prices:
       input_mtok: 0.75
@@ -305,21 +305,28 @@ models:
     name: Gemini 4 Argon
     match:
       equals: gemini-4-argon
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: >-
       Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing,
       stated to run until December 1, 2026; the page does not publish the post-promotion Copilot rates, so none are
       scheduled here. Copilot does not charge for cache writes on the Gemini models.
     prices:
-      input_mtok: 2
-      cache_read_mtok: 0.1
-      output_mtok: 10
+      - prices:
+          input_mtok: 2
+          cache_read_mtok: 0.1
+          output_mtok: 10
+      - constraint:
+          start_date: 2026-12-07
+        prices:
+          input_mtok: 4
+          cache_read_mtok: 0.2
+          output_mtok: 20
 
   - id: gemini-4-carbon
     name: Gemini 4 Carbon
     match:
       equals: gemini-4-carbon
-    prices_checked: 2026-11-12
+    prices_checked: 2026-12-08
     price_comments: >-
       Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing,
       stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input
@@ -327,15 +334,22 @@ models:
       last price entry, so a future-dated entry would be overridden; the importer will date it when the page changes.
       Copilot does not charge for cache writes on the Gemini models.
     prices:
-      input_mtok: 2
-      cache_read_mtok: 0.1
-      output_mtok: 10
+      - prices:
+          input_mtok: 2
+          cache_read_mtok: 0.1
+          output_mtok: 10
+      - constraint:
+          start_date: 2026-12-07
+        prices:
+          input_mtok: 4
+          cache_read_mtok: 0.2
+          output_mtok: 20
 
   - id: gemini-4-hydrogen
     name: Gemini 4 Hydrogen
     match:
       equals: gemini-4-hydrogen
-    prices_checked: 2026-11-16
+    prices_checked: 2026-12-08
     price_comments: >-
       Rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing.
       The page lists no promotional end date and no cache-write column. Copilot does not charge for cache
@@ -349,7 +363,7 @@ models:
     name: Gemini 4 Neon
     match:
       equals: gemini-4-neon
-    prices_checked: 2026-11-19
+    prices_checked: 2026-12-08
     price_comments: >-
       Rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing.
       The page lists no promotional end date and no cache-write column. Copilot does not charge for cache
@@ -436,7 +450,7 @@ models:
         - equals: gpt-5.3-codex
         - regex: '^gpt-5\.3-codex-\d{4}-\d{2}-\d{2}$'
     context_window: 400000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 1.75
       cache_read_mtok: 0.175
@@ -487,7 +501,7 @@ models:
       or:
         - equals: gpt-5.4-nano
         - regex: '^gpt-5\.4-nano-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 0.20
       cache_read_mtok: 0.02
@@ -526,7 +540,7 @@ models:
         - equals: gpt-5.6-luna
         - regex: '^gpt-5\.6-luna-\d{4}-\d{2}-\d{2}$'
     context_window: 328000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 200,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -557,7 +571,7 @@ models:
         - equals: gpt-5.6-sol
         - regex: '^gpt-5\.6-sol-\d{4}-\d{2}-\d{2}$'
     context_window: 400000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -618,7 +632,7 @@ models:
       or:
         - equals: gpt-6-astra
         - regex: '^gpt-6-astra-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -648,7 +662,7 @@ models:
       or:
         - equals: gpt-6-luna
         - regex: '^gpt-6-luna-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -678,7 +692,7 @@ models:
       or:
         - equals: gpt-6-sol
         - regex: '^gpt-6-sol-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -709,7 +723,7 @@ models:
         - equals: gpt-6.1-sol
         - regex: '^gpt-6\.1-sol-\d{4}-\d{2}-\d{2}$'
     context_window: 400000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -739,7 +753,7 @@ models:
       or:
         - equals: gpt-6.1-terra
         - regex: '^gpt-6\.1-terra-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -769,7 +783,7 @@ models:
       or:
         - equals: gpt-6.2-astra
         - regex: '^gpt-6\.2-astra-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -799,7 +813,7 @@ models:
       or:
         - equals: gpt-6.2-sol
         - regex: '^gpt-6\.2-sol-\d{4}-\d{2}-\d{2}$'
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-08
     price_comments: Prompts over 272,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -828,7 +842,7 @@ models:
     match:
       equals: grok-4.5
     context_window: 328000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 200,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -852,7 +866,7 @@ models:
     match:
       equals: grok-4.6
     context_window: 328000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 200,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -875,7 +889,7 @@ models:
     name: Grok 4.7
     match:
       equals: grok-4.7
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     price_comments: Prompts over 200,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
@@ -910,7 +924,7 @@ models:
     match:
       equals: kimi-k3
     context_window: 1048576
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 3
       cache_read_mtok: 0.30
@@ -933,7 +947,7 @@ models:
     match:
       equals: mai-code-1.1-flash
     context_window: 256000
-    prices_checked: 2026-10-27
+    prices_checked: 2026-12-08
     prices:
       input_mtok: 0.20
       cache_read_mtok: 0.02
@@ -943,7 +957,7 @@ models:
     name: MAI Code 2
     match:
       equals: mai-code-2
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-08
     price_comments: >-
       Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
       until May 17, 2027, when they rise to $1.00 input, $0.05 cached input and $5.00 output per 1M tokens.
@@ -956,7 +970,7 @@ models:
     name: MAI Code 2 Flash
     match:
       equals: mai-code-2-flash
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-08
     price_comments: >-
       Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
       until May 17, 2027, when they rise to $0.10 input, $0.01 cached input and $0.50 output per 1M tokens.
