@@ -88,6 +88,7 @@ fn mistral_priority_tier() {
                 request = request.with_price_context("processing", "batch");
             }
             let result = genai_prices::calculate(&request).unwrap();
+            assert!(result.warnings.is_empty(), "{model}/{key}/{value}, batch={is_batch}: {:?}", result.warnings);
             assert_close(result.total_price, total, 1e-12);
         }
     }

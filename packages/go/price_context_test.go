@@ -88,6 +88,9 @@ func TestMistralPriorityTier(t *testing.T) {
 				if math.Abs(result.TotalPrice-test.total) > 1e-12 {
 					t.Fatalf("got %v, want %v", result.TotalPrice, test.total)
 				}
+				if len(result.Warnings) != 0 {
+					t.Fatalf("got warnings %v", result.Warnings)
+				}
 			})
 		}
 	}
