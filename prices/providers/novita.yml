@@ -586,7 +586,7 @@ models:
     prices:
       input_mtok: 0.6
       output_mtok: 2.5
-    prices_checked: 2026-12-08
+    prices_checked: 2026-11-24
 
   - id: moonshotai/kimi-k2-instruct
     name: Kimi K2 Instruct
@@ -596,7 +596,7 @@ models:
     prices:
       input_mtok: 0.57
       output_mtok: 2.3
-    prices_checked: 2026-12-08
+    prices_checked: 2026-11-24
 
   - id: moonshotai/kimi-k2-thinking
     name: Kimi K2 Thinking
