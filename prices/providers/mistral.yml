@@ -501,14 +501,23 @@ models:
         - equals: mistral-medium-3
         - equals: mistral-medium-2604
     context_window: 262144
-    prices_checked: 2026-10-28
+    prices_checked: 2026-12-08
     price_comments: >-
       Ref: https://mistral.ai/pricing/api
+      Priority estimates use 1.75x standard list rates, verified on 2026-12-08;
+      earlier Priority pricing is not modelled. Applies only to traffic served as Priority.
+      Ref: https://docs.mistral.ai/inference/priority-tier
     prices:
       input_mtok: 1.5
       cache_read_mtok: 0.15
       output_mtok: 7.5
     price_variants:
+      - when: { service_tier: priority }
+        constraint: { start_date: 2026-12-08 }
+        prices:
+          input_mtok: 2.625
+          cache_read_mtok: 0.2625
+          output_mtok: 13.125
       - when: { processing: batch }
         constraint: { start_date: 2026-10-14 }
         prices:
@@ -522,10 +531,13 @@ models:
       equals: mistral-medium-latest
     # No context_window: this alias pointed to the 128k mistral-medium-2505 before repointing
     # to the 262,144 Medium 3.5 — no single value is true for every request it matches
-    prices_checked: 2026-10-14
+    prices_checked: 2026-12-08
     price_comments: >-
       The latest alias moved from Mistral Medium 3.1 to Mistral Medium 3.5 on 2026-06-16.
       Ref: https://github.com/mistralai/platform-docs-public/commit/cc58c1186b1ca8ad65658f5dfd3ebd29de778c7f
+      Priority estimates use 1.75x standard list rates, verified on 2026-12-08;
+      earlier Priority pricing is not modelled. Applies only to traffic served as Priority.
+      Ref: https://docs.mistral.ai/inference/priority-tier
     prices:
       - prices:
           input_mtok: 0.4
@@ -538,6 +550,12 @@ models:
           cache_read_mtok: 0.15
           output_mtok: 7.5
     price_variants:
+      - when: { service_tier: priority }
+        constraint: { start_date: 2026-12-08 }
+        prices:
+          input_mtok: 2.625
+          cache_read_mtok: 0.2625
+          output_mtok: 13.125
       - when: { processing: batch }
         constraint: { start_date: 2026-10-14 }
         prices:
