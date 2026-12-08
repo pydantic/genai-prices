@@ -49,6 +49,8 @@ it.each(['mistral-medium-3-5', 'mistral-medium-latest'])('prices Mistral tiers f
     ['2026-12-08T00:00:00Z', { service_tier: 'standard' }, 8.325],
     ['2026-12-08T00:00:00Z', { service_tier: 'auto' }, 8.325],
     ['2026-12-08T00:00:00Z', { processing: 'batch' }, 4.1625],
+    ['2026-12-07T23:59:59Z', { processing: 'batch', service_tier: 'priority' }, 4.1625],
+    ['2026-12-08T00:00:00Z', { processing: 'batch', service_tier: 'priority' }, 4.1625],
   ] satisfies [string, PriceContext, number][]
   for (const [timestamp, priceContext, total] of cases) {
     const result = calcPrice({ cache_read_tokens: 500_000, input_tokens: 1_000_000, output_tokens: 1_000_000 }, model, {
