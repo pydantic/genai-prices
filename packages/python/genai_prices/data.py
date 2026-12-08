@@ -13963,25 +13963,34 @@ providers: list[Provider] = [
                 name='Mistral Medium 3.5',
                 description='Mistral Medium 3.5 is a frontier-class multimodal model optimized for agentic and coding use cases.',
                 context_window=262144,
-                price_comments='Ref: https://mistral.ai/pricing/api',
+                price_comments='Ref: https://mistral.ai/pricing/api Priority estimates use 1.75x standard list rates, verified on 2026-12-08; earlier Priority pricing is not modelled. Applies only to traffic served as Priority. Ref: https://docs.mistral.ai/inference/priority-tier',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
                 ),
                 price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.625'),
+                            cache_read_mtok=Decimal('0.2625'),
+                            output_mtok=Decimal('13.125'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 8)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(
                 id='mistral-medium-latest',
                 match=ClauseEquals(equals='mistral-medium-latest'),
                 name='Mistral Medium Latest',
-                price_comments='The latest alias moved from Mistral Medium 3.1 to Mistral Medium 3.5 on 2026-06-16. Ref: https://github.com/mistralai/platform-docs-public/commit/cc58c1186b1ca8ad65658f5dfd3ebd29de778c7f',
+                price_comments='The latest alias moved from Mistral Medium 3.1 to Mistral Medium 3.5 on 2026-06-16. Ref: https://github.com/mistralai/platform-docs-public/commit/cc58c1186b1ca8ad65658f5dfd3ebd29de778c7f Priority estimates use 1.75x standard list rates, verified on 2026-12-08; earlier Priority pricing is not modelled. Applies only to traffic served as Priority. Ref: https://docs.mistral.ai/inference/priority-tier',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -13997,12 +14006,21 @@ providers: list[Provider] = [
                 ],
                 price_variants=[
                     PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.625'),
+                            cache_read_mtok=Decimal('0.2625'),
+                            output_mtok=Decimal('13.125'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 8)),
+                    ),
+                    PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(
