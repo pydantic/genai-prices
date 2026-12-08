@@ -24351,20 +24351,6 @@ export const data: Provider[] = [
         price_variants: [
           {
             when: {
-              service_tier: 'priority',
-            },
-            prices: {
-              input_mtok: 2.625,
-              cache_read_mtok: 0.2625,
-              output_mtok: 13.125,
-            },
-            constraint: {
-              start_date: '2026-12-08',
-              type: 'start_date',
-            },
-          },
-          {
-            when: {
               processing: 'batch',
             },
             prices: {
@@ -24374,6 +24360,20 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.625,
+              cache_read_mtok: 0.2625,
+              output_mtok: 13.125,
+            },
+            constraint: {
+              start_date: '2026-12-08',
               type: 'start_date',
             },
           },
@@ -24410,20 +24410,6 @@ export const data: Provider[] = [
         price_variants: [
           {
             when: {
-              service_tier: 'priority',
-            },
-            prices: {
-              input_mtok: 2.625,
-              cache_read_mtok: 0.2625,
-              output_mtok: 13.125,
-            },
-            constraint: {
-              start_date: '2026-12-08',
-              type: 'start_date',
-            },
-          },
-          {
-            when: {
               processing: 'batch',
             },
             prices: {
@@ -24433,6 +24419,20 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.625,
+              cache_read_mtok: 0.2625,
+              output_mtok: 13.125,
+            },
+            constraint: {
+              start_date: '2026-12-08',
               type: 'start_date',
             },
           },
