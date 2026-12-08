@@ -70,17 +70,23 @@ fn mistral_priority_tier() {
         (UsageKey::OUTPUT_TOKENS, 1_000_000.0),
     ]);
     for model in ["mistral-medium-3-5", "mistral-medium-latest"] {
-        for (timestamp, key, value, total) in [
-            (after - std::time::Duration::from_secs(1), "service_tier", "priority", 8.325),
-            (after, "service_tier", "priority", 14.568_75),
-            (after, "service_tier", "standard", 8.325),
-            (after, "service_tier", "auto", 8.325),
-            (after, "processing", "batch", 4.1625),
+        let before = after - std::time::Duration::from_secs(1);
+        for (timestamp, key, value, is_batch, total) in [
+            (before, "service_tier", "priority", false, 8.325),
+            (after, "service_tier", "priority", false, 14.568_75),
+            (after, "service_tier", "standard", false, 8.325),
+            (after, "service_tier", "auto", false, 8.325),
+            (after, "processing", "batch", false, 4.1625),
+            (before, "service_tier", "priority", true, 4.1625),
+            (after, "service_tier", "priority", true, 4.1625),
         ] {
-            let request = PriceRequest::new(model, &usage)
+            let mut request = PriceRequest::new(model, &usage)
                 .with_provider_id("mistral")
                 .with_timestamp(timestamp)
                 .with_price_context(key, value);
+            if is_batch {
+                request = request.with_price_context("processing", "batch");
+            }
             let result = genai_prices::calculate(&request).unwrap();
             assert_close(result.total_price, total, 1e-12);
         }
