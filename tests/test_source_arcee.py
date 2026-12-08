@@ -197,7 +197,7 @@ def test_arcee_updater_rejects_suspiciously_small_results(tmp_path: Path) -> Non
     provider_path = tmp_path / 'arcee.yml'
     provider_path.write_text('id: arcee\nname: Arcee\napi_pattern: arcee\nmodels: []\n')
 
-    with pytest.raises(RuntimeError, match='Arcee pricing returned only 0 models; expected at least 6'):
+    with pytest.raises(RuntimeError, match='Arcee pricing returned only 0 priced models; expected at least 6'):
         source_arcee.update_arcee_provider(ProviderYaml(provider_path), [])
 
 

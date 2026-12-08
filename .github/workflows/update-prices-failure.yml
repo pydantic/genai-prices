@@ -31,23 +31,43 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           CREATED_AT: ${{ github.event.workflow_run.created_at }}
+          TITLE: ${{ github.event.workflow_run.display_title }}
         run: |
           set -o pipefail
-          failing() {
+          # Each job of a run with its conclusion, plus a marker that fails when GitHub started no import job at all.
+          jobs_of() {
             gh run view "$1" --repo "$GITHUB_REPOSITORY" --json jobs --jq '(.jobs[]
-              | select(.conclusion == "failure" and (.name | startswith("import ") or . == "pull-request")) | .name),
-              (if any(.jobs[]; .name | startswith("import ")) then empty else "import: no job started" end)' | sort
+              | select(.name | startswith("import ") or . == "pull-request" or . == "pull-request (weekly)")
+              | "\(.name)\t\(.conclusion)"),
+              "import: no job started\t\(if any(.jobs[]; .name | startswith("import ")) then "success" else "failure" end)"'
           }
-          run_id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update-prices.yml --branch main --event schedule \
-            --status completed --created "<$CREATED_AT" --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          previous=''
-          if [ -n "$run_id" ]; then
-            # Assigned on its own so a failed lookup fails the step instead of looking like a new failure.
-            previous="$(failing "$run_id")"
-          fi
-          current="$(failing "$RUN_ID")"
-          newly="$(comm -23 <(printf '%s\n' "$current" | sed '/^$/d') <(printf '%s\n' "$previous" | sed '/^$/d') | paste -sd ' ' -)"
-          echo "newly-failing=$newly" >> "$GITHUB_OUTPUT"
+          # Hourly and weekly runs run different jobs, so a run is compared only with earlier runs of its own kind.
+          # 200 runs reach back past the weekly run before; the 10 newest of the run's kind bound the lookups.
+          runs="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow update-prices.yml --branch main --event schedule \
+            --status completed --created "<$CREATED_AT" --limit 200 --json databaseId,displayTitle,conclusion \
+            --jq '[.[] | select(.conclusion != "cancelled"
+              and (.displayTitle | endswith(" (weekly)")) == (env.TITLE | endswith(" (weekly)")))][:10][] | .databaseId')"
+          # Each lookup is assigned on its own, so a failed one fails the step instead of skewing the comparison.
+          current="$(jobs_of "$RUN_ID")"
+          mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$current")
+          newly=()
+          # A job is newly failing unless it also failed the last time it ran. A run where it didn't run,
+          # or ended another way, such as cancelled, doesn't decide.
+          for id in $runs; do
+            [ "${#open[@]}" -gt 0 ] || break
+            jobs="$(jobs_of "$id")"
+            still=()
+            for job in "${open[@]}"; do
+              case "$(awk -F'\t' -v job="$job" '$1 == job { print $2 }' <<< "$jobs")" in
+                failure) ;;
+                success) newly+=("$job") ;;
+                *) still+=("$job") ;;
+              esac
+            done
+            open=("${still[@]}")
+          done
+          # A job that ran in none of those runs, such as a new importer, is newly failing too.
+          echo "newly-failing=$(printf '%s\n' "${newly[@]}" "${open[@]}" | sed '/^$/d' | sort | paste -sd ' ' -)" >> "$GITHUB_OUTPUT"
 
   notify-failure:
     needs: importer-failure
@@ -75,54 +95,79 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # A week of hourly runs.
           LOOKBACK_RUNS: 168
+          # GitHub lists at most 1,000 runs for a filtered query: about six weeks, so five or six weekly runs.
+          RUN_LIST_LIMIT: 1000
         run: |
           set -euo pipefail
           # Each job of a run with its conclusion, plus a marker that fails when GitHub started no import job at all.
           jobs_of() {
             gh run view "$1" --repo "$GITHUB_REPOSITORY" --json jobs --jq '(.jobs[]
-              | select(.name | startswith("import ") or . == "pull-request") | "\(.name)\t\(.conclusion)"),
+              | select(.name | startswith("import ") or . == "pull-request" or . == "pull-request (weekly)")
+              | "\(.name)\t\(.conclusion)"),
               "import: no job started\t\(if any(.jobs[]; .name | startswith("import ")) then "success" else "failure" end)"'
           }
           gh run list --repo "$GITHUB_REPOSITORY" --workflow update-prices.yml --branch main --event schedule \
-            --status completed --limit "$LOOKBACK_RUNS" --json databaseId,createdAt,url,conclusion \
-            --jq '.[] | select(.conclusion != "cancelled") | [.databaseId, .createdAt, .url] | @tsv' \
+            --status completed --limit "$RUN_LIST_LIMIT" --json databaseId,createdAt,url,conclusion,displayTitle \
+            --jq '.[] | select(.conclusion != "cancelled")
+              | [if .displayTitle | endswith(" (weekly)") then "weekly" else "hourly" end, .databaseId, .createdAt, .url]
+              | @tsv' \
             > "$RUNNER_TEMP/runs.tsv"
-          [ -s "$RUNNER_TEMP/runs.tsv" ] || exit 0
-          IFS=$'\t' read -r latest _ latest_url < "$RUNNER_TEMP/runs.tsv"
-          # Assigned on its own so a failed lookup fails the step instead of looking like a passing run.
-          latest_jobs="$(jobs_of "$latest")"
-          mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$latest_jobs" | sort)
-          [ "${#open[@]}" -gt 0 ] || exit 0
-          declare -A since=()
-          # Walk back until each failing job last passed. A run where the job didn't run, such as a weekly run,
-          # or ended another way, such as cancelled, doesn't end the walk.
-          while [ "${#open[@]}" -gt 0 ] && IFS=$'\t' read -r id created _; do
-            jobs="$(jobs_of "$id")"
-            still=()
-            for job in "${open[@]}"; do
-              conclusion="$(awk -F'\t' -v job="$job" '$1 == job { print $2 }' <<< "$jobs")"
-              if [ "$conclusion" = failure ]; then
-                since[$job]="$created"
-              fi
-              if [ "$conclusion" != success ]; then
-                still+=("$job")
+          message=''
+          run_url=''
+          # Hourly and weekly runs run different jobs, so each kind starts from its own latest run.
+          for kind in hourly weekly; do
+            # The hourly walk stops after a week of hourly runs; the weekly walk takes every weekly run listed.
+            max="$RUN_LIST_LIMIT"
+            [ "$kind" = weekly ] || max="$LOOKBACK_RUNS"
+            awk -F'\t' -v kind="$kind" -v max="$max" '$1 == kind && n++ < max' "$RUNNER_TEMP/runs.tsv" \
+              | cut -f2- > "$RUNNER_TEMP/$kind.tsv"
+            [ -s "$RUNNER_TEMP/$kind.tsv" ] || continue
+            IFS=$'\t' read -r latest _ latest_url < "$RUNNER_TEMP/$kind.tsv"
+            # Assigned on its own so a failed lookup fails the step instead of looking like a passing run.
+            latest_jobs="$(jobs_of "$latest")"
+            mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$latest_jobs" | sort)
+            [ "${#open[@]}" -gt 0 ] || continue
+            unset since
+            declare -A since=()
+            # Walk back until each failing job last passed. A run where the job didn't run
+            # or ended another way, such as cancelled, doesn't end the walk.
+            while [ "${#open[@]}" -gt 0 ] && IFS=$'\t' read -r id created _; do
+              jobs="$(jobs_of "$id")"
+              still=()
+              for job in "${open[@]}"; do
+                conclusion="$(awk -F'\t' -v job="$job" '$1 == job { print $2 }' <<< "$jobs")"
+                if [ "$conclusion" = failure ]; then
+                  since[$job]="$created"
+                fi
+                if [ "$conclusion" != success ]; then
+                  still+=("$job")
+                fi
+              done
+              open=("${still[@]}")
+            done < "$RUNNER_TEMP/$kind.tsv"
+            summary=()
+            for job in "${!since[@]}"; do
+              start="${since[$job]:0:10} ${since[$job]:11:5} UTC"
+              # A job still open failed in every run of the lookback window.
+              if printf '%s\n' "${open[@]}" | grep -qxF "$job"; then
+                summary+=("$job (since $start or earlier)")
+              else
+                summary+=("$job (since $start)")
               fi
             done
-            open=("${still[@]}")
-          done < "$RUNNER_TEMP/runs.tsv"
-          summary=()
-          for job in "${!since[@]}"; do
-            start="${since[$job]:0:10} ${since[$job]:11:5} UTC"
-            # A job still open failed in every run of the lookback window.
-            if printf '%s\n' "${open[@]}" | grep -qxF "$job"; then
-              summary+=("$job (since $start or earlier)")
+            mapfile -t summary < <(printf '%s\n' "${summary[@]}" | sort)
+            # Each kind's list is followed by a link to its own latest run. Slack appends the last link.
+            if [ -n "$run_url" ]; then
+              message+=" Latest run: $run_url ${kind^} jobs"
             else
-              summary+=("$job (since $start)")
+              message='GenAI Prices jobs'
             fi
+            message+=" still failing: $(printf '%s, ' "${summary[@]}" | sed 's/, $//')."
+            run_url="$latest_url"
           done
-          mapfile -t summary < <(printf '%s\n' "${summary[@]}" | sort)
-          echo "message=GenAI Prices jobs still failing: $(printf '%s, ' "${summary[@]}" | sed 's/, $//'). Latest run:" >> "$GITHUB_OUTPUT"
-          echo "run-url=$latest_url" >> "$GITHUB_OUTPUT"
+          [ -n "$run_url" ] || exit 0
+          echo "message=$message Latest run:" >> "$GITHUB_OUTPUT"
+          echo "run-url=$run_url" >> "$GITHUB_OUTPUT"
 
   notify-still-failing:
     needs: still-failing
