@@ -512,18 +512,19 @@ models:
       cache_read_mtok: 0.15
       output_mtok: 7.5
     price_variants:
-      - when: { service_tier: priority }
-        constraint: { start_date: 2026-12-08 }
-        prices:
-          input_mtok: 2.625
-          cache_read_mtok: 0.2625
-          output_mtok: 13.125
+      # Batch must win when the context includes both Batch and Priority.
       - when: { processing: batch }
         constraint: { start_date: 2026-10-14 }
         prices:
           input_mtok: 0.75
           cache_read_mtok: 0.075
           output_mtok: 3.75
+      - when: { service_tier: priority }
+        constraint: { start_date: 2026-12-08 }
+        prices:
+          input_mtok: 2.625
+          cache_read_mtok: 0.2625
+          output_mtok: 13.125
 
   - id: mistral-medium-latest
     name: Mistral Medium Latest
@@ -550,18 +551,19 @@ models:
           cache_read_mtok: 0.15
           output_mtok: 7.5
     price_variants:
-      - when: { service_tier: priority }
-        constraint: { start_date: 2026-12-08 }
-        prices:
-          input_mtok: 2.625
-          cache_read_mtok: 0.2625
-          output_mtok: 13.125
+      # Batch must win when the context includes both Batch and Priority.
       - when: { processing: batch }
         constraint: { start_date: 2026-10-14 }
         prices:
           input_mtok: 0.75
           cache_read_mtok: 0.075
           output_mtok: 3.75
+      - when: { service_tier: priority }
+        constraint: { start_date: 2026-12-08 }
+        prices:
+          input_mtok: 2.625
+          cache_read_mtok: 0.2625
+          output_mtok: 13.125
 
   - id: mistral-nemo
     name: Mistral NeMo
