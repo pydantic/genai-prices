@@ -57,6 +57,8 @@ def test_price_context_contract(case: dict[str, Any]) -> None:
         ('2026-12-08T00:00:00+00:00', {'service_tier': 'standard'}, '8.325'),
         ('2026-12-08T00:00:00+00:00', {'service_tier': 'auto'}, '8.325'),
         ('2026-12-08T00:00:00+00:00', {'processing': 'batch'}, '4.1625'),
+        ('2026-12-07T23:59:59+00:00', {'processing': 'batch', 'service_tier': 'priority'}, '4.1625'),
+        ('2026-12-08T00:00:00+00:00', {'processing': 'batch', 'service_tier': 'priority'}, '4.1625'),
     ],
 )
 def test_mistral_priority_tier(model: str, timestamp: str, context: dict[str, str], total: str) -> None:
