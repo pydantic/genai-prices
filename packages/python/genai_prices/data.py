@@ -13969,6 +13969,13 @@ providers: list[Provider] = [
                 ),
                 price_variants=[
                     PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    ),
+                    PriceVariant(
                         when={'service_tier': 'priority'},
                         prices=ModelPrice(
                             input_mtok=Decimal('2.625'),
@@ -13976,13 +13983,6 @@ providers: list[Provider] = [
                             output_mtok=Decimal('13.125'),
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 8)),
-                    ),
-                    PriceVariant(
-                        when={'processing': 'batch'},
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
-                        ),
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
                     ),
                 ],
             ),
@@ -14006,6 +14006,13 @@ providers: list[Provider] = [
                 ],
                 price_variants=[
                     PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    ),
+                    PriceVariant(
                         when={'service_tier': 'priority'},
                         prices=ModelPrice(
                             input_mtok=Decimal('2.625'),
@@ -14013,13 +14020,6 @@ providers: list[Provider] = [
                             output_mtok=Decimal('13.125'),
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 8)),
-                    ),
-                    PriceVariant(
-                        when={'processing': 'batch'},
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
-                        ),
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
                     ),
                 ],
             ),
