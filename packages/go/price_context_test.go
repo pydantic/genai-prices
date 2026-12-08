@@ -63,21 +63,24 @@ func TestMistralPriorityTier(t *testing.T) {
 	after := time.Date(2026, 12, 8, 0, 0, 0, 0, time.UTC)
 	for _, model := range []string{"mistral-medium-3-5", "mistral-medium-latest"} {
 		for _, test := range []struct {
-			timestamp  time.Time
-			key, value string
-			total      float64
+			name      string
+			timestamp time.Time
+			context   map[string]string
+			total     float64
 		}{
-			{after.Add(-time.Second), "service_tier", "priority", 8.325},
-			{after, "service_tier", "priority", 14.56875},
-			{after, "service_tier", "standard", 8.325},
-			{after, "service_tier", "auto", 8.325},
-			{after, "processing", "batch", 4.1625},
+			{"priority-before", after.Add(-time.Second), map[string]string{"service_tier": "priority"}, 8.325},
+			{"priority-at", after, map[string]string{"service_tier": "priority"}, 14.56875},
+			{"standard", after, map[string]string{"service_tier": "standard"}, 8.325},
+			{"auto", after, map[string]string{"service_tier": "auto"}, 8.325},
+			{"batch", after, map[string]string{"processing": "batch"}, 4.1625},
+			{"batch-priority-before", after.Add(-time.Second), map[string]string{"processing": "batch", "service_tier": "priority"}, 4.1625},
+			{"batch-priority-at", after, map[string]string{"processing": "batch", "service_tier": "priority"}, 4.1625},
 		} {
-			t.Run(model+"/"+test.value+"/"+test.timestamp.Format(time.RFC3339), func(t *testing.T) {
+			t.Run(model+"/"+test.name, func(t *testing.T) {
 				result, err := genai_prices.Calculate(genai_prices.PriceRequest{
 					Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000, genai_prices.UsageCacheReadTokens: 500_000, genai_prices.UsageOutputTokens: 1_000_000},
 					Model: model, ProviderID: "mistral", Timestamp: test.timestamp,
-					PriceContext: map[string]string{test.key: test.value},
+					PriceContext: test.context,
 				})
 				if err != nil {
 					t.Fatal(err)
