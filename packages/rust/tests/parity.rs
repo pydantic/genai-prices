@@ -7,7 +7,7 @@
 
 mod common;
 
-use common::{assert_close, calculator, error_kind, prices_as_of, usage, utc};
+use common::{assert_close, calculator, error_kind, usage, utc};
 use genai_prices::{ErrorKind, ExtractRequest, PriceRequest, Usage, UsageKey};
 
 #[test]
@@ -195,7 +195,7 @@ fn groq_transcription_minimum() {
     ];
     for (model, usage, want) in cases {
         let calculation = genai_prices::calculate(
-            &PriceRequest::new(model, &usage).with_provider_id("groq").with_timestamp(prices_as_of()),
+            &PriceRequest::new(model, &usage).with_provider_id("groq").with_timestamp(common::prices_as_of()),
         )
         .unwrap();
         assert_close(calculation.total_price, want, 1e-12);
