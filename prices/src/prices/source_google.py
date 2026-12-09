@@ -206,7 +206,7 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
 
     for match in current:
         modalities = set(re.split(r'\s*(?:/|,|\band\b)\s*', match['modalities'] or 'text'))
-        modalities = {modality.removesuffix('s') for modality in modalities} - {'thinking'}
+        modalities = {modality.removesuffix('s') for modality in modalities if modality} - {'thinking'}
         # A qualifier that names no modality, such as `(promotional)`, must not read as the text rate.
         if any(modality.split()[-1] not in MODALITIES for modality in modalities):
             raise UnreadableRowError(f'unexpected modalities in {cell!r}')

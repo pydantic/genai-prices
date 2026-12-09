@@ -26,7 +26,7 @@ TOKEN_TABLE = re.compile(
     r'\\"columns\\":\[\\"Model\\",\\"Input\\",\\"Cache input\\",\\"Output\\"],\\"rows\\":\[(.*?)]]'
 )
 TABLE_ROW = re.compile(r'\[\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\"')
-CATALOG_ROW = re.compile(r'\{model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+),maxOutput:[0-9]+\}')
+CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+),maxOutput:[0-9]+')
 PRICE_CELL = re.compile(r'\$\$([0-9]+(?:\.[0-9]+)?)')
 
 
@@ -42,7 +42,7 @@ def parse_catalog(page: str) -> list[CatalogModel]:
     if table is None:
         raise RuntimeError('Baseten model catalog table was not found')
     models: list[CatalogModel] = []
-    for entry in re.findall(r'\{model:[^{}]*\}', table.group(1)):
+    for entry in table.group(1).removeprefix('{').removesuffix('}').split('},{'):
         with skipping_unreadable_row('Baseten'):
             if (row := CATALOG_ROW.fullmatch(entry)) is None:
                 raise UnreadableRowError(f'Unexpected Baseten catalog entry: {entry}')

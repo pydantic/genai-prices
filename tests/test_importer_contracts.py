@@ -116,9 +116,18 @@ def test_scheduled_importer_refuses_a_truncated_source(importer: str) -> None:
     # Skipped rows must not let a source that lost most of its models pass as a small update.
     assert len(floors) == 1 and floors[0] >= 1, f'{importer_module(importer)} defines no positive `MIN_MODEL_COUNT`'
     assert reads, f'{importer_module(importer)} defines `MIN_MODEL_COUNT` but never checks it'
+    floors_passed = [
+        [keyword.value for keyword in call.keywords if keyword.arg == 'min_count']
+        for call in method_calls(tree, 'upsert_models')
+    ]
     assert all(
-        any(keyword.arg == 'min_count' for keyword in call.keywords) for call in method_calls(tree, 'upsert_models')
-    ), f'{importer_module(importer)} calls `upsert_models` without `min_count`'
+        len(values) == 1
+        and (
+            (isinstance(value := values[0], ast.Name) and value.id == 'MIN_MODEL_COUNT')
+            or (isinstance(value, ast.Constant) and isinstance(value.value, int) and value.value >= 1)
+        )
+        for values in floors_passed
+    ), f'{importer_module(importer)} calls `upsert_models` without a positive `min_count`'
 
 
 @pytest.mark.parametrize('importer', SCHEDULED)

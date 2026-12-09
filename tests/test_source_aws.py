@@ -170,13 +170,22 @@ def test_aws_keeps_a_model_with_an_unreadable_sku_unchanged_and_reads_the_others
         ('Llama 3.1 8B', 'USE1-Llama3-1-8B-input-tokens', '1K tokens', '0.00022'),
         # A price the importer skips anyway never makes its model unreadable.
         ('Llama 3.1 8B', 'USE1-Llama3-1-8B-input-tokens-batch', '1K tokens', 'TBD'),
+        ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-input-tokens-standard', '1K tokens', '0.0006'),
+        ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-output-tokens-standard', '1K tokens', '0.0025'),
     ]
+    price_lists = offers(rows, [])
+    del price_lists['AmazonBedrock']['products']['SKU5']['attributes']['usagetype']
 
-    models = source_aws.parse_price_lists(offers(rows, []))
+    models = source_aws.parse_price_lists(price_lists)
 
     assert models == [model('meta.llama3-1-8b-instruct-v1:0', input_mtok='0.22')]
-    assert capsys.readouterr().out.startswith(
+    invalid_price, missing_usage = capsys.readouterr().out.splitlines()
+    assert invalid_price.startswith(
         'AWS: skipped a row it cannot read for meta.llama3-8b-instruct-v1:0; update it by hand. InvalidOperation: '
+    )
+    assert missing_usage == (
+        'AWS: skipped a row it cannot read for global.moonshotai.kimi-k3, moonshotai.kimi-k3; update it by hand. '
+        "KeyError: 'usagetype'"
     )
 
 

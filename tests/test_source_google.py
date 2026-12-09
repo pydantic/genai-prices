@@ -225,6 +225,13 @@ def test_google_skips_a_model_whose_prices_it_cannot_read(
     )
 
 
+def test_google_reads_a_modality_list_with_a_serial_comma() -> None:
+    markdown = section('Tri', '[`gemini-tri-x`](https://x)', '| Input price | Free | $0.30 (text, image, and video) |')
+
+    [model] = source_google.parse_pricing_markdown(markdown, today=TODAY)
+    assert model.prices == price(input_mtok=Decimal('0.30'))
+
+
 def argon_provider(model_id: str, input_mtok: float) -> Provider:
     return Provider.model_validate(
         {

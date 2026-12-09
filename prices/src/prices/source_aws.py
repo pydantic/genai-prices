@@ -126,11 +126,13 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
                 ids = model_ids.get(attributes.get('model') or attributes.get('titanModel') or '')
                 if ids is None:
                     continue
+                # Named before the usage type is read, so an unreadable SKU holds its model.
+                row.model_ids.update(model_id for model_id in ids if model_id is not None)
                 usage = re.sub(r'[^a-z0-9]', '', re.sub(r'^USE1-(MP:USE1_)?', '', attributes['usagetype']).lower())
                 model_id = ids[1] if 'global' in usage else ids[0]
                 if model_id is None or SKIPPED_USAGE.search(usage):
                     continue
-                row.model_ids.add(model_id)
+                row.model_ids.intersection_update({model_id})
                 for term in terms.values():
                     for dimension in term['priceDimensions'].values():
                         scale = UNIT_SCALES.get(dimension['unit'].replace('1k', '1K'))
