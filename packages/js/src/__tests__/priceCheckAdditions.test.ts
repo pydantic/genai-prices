@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import type { PriceContext } from '../types'
 
 import { calcPrice } from '../api'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 const ttsCases: { context: PriceContext; model: string; totals: [number, number] }[] = [
   { context: {}, model: 'gemini-3.8-flash-tts', totals: [9.5, 19] },
@@ -31,7 +32,9 @@ it.each(ttsCases)('prices $model in $context across the January 2027 boundary', 
 })
 
 it('prices Nano Banana search grounding', () => {
-  expect(calcPrice({ web_searches: 1_000 }, 'gemini-nano-banana-2.1', { providerId: 'google' })?.total_price).toBe(14)
+  expect(calcPrice({ web_searches: 1_000 }, 'gemini-nano-banana-2.1', { providerId: 'google', timestamp: PRICES_AS_OF })?.total_price).toBe(
+    14
+  )
 })
 
 it.each([
