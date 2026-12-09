@@ -20,7 +20,7 @@ def huggingface_models() -> list[dict[str, object]]:
 
 
 def test_huggingface_payload_extracts_models_for_provider():
-    infos = list(get_model_infos(huggingface_models(), 'together'))
+    infos = get_model_infos(huggingface_models())['together']
 
     assert {
         info.id: (info.prices.input_mtok, info.prices.output_mtok, info.context_window)
@@ -37,7 +37,7 @@ def test_huggingface_payload_extracts_models_for_provider():
 
 
 def test_huggingface_model_name_strips_owner_prefix():
-    infos = {info.id: info.name for info in get_model_infos(huggingface_models(), 'together')}
+    infos = {info.id: info.name for info in get_model_infos(huggingface_models())['together']}
 
     assert infos['moonshotai/Kimi-K3'] == 'Kimi-K3'
     assert infos['zai-org/GLM-5.2'] == 'GLM-5.2'
@@ -45,13 +45,69 @@ def test_huggingface_model_name_strips_owner_prefix():
 
 def test_huggingface_skips_providers_without_pricing():
     """`thinkingmachines/Inkling` is listed on fireworks-ai with no `pricing` block, so it must not appear."""
-    ids = [info.id for info in get_model_infos(huggingface_models(), 'fireworks-ai')]
+    ids = [info.id for info in get_model_infos(huggingface_models())['fireworks-ai']]
 
     assert ids == snapshot(['moonshotai/Kimi-K3', 'zai-org/GLM-5.2'])
 
 
 def test_huggingface_returns_nothing_for_absent_provider():
-    assert list(get_model_infos(huggingface_models(), 'not-a-provider')) == []
+    assert 'not-a-provider' not in get_model_infos(huggingface_models())
+
+
+@pytest.mark.parametrize(
+    ('model', 'reason'),
+    [
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [{'provider': 'groq', 'pricing': {'input': 'TBD', 'output': 1}}],
+            },
+            'input_mtok',
+        ),
+        (
+            {'id': 'Odd', 'owned_by': 'acme', 'providers': []},
+            'HuggingFace model Odd is not named after its owner acme/',
+        ),
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [
+                    {'provider': 'groq', 'pricing': {'input': 1, 'output': 2}},
+                    {'provider': 'groq', 'pricing': {'input': 3, 'output': 4}},
+                ],
+            },
+            'HuggingFace lists groq twice for acme/Odd',
+        ),
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [{'provider': 'groq'}, {'provider': 'groq', 'pricing': {'input': 3, 'output': 4}}],
+            },
+            'HuggingFace lists groq twice for acme/Odd',
+        ),
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [{'provider': 5, 'pricing': {'input': 1, 'output': 2}}],
+            },
+            'HuggingFace lists provider 5 for acme/Odd',
+        ),
+        ({'id': 5, 'owned_by': 'acme', 'providers': []}, "'int' object has no attribute 'startswith'"),
+    ],
+)
+def test_huggingface_reports_an_unreadable_model_and_reads_the_others(
+    model: dict[str, object], reason: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    infos = get_model_infos([model, *huggingface_models()])
+
+    assert infos == get_model_infos(huggingface_models())
+    note = capsys.readouterr().out
+    assert note.startswith('HuggingFace: skipped a row it cannot read for ')
+    assert reason in note
 
 
 @pytest.mark.vcr()

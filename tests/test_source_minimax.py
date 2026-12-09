@@ -115,6 +115,15 @@ SKIPPED_M3 = 'MiniMax: skipped a row it cannot read for MiniMax-M3; update it by
             ['MiniMax-M2.5'],
         ),
         (
+            M3_HEADER
+            + M3_ROWS.replace('tokens\\* Permanent 50% off', 'tokens (promo until Jan 31)')
+            + '\n'
+            + FLAT_HEADER
+            + M27_ROW,
+            [f'{SKIPPED_M3}Unexpected MiniMax pricing row: **MiniMax-M3** > 512k input tokens (promo until Jan 31)'],
+            ['MiniMax-M2.7'],
+        ),
+        (
             FLAT_HEADER + M27_ROW.replace('**MiniMax-M2.7**', '**MiniMax-M2.7** (beta)') + M25_ROW,
             [f'{SKIPPED_M27}Unexpected MiniMax pricing row: **MiniMax-M2.7** (beta)'],
             ['MiniMax-M2.5'],

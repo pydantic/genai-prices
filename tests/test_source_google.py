@@ -178,7 +178,8 @@ def test_google_parses_standard_rates_by_modality_and_prompt_size(capsys: pytest
     assert {model.prices_checked for model in models} == {TODAY}
     assert capsys.readouterr().out == (
         'Google: skipped Argon, a rate starts on 2026-12-01, which a dated entry must record; update it by hand\n'
-        "Google: skipped Old image, unreadable price '$0.039 per image{% sup %}*{% /sup %}'; update it by hand\n"
+        'Google: skipped a row it cannot read for gemini-old-image-x; update it by hand. '
+        "unreadable price '$0.039 per image{% sup %}*{% /sup %}'\n"
         'Google: skipped Output only, it has no paid input price\n'
         'Google: skipped Veo, its prices are not per 1M tokens\n'
     )
@@ -198,7 +199,24 @@ def test_google_parses_standard_rates_by_modality_and_prompt_size(capsys: pytest
             "unexpected modalities in '$1.00 (audio) $2.00 (audio)'",
         ),
         ('| Input price | Free | $1.00 per page |', "unreadable price '$1.00 per page'"),
+        ('| Input price | Free | $0.30 (promotional) |', "unexpected modalities in '$0.30 (promotional)'"),
+        (
+            '| Input price | Free | $1.00 |\n'
+            '| Grounding with Google Search | Free | then $14 per 1,000 requests starting January 5, 2027. |',
+            "unreadable search price 'then $14 per 1,000 requests starting January 5, 2027.'",
+        ),
+        (
+            '| Input price | Free | $1.00 |\n'
+            '| Grounding with Google Search | Free | then $14 per 1,000 requests |\n'
+            '| Grounding with Google Search (images) | Free | then $20 per 1,000 requests |',
+            'web_searches_kcount is priced twice',
+        ),
         ('| Input price | Free | Contact sales |', "unreadable price 'Contact sales'"),
+        (
+            '| Input price | Free | $1.00 |\n'
+            '| Grounding with Google Search | Free | From March 1, 2027, then $14 per 1,000 requests |',
+            "unreadable search price 'From March 1, 2027, then $14 per 1,000 requests'",
+        ),
     ],
 )
 def test_google_skips_a_model_whose_prices_it_cannot_read(
@@ -207,7 +225,16 @@ def test_google_skips_a_model_whose_prices_it_cannot_read(
     markdown = section('Odd', '[`gemini-odd-x`](https://x)', rows)
 
     assert source_google.parse_pricing_markdown(markdown, today=TODAY) == []
-    assert capsys.readouterr().out == f'Google: skipped Odd, {reason}; update it by hand\n'
+    assert capsys.readouterr().out == (
+        f'Google: skipped a row it cannot read for gemini-odd-x; update it by hand. {reason}\n'
+    )
+
+
+def test_google_reads_a_modality_list_with_a_serial_comma() -> None:
+    markdown = section('Tri', '[`gemini-tri-x`](https://x)', '| Input price | Free | $0.30 (text, image, and video) |')
+
+    [model] = source_google.parse_pricing_markdown(markdown, today=TODAY)
+    assert model.prices == price(input_mtok=Decimal('0.30'))
 
 
 def argon_provider(model_id: str, input_mtok: float) -> Provider:
@@ -263,11 +290,17 @@ def test_google_notes_a_future_rate_that_google_yml_does_not_record(
     )
 
 
-def test_google_rejects_a_table_row_with_missing_cells() -> None:
-    markdown = section('Odd', '[`gemini-odd-x`](https://x)', '| Input price | Free | $1.00 |').replace('  * Free\n', '')
+def test_google_skips_a_model_whose_table_row_has_missing_cells_and_reads_the_others(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    odd = section('Odd', '[`gemini-odd-x`](https://x)', '| Input price | Free | $1.00 |').replace('  * Free\n', '')
+    markdown = odd + section('Even', '[`gemini-even-x`](https://x)', '| Input price | Free | $1.00 |')
 
-    with pytest.raises(ValueError, match=r"Table row has 2 cells, header has 3: \['Input price', '\$1.00'\]"):
-        source_google.parse_pricing_markdown(markdown, today=TODAY)
+    assert [model.id for model in source_google.parse_pricing_markdown(markdown, today=TODAY)] == ['gemini-even-x']
+    assert capsys.readouterr().out == (
+        'Google: skipped a row it cannot read for gemini-odd-x; update it by hand. '
+        "Table row has 2 cells, header has 3: ['Input price', '$1.00']\n"
+    )
 
 
 @pytest.mark.vcr()
