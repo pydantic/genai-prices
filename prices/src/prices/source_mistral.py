@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import httpx2
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, JsonValue
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, report_manual_update, skipping_unreadable_row
@@ -35,10 +35,13 @@ class MistralRate(BaseModel):
 
 
 class MistralModelIds(BaseModel):
+    """An entry's API names, read leniently so an entry with one malformed name still names its model."""
+
+    api_ids: list[JsonValue] = Field(alias='modelIds')
+
+
+class MistralModel(BaseModel):
     api_ids: list[str] = Field(alias='modelIds')
-
-
-class MistralModel(MistralModelIds):
     name: str
     is_free: bool = Field(alias='isFree')
     pricing: list[MistralRate]
@@ -62,7 +65,9 @@ def parse_pricing_page(page: str) -> list[ModelInfo]:
     for entry in records:
         with skipping_unreadable_row('Mistral', unreadable) as row:
             # Named before the rest is read, so an entry with unreadable rates still holds its model.
-            row.model_ids.update(MistralModelIds.model_validate(entry).api_ids[:1])
+            api_ids = MistralModelIds.model_validate(entry).api_ids
+            if api_ids and isinstance(api_ids[0], str):
+                row.model_ids.add(api_ids[0])
             record = MistralModel.model_validate(entry)
             # A catalog entry without an API name is a legacy or self-hosted model nobody can call.
             if not record.api_ids or record.is_free:

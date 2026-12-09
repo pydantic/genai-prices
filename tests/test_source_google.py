@@ -212,6 +212,11 @@ def test_google_parses_standard_rates_by_modality_and_prompt_size(capsys: pytest
             'web_searches_kcount is priced twice',
         ),
         ('| Input price | Free | Contact sales |', "unreadable price 'Contact sales'"),
+        (
+            '| Input price | Free | $1.00 |\n'
+            '| Grounding with Google Search | Free | From March 1, 2027, then $14 per 1,000 requests |',
+            "unreadable search price 'From March 1, 2027, then $14 per 1,000 requests'",
+        ),
     ],
 )
 def test_google_skips_a_model_whose_prices_it_cannot_read(

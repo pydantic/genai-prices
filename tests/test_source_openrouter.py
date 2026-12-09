@@ -887,12 +887,17 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
         openrouter_model('vendor/good').model_dump(mode='json'),
         openrouter_model('vendor/unknown-context').model_dump(mode='json') | {'context_length': 'unknown'},
         openrouter_model('vendor/odd-endpoints').model_dump(mode='json'),
+        {'name': 'A model without an id'},
+        None,
+        openrouter_model('vendor/listed-twice').model_dump(mode='json'),
     ]
+    # The decision models list repeats a model; its unreadable copy holds the readable one.
+    listed_twice = openrouter_model('vendor/listed-twice').model_dump(mode='json') | {'pricing': None}
     endpoint = {'tag': 'vendor', 'service_tier': None, 'pricing': {'prompt': '0.000001', 'completion': '0.000002'}}
 
     def handler(request: httpx2.Request) -> httpx2.Response:
         if request.url.path == '/api/v1/models':
-            return httpx2.Response(200, json={'data': [] if request.url.params else listed})
+            return httpx2.Response(200, json={'data': [listed_twice] if request.url.params else listed})
         if 'odd-endpoints' in request.url.path:
             endpoint_list = [endpoint | {'pricing': {'prompt': 'variable'}}]
         else:
@@ -911,11 +916,14 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
 
     source_openrouter.update_openrouter_provider(provider_path)
 
-    unknown_context, odd_endpoints, summary = capsys.readouterr().out.splitlines()
+    unknown_context, without_id, not_an_object, repeated, odd_endpoints, summary = capsys.readouterr().out.splitlines()
     assert unknown_context.startswith(
         'OpenRouter: skipped a row it cannot read for vendor/unknown-context; update it by hand. '
     )
     assert 'context_length' in unknown_context
+    assert without_id.startswith('OpenRouter: skipped a row it cannot read; update it by hand. ')
+    assert not_an_object.startswith('OpenRouter: skipped a row it cannot read; update it by hand. ')
+    assert repeated.startswith('OpenRouter: skipped a row it cannot read for vendor/listed-twice; update it by hand. ')
     assert odd_endpoints.startswith(
         'OpenRouter: skipped a row it cannot read for vendor/odd-endpoints; update it by hand. '
     )

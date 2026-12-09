@@ -178,6 +178,17 @@ def test_anthropic_reports_an_unreadable_row_and_reads_the_others(
     assert capsys.readouterr().out == ''.join(f'{note}\n' for note in notes)
 
 
+def test_anthropic_skips_a_limited_availability_model_whatever_its_note_adds(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    markdown = PRICING_MARKDOWN.replace('[limited availability]', '[limited availability in the US]')
+
+    assert source_anthropic.parse_pricing_markdown(markdown) == source_anthropic.parse_pricing_markdown(
+        PRICING_MARKDOWN
+    )
+    assert capsys.readouterr().out == ''
+
+
 @pytest.mark.vcr()
 def test_anthropic_main_fetches_recorded_pricing_page(
     provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]

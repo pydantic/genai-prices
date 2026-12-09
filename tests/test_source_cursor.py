@@ -68,6 +68,12 @@ def test_parse_pricing_markdown_extracts_cursor_models() -> None:
     assert all(model.prices_checked == date.today() for model in models)
 
 
+def test_parse_pricing_markdown_reads_any_bullet_marker() -> None:
+    markdown = PRICING_MARKDOWN.replace('* Grok 4.7 (SpaceXSI)', '- Grok 4.7 (SpaceXSI)')
+
+    assert source_cursor.parse_pricing_markdown(markdown) == source_cursor.parse_pricing_markdown(PRICING_MARKDOWN)
+
+
 def test_parse_pricing_markdown_returns_empty_without_cursor_section() -> None:
     assert source_cursor.parse_pricing_markdown('# Models & Pricing\n') == []
 

@@ -77,12 +77,12 @@ def test_parse_pricing_page_rejects_a_page_without_the_token_table() -> None:
 def test_parse_pricing_page_reports_a_row_in_a_new_shape_and_reads_the_others(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    page = pricing_page(r'[\"GLM-4.7\",null,\"$$0.12\",\"$$2.20\"]', GPT_ROW)
+    page = pricing_page(r'[null,\"$$0.12\",\"$$2.20\"]', GPT_ROW)
 
-    assert source_baseten.parse_pricing_page(page) == [('GPT OSS 120B', ['$$0.10', '—', '$$0.50'])]
+    assert source_baseten.parse_pricing_page(page) == [('GPT OSS 120B', GPT_ROW.removesuffix(']'))]
     assert capsys.readouterr().out == (
         'Baseten: skipped a row it cannot read; update it by hand. '
-        'Unexpected Baseten pricing row: [\\"GLM-4.7\\",null,\\"$$0.12\\",\\"$$2.20\\"\n'
+        'Unexpected Baseten pricing row: [null,\\"$$0.12\\",\\"$$2.20\\"\n'
     )
 
 
@@ -118,8 +118,12 @@ def test_parse_models_reports_an_unreadable_row_and_reads_the_others(capsys: pyt
 
 @pytest.mark.parametrize(
     'skipped_row',
-    [GLM_ROW.replace('$$2.20', 'Contact us'), GLM_ROW.replace('$$0.12', '$$0.00')],
-    ids=['unreadable', 'free rate'],
+    [
+        GLM_ROW.replace('$$2.20', 'Contact us'),
+        GLM_ROW.replace('\\"$$0.60\\"', 'null'),
+        GLM_ROW.replace('$$0.12', '$$0.00'),
+    ],
+    ids=['unreadable price', 'row in a new shape', 'free rate'],
 )
 @pytest.mark.parametrize('skipped_first', [True, False], ids=['skipped first', 'readable first'])
 def test_parse_models_keeps_a_model_unchanged_when_one_of_its_rows_is_skipped(

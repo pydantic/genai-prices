@@ -80,6 +80,23 @@ def test_huggingface_returns_nothing_for_absent_provider():
             },
             'HuggingFace lists groq twice for acme/Odd',
         ),
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [{'provider': 'groq'}, {'provider': 'groq', 'pricing': {'input': 3, 'output': 4}}],
+            },
+            'HuggingFace lists groq twice for acme/Odd',
+        ),
+        (
+            {
+                'id': 'acme/Odd',
+                'owned_by': 'acme',
+                'providers': [{'provider': 5, 'pricing': {'input': 1, 'output': 2}}],
+            },
+            'HuggingFace lists provider 5 for acme/Odd',
+        ),
+        ({'id': 5, 'owned_by': 'acme', 'providers': []}, "'int' object has no attribute 'startswith'"),
     ],
 )
 def test_huggingface_reports_an_unreadable_model_and_reads_the_others(

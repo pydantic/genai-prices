@@ -40,11 +40,13 @@ def test_avian_reports_an_unreadable_model_and_reads_the_others(capsys: pytest.C
             # A readable entry does not price a model whose other entry is unreadable.
             {'id': 'repeated', 'pricing': {'input_per_million': 1}},
             {'id': 'repeated', 'pricing': {'input_per_million': -1}},
+            {'id': 7, 'pricing': {'input_per_million': 1}},
         ]
     )
 
     assert [model.id for model in models] == ['deepseek/deepseek-v4-flash']
-    trailing_unit, string_pricing, repeated = capsys.readouterr().out.splitlines()
+    trailing_unit, string_pricing, repeated, numeric_id = capsys.readouterr().out.splitlines()
+    assert numeric_id.startswith('Avian: skipped a row it cannot read for 7; update it by hand. ')
     assert trailing_unit.startswith(
         'Avian: skipped a row it cannot read for trailing-unit; update it by hand. InvalidOperation: '
     )

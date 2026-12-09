@@ -21,7 +21,7 @@ def parse_models(models: list[dict[str, Any]]) -> list[ModelInfo]:
     unreadable: set[str] = set()
     for model in models:
         with skipping_unreadable_row('Novita', unreadable) as row:
-            row.model_ids.add(model['id'])
+            row.model_ids.add(str(model['id']))
             prices = _model_price(model)
             if prices.input_mtok is None and prices.output_mtok is None:
                 continue

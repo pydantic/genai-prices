@@ -16,7 +16,7 @@ MIN_MODEL_COUNT = 6
 LONG_CONTEXT_START = 256_000
 PRICE_KEYS = ('input_mtok', 'cache_write_mtok', 'cache_read_mtok', 'output_mtok')
 PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?(?:/M)?')
-NAMED_ROW = re.compile(r'\* (?P<name>.+?) \([^()]+\): ')
+NAMED_ROW = re.compile(r'[*+-] (?P<name>.+?) \([^()]+\): ')
 ROW = re.compile(
     NAMED_ROW.pattern + r'input (?P<input>[^,]+), cache write (?P<cache_write>[^,]+), '
     r'cache read (?P<cache_read>[^,]+), output (?P<output>.+)'
@@ -33,7 +33,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     unreadable: set[str] = set()
     for line in section_match.group(1).splitlines():
         # Every bullet in the section is a model's rates; prose around the list is not.
-        if not line.lstrip().startswith('* '):
+        if not re.match(r'\s*[*+-] ', line):
             continue
         with skipping_unreadable_row('Cursor', unreadable) as row:
             # Named before the row is read, so an unreadable row of a model still holds the model.

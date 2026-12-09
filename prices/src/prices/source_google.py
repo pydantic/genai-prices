@@ -25,11 +25,11 @@ RATE = re.compile(
 )
 # A free quota, then one rate per 1,000 searches; any other text in the cell makes the model unreadable.
 SEARCH_RATE = re.compile(
-    r'(?:[^$]*, )?then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)'
+    r'(?:[\d,]+ (?:RPD|(?:free search )?requests per month)(?: \((?:free|shared)[^()]*\))?, )?then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)'
     r'(?: for text and image-based grounding)?'
     r'(?: \(subject to a \[daily cap\]\([^)]*\) of [\d,]+ requests per day\))?\.?'
 )
-MODALITIES = {'text', 'image', 'audio', 'video'}
+MODALITIES = {'text', 'image', 'reference image', 'audio', 'video'}
 NOISE = [
     re.compile(r'{% sup %}[^{]*{% /sup %}'),
     re.compile(r',? equivalent to .*$', re.IGNORECASE),
@@ -208,7 +208,7 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
         modalities = set(re.split(r'\s*(?:/|,|\band\b)\s*', match['modalities'] or 'text'))
         modalities = {modality.removesuffix('s') for modality in modalities if modality} - {'thinking'}
         # A qualifier that names no modality, such as `(promotional)`, must not read as the text rate.
-        if any(modality.split()[-1] not in MODALITIES for modality in modalities):
+        if not modalities <= MODALITIES:
             raise UnreadableRowError(f'unexpected modalities in {cell!r}')
         if 'text' in modalities or row not in MODALITY_KEYS or len(current) == 1:
             keys = {f'{row}_mtok'}

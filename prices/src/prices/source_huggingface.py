@@ -18,16 +18,20 @@ def get_model_infos(models: list[dict[str, Any]]) -> dict[str, list[ModelInfo]]:
     for model in models:
         with skipping_unreadable_row('HuggingFace') as row:
             model_id = model['id']
-            row.model_ids.add(model_id)
+            row.model_ids.add(str(model_id))
             model_id_prefix = model['owned_by'] + '/'
             if not model_id.startswith(model_id_prefix):
                 raise UnreadableRowError(f'HuggingFace model {model_id} is not named after its owner {model_id_prefix}')
             model_name = model_id.removeprefix(model_id_prefix)
             infos: dict[str, ModelInfo] = {}
+            providers: set[str] = set()
             for provider_info in model['providers']:
                 provider = provider_info['provider']
-                if provider in infos:
+                if not isinstance(provider, str):
+                    raise UnreadableRowError(f'HuggingFace lists provider {provider!r} for {model_id}')
+                if provider in providers:
                     raise UnreadableRowError(f'HuggingFace lists {provider} twice for {model_id}')
+                providers.add(provider)
                 pricing = provider_info.get('pricing')
                 if not pricing:
                     continue

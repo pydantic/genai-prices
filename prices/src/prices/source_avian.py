@@ -20,7 +20,7 @@ def parse_models(models: list[dict[str, Any]]) -> list[ModelInfo]:
     unreadable: set[str] = set()
     for model in models:
         with skipping_unreadable_row('Avian', unreadable) as row:
-            row.model_ids.add(model['id'])
+            row.model_ids.add(str(model['id']))
             pricing: dict[str, Any] = model.get('pricing') or {}
             prices = ModelPrice(
                 input_mtok=_decimal(pricing.get('input_per_million')),

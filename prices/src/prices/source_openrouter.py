@@ -168,7 +168,7 @@ class OpenRouterResponse(BaseModel):
 class OpenRouterModelList(BaseModel):
     """The model list, left unvalidated so each model can be read on its own."""
 
-    data: list[dict[str, JsonValue]]
+    data: list[JsonValue]
 
 
 class OpenRouterEndpoint(BaseModel):
@@ -385,7 +385,7 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
             response.raise_for_status()
             for entry in OpenRouterModelList.model_validate_json(response.content).data:
                 with skipping_unreadable_row('OpenRouter', unreadable) as row:
-                    if isinstance(model_id := entry.get('id'), str):
+                    if isinstance(entry, dict) and isinstance(model_id := entry.get('id'), str):
                         row.model_ids.add(model_id)
                     model = OpenRouterModel.model_validate(entry)
                     by_id.setdefault(model.id, model)

@@ -20,7 +20,7 @@ def get_model_infos(models: list[dict[str, Any]]) -> list[ModelInfo]:
     for model in models:
         with skipping_unreadable_row('OVHcloud', unreadable) as row:
             model_id = model['id']
-            row.model_ids.add(model_id)
+            row.model_ids.add(str(model_id))
             pricing = model.get('pricing')
 
             if not pricing:

@@ -100,6 +100,15 @@ def test_mistral_reports_a_model_listed_at_conflicting_rates(capsys: pytest.Capt
             {'name': 'Codestral', 'modelIds': ['codestral'], 'isFree': False, 'pricing': [{'label': 'Input'}]},
             'priceUsd',
         ),
+        (
+            {
+                'name': 'Codestral',
+                'modelIds': ['codestral', 5],
+                'isFree': False,
+                'pricing': [{'label': 'Input', 'priceUsd': 0.3, 'unit': '/M Tokens'}],
+            },
+            'modelIds.1',
+        ),
     ],
 )
 def test_mistral_reports_a_catalog_model_in_an_unexpected_shape_and_reads_the_others(

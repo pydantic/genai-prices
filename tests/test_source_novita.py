@@ -75,11 +75,13 @@ def test_novita_reports_an_unreadable_model_and_reads_the_others(capsys: pytest.
                 'tiered_billing_configs': [{'pricing': rates('0.3', '1.2')}, {'pricing': rates('0.6', '2.4')}],
             },
             {'id': 'zai-org/glm-5.3-flash', 'pricing': rates('0.15', '0.5')},
+            {'id': 7, 'pricing': rates('0.15', '0.5')},
         ]
     )
 
     assert [model.id for model in models] == ['zai-org/glm-5.3-flash']
-    qualified, band_without_start = capsys.readouterr().out.splitlines()
+    qualified, band_without_start, numeric_id = capsys.readouterr().out.splitlines()
+    assert numeric_id.startswith('Novita: skipped a row it cannot read for 7; update it by hand. ')
     assert qualified.startswith(
         'Novita: skipped a row it cannot read for qualified; update it by hand. InvalidOperation'
     )

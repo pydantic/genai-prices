@@ -31,7 +31,7 @@ MODEL_CELL = re.compile(
     r'(?P<name>Claude [A-Z][a-z]+ \d+(?:\.\d+)?)'
     # Any other parenthetical, such as introductory pricing, makes the row unreadable rather than its standard price.
     r'(?: \((?:for prompts (?P<op>up to|over) (?P<threshold>[\d,]+) tokens'
-    r'|(?P<note>\[(?:retired[^]]*|limited availability)\]\([^)]*\)))\))?'
+    r'|(?P<note>\[(?:retired|limited availability)[^]]*\]\([^)]*\)))\))?'
 )
 PRICE_CELL = re.compile(r'\$(\d+(?:\.\d+)?) / MTok(?:<sup>\d+</sup>)?')
 
