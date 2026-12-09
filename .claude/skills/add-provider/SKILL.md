@@ -87,8 +87,8 @@ Expose `get_<provider>_prices` through `prices.__main__`. Add `<provider>-get` t
 and add `<provider>` to the `matrix.importer` list in `.github/workflows/update-prices.yml`, which runs every importer hourly
 and keeps one rolling PR.
 
-Pin tests that assert the provider's current rates to an explicit timestamp. Otherwise the first hourly rate change breaks CI
-on the rolling PR.
+Price the provider's rates in tests at an explicit request timestamp, such as `PRICES_AS_OF` (`AGENTS.md`, "Testing").
+Otherwise the first hourly rate change breaks CI on the rolling PR.
 
 Test the real HTTP boundary with `@pytest.mark.vcr`, recorded with `cassetter`. Record the official response, inspect the
 cassette, commit it, and prove replay with:

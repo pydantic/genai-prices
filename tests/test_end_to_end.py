@@ -6,6 +6,8 @@ from inline_snapshot import snapshot
 from genai_prices import extract_usage
 from genai_prices.types import Usage
 
+from .prices_as_of import PRICES_AS_OF
+
 
 def test_anthropic_without_caching():
     response = dict(
@@ -24,7 +26,7 @@ def test_anthropic_without_caching():
     assert extracted_usage.usage == snapshot(
         Usage(input_tokens=144222, cache_write_tokens=0, cache_read_tokens=0, output_tokens=197)
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.432666'))
     assert price.output_price == snapshot(Decimal('0.002955'))
     assert price.total_price == snapshot(Decimal('0.435621'))
@@ -47,7 +49,7 @@ def test_anthropic_caching_write():
     assert extracted_usage.usage == snapshot(
         Usage(input_tokens=11 + 144211, cache_write_tokens=144211, cache_read_tokens=0, output_tokens=197)
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.54082425'))
     assert price.output_price == snapshot(Decimal('0.002955'))
     assert price.total_price == snapshot(Decimal('0.54377925'))
@@ -104,7 +106,7 @@ def test_anthropic_caching_read():
     assert extracted_usage.usage == snapshot(
         Usage(input_tokens=11 + 144211, cache_write_tokens=0, cache_read_tokens=144211, output_tokens=197)
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.0432963'))
     assert price.output_price == snapshot(Decimal('0.002955'))
     assert price.total_price == snapshot(Decimal('0.0462513'))
@@ -133,7 +135,7 @@ def test_anthropic_web_searches():
             web_searches=2,
         )
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.0003'))
     assert price.output_price == snapshot(Decimal('0.00075'))
     assert price.total_price == snapshot(Decimal('0.02105'))
@@ -167,7 +169,7 @@ def test_openai_without_caching():
             output_reasoning_tokens=0,
         )
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.263218'))
     assert price.output_price == snapshot(Decimal('0.00488'))
     assert price.total_price == snapshot(Decimal('0.268098'))
@@ -201,7 +203,7 @@ def test_openai_caching():
             output_reasoning_tokens=0,
         )
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.065842'))
     assert price.output_price == snapshot(Decimal('0.00488'))
     assert price.total_price == snapshot(Decimal('0.070722'))
