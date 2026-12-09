@@ -84,8 +84,12 @@ def _python_fix(node: ast.AST) -> str | None:
     func = node.func
     name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else None
     timestamp = next((k.value for k in node.keywords if k.arg == 'genai_request_timestamp'), None)
-    if name == 'calc' and len(node.args) > 4:  # DataSnapshot.calc
-        timestamp = node.args[4]
+    if name == 'calc':
+        # `DataSnapshot.calc` takes the timestamp as its required fifth argument, by position or by keyword.
+        if len(node.args) > 4:
+            timestamp = node.args[4]
+        elif timestamp is None:
+            return None
     elif name != 'calc_price' or (len(node.args) == 1 and not node.keywords):
         # `ModelPrice.calc_price(usage)` prices rates that are already resolved, so it takes no timestamp.
         return None
@@ -412,12 +416,15 @@ async def test_unpinned():
     calc_price(Usage(input_tokens=1), 'gpt-4o', genai_request_timestamp=datetime.now(tz=UTC))
     extract_usage(body).calc_price()
     snapshot.calc(usage, 'gpt-4o', None, None, None)
+    snapshot.calc(usage, 'gpt-4o', None, None, genai_request_timestamp=None)
     cli_logic(['calc', '--input-tokens', '1000', 'gpt-4o'])
 
 def test_pinned():
     calc_price(Usage(input_tokens=1), 'gpt-4o', genai_request_timestamp=PRICES_AS_OF)
     extract_usage(body).calc_price(genai_request_timestamp=datetime(2026, 12, 9, tzinfo=UTC))
     snapshot.calc(usage, 'gpt-4o', None, None, PRICES_AS_OF)
+    snapshot.calc(usage=usage, model_ref='gpt-4o', provider_id=None, provider_api_url=None, genai_request_timestamp=PRICES_AS_OF)
+    calculator.calc(1, 2)
     model_price.calc_price(usage)
     handlers[0](usage)
     cli_logic(['calc', '--timestamp', '2026-12-09', 'gpt-4o'])
@@ -432,8 +439,9 @@ calc_price(usage, 'gpt-4o')
         f'tests/test_x.py:6: test_unpinned: {PYTHON_FIX}',
         f'tests/test_x.py:7: test_unpinned: {PYTHON_FIX}',
         f'tests/test_x.py:8: test_unpinned: {PYTHON_FIX}',
-        f'tests/test_x.py:9: test_unpinned: {CLI_FIX}',
-        f'tests/test_x.py:21: <module>: {PYTHON_FIX}',
+        f'tests/test_x.py:9: test_unpinned: {PYTHON_FIX}',
+        f'tests/test_x.py:10: test_unpinned: {CLI_FIX}',
+        f'tests/test_x.py:24: <module>: {PYTHON_FIX}',
     ]
 
 
