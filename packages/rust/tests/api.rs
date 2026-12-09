@@ -217,16 +217,23 @@ fn databricks_provider_selection() {
     let one_million = usage([(UsageKey::INPUT_TOKENS, 1_000_000.0)]);
     for request in [
         PriceRequest::new(model, &one_million)
-            .with_provider_api_url("https://my-workspace.cloud.databricks.com/serving-endpoints/chat/completions").with_timestamp(prices_as_of()),
-        PriceRequest::new(model, &one_million).with_provider_api_url(
-            "https://adb-1234567890123456.7.azuredatabricks.net/serving-endpoints/databricks-gpt-oss-120b/invocations",
-        ).with_timestamp(prices_as_of()),
-        PriceRequest::new(model, &one_million).with_provider_api_url(
-            "https://1234567890123456.7.gcp.databricks.com/ai-gateway/mlflow/v1/chat/completions",
-        ).with_timestamp(prices_as_of()),
+            .with_provider_api_url("https://my-workspace.cloud.databricks.com/serving-endpoints/chat/completions")
+            .with_timestamp(prices_as_of()),
+        PriceRequest::new(model, &one_million)
+            .with_provider_api_url(
+                "https://adb-1234567890123456.7.azuredatabricks.net/serving-endpoints/databricks-gpt-oss-120b/invocations",
+            )
+            .with_timestamp(prices_as_of()),
+        PriceRequest::new(model, &one_million)
+            .with_provider_api_url(
+                "https://1234567890123456.7.gcp.databricks.com/ai-gateway/mlflow/v1/chat/completions",
+            )
+            .with_timestamp(prices_as_of()),
         PriceRequest::new(model, &one_million).with_timestamp(prices_as_of()),
         PriceRequest::new("system.ai.gpt-oss-120b", &one_million).with_timestamp(prices_as_of()),
-        PriceRequest::new("databricks/databricks-gpt-oss-120b", &one_million).with_provider_id("litellm").with_timestamp(prices_as_of()),
+        PriceRequest::new("databricks/databricks-gpt-oss-120b", &one_million)
+            .with_provider_id("litellm")
+            .with_timestamp(prices_as_of()),
     ] {
         let calculation = genai_prices::calculate(&request).unwrap();
         assert_eq!(
