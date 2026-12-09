@@ -31,6 +31,30 @@ def test_avian_parses_per_million_prices_and_skips_unpriced_models() -> None:
     )
 
 
+def test_avian_reports_an_unreadable_model_and_reads_the_others(capsys: pytest.CaptureFixture[str]) -> None:
+    models = source_avian.parse_models(
+        [
+            {'id': 'trailing-unit', 'pricing': {'input_per_million': '0.14/M', 'output_per_million': 0.28}},
+            {'id': 'string-pricing', 'pricing': 'contact sales'},
+            FLASH,
+            # A readable entry does not price a model whose other entry is unreadable.
+            {'id': 'repeated', 'pricing': {'input_per_million': 1}},
+            {'id': 'repeated', 'pricing': {'input_per_million': -1}},
+        ]
+    )
+
+    assert [model.id for model in models] == ['deepseek/deepseek-v4-flash']
+    trailing_unit, string_pricing, repeated = capsys.readouterr().out.splitlines()
+    assert trailing_unit.startswith(
+        'Avian: skipped a row it cannot read for trailing-unit; update it by hand. InvalidOperation: '
+    )
+    assert string_pricing == (
+        'Avian: skipped a row it cannot read for string-pricing; update it by hand. '
+        "AttributeError: 'str' object has no attribute 'get'"
+    )
+    assert repeated.startswith('Avian: skipped a row it cannot read for repeated; update it by hand. ')
+
+
 def test_avian_adds_new_models_and_appends_a_dated_price_keeping_unreported_keys(tmp_path: Path) -> None:
     provider_path = tmp_path / 'avian.yml'
     provider_path.write_text(

@@ -74,6 +74,30 @@ def test_parse_pricing_page_rejects_a_page_without_the_token_table() -> None:
         source_baseten.parse_pricing_page('<html></html>')
 
 
+def test_parse_pricing_page_reports_a_row_in_a_new_shape_and_reads_the_others(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    page = pricing_page(r'[\"GLM-4.7\",null,\"$$0.12\",\"$$2.20\"]', GPT_ROW)
+
+    assert source_baseten.parse_pricing_page(page) == [('GPT OSS 120B', ['$$0.10', '—', '$$0.50'])]
+    assert capsys.readouterr().out == (
+        'Baseten: skipped a row it cannot read; update it by hand. '
+        'Unexpected Baseten pricing row: [\\"GLM-4.7\\",null,\\"$$0.12\\",\\"$$2.20\\"\n'
+    )
+
+
+def test_parse_catalog_reports_an_entry_in_a_new_shape_and_reads_the_others(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    page = CATALOG_PAGE.replace('context:200,', 'context:2e2,')
+
+    assert [model.id for model in source_baseten.parse_catalog(page)] == ['openai/gpt-oss-120b']
+    assert capsys.readouterr().out == (
+        'Baseten: skipped a row it cannot read; update it by hand. Unexpected Baseten catalog entry: '
+        '{model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:2e2,maxOutput:200}\n'
+    )
+
+
 def test_parse_models_reports_an_unreadable_row_and_reads_the_others(capsys: pytest.CaptureFixture[str]) -> None:
     page = pricing_page(GLM_ROW.replace('$$2.20', 'Contact us'), GPT_ROW)
 

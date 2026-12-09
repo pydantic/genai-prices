@@ -65,5 +65,20 @@ def test_ovhcloud_main_fetches_recorded_catalog(tmp_path: Path, capsys: pytest.C
     assert capsys.readouterr().out == snapshot('OVHcloud prices updated: 13 added, 0 updated\n')
 
 
+def test_ovhcloud_reports_an_unreadable_model_and_reads_the_others(capsys: pytest.CaptureFixture[str]):
+    infos = get_model_infos(
+        [
+            {'id': 'priced-in-words', 'pricing': {'prompt': 'free tier', 'completion': '0.0000005'}},
+            {'id': 'gpt-oss-120b', 'pricing': {'prompt': '0.00000009', 'completion': '0.00000047'}},
+        ]
+    )
+
+    assert [info.id for info in infos] == ['gpt-oss-120b']
+    assert capsys.readouterr().out == (
+        'OVHcloud: skipped a row it cannot read for priced-in-words; update it by hand. '
+        "could not convert string to float: 'free tier'\n"
+    )
+
+
 def test_ovhcloud_skips_models_without_pricing():
     assert list(get_model_infos([{'id': 'without-pricing'}])) == []

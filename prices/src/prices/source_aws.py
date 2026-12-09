@@ -9,7 +9,7 @@ from typing import Any
 import httpx2
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
-from prices.update import ProviderYaml, report_manual_update
+from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
 
 OFFER_URL = 'https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{offer}/current/us-east-1/index.json'
@@ -116,31 +116,34 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
 
 def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
     rates: dict[str, dict[str, Decimal]] = {}
-    unhandled: dict[str, str] = {}
+    # A model is priced by several SKUs, so one unreadable SKU keeps the whole model unchanged.
+    unreadable: set[str] = set()
     for offer_code, model_ids in MODEL_IDS.items():
         offer = offers[offer_code]
         for sku, terms in offer['terms']['OnDemand'].items():
-            attributes: dict[str, str] = offer['products'][sku]['attributes']
-            ids = model_ids.get(attributes.get('model') or attributes.get('titanModel') or '')
-            if ids is None:
-                continue
-            usage = re.sub(r'[^a-z0-9]', '', re.sub(r'^USE1-(MP:USE1_)?', '', attributes['usagetype']).lower())
-            model_id = ids[1] if 'global' in usage else ids[0]
-            for term in terms.values():
-                for dimension in term['priceDimensions'].values():
-                    scale = UNIT_SCALES.get(dimension['unit'].replace('1k', '1K'))
-                    price = Decimal(dimension['pricePerUnit']['USD'])
-                    if model_id is None or scale is None or not price or SKIPPED_USAGE.search(usage):
-                        continue
-                    key = _price_key(usage)
-                    price = (price * scale).normalize()
-                    model_rates = rates.setdefault(model_id, {})
-                    if key is None:
-                        unhandled.setdefault(model_id, f'an unrecognised token usage type {usage!r}')
-                    elif model_rates.setdefault(key, price) != price:
-                        unhandled.setdefault(model_id, f'conflicting {key} rates')
-    for model_id, problem in unhandled.items():
-        report_manual_update(f'AWS: kept {model_id} unchanged, the price list has {problem}; update it by hand')
+            with skipping_unreadable_row('AWS', unreadable) as row:
+                attributes: dict[str, str] = offer['products'][sku]['attributes']
+                ids = model_ids.get(attributes.get('model') or attributes.get('titanModel') or '')
+                if ids is None:
+                    continue
+                usage = re.sub(r'[^a-z0-9]', '', re.sub(r'^USE1-(MP:USE1_)?', '', attributes['usagetype']).lower())
+                model_id = ids[1] if 'global' in usage else ids[0]
+                if model_id is None or SKIPPED_USAGE.search(usage):
+                    continue
+                row.model_ids.add(model_id)
+                for term in terms.values():
+                    for dimension in term['priceDimensions'].values():
+                        scale = UNIT_SCALES.get(dimension['unit'].replace('1k', '1K'))
+                        if scale is None:
+                            continue
+                        if not (price := Decimal(dimension['pricePerUnit']['USD'])):
+                            continue
+                        key = _price_key(usage)
+                        if key is None:
+                            raise UnreadableRowError(f'unrecognised token usage type {usage!r}')
+                        price = (price * scale).normalize()
+                        if rates.setdefault(model_id, {}).setdefault(key, price) != price:
+                            raise UnreadableRowError(f'conflicting {key} rates')
     return [
         ModelInfo(
             id=model_id,
@@ -149,7 +152,7 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
             prices_checked=date.today(),
         )
         for model_id, model_rates in rates.items()
-        if model_id not in unhandled
+        if model_id not in unreadable
     ]
 
 

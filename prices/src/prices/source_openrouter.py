@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx2
-from pydantic import BaseModel
+from pydantic import BaseModel, JsonValue
 
 from . import source_prices
 from .prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice, Tier, TieredPrices
@@ -163,6 +163,12 @@ class OpenRouterPricing(BaseModel, extra='allow'):
 
 class OpenRouterResponse(BaseModel):
     data: list[OpenRouterModel]
+
+
+class OpenRouterModelList(BaseModel):
+    """The model list, left unvalidated so each model can be read on its own."""
+
+    data: list[dict[str, JsonValue]]
 
 
 class OpenRouterEndpoint(BaseModel):
@@ -373,19 +379,29 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
     """Update only the `openrouter` provider's prices, keeping a dated entry for every rate change."""
     with httpx2.Client(timeout=30.0, follow_redirects=True) as client:
         by_id: dict[str, OpenRouterModel] = {}
+        unreadable: set[str] = set()
         for params in MODEL_LIST_PARAMS:
             response = client.get(MODELS_URL, params=params)
             response.raise_for_status()
-            for model in OpenRouterResponse.model_validate_json(response.content).data:
-                by_id.setdefault(model.id, model)
+            for entry in OpenRouterModelList.model_validate_json(response.content).data:
+                with skipping_unreadable_row('OpenRouter', unreadable) as row:
+                    if isinstance(model_id := entry.get('id'), str):
+                        row.model_ids.add(model_id)
+                    model = OpenRouterModel.model_validate(entry)
+                    by_id.setdefault(model.id, model)
         listed: list[OpenRouterModel] = []
         for model in by_id.values():
-            if model.has_fixed_price():
-                response = client.get(f'{MODELS_URL}/{model.id}/endpoints')
-                response.raise_for_status()
+            if model.id in unreadable:
+                continue
+            if not model.has_fixed_price():
+                listed.append(model)
+                continue
+            response = client.get(f'{MODELS_URL}/{model.id}/endpoints')
+            response.raise_for_status()
+            with skipping_unreadable_row('OpenRouter') as row:
+                row.model_ids.add(model.id)
                 endpoints = OpenRouterEndpointsResponse.model_validate_json(response.content).data.endpoints
-                model = model.model_copy(update={'pricing': representative_pricing(model, endpoints)})
-            listed.append(model)
+                listed.append(model.model_copy(update={'pricing': representative_pricing(model, endpoints)}))
     models = parse_provider_models(listed)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/openrouter.yml')
     models = [settled(model, provider_yaml) for model in models]

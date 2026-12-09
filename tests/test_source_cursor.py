@@ -174,6 +174,35 @@ UNREADABLE_GROK_4_6 = '* Grok 4.6 (SpaceXSI): input Contact sales, cache write -
                 'composer-2.5-fast',
             ],
         ),
+        (
+            # A row in a new shape leaves its model unchanged rather than dropped without a note.
+            PRICING_MARKDOWN.replace('500k (SpaceXSI): input $4/M, cache write -,', '500k (SpaceXSI): input $4/M,'),
+            'Cursor: skipped a row it cannot read for grok-4.7-500k; update it by hand. Unexpected Cursor pricing row: '
+            '* Grok 4.7 500k (SpaceXSI): input $4/M, cache read $1/M, output $12/M\n',
+            [
+                'grok-4.7-fast',
+                'grok-4.6',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
+        ),
+        (
+            PRICING_MARKDOWN.replace('* Grok 4.6 (SpaceXSI):', '* Grok 4.6:'),
+            'Cursor: skipped a row it cannot read; update it by hand. Unexpected Cursor pricing row: '
+            '* Grok 4.6: input $2/M, cache write -, cache read $0.5/M, output $6/M\n',
+            [
+                'grok-4.7',
+                'grok-4.7-fast',
+                'grok-4.6-fast',
+                'grok-4.5',
+                'grok-4.5-fast',
+                'composer-2.5',
+                'composer-2.5-fast',
+            ],
+        ),
     ],
 )
 def test_parse_pricing_markdown_reports_an_unreadable_price_and_reads_the_others(

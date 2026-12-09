@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import TypeAlias
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Provider, StartDateConstraint, Tier, TieredPrices
-from prices.update import ProviderYaml, report_manual_update
+from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import get_markdown, package_dir
 
 PRICING_URL = 'https://aistudio.google.com/docs/pricing.md'
@@ -23,7 +23,13 @@ RATE = re.compile(
     r'(?: \((?P<modalities>[a-z /,]+)\))?'
     r'(?: (?P<when>through|starting) (?P<date>\w+ \d+, \d{4})\.)?'
 )
-SEARCH_RATE = re.compile(r'then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)')
+# A free quota, then one rate per 1,000 searches; any other text in the cell makes the model unreadable.
+SEARCH_RATE = re.compile(
+    r'(?:[^$]*, )?then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)'
+    r'(?: for text and image-based grounding)?'
+    r'(?: \(subject to a \[daily cap\]\([^)]*\) of [\d,]+ requests per day\))?\.?'
+)
+MODALITIES = {'text', 'image', 'audio', 'video'}
 NOISE = [
     re.compile(r'{% sup %}[^{]*{% /sup %}'),
     re.compile(r',? equivalent to .*$', re.IGNORECASE),
@@ -51,11 +57,7 @@ MODALITY_KEYS = {
 Rate: TypeAlias = 'Decimal | TieredPrices'
 
 
-class UnreadablePriceError(ValueError):
-    """A pricing cell the parser cannot turn into rates without guessing."""
-
-
-class ScheduledRateError(UnreadablePriceError):
+class ScheduledRateError(UnreadableRowError):
     """A rate that starts after the day the page is read, so only a dated entry can record it."""
 
     def __init__(self, start: date) -> None:
@@ -68,6 +70,7 @@ def parse_pricing_markdown(
 ) -> list[ModelInfo]:
     today = today or date.today()
     models: list[ModelInfo] = []
+    unreadable: set[str] = set()
     for section in re.split(r'^## ', markdown, flags=re.MULTILINE)[1:]:
         heading, _, body = section.partition('\n')
         heading = re.sub(r'\s*{%.*?%}', '', heading)
@@ -75,28 +78,28 @@ def parse_pricing_markdown(
         table = MARKDOC_TABLE.search(body.split('{% tab title="Standard" %}', 1)[-1])
         if not model_ids or table is None:
             continue
-        header, *rows = _markdoc_rows(table[1])
-        if len(header) != 3 or 'per 1M tokens' not in header[2]:
-            print(f'Google: skipped {heading}, its prices are not per 1M tokens')
-            continue
-        cells = {label: paid for label, _, paid in rows}
-        try:
-            prices = _prices(cells, today)
-        except ScheduledRateError as e:
-            if provider is None or not all(_records(provider.find_model(i), e.start, cells) for i in model_ids):
-                report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
-            continue
-        except UnreadablePriceError as e:
-            report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
-            continue
-        if prices.input_mtok is None:
-            print(f'Google: skipped {heading}, it has no paid input price')
-            continue
-        models.extend(
-            ModelInfo(id=model_id, match=ClauseEquals(equals=model_id), prices=prices, prices_checked=today)
-            for model_id in model_ids
-        )
-    return models
+        with skipping_unreadable_row('Google', unreadable) as row:
+            row.model_ids.update(model_ids)
+            header, *rows = _markdoc_rows(table[1])
+            if len(header) != 3 or 'per 1M tokens' not in header[2]:
+                print(f'Google: skipped {heading}, its prices are not per 1M tokens')
+                continue
+            cells = {label: paid for label, _, paid in rows}
+            try:
+                prices = _prices(cells, today)
+            except ScheduledRateError as e:
+                if provider is None or not all(_records(provider.find_model(i), e.start, cells) for i in model_ids):
+                    report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
+                continue
+            if prices.input_mtok is None:
+                print(f'Google: skipped {heading}, it has no paid input price')
+                continue
+            models.extend(
+                ModelInfo(id=model_id, match=ClauseEquals(equals=model_id), prices=prices, prices_checked=today)
+                for model_id in model_ids
+            )
+    # A model with an unreadable section keeps its prices, rather than taking them from another section.
+    return [model for model in models if model.id not in unreadable]
 
 
 def main(provider_path: Path | None = None) -> None:
@@ -119,7 +122,7 @@ def get_google_prices() -> None:  # pragma: no cover - thin CLI alias for main
 def _records(model: ModelInfo | None, start: date, cells: dict[str, str]) -> bool:
     try:
         scheduled = {key: rate for key, rate in _prices(cells, start) if rate is not None}
-    except UnreadablePriceError:
+    except UnreadableRowError:
         return False
     entries = model.prices if model is not None and isinstance(model.prices, list) else []
     return any(
@@ -142,7 +145,7 @@ def _markdoc_rows(table: str) -> list[list[str]]:
             elif line:
                 cells[-1] += f' {line}'
         if rows and len(cells) != len(rows[0]):
-            raise ValueError(f'Table row has {len(cells)} cells, header has {len(rows[0])}: {cells}')
+            raise UnreadableRowError(f'Table row has {len(cells)} cells, header has {len(rows[0])}: {cells}')
         rows.append(cells)
     return rows
 
@@ -151,8 +154,13 @@ def _prices(cells: dict[str, str], today: date) -> ModelPrice:
     keys: dict[str, Rate] = {}
     for label, cell in cells.items():
         if label.startswith('Grounding with Google') and 'Search' in label:
-            if search := SEARCH_RATE.search(cell):
-                keys['web_searches_kcount'] = Decimal(search[1])
+            if cell.strip() in ('Not available', ''):
+                continue
+            if (search := SEARCH_RATE.fullmatch(cell.strip())) is None:
+                raise UnreadableRowError(f'unreadable search price {cell!r}')
+            if 'web_searches_kcount' in keys:
+                raise UnreadableRowError('web_searches_kcount is priced twice')
+            keys['web_searches_kcount'] = Decimal(search[1])
             continue
         row = next((row for prefix, row in ROWS.items() if label.startswith(prefix)), None)
         # Gemini Decision 1 lists its output price as "Not applicable (0 output tokens)".
@@ -160,7 +168,7 @@ def _prices(cells: dict[str, str], today: date) -> ModelPrice:
             continue
         for key, rate in _cell_rates(row, cell, today).items():
             if key in keys:
-                raise UnreadablePriceError(f'{key} is priced twice')
+                raise UnreadableRowError(f'{key} is priced twice')
             keys[key] = rate
     return ModelPrice.model_validate(keys)
 
@@ -172,7 +180,7 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
     text = ' '.join(text.split())
     matches = list(RATE.finditer(text))
     if not matches or ' '.join(m[0] for m in matches) != text:
-        raise UnreadablePriceError(f'unreadable price {cell!r}')
+        raise UnreadableRowError(f'unreadable price {cell!r}')
 
     # A "through <date>." or "starting <date>." clause dates every rate since the previous clause.
     current: list[re.Match[str]] = []
@@ -192,18 +200,21 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
     tiers = [m for m in current if m['op']]
     if tiers:
         if [m['op'] for m in current] != ['<=', '>'] or tiers[0]['threshold'] != tiers[1]['threshold']:
-            raise UnreadablePriceError(f'unpaired prompt-size tiers in {cell!r}')
+            raise UnreadableRowError(f'unpaired prompt-size tiers in {cell!r}')
         tier = Tier(start=int(tiers[0]['threshold']) * 1000, price=Decimal(tiers[1]['price']))
         return {f'{row}_mtok': TieredPrices(base=Decimal(tiers[0]['price']), tiers=[tier])}
 
     for match in current:
         modalities = set(re.split(r'\s*(?:/|,|\band\b)\s*', match['modalities'] or 'text'))
         modalities = {modality.removesuffix('s') for modality in modalities} - {'thinking'}
+        # A qualifier that names no modality, such as `(promotional)`, must not read as the text rate.
+        if any(modality.split()[-1] not in MODALITIES for modality in modalities):
+            raise UnreadableRowError(f'unexpected modalities in {cell!r}')
         if 'text' in modalities or row not in MODALITY_KEYS or len(current) == 1:
             keys = {f'{row}_mtok'}
         else:
             keys = {MODALITY_KEYS[row].get(modality, '') for modality in modalities}
         if '' in keys or keys & rates.keys():
-            raise UnreadablePriceError(f'unexpected modalities in {cell!r}')
+            raise UnreadableRowError(f'unexpected modalities in {cell!r}')
         rates |= dict.fromkeys(keys, Decimal(match['price']))
     return rates

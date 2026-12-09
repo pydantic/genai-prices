@@ -6,7 +6,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
 
 from prices import source_mistral
 from prices.prices_types import (
@@ -103,9 +102,19 @@ def test_mistral_reports_a_model_listed_at_conflicting_rates(capsys: pytest.Capt
         ),
     ],
 )
-def test_mistral_rejects_a_catalog_model_in_an_unexpected_shape(model: dict[str, object], missing: str) -> None:
-    with pytest.raises(ValidationError, match=missing):
-        source_mistral.parse_pricing_page(pricing_page(model))
+def test_mistral_reports_a_catalog_model_in_an_unexpected_shape_and_reads_the_others(
+    model: dict[str, object], missing: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    embed = catalog_model('Mistral Embed', ['mistral-embed'], ('Input', 0.1, '/M Tokens'))
+    # The page repeats the model under related models, where its readable copy must not price it.
+    readable = catalog_model('Codestral', ['codestral'], ('Input', 0.3, '/M Tokens'))
+
+    models = source_mistral.parse_pricing_page(pricing_page(model, embed, readable))
+
+    assert [model.id for model in models] == ['mistral-embed']
+    note = capsys.readouterr().out
+    assert note.startswith('Mistral: skipped a row it cannot read for codestral; update it by hand. ')
+    assert missing in note
 
 
 @pytest.mark.vcr()

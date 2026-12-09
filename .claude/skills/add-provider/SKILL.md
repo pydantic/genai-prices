@@ -77,6 +77,9 @@ Add `prices/src/prices/source_<provider>.py`, following `source_novita.py` (JSON
   trusted
 - raise `UnreadableRowError` inside `skipping_unreadable_row(...)` for a problem confined to one row, such as a new price
   format or a duplicated model. The importer then reports that row for manual review and still updates the other models
+- match each row and price cell with `fullmatch`, and raise `UnreadableRowError` for a row that fails it, because
+  `search`, `match` and `findall` import the leading price of a cell with a new qualifier and drop a row in a new shape
+  without a note
 - report every other change a person must apply with `report_manual_update`, not `print`. Only its notes reach the
   manual review issue
 

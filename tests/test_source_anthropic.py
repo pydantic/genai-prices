@@ -86,6 +86,15 @@ def skipped_for(model_id: str) -> str:
             ['claude-fable-5-1', 'claude-opus-4-0', 'claude-haiku-5-5'],
         ),
         (
+            # A row with an unknown qualifier, such as introductory pricing, is not the model's standard price.
+            PRICING_MARKDOWN.replace('| Claude Haiku 3.5 |', '| Claude Haiku 3.5 (introductory pricing) |'),
+            [
+                f'{SKIPPED}Unexpected Anthropic pricing row: | Claude Haiku 3.5 (introductory pricing) | '
+                f'{HAIKU_3_5_RATES}'
+            ],
+            ['claude-fable-5-1', 'claude-opus-4-0', 'claude-haiku-5-5'],
+        ),
+        (
             PRICING_MARKDOWN.replace('| $1.60 / MTok |', '|'),
             [
                 f'{skipped_for("claude-3-5-haiku-latest")}Unexpected Anthropic pricing row: '
