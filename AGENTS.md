@@ -231,10 +231,12 @@ closure rules.
   (`tests/prices_as_of.py`), `timestamp: PRICES_AS_OF` (`packages/js/src/__tests__/pricesAsOf.ts`),
   `Timestamp: pricesAsOf` (`packages/go/api_test.go`), `.with_timestamp(prices_as_of())`
   (`packages/rust/tests/common/mod.rs`), or `--timestamp` for the CLI. A test without one prices at the current time,
-  so the next dated rate change from `Update prices` fails it and holds back every other provider's update.
+  so the next dated rate change from `Update prices` fails it and holds back every other provider's update. A test of
+  the current-time default takes no timestamp: mark its call with a `unpinned-request-timestamp: <reason>` comment on
+  the call or the line above.
 - Price changes are asserted in `tests/test_price_calc.py`, `tests/test_price_regressions.py`,
-  `packages/js/src/__tests__/` and `packages/go/api_test.go`. Update the expected values; don't weaken or delete
-  the assertion.
+  `packages/js/src/__tests__/`, `packages/go/api_test.go` and `packages/rust/tests/`. Update the expected values;
+  don't weaken or delete the assertion.
 - Use `make test-all-python` to test across Python 3.11-3.15
 
 ### Python/JS/Go/Rust parity

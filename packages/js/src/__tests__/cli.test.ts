@@ -85,7 +85,7 @@ describe('genai-prices CLI', () => {
   })
 
   it('prices a bare model name without the calc command', async () => {
-    const { code, stdout } = await runCli('gpt-4o', '--input-tokens', '1000', '--timestamp=2026-12-09')
+    const { code, stdout } = await runCli('gpt-4o', '--input-tokens', '1000', `--timestamp=${PRICES_AS_OF.toISOString()}`)
 
     expect(code).toBe(0)
     expect(stdout).toContain('      Provider: OpenAI\n')
@@ -115,7 +115,13 @@ describe('genai-prices CLI', () => {
       )
     )
 
-    const result = await runCli('calc', 'testing:cli-auto-update-only', '--input-tokens=1000000', '--auto-update', '--timestamp=2026-12-09')
+    const result = await runCli(
+      'calc',
+      'testing:cli-auto-update-only',
+      '--input-tokens=1000000',
+      '--auto-update',
+      `--timestamp=${PRICES_AS_OF.toISOString()}`
+    )
 
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
@@ -167,7 +173,7 @@ describe('genai-prices CLI', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined)
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('unavailable', { status: 503 }))
-    const httpError = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--auto-update', '--timestamp=2026-12-09')
+    const httpError = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--auto-update', `--timestamp=${PRICES_AS_OF.toISOString()}`)
     expect(httpError.code).toBe(1)
     expect(httpError.stdout).toBe('')
     expect(httpError.stderr).toBe('Failed to update genai-prices data: genai-prices data download failed: 503')
@@ -179,7 +185,13 @@ describe('genai-prices CLI', () => {
     expect(networkError.stderr).toBe('Failed to update genai-prices data: network timeout')
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(JSON.stringify({ not: 'an array' }), { status: 200 }))
-    const invalidPayload = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--auto-update', '--timestamp=2026-12-09')
+    const invalidPayload = await runCli(
+      'calc',
+      'gpt-4o',
+      '--input-tokens=1000',
+      '--auto-update',
+      `--timestamp=${PRICES_AS_OF.toISOString()}`
+    )
     expect(invalidPayload.code).toBe(1)
     expect(invalidPayload.stdout).toBe('')
     expect(invalidPayload.stderr).toBe('Failed to update genai-prices data: Expected Provider[] in downloaded genai-prices data')
@@ -188,7 +200,7 @@ describe('genai-prices CLI', () => {
   it('calc without --auto-update makes no network requests and matches embedded output', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
     const usage = { input_tokens: 1000 }
-    const result = await runCli('calc', 'gpt-4o', '--input-tokens=1000', '--timestamp=2026-12-09')
+    const result = await runCli('calc', 'gpt-4o', '--input-tokens=1000', `--timestamp=${PRICES_AS_OF.toISOString()}`)
 
     expect(result.code).toBe(0)
     expect(fetchMock).not.toHaveBeenCalled()
@@ -201,7 +213,7 @@ describe('genai-prices CLI', () => {
       'not-a-model-anyone-sells',
       'openai:gpt-4o',
       '--input-tokens=abc',
-      '--timestamp=2026-12-09'
+      `--timestamp=${PRICES_AS_OF.toISOString()}`
     )
 
     expect(code).toBe(1)

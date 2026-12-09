@@ -54,7 +54,7 @@ def _cli_prices(arguments: list[str]) -> bool:
 
 
 PYTHON_FIX = 'pass genai_request_timestamp=PRICES_AS_OF (tests/prices_as_of.py)'
-CLI_FIX = "pass the CLI '--timestamp', for example --timestamp=2026-12-09"
+CLI_FIX = "pass the CLI '--timestamp' set to PRICES_AS_OF"
 
 
 def python_violations(path: str, source: str) -> list[Violation]:
