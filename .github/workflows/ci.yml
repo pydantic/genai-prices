@@ -61,7 +61,7 @@ jobs:
         with:
           cache: npm # zizmor: ignore[cache-poisoning] -- Job does not produce release artifacts and does not have sensitive permissions
       - run: npm ci
-      - run: node --test scripts/require_node_modules.test.cjs
+      - run: node --test scripts/require_node_modules.test.cjs scripts/refresh_data.test.cjs
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.0.0
         with:
           go-version-file: packages/go/go.mod
@@ -112,6 +112,23 @@ jobs:
           uv sync --all-packages --all-extras --resolution lowest-direct
           uv run --no-sync pytest -m "not requires_latest_pydantic"
 
+  # A test that prices a model without pinning the request timestamp breaks on the day a scheduled price takes
+  # effect. This job, and a step in test-js, test-go and test-rust, run the tests as of each future price start
+  # date, so such a test fails on the PR that adds it.
+  test-python-future-start-dates:
+    name: test py at future start dates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.12.1"
+          enable-cache: true # zizmor: ignore[cache-poisoning] -- Job does not produce release artifacts and does not have sensitive permissions
+      - run: uv sync --frozen --all-packages --all-extras
+      - run: scripts/run_at_future_start_dates.sh uv run pytest
+
   coverage:
     runs-on: ubuntu-latest
     needs: [test-python]
@@ -157,6 +174,8 @@ jobs:
 
       - run: npm run ci
 
+      - run: scripts/run_at_future_start_dates.sh npm test
+
   test-go:
     runs-on: ubuntu-latest
     steps:
@@ -175,6 +194,8 @@ jobs:
           # config verify downloads the schema from golangci-lint.run, which times out in CI
           verify: false
       - run: make test-go
+      - working-directory: packages/go
+        run: ../../scripts/run_at_future_start_dates.sh go test ./...
 
   test-rust:
     runs-on: ubuntu-latest
@@ -190,6 +211,10 @@ jobs:
           tool: cargo-llvm-cov
       - run: make lint-rust
       - run: make test-rust
+      - working-directory: packages/rust
+        env:
+          RUSTFLAGS: --cfg genai_prices_test_date
+        run: ../../scripts/run_at_future_start_dates.sh cargo test --locked
       - name: check the minimum supported Rust version
         working-directory: packages/rust
         run: |
@@ -216,7 +241,16 @@ jobs:
   # https://github.com/marketplace/actions/alls-green#why used for branch protection checks
   check:
     if: always()
-    needs: [price-check-agent, pre-commit, test-python, coverage, test-js, test-go, test-rust, v2-schema-frozen]
+    needs:
+      - price-check-agent
+      - pre-commit
+      - test-python
+      - test-python-future-start-dates
+      - coverage
+      - test-js
+      - test-go
+      - test-rust
+      - v2-schema-frozen
     runs-on: ubuntu-latest
     steps:
       - name: Decide whether the needed jobs succeeded or failed

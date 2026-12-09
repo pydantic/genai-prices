@@ -280,6 +280,13 @@ test-rust: ## Test the Rust crate; fails below 95% line coverage
 	cd packages/rust && cargo llvm-cov --locked --fail-under-lines 95
 	cd packages/rust && cargo test --locked --no-default-features
 
+.PHONY: test-future-start-dates
+test-future-start-dates: ## Run the Python, JS, Go and Rust tests as of each future price start date
+	scripts/run_at_future_start_dates.sh uv run pytest
+	scripts/run_at_future_start_dates.sh npm test
+	cd packages/go && ../../scripts/run_at_future_start_dates.sh go test ./...
+	cd packages/rust && RUSTFLAGS='--cfg genai_prices_test_date' ../../scripts/run_at_future_start_dates.sh cargo test --locked
+
 .PHONY: all
 all: build package-data format format-go format-rust lint lint-go lint-rust typecheck testcov test-js test-go test-rust ## Run all builds, checks, and tests
 

@@ -2918,7 +2918,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          "Global cross-Region inference, priced 10% below in-Region and Geo, and identical to OpenAI's own list price. Cross-Region inference launched 2026-08-17. Cache writes (30m TTL) are billed at 1.25x the input rate. Above 272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. AWS cut Sol input prices by 20% and output prices by 33.3% on 2026-08-21, quoting the global rates ($4 input, $20 output); the unconstrained entry keeps the four days of rates between global availability and the cut. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/",
+          "Global cross-Region inference, priced 10% below in-Region/Geo and matching OpenAI's list price (launched 2026-08-17). Cache writes (30m) are 1.25x input; >272K input tokens are 2x input/cache and 1.5x output (tier start 272000). AWS cut Sol to $4/$20 on 2026-08-21 and restored $5/$30 on 2026-12-01 (effectiveDate 2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/",
         prices: [
           {
             prices: {
@@ -2999,6 +2999,50 @@ export const data: Provider[] = [
                   {
                     start: 272000,
                     price: 30,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
                   },
                 ],
               },
@@ -5150,7 +5194,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m TTL) are billed at 1.25x input; above 272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Sol input prices fell 20% and output prices 33.3% on 2026-08-21; the announcement quotes the global rates, and the in-Region and Geo rates moved with them. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/',
+          'In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m) are 1.25x input; >272K input tokens are 2x input/cache and 1.5x output (tier start 272000). Sol dropped to $4.40/$22 on 2026-08-21 and returned to $5.50/$33 on 2026-12-01 (effectiveDate 2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/',
         prices: [
           {
             prices: {
@@ -5231,6 +5275,50 @@ export const data: Provider[] = [
                   {
                     start: 272000,
                     price: 33,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 11,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.875,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 13.75,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.55,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 33,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 49.5,
                   },
                 ],
               },
@@ -7363,6 +7451,33 @@ export const data: Provider[] = [
             {
               equals: 'clairic',
             },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          'Input only; output is not charged. $0.10 per million tokens was a launch promotion until 1 December 2026, then $0.24: https://developers.cloudflare.com/workers-ai/platform/pricing/',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.1,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.24,
+            },
+          },
+        ],
+      },
+      {
+        id: '@cf/cloudflare/clairic-flash',
+        name: 'Clairic Flash',
+        match: {
+          or: [
             {
               equals: '@cf/cloudflare/clairic-flash',
             },
@@ -7371,7 +7486,9 @@ export const data: Provider[] = [
             },
           ],
         },
-        price_comments: 'Native decision selector and input-only rate: https://developers.cloudflare.com/workers-ai/models/clairic/',
+        context_window: 65536,
+        price_comments:
+          'Input only, $0.10 per million tokens; output is not charged. Unlike Clairic, its price did not change on 1 December 2026: https://developers.cloudflare.com/workers-ai/platform/pricing/',
         prices: {
           input_mtok: 0.1,
         },
@@ -9535,6 +9652,37 @@ export const data: Provider[] = [
       },
     ],
     models: [
+      {
+        id: 'Amazon-FMR/Ergo',
+        name: 'Amazon Ergo',
+        match: {
+          equals: 'Amazon-FMR/Ergo',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.3,
+          output_mtok: 3,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-06',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
       {
         id: 'Qwen/Qwen3-14B-FP8',
         name: 'Qwen3 14B',
@@ -23389,6 +23537,30 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'MiniMax-M4',
+        name: 'MiniMax-M4',
+        description:
+          '2.74T-parameter (66B active) natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.',
+        match: {
+          or: [
+            {
+              equals: 'MiniMax-M4',
+            },
+            {
+              equals: 'minimax-m4',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read 2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.',
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
+        },
+      },
+      {
         id: 'minimax-01',
         name: 'MiniMax-01',
         description: 'MiniMax-01 combines MiniMax-Text-01 for text generation and MiniMax-VL-01 for image understanding.',
@@ -30224,7 +30396,7 @@ export const data: Provider[] = [
         },
         context_window: 1050000,
         price_comments:
-          'Flex/priority/fast rates verified on 2026-10-12 at https://developers.openai.com/api/docs/pricing. Batch rates verified on 2026-10-14 at https://developers.openai.com/api/docs/pricing. Tier history before this verification is not modeled. Flex cached rates retain half-rate precision. Cache writes are billed at 1.25x the uncached input rate. The 2x input and 1.5x output long-context rates apply to prompts with more than 272K input tokens. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. OpenAI reduced Sol input prices by 20% and output prices by 33% on 2026-08-21. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol, https://developers.openai.com/api/docs/changelog',
+          'Flex/priority/fast rates verified on 2026-10-12 and 2026-12-06 at https://developers.openai.com/api/docs/pricing. Batch rates verified on 2026-10-14 and 2026-12-06 at https://developers.openai.com/api/docs/pricing. Tier history before this verification is not modeled. Flex cached rates retain half-rate precision. Cache writes are billed at 1.25x the uncached input rate. The 2x input and 1.5x output long-context rates apply to prompts with more than 272K input tokens. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. OpenAI reduced Sol input prices by 20% and output prices by 33% on 2026-08-21 for a promotional period that ended on 2026-11-30; standard and tier rates returned to the $5/$30 baseline on 2026-12-01. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol, https://developers.openai.com/api/docs/pricing, https://developers.openai.com/api/docs/changelog',
         prices: [
           {
             prices: {
@@ -30314,6 +30486,52 @@ export const data: Provider[] = [
               storage_searches_kcount: 2.5,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
+                  },
+                ],
+              },
+              web_searches_kcount: 10,
+              storage_searches_kcount: 2.5,
+            },
+          },
         ],
         price_variants: [
           {
@@ -30321,6 +30539,53 @@ export const data: Provider[] = [
               service_tier: 'default',
             },
             prices: {},
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
           },
           {
             when: {
@@ -30366,6 +30631,53 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-12',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 20,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 12.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 2,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 60,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 90,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
               type: 'start_date',
             },
           },
@@ -30422,6 +30734,53 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 20,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 12.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 2,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 60,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 90,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'fast',
+            },
+            prices: {
+              input_mtok: {
                 base: 8,
                 tiers: [
                   {
@@ -30460,6 +30819,53 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-12',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
               type: 'start_date',
             },
           },
@@ -41899,6 +42305,28 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'minimax/minimax-m4',
+        name: 'MiniMax M4',
+        match: {
+          or: [
+            {
+              equals: 'minimax/minimax-m4',
+            },
+            {
+              equals: 'minimax/minimax-m4-20261203',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref: https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints',
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
+        },
+      },
+      {
         id: 'ministral-3b',
         name: 'Ministral 3B',
         match: {
@@ -45335,7 +45763,7 @@ export const data: Provider[] = [
         },
         context_window: 1050000,
         price_comments:
-          'Cache writes are billed at 1.25x the uncached input rate. Long-context tier (>272K prompt tokens) is 2x input and 1.5x output, matching OpenAI. Ref: https://openrouter.ai/api/v1/models (pricing.overrides).',
+          'Cache writes are billed at 1.25x the uncached input rate. Long-context tier (>272K prompt tokens) is 2x input and 1.5x output, matching OpenAI. Promotional rates ended on 2026-11-30 and standard rates returned to $5/$30 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models (pricing.overrides).',
         prices: [
           {
             prices: {
@@ -45421,6 +45849,50 @@ export const data: Provider[] = [
               },
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
+                  },
+                ],
+              },
+            },
+          },
         ],
       },
       {
@@ -45437,44 +45909,94 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1050000,
-        prices: {
-          input_mtok: {
-            base: 4,
-            tiers: [
-              {
-                start: 272000,
-                price: 8,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and rates returned to $5/$30 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
+        prices: [
+          {
+            prices: {
+              input_mtok: {
+                base: 4,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 8,
+                  },
+                ],
               },
-            ],
-          },
-          cache_write_mtok: {
-            base: 5,
-            tiers: [
-              {
-                start: 272000,
-                price: 10,
+              cache_write_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
               },
-            ],
-          },
-          cache_read_mtok: {
-            base: 0.4,
-            tiers: [
-              {
-                start: 272000,
-                price: 0.8,
+              cache_read_mtok: {
+                base: 0.4,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.8,
+                  },
+                ],
               },
-            ],
-          },
-          output_mtok: {
-            base: 20,
-            tiers: [
-              {
-                start: 272000,
-                price: 30,
+              output_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 30,
+                  },
+                ],
               },
-            ],
+            },
           },
-        },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
       {
         id: 'openai/gpt-5.6-sol-pro:batch',
@@ -45483,44 +46005,94 @@ export const data: Provider[] = [
           equals: 'openai/gpt-5.6-sol-pro:batch',
         },
         context_window: 1050000,
-        prices: {
-          input_mtok: {
-            base: 2,
-            tiers: [
-              {
-                start: 272000,
-                price: 4,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
+        prices: [
+          {
+            prices: {
+              input_mtok: {
+                base: 2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 4,
+                  },
+                ],
               },
-            ],
-          },
-          cache_write_mtok: {
-            base: 2.5,
-            tiers: [
-              {
-                start: 272000,
-                price: 5,
+              cache_write_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
               },
-            ],
-          },
-          cache_read_mtok: {
-            base: 0.2,
-            tiers: [
-              {
-                start: 272000,
-                price: 0.4,
+              cache_read_mtok: {
+                base: 0.2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.4,
+                  },
+                ],
               },
-            ],
-          },
-          output_mtok: {
-            base: 10,
-            tiers: [
-              {
-                start: 272000,
-                price: 15,
+              output_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 15,
+                  },
+                ],
               },
-            ],
+            },
           },
-        },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
       {
         id: 'openai/gpt-5.6-sol:batch',
@@ -45529,44 +46101,94 @@ export const data: Provider[] = [
           equals: 'openai/gpt-5.6-sol:batch',
         },
         context_window: 1050000,
-        prices: {
-          input_mtok: {
-            base: 2,
-            tiers: [
-              {
-                start: 272000,
-                price: 4,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
+        prices: [
+          {
+            prices: {
+              input_mtok: {
+                base: 2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 4,
+                  },
+                ],
               },
-            ],
-          },
-          cache_write_mtok: {
-            base: 2.5,
-            tiers: [
-              {
-                start: 272000,
-                price: 5,
+              cache_write_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
               },
-            ],
-          },
-          cache_read_mtok: {
-            base: 0.2,
-            tiers: [
-              {
-                start: 272000,
-                price: 0.4,
+              cache_read_mtok: {
+                base: 0.2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.4,
+                  },
+                ],
               },
-            ],
-          },
-          output_mtok: {
-            base: 10,
-            tiers: [
-              {
-                start: 272000,
-                price: 15,
+              output_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 15,
+                  },
+                ],
               },
-            ],
+            },
           },
-        },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
       {
         id: 'openai/gpt-5.6-terra',
@@ -49311,6 +49933,27 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.016,
           output_mtok: 0.47,
+        },
+      },
+      {
+        id: 'qwen/qwen4-35b-a3b',
+        name: 'Qwen4 35B A3B',
+        match: {
+          or: [
+            {
+              equals: 'qwen/qwen4-35b-a3b',
+            },
+            {
+              equals: 'qwen/qwen4-35b-a3b-20261203',
+            },
+          ],
+        },
+        price_comments:
+          'Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora, PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice 0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints',
+        prices: {
+          input_mtok: 0.06,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.36,
         },
       },
       {
