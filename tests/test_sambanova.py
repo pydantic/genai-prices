@@ -53,6 +53,7 @@ def test_sambanova_extract_usage() -> None:
     extracted = extract_usage(
         response_data,
         provider_api_url='https://api.sambanova.ai/v1/chat/completions',
+        api_flavor='chat',
     )
 
     assert extracted.provider.id == 'sambanova'

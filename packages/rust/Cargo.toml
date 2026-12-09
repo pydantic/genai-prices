@@ -33,7 +33,7 @@ chrono = { version = "0.4.38", default-features = false, features = ["std"] }
 serde = { version = "1.0.180", features = ["derive"] }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)", "cfg(genai_prices_test_date)"] }
 missing_docs = "warn"
 unsafe_code = "deny"
 

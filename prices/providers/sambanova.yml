@@ -16,7 +16,8 @@ price_comments: >-
 
 extractors:
   # SambaNova's OpenAI-compatible chat completions API.
-  - root: usage
+  - api_flavor: chat
+    root: usage
     model_path: model
     mappings:
       - path: prompt_tokens

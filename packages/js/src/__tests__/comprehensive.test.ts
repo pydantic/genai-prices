@@ -296,7 +296,7 @@ describe('Comprehensive API Tests', () => {
       ['openai', 'gpt-5.5', 272_001, 5, 10],
       ['openai', 'gpt-5.5-pro', 272_001, 30, 60],
       ['openai', 'gpt-5.6-luna', 272_001, 0.2, 0.4],
-      ['openai', 'gpt-5.6-sol', 272_001, 4, 8],
+      ['openai', 'gpt-5.6-sol', 272_001, 5, 10],
       ['openai', 'gpt-5.6-terra', 272_001, 2, 4],
       ['openai', 'gpt-6.1-sol', 272_001, 2, 4],
       ['openai', 'gpt-6.1-terra', 272_001, 1, 2],
@@ -340,9 +340,9 @@ describe('Comprehensive API Tests', () => {
       const result = calcPrice(usage, 'gpt-5.6-sol', { providerId: 'openai' })
 
       expect(result).not.toBeNull()
-      expect(result!.input_price).toBeCloseTo(2.24)
-      expect(result!.output_price).toBeCloseTo(0.3)
-      expect(result!.total_price).toBeCloseTo(2.54)
+      expect(result!.input_price).toBeCloseTo(2.8)
+      expect(result!.output_price).toBeCloseTo(0.45)
+      expect(result!.total_price).toBeCloseTo(3.25)
     })
   })
 
