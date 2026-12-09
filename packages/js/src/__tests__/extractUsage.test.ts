@@ -5,6 +5,7 @@ import type { Provider } from '../types'
 
 import { data } from '../data'
 import { calcPrice, extractUsage } from '../index'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 const anthropicProvider: Provider = data.find((provider) => provider.id === 'anthropic')!
 const arceeProvider: Provider = data.find((provider) => provider.id === 'arcee')!
@@ -98,7 +99,7 @@ describe('extractUsage', () => {
         output_tokens: 40,
       })
 
-      const price = calcPrice(usage, model!, { providerId: 'cursor' })
+      const price = calcPrice(usage, model!, { providerId: 'cursor', timestamp: PRICES_AS_OF })
       expect(price?.input_price).toBeCloseTo(0.00051, 8)
       expect(price?.output_price).toBeCloseTo(0.00048, 8)
       expect(price?.total_price).toBeCloseTo(0.00099, 8)
@@ -144,7 +145,7 @@ describe('extractUsage', () => {
       expect(usage).toEqual({ input_tokens: 285, output_tokens: 23 })
       expect(extractUsage(openrouterProvider, responseData)).toEqual({ model, usage })
       for (const providerId of ['openrouter', 'typesafe']) {
-        const price = calcPrice(usage, model!, { providerId })
+        const price = calcPrice(usage, model!, { providerId, timestamp: PRICES_AS_OF })
         expect(price?.model.id).toBe(providerId === 'openrouter' ? 'typesafe/jev-1.14' : 'jev-1.14.0')
         expect(price?.total_price).toBeCloseTo(0.00001197, 12)
       }
@@ -152,7 +153,7 @@ describe('extractUsage', () => {
 
     it.each(['typesafe/jev-1.140', 'typesafe/jev-1.14-2026101', 'typesafe/jev-router'])('should not price %s as a Jev version', (model) => {
       for (const providerId of ['openrouter', 'typesafe']) {
-        expect(calcPrice({ input_tokens: 285 }, model, { providerId })).toBeNull()
+        expect(calcPrice({ input_tokens: 285 }, model, { providerId, timestamp: PRICES_AS_OF })).toBeNull()
       }
     })
 
@@ -426,7 +427,7 @@ describe('extractUsage', () => {
         output_tokens: 97,
       })
 
-      const price = calcPrice(usage, model, { providerId: 'anthropic' })
+      const price = calcPrice(usage, model, { providerId: 'anthropic', timestamp: PRICES_AS_OF })
       if (!price) throw new Error('Expected matched Anthropic price')
       expect(price.input_price).toBeCloseTo(0.002025)
       expect(price.output_price).toBeCloseTo(0.001455)
@@ -635,7 +636,7 @@ describe('extractUsage', () => {
       )
       expect(model).toBe('clairic')
       expect(usage).toEqual({ input_tokens: 655, output_tokens: 0 })
-      expect(calcPrice(usage, model!, { providerId: 'cloudflare' })?.total_price).toBeCloseTo(0.0001572, 12)
+      expect(calcPrice(usage, model!, { providerId: 'cloudflare', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.0001572, 12)
     })
 
     it('should extract and price OpenAI-compatible chat usage', () => {
@@ -661,12 +662,13 @@ describe('extractUsage', () => {
         output_tokens: 1_000_000,
       })
       if (!model) throw new Error('Expected extracted Cloudflare model')
-      expect(calcPrice(usage, model, { providerId: 'cloudflare' })?.total_price).toBeCloseTo(1.774)
+      expect(calcPrice(usage, model, { providerId: 'cloudflare', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(1.774)
     })
 
     it('should match the Cloudflare Workers AI endpoint', () => {
       const price = calcPrice({ input_tokens: 1_000_000, output_tokens: 1_000_000 }, '@cf/openai/gpt-oss-20b', {
         providerApiUrl: 'https://api.cloudflare.com/client/v4/accounts/test-account/ai/v1',
+        timestamp: PRICES_AS_OF,
       })
 
       expect(price?.provider.id).toBe('cloudflare')
@@ -690,7 +692,9 @@ describe('extractUsage', () => {
 
       expect(model).toBeNull()
       expect(usage).toEqual({ input_tokens: 2_000_000, output_tokens: 1_000_000 })
-      expect(calcPrice(usage, '@cf/meta/llama-3.2-1b-instruct', { providerId: 'cloudflare' })?.total_price).toBeCloseTo(0.255)
+      expect(
+        calcPrice(usage, '@cf/meta/llama-3.2-1b-instruct', { providerId: 'cloudflare', timestamp: PRICES_AS_OF })?.total_price
+      ).toBeCloseTo(0.255)
     })
   })
 
@@ -706,14 +710,14 @@ describe('extractUsage', () => {
 
       expect(model).toBe('mistral-ocr-4-1-completion')
       expect(usage).toEqual({ input_document_pages: 29 })
-      expect(calcPrice(usage, model!, { providerId: 'mistral' })?.total_price).toBeCloseTo(0.116)
+      expect(calcPrice(usage, model!, { providerId: 'mistral', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.116)
     })
 
     it('extracts and prices annotated OCR pages', () => {
       const { model, usage } = extractUsage(mistralProvider, responseData, 'ocr_annotated')
 
       expect(usage).toEqual({ input_annotated_document_pages: 29, input_document_pages: 29 })
-      expect(calcPrice(usage, model!, { providerId: 'mistral' })?.total_price).toBeCloseTo(0.145)
+      expect(calcPrice(usage, model!, { providerId: 'mistral', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.145)
     })
   })
 
@@ -777,7 +781,7 @@ describe('extractUsage', () => {
           ? { cache_read_tokens: 128, input_tokens: 131, output_reasoning_tokens: 246, output_tokens: 624 }
           : { input_tokens: 131, output_tokens: 624 }
       )
-      const price = calcPrice(usage, model!, { provider: xaiProvider })
+      const price = calcPrice(usage, model!, { provider: xaiProvider, timestamp: PRICES_AS_OF })
       expect(price!.model.id).toBe('grok-4.20')
       expect(price!.input_price).toBeCloseTo(withDetails ? 0.00002935 : 0.00016375, 12)
       expect(price!.output_price).toBeCloseTo(0.00156, 12)
@@ -806,7 +810,7 @@ describe('extractUsage', () => {
         output_tokens: 46,
       })
 
-      const price = calcPrice(usage, model!, { provider: xaiProvider })
+      const price = calcPrice(usage, model!, { provider: xaiProvider, timestamp: PRICES_AS_OF })
       expect(price).not.toBeNull()
       expect(price!.total_price).toBeCloseTo(0.0000349, 12)
     })
@@ -859,8 +863,8 @@ describe('extractUsage', () => {
         output_tokens: 42,
       })
       for (const [modelRef, timestamp, expectedTotal] of [
-        ['grok-voice-think-fast-1.0', undefined, 0.058],
-        ['grok-voice-think-fast-2.0', undefined, 0.088],
+        ['grok-voice-think-fast-1.0', PRICES_AS_OF, 0.058],
+        ['grok-voice-think-fast-2.0', PRICES_AS_OF, 0.088],
         ['grok-voice-latest', new Date('2026-08-04T00:00:00Z'), 0.058],
         ['grok-voice-latest', new Date('2026-08-05T00:00:00Z'), 0.088],
       ] as const) {
@@ -946,7 +950,7 @@ describe('extractUsage', () => {
         web_searches: 21,
       })
 
-      const price = calcPrice(usage, model!, { provider: perplexityProvider })
+      const price = calcPrice(usage, model!, { provider: perplexityProvider, timestamp: PRICES_AS_OF })
       expect(price).not.toBeNull()
       expect(price!.input_price).toBeCloseTo(0.000066, 12)
       expect(price!.output_price).toBeCloseTo(0.711057, 12)

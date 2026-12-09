@@ -141,7 +141,22 @@ def test_render_calc_error_escapes_rich_markup_in_message():
 
 
 def test_calc(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['--plain', 'calc', '--input-tokens', '1000', '--output-tokens', '100', 'gpt-4o']) == 0
+    assert (
+        cli_logic(
+            [
+                '--plain',
+                'calc',
+                '--timestamp',
+                '2026-12-09',
+                '--input-tokens',
+                '1000',
+                '--output-tokens',
+                '100',
+                'gpt-4o',
+            ]
+        )
+        == 0
+    )
     out, err = capsys.readouterr()
     assert out == snapshot("""\
       Provider: OpenAI
@@ -162,6 +177,8 @@ def test_calc_with_provider(capsys: pytest.CaptureFixture[str]):
             [
                 '--plain',
                 'calc',
+                '--timestamp',
+                '2026-12-09',
                 '--input-tokens',
                 '1000',
                 '--output-tokens',
@@ -214,7 +231,10 @@ def test_calc_plain_model_prices_use_cli_formatter(capsys: pytest.CaptureFixture
     )
     try:
         with _use_registry(registry):
-            assert cli_logic(['--plain', 'calc', '--input-tokens', '1000', 'testing:sausage']) == 0
+            assert (
+                cli_logic(['--plain', 'calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'testing:sausage'])
+                == 0
+            )
             out, err = capsys.readouterr()
     finally:
         set_custom_snapshot(None)
@@ -224,7 +244,7 @@ def test_calc_plain_model_prices_use_cli_formatter(capsys: pytest.CaptureFixture
 
 
 def test_calc_timestamp(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['--plain', 'calc', '--input-tokens', '10000', 'o3']) == 0
+    assert cli_logic(['--plain', 'calc', '--timestamp', '2026-12-09', '--input-tokens', '10000', 'o3']) == 0
     out, err = capsys.readouterr()
     assert out == snapshot("""\
       Provider: OpenAI
@@ -315,7 +335,21 @@ def test_list_provider_wrong_rich_renders_markup_literally(capsys: pytest.Captur
 def test_calc_table_compact(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     monkeypatch.setenv('COLUMNS', '80')
     assert (
-        cli_logic(['calc', '--no-color', '--table', '--input-tokens', '1000', '--output-tokens', '100', 'gpt-4o']) == 0
+        cli_logic(
+            [
+                'calc',
+                '--timestamp',
+                '2026-12-09',
+                '--no-color',
+                '--table',
+                '--input-tokens',
+                '1000',
+                '--output-tokens',
+                '100',
+                'gpt-4o',
+            ]
+        )
+        == 0
     )
     out, err = capsys.readouterr()
     assert 'Prices' in out
@@ -329,6 +363,8 @@ def test_calc_table_split_columns(monkeypatch: pytest.MonkeyPatch, capsys: pytes
         cli_logic(
             [
                 'calc',
+                '--timestamp',
+                '2026-12-09',
                 '--no-color',
                 '--table',
                 '--input-tokens',
@@ -351,14 +387,34 @@ def test_calc_table_split_columns(monkeypatch: pytest.MonkeyPatch, capsys: pytes
 
 
 def test_calc_rich_columns(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--input-tokens', '1000', '--output-tokens', '100', 'gpt-4o', 'o3']) == 0
+    assert (
+        cli_logic(
+            ['calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', '--output-tokens', '100', 'gpt-4o', 'o3']
+        )
+        == 0
+    )
     out, err = capsys.readouterr()
     assert out.count('Provider') >= 2
     assert err == ''
 
 
 def test_calc_no_color_vertical_table(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', '--output-tokens', '100', 'gpt-4o']) == 0
+    assert (
+        cli_logic(
+            [
+                'calc',
+                '--timestamp',
+                '2026-12-09',
+                '--no-color',
+                '--input-tokens',
+                '1000',
+                '--output-tokens',
+                '100',
+                'gpt-4o',
+            ]
+        )
+        == 0
+    )
     out, err = capsys.readouterr()
     assert 'Provider' in out
     assert 'Model Prices' in out
@@ -368,7 +424,9 @@ def test_calc_no_color_vertical_table(capsys: pytest.CaptureFixture[str]):
 def test_calc_rich_model_without_context_window(capsys: pytest.CaptureFixture[str]):
     # babbage is retired with no documented context window, so its record stays windowless;
     # this keeps the None-row branch of the rich table covered regardless of data fills
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', 'openai:babbage']) == 0
+    assert (
+        cli_logic(['calc', '--timestamp', '2026-12-09', '--no-color', '--input-tokens', '1000', 'openai:babbage']) == 0
+    )
     out, err = capsys.readouterr()
     assert 'Provider' in out
     assert 'Context Window' not in out
@@ -380,6 +438,8 @@ def test_calc_keep_going(capsys: pytest.CaptureFixture[str]):
         cli_logic(
             [
                 'calc',
+                '--timestamp',
+                '2026-12-09',
                 '--keep-going',
                 '--no-color',
                 '--input-tokens',
@@ -398,7 +458,10 @@ def test_calc_keep_going(capsys: pytest.CaptureFixture[str]):
 
 
 def test_calc_keep_going_all_invalid(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--keep-going', '--input-tokens', '1000', 'does-not-exist']) == 1
+    assert (
+        cli_logic(['calc', '--timestamp', '2026-12-09', '--keep-going', '--input-tokens', '1000', 'does-not-exist'])
+        == 1
+    )
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Error:' in err
@@ -406,7 +469,12 @@ def test_calc_keep_going_all_invalid(capsys: pytest.CaptureFixture[str]):
 
 def test_calc_table_error_renders_summary(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     monkeypatch.setenv('COLUMNS', '200')
-    assert cli_logic(['calc', '--table', '--input-tokens', '1000', 'gpt-4o', 'does-not-exist']) == 1
+    assert (
+        cli_logic(
+            ['calc', '--timestamp', '2026-12-09', '--table', '--input-tokens', '1000', 'gpt-4o', 'does-not-exist']
+        )
+        == 1
+    )
     out, err = capsys.readouterr()
     assert 'Provider' in out
     assert 'Error:' in err
@@ -414,21 +482,26 @@ def test_calc_table_error_renders_summary(monkeypatch: pytest.MonkeyPatch, capsy
 
 def test_calc_table_empty_results(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     monkeypatch.setenv('COLUMNS', '200')
-    assert cli_logic(['calc', '--table', '--keep-going', '--input-tokens', '1000', 'does-not-exist']) == 1
+    assert (
+        cli_logic(
+            ['calc', '--timestamp', '2026-12-09', '--table', '--keep-going', '--input-tokens', '1000', 'does-not-exist']
+        )
+        == 1
+    )
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Error:' in err
 
 
 def test_calc_provider_suggestions(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['--plain', 'calc', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
+    assert cli_logic(['--plain', 'calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean provider: openai' in err
 
 
 def test_calc_unknown_provider_without_suggestions(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['--plain', 'calc', '--input-tokens', '1000', 'zzzzzz:gpt-4o']) == 1
+    assert cli_logic(['--plain', 'calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'zzzzzz:gpt-4o']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Error:' in err
@@ -436,21 +509,21 @@ def test_calc_unknown_provider_without_suggestions(capsys: pytest.CaptureFixture
 
 
 def test_calc_model_suggestions(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['--plain', 'calc', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
+    assert cli_logic(['--plain', 'calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean: openai:gpt-4o' in err
 
 
 def test_calc_provider_suggestions_rich_color(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean provider:' in err
 
 
 def test_calc_provider_suggestions_rich_color_multiple(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--input-tokens', '1000', 'coher:gpt-4o']) == 1
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'coher:gpt-4o']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean provider:' in err
@@ -459,21 +532,23 @@ def test_calc_provider_suggestions_rich_color_multiple(capsys: pytest.CaptureFix
 
 
 def test_calc_provider_suggestions_rich_no_color(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--no-color', '--input-tokens', '1000', 'opnai:gpt-4o']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean provider: openai' in err
 
 
 def test_calc_model_suggestions_rich_color(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean:' in err
 
 
 def test_calc_model_suggestions_rich_no_color(capsys: pytest.CaptureFixture[str]):
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
+    assert (
+        cli_logic(['calc', '--timestamp', '2026-12-09', '--no-color', '--input-tokens', '1000', 'openai:gpt-4o0']) == 1
+    )
     out, err = capsys.readouterr()
     assert out == ''
     assert 'Did you mean: openai:gpt-4o' in err
@@ -481,7 +556,7 @@ def test_calc_model_suggestions_rich_no_color(capsys: pytest.CaptureFixture[str]
 
 def test_calc_requests_kcount_rich(capsys: pytest.CaptureFixture[str]):
     model_ref = _find_model_ref(lambda price: price.requests_kcount is not None)
-    assert cli_logic(['calc', '--input-tokens', '1000', model_ref]) == 0
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--input-tokens', '1000', model_ref]) == 0
     out, err = capsys.readouterr()
     assert 'K requests' in out
     assert err == ''
@@ -489,7 +564,7 @@ def test_calc_requests_kcount_rich(capsys: pytest.CaptureFixture[str]):
 
 def test_calc_requests_kcount_no_color(capsys: pytest.CaptureFixture[str]):
     model_ref = _find_model_ref(lambda price: price.requests_kcount is not None)
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', model_ref]) == 0
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--no-color', '--input-tokens', '1000', model_ref]) == 0
     out, err = capsys.readouterr()
     assert 'K requests' in out
     assert err == ''
@@ -497,7 +572,7 @@ def test_calc_requests_kcount_no_color(capsys: pytest.CaptureFixture[str]):
 
 def test_calc_tiered_prices_no_color(capsys: pytest.CaptureFixture[str]):
     model_ref = _find_model_ref(_has_tiered_prices)
-    assert cli_logic(['calc', '--no-color', '--input-tokens', '1000', model_ref]) == 0
+    assert cli_logic(['calc', '--timestamp', '2026-12-09', '--no-color', '--input-tokens', '1000', model_ref]) == 0
     out, err = capsys.readouterr()
     assert '(+tiers)' in out
     assert err == ''
@@ -510,7 +585,10 @@ def test_calc_table_split_columns_rich_prices(monkeypatch: pytest.MonkeyPatch, c
         exclude={tiered_ref},
     )
     monkeypatch.setenv('COLUMNS', '200')
-    assert cli_logic(['calc', '--table', '--input-tokens', '1000', tiered_ref, requests_ref]) == 0
+    assert (
+        cli_logic(['calc', '--timestamp', '2026-12-09', '--table', '--input-tokens', '1000', tiered_ref, requests_ref])
+        == 0
+    )
     out, err = capsys.readouterr()
     assert '(+tiers)' in out
     assert '/ K requests' in out
@@ -712,7 +790,21 @@ def test_calc_table_split_columns_includes_dynamic_price_column(
     monkeypatch.setenv('COLUMNS', '240')
     try:
         with _use_registry(registry):
-            assert cli_logic(['calc', '--no-color', '--table', '--input-tokens', '1000', 'testing:sausage']) == 0
+            assert (
+                cli_logic(
+                    [
+                        'calc',
+                        '--timestamp',
+                        '2026-12-09',
+                        '--no-color',
+                        '--table',
+                        '--input-tokens',
+                        '1000',
+                        'testing:sausage',
+                    ]
+                )
+                == 0
+            )
             out, err = capsys.readouterr()
     finally:
         set_custom_snapshot(None)
@@ -769,5 +861,20 @@ def test_calc_update_prices(monkeypatch: pytest.MonkeyPatch):
             calls['wait'] = wait
 
     monkeypatch.setattr(update_prices, 'UpdatePrices', DummyUpdatePrices)
-    assert cli_logic(['--plain', 'calc', '--update-prices', '--input-tokens', '1000', 'gpt-4o', 'gpt-4o']) == 0
+    assert (
+        cli_logic(
+            [
+                '--plain',
+                'calc',
+                '--timestamp',
+                '2026-12-09',
+                '--update-prices',
+                '--input-tokens',
+                '1000',
+                'gpt-4o',
+                'gpt-4o',
+            ]
+        )
+        == 0
+    )
     assert calls == {'instances': 1, 'starts': 1, 'wait': True}

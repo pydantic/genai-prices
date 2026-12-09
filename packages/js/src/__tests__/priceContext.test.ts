@@ -5,6 +5,7 @@ import type { ModelPrice, PriceContext, Provider, Usage } from '../types'
 
 import { data } from '../data'
 import { calcPrice, extractUsage, findProvider, updatePrices } from '../index'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 const fixture = JSON.parse(readFileSync(new URL('../../../../tests/fixtures/price_context.json', import.meta.url), 'utf8')) as {
   cases: {
@@ -247,7 +248,7 @@ it.each([{}, { service_tier: null }, { service_tier: true }])('rejects invalid v
   const variant = provider.models[0]?.price_variants?.[0]
   assert(variant)
   variant.when = when as unknown as PriceContext
-  expect(() => calcPrice({}, 'context-model', { provider })).toThrow('Price variant when')
+  expect(() => calcPrice({}, 'context-model', { provider, timestamp: PRICES_AS_OF })).toThrow('Price variant when')
 })
 
 it('prices unresearched history and unsupported models at standard rates', () => {
@@ -272,7 +273,7 @@ it('rejects a missing variant price map', () => {
   const variant = provider.models[0]?.price_variants?.[0]
   assert(variant)
   variant.prices = null as unknown as ModelPrice
-  expect(() => calcPrice({}, 'context-model', { provider })).toThrow('Price variant prices must be an object')
+  expect(() => calcPrice({}, 'context-model', { provider, timestamp: PRICES_AS_OF })).toThrow('Price variant prices must be an object')
 })
 
 it('does not inherit tier rates from a fallback provider', () => {

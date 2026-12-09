@@ -9,6 +9,8 @@ from genai_prices import UpdatePrices, calc_price
 from genai_prices.data_snapshot import set_custom_snapshot
 from genai_prices.types import Usage
 
+from .prices_as_of import PRICES_AS_OF
+
 
 def test_python_provider_array_dynamic_price_key_flow(monkeypatch: pytest.MonkeyPatch) -> None:
     def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
@@ -30,6 +32,7 @@ def test_python_provider_array_dynamic_price_key_flow(monkeypatch: pytest.Monkey
             ),
             model_ref='image-cache',
             provider_id='testing',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         assert price.total_price == Decimal('4')
