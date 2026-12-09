@@ -8,7 +8,7 @@ from typing import Any
 import httpx2
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Tier, TieredPrices
-from prices.update import ProviderYaml
+from prices.update import ProviderYaml, skipping_unreadable_row
 from prices.utils import package_dir
 
 MODELS_URL = 'https://api.novita.ai/v3/openai/models'
@@ -18,21 +18,25 @@ PRICE_KEYS = {'prompt': 'input_mtok', 'input_cache_read': 'cache_read_mtok', 'co
 
 def parse_models(models: list[dict[str, Any]]) -> list[ModelInfo]:
     model_infos: list[ModelInfo] = []
+    unreadable: set[str] = set()
     for model in models:
-        prices = _model_price(model)
-        if prices.input_mtok is None and prices.output_mtok is None:
-            continue
-        model_infos.append(
-            ModelInfo(
-                id=model['id'],
-                name=(model.get('display_name') or '').strip() or None,
-                match=ClauseEquals(equals=model['id']),
-                context_window=model.get('context_size') or None,
-                prices=prices,
-                prices_checked=date.today(),
+        with skipping_unreadable_row('Novita', unreadable) as row:
+            row.model_ids.add(str(model['id']))
+            prices = _model_price(model)
+            if prices.input_mtok is None and prices.output_mtok is None:
+                continue
+            model_infos.append(
+                ModelInfo(
+                    id=model['id'],
+                    name=(model.get('display_name') or '').strip() or None,
+                    match=ClauseEquals(equals=model['id']),
+                    context_window=model.get('context_size') or None,
+                    prices=prices,
+                    prices_checked=date.today(),
+                )
             )
-        )
-    return model_infos
+    # A model with an unreadable entry keeps its prices, rather than taking them from another entry.
+    return [model for model in model_infos if model.id not in unreadable]
 
 
 def main(provider_path: Path | None = None) -> None:
