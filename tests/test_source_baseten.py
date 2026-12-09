@@ -87,21 +87,29 @@ def test_parse_pricing_page_reports_a_row_in_a_new_shape_and_reads_the_others(
 
 
 @pytest.mark.parametrize(
-    ('old', 'new'),
+    ('old', 'new', 'entry'),
     [
-        ('context:200,', 'context:2e2,'),
-        ('maxOutput:200}', 'maxOutput:200,tags:{new:true}}'),
-        ('{model:`GLM 4.7`,slug:`zai-org/GLM-4.7`', '{slug:`zai-org/GLM-4.7`,model:`GLM 4.7`'),
+        ('context:200,', 'context:2e2,', 'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:2e2,maxOutput:200'),
+        (
+            'maxOutput:200}',
+            'maxOutput:200,tags:{new:true}}',
+            'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:200,maxOutput:200,tags:{new:true}',
+        ),
+        (
+            '{model:`GLM 4.7`,slug:`zai-org/GLM-4.7`',
+            '{slug:`zai-org/GLM-4.7`,model:`GLM 4.7`',
+            'slug:`zai-org/GLM-4.7`,model:`GLM 4.7`,context:200,maxOutput:200',
+        ),
     ],
 )
 def test_parse_catalog_reports_an_entry_in_a_new_shape_and_reads_the_others(
-    old: str, new: str, capsys: pytest.CaptureFixture[str]
+    old: str, new: str, entry: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
     page = CATALOG_PAGE.replace(old, new)
 
     assert [model.id for model in source_baseten.parse_catalog(page)] == ['openai/gpt-oss-120b']
-    assert capsys.readouterr().out.startswith(
-        'Baseten: skipped a row it cannot read; update it by hand. Unexpected Baseten catalog entry: '
+    assert capsys.readouterr().out == (
+        f'Baseten: skipped a row it cannot read; update it by hand. Unexpected Baseten catalog entry: {entry}\n'
     )
 
 

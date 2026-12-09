@@ -27,8 +27,9 @@ MODEL_IDS = {
     'claude-sonnet-4': 'claude-sonnet-4-0',
     'claude-haiku-3-5': 'claude-3-5-haiku-latest',
 }
+MODEL_NAME = re.compile(r'Claude [A-Z][a-z]+ \d+(?:\.\d+)?')
 MODEL_CELL = re.compile(
-    r'(?P<name>Claude [A-Z][a-z]+ \d+(?:\.\d+)?)'
+    rf'(?P<name>{MODEL_NAME.pattern})'
     # Any other parenthetical, such as introductory pricing, makes the row unreadable rather than its standard price.
     r'(?: \((?:for prompts (?P<op>up to|over) (?P<threshold>[\d,]+) tokens'
     r'|(?P<note>\[(?:retired|limited availability)[^]]*\]\([^)]*\)))\))?'
@@ -50,12 +51,12 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     for line in rows:
         with skipping_unreadable_row('Anthropic', unreadable) as row:
             cells = _cells(line)
+            # Named before the row is read, so an unreadable row of a model still holds the model.
+            if name := MODEL_NAME.match(cells[0]):
+                row.model_ids.add(_model_id(name[0]))
             if not (match := MODEL_CELL.fullmatch(cells[0])):
                 raise UnreadableRowError(f'Unexpected Anthropic pricing row: {line}')
-            model_id = re.sub(r'[ .]', '-', match['name'].lower())
-            model_id = MODEL_IDS.get(model_id, model_id)
-            # Named before the cell count check, so a malformed row of a model still holds the model.
-            row.model_ids.add(model_id)
+            model_id = _model_id(match['name'])
             if len(cells) != len(TABLE_HEADER):
                 raise UnreadableRowError(f'Unexpected Anthropic pricing row: {line}')
             if match['note'] and match['note'].startswith('[limited availability'):
@@ -120,6 +121,11 @@ def main(provider_path: Path | None = None) -> None:
 def get_anthropic_prices() -> None:  # pragma: no cover - thin CLI alias for main
     """Download and update Anthropic prices."""
     main()
+
+
+def _model_id(name: str) -> str:
+    model_id = re.sub(r'[ .]', '-', name.lower())
+    return MODEL_IDS.get(model_id, model_id)
 
 
 def _cells(line: str) -> list[str]:
