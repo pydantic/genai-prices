@@ -55477,6 +55477,7 @@ export const data: Provider[] = [
         context_window: 1048568,
         prices: {
           input_mtok: 1.1,
+          cache_write_mtok: 1.375,
           cache_read_mtok: 0.033,
           output_mtok: 3.3,
         },

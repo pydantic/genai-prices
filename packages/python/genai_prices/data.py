@@ -31164,7 +31164,10 @@ providers: list[Provider] = [
                 name='Amazon Ergo',
                 context_window=1048568,
                 prices=ModelPrice(
-                    input_mtok=Decimal('1.1'), cache_read_mtok=Decimal('0.033'), output_mtok=Decimal('3.3')
+                    input_mtok=Decimal('1.1'),
+                    cache_write_mtok=Decimal('1.375'),
+                    cache_read_mtok=Decimal('0.033'),
+                    output_mtok=Decimal('3.3'),
                 ),
             ),
             ModelInfo(
