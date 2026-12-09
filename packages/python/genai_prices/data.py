@@ -5656,6 +5656,14 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='MiniMaxAI/MiniMax-M3.1-Flash',
+                match=ClauseEquals(equals='MiniMaxAI/MiniMax-M3.1-Flash'),
+                name='MiniMax M3.1 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
                 id='Qwen/Qwen3-14B-FP8',
                 match=ClauseEquals(equals='Qwen/Qwen3-14B-FP8'),
                 name='Qwen3 14B',

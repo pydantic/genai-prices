@@ -9783,6 +9783,18 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
+        name: 'MiniMax M3.1 Flash',
+        match: {
+          equals: 'MiniMaxAI/MiniMax-M3.1-Flash',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
+      },
+      {
         id: 'Qwen/Qwen3-14B-FP8',
         name: 'Qwen3 14B',
         match: {
