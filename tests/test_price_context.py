@@ -50,6 +50,30 @@ def test_price_context_contract(case: dict[str, Any]) -> None:
     assert caught == []
 
 
+@pytest.mark.parametrize('model', ['mistral-medium-3-5', 'mistral-medium-latest'])
+@pytest.mark.parametrize(
+    'timestamp,context,total',
+    [
+        ('2026-12-07T23:59:59+00:00', {'service_tier': 'priority'}, '8.325'),
+        ('2026-12-08T00:00:00+00:00', {'service_tier': 'priority'}, '14.56875'),
+        ('2026-12-08T00:00:00+00:00', {'service_tier': 'standard'}, '8.325'),
+        ('2026-12-08T00:00:00+00:00', {'service_tier': 'auto'}, '8.325'),
+        ('2026-12-08T00:00:00+00:00', {'processing': 'batch'}, '4.1625'),
+        ('2026-12-07T23:59:59+00:00', {'processing': 'batch', 'service_tier': 'priority'}, '4.1625'),
+        ('2026-12-08T00:00:00+00:00', {'processing': 'batch', 'service_tier': 'priority'}, '4.1625'),
+    ],
+)
+def test_mistral_priority_tier(model: str, timestamp: str, context: dict[str, str], total: str) -> None:
+    result = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=500_000, output_tokens=1_000_000),
+        model,
+        provider_id='mistral',
+        genai_request_timestamp=datetime.fromisoformat(timestamp),
+        price_context=context,
+    )
+    assert result.total_price == Decimal(total)
+
+
 @pytest.mark.parametrize(
     'model,tier,total',
     [

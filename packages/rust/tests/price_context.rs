@@ -62,6 +62,39 @@ fn token_usage() -> Usage {
 }
 
 #[test]
+fn mistral_priority_tier() {
+    let after = date(2026, 12, 8);
+    let usage = usage([
+        (UsageKey::INPUT_TOKENS, 1_000_000.0),
+        (UsageKey::CACHE_READ_TOKENS, 500_000.0),
+        (UsageKey::OUTPUT_TOKENS, 1_000_000.0),
+    ]);
+    for model in ["mistral-medium-3-5", "mistral-medium-latest"] {
+        let before = after - std::time::Duration::from_secs(1);
+        for (timestamp, key, value, is_batch, total) in [
+            (before, "service_tier", "priority", false, 8.325),
+            (after, "service_tier", "priority", false, 14.568_75),
+            (after, "service_tier", "standard", false, 8.325),
+            (after, "service_tier", "auto", false, 8.325),
+            (after, "processing", "batch", false, 4.1625),
+            (before, "service_tier", "priority", true, 4.1625),
+            (after, "service_tier", "priority", true, 4.1625),
+        ] {
+            let mut request = PriceRequest::new(model, &usage)
+                .with_provider_id("mistral")
+                .with_timestamp(timestamp)
+                .with_price_context(key, value);
+            if is_batch {
+                request = request.with_price_context("processing", "batch");
+            }
+            let result = genai_prices::calculate(&request).unwrap();
+            assert!(result.warnings.is_empty(), "{model}/{key}/{value}, batch={is_batch}: {:?}", result.warnings);
+            assert_close(result.total_price, total, 1e-12);
+        }
+    }
+}
+
+#[test]
 fn openai_service_tiers() {
     for (model, tier, total) in [
         ("o3", "flex", 4.8125),

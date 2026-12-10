@@ -24341,7 +24341,8 @@ export const data: Provider[] = [
           ],
         },
         context_window: 262144,
-        price_comments: 'Ref: https://mistral.ai/pricing/api',
+        price_comments:
+          'Ref: https://mistral.ai/pricing/api Priority estimates use 1.75x standard list rates, verified on 2026-12-08; earlier Priority pricing is not modelled. Applies only to traffic served as Priority. Ref: https://docs.mistral.ai/inference/priority-tier',
         prices: {
           input_mtok: 1.5,
           cache_read_mtok: 0.15,
@@ -24362,6 +24363,20 @@ export const data: Provider[] = [
               type: 'start_date',
             },
           },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.625,
+              cache_read_mtok: 0.2625,
+              output_mtok: 13.125,
+            },
+            constraint: {
+              start_date: '2026-12-08',
+              type: 'start_date',
+            },
+          },
         ],
       },
       {
@@ -24371,7 +24386,7 @@ export const data: Provider[] = [
           equals: 'mistral-medium-latest',
         },
         price_comments:
-          'The latest alias moved from Mistral Medium 3.1 to Mistral Medium 3.5 on 2026-06-16. Ref: https://github.com/mistralai/platform-docs-public/commit/cc58c1186b1ca8ad65658f5dfd3ebd29de778c7f',
+          'The latest alias moved from Mistral Medium 3.1 to Mistral Medium 3.5 on 2026-06-16. Ref: https://github.com/mistralai/platform-docs-public/commit/cc58c1186b1ca8ad65658f5dfd3ebd29de778c7f Priority estimates use 1.75x standard list rates, verified on 2026-12-08; earlier Priority pricing is not modelled. Applies only to traffic served as Priority. Ref: https://docs.mistral.ai/inference/priority-tier',
         prices: [
           {
             prices: {
@@ -24404,6 +24419,20 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.625,
+              cache_read_mtok: 0.2625,
+              output_mtok: 13.125,
+            },
+            constraint: {
+              start_date: '2026-12-08',
               type: 'start_date',
             },
           },
