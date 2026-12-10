@@ -2298,7 +2298,7 @@ models:
     description: Google's video generation and editing model with multimodal input.
     match:
       equals: gemini-omni-1.1-flash
-    prices_checked: 2026-12-10
+    prices_checked: 2026-11-03
     price_comments: >-
       Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Omni Flash, GA): input
       $1.50 / 1M tokens across text, image, video and audio; output $9 / 1M tokens (text) and
