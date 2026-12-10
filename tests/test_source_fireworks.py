@@ -67,6 +67,25 @@ def test_fireworks_ultra_fast_row_is_a_router_model(mode: str) -> None:
     ]
 
 
+@pytest.mark.parametrize('label', ['GLM 5.3 Spot', 'GLM 5.3 Spot (US)'])
+def test_fireworks_reports_a_spot_row_and_reads_the_base_model(label: str, capsys: pytest.CaptureFixture[str]) -> None:
+    url = 'https://app.fireworks.ai/models/fireworks/glm-5p3'
+    rows = (
+        f'| [GLM 5.3]({url}) | \\$1.40 / \\$0.26 / \\$4.40 | — | \\$0.70 / \\$0.13 / \\$2.20 |\n'
+        f'| [{label}]({url}) | \\$0.70 / \\$0.13 / \\$2.20 | — | — |\n'
+    )
+
+    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{rows}')
+
+    assert [model.id for model in models] == ['accounts/fireworks/models/glm-5p3']
+    assert models[0].prices == ModelPrice(
+        input_mtok=Decimal('1.40'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.40')
+    )
+    assert capsys.readouterr().out.startswith(
+        'Fireworks: skipped a row it cannot read; update it by hand. Unexpected Fireworks pricing row'
+    )
+
+
 @pytest.mark.parametrize(
     ('markdown', 'error'),
     [

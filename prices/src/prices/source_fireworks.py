@@ -13,8 +13,9 @@ from prices.utils import get_markdown, package_dir
 PRICING_URL = 'https://docs.fireworks.ai/serverless/pricing.md'
 MIN_MODEL_COUNT = 8
 TABLE_HEADER = '| Model | Standard | Priority | Spot |'
+# Spot rates are a column of the model's row. A Spot row would parse as its base model, so it is left unread.
 MODEL_CELL = re.compile(
-    r'\[(?P<name>[^]]+?)(?P<mode> Fast| Ultra-fast(?: \(Preview\))?| Flex)?(?P<us> \(US\))?]'
+    r'\[(?![^]]*\bSpot\b)(?P<name>[^]]+?)(?P<mode> Fast| Ultra-fast(?: \(Preview\))?| Flex)?(?P<us> \(US\))?]'
     r'\(https://app\.fireworks\.ai/models/fireworks/(?P<slug>[\w.-]+)\)'
 )
 MODE_SUFFIXES = {
