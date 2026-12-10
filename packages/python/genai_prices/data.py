@@ -32642,9 +32642,19 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='zai-org/GLM-5.3'),
                 name='GLM-5.3',
                 context_window=1048575,
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 10)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.26'), cache_read_mtok=Decimal('0.234'), output_mtok=Decimal('3.96')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='zai-org/GLM-5.3-Flash',

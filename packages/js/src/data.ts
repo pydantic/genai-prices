@@ -58081,11 +58081,26 @@ export const data: Provider[] = [
           equals: 'zai-org/GLM-5.3',
         },
         context_window: 1048575,
-        prices: {
-          input_mtok: 1.4,
-          cache_read_mtok: 0.26,
-          output_mtok: 4.4,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 1.4,
+              cache_read_mtok: 0.26,
+              output_mtok: 4.4,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-10',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 1.26,
+              cache_read_mtok: 0.234,
+              output_mtok: 3.96,
+            },
+          },
+        ],
       },
       {
         id: 'zai-org/GLM-5.3-Flash',
