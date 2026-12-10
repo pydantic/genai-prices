@@ -5644,15 +5644,34 @@ providers: list[Provider] = [
                 name='Amazon Ergo',
                 context_window=1000000,
                 price_comments='Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
-                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('3')),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('3')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 10)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('3')
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('1.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 10)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('1.5')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 6)),
-                    )
+                    ),
                 ],
             ),
             ModelInfo(

@@ -9760,12 +9760,41 @@ export const data: Provider[] = [
         context_window: 1000000,
         price_comments:
           'Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
-        prices: {
-          input_mtok: 1,
-          cache_read_mtok: 0.3,
-          output_mtok: 3,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.3,
+              output_mtok: 3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-10',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.03,
+              output_mtok: 3,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.5,
+              cache_read_mtok: 0.015,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-10',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',

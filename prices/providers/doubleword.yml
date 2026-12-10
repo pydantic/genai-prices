@@ -49,9 +49,16 @@ models:
       equals: Amazon-FMR/Ergo
     context_window: 1000000
     prices:
-      input_mtok: 1
-      cache_read_mtok: 0.3
-      output_mtok: 3
+      - prices:
+          input_mtok: 1
+          cache_read_mtok: 0.3
+          output_mtok: 3
+      - constraint:
+          start_date: 2026-12-10
+        prices:
+          input_mtok: 1
+          cache_read_mtok: 0.03
+          output_mtok: 3
     prices_checked: 2026-12-10
     price_comments: >-
       Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo.
@@ -59,6 +66,12 @@ models:
       date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier
       batch requests get the Realtime estimate.
     price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-10 }
+        prices:
+          input_mtok: 0.5
+          cache_read_mtok: 0.015
+          output_mtok: 1.5
       - when: { processing: batch }
         constraint: { start_date: 2026-12-06 }
         prices:
