@@ -22074,6 +22074,64 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='google/gemini-4-carbon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-carbon'),
+                        ClauseEquals(equals='google/gemini-4-carbon-20261110'),
+                    ]
+                ),
+                name='Gemini 4 Carbon',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('0.375'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-carbon:batch',
+                match=ClauseEquals(equals='google/gemini-4-carbon:batch'),
+                name='Gemini 4 Carbon (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('0.375'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-hydrogen',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-hydrogen'),
+                        ClauseEquals(equals='google/gemini-4-hydrogen-20261112'),
+                    ]
+                ),
+                name='Gemini 4 Hydrogen',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_write_mtok=Decimal('0.0833333333333333'),
+                    cache_read_mtok=Decimal('0.075'),
+                    output_mtok=Decimal('7.5'),
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-hydrogen:batch',
+                match=ClauseEquals(equals='google/gemini-4-hydrogen:batch'),
+                name='Gemini 4 Hydrogen (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'),
+                    cache_write_mtok=Decimal('0.0833333333333333'),
+                    cache_read_mtok=Decimal('0.0375'),
+                    output_mtok=Decimal('3.75'),
+                ),
+            ),
+            ModelInfo(
                 id='google/gemini-4-neon',
                 match=ClauseOr(
                     or_=[
