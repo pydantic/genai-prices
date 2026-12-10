@@ -1061,7 +1061,7 @@ models:
             - starts_with: gemini-2.5-flash-lite-preview
             - regex: "^(?!.*-[tT][tT][sS](?:$|-))"
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history
       before then is not modelled. Batch halves input and output; context caching stays at the standard rate.
@@ -1119,7 +1119,7 @@ models:
         - equals: gemini-2.5-flash-tts
         - equals: gemini-2.5-flash-preview-tts
     context_window: 8192
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://cloud.google.com/text-to-speech/pricing#gemini-tts. Batch rates verified on 2026-10-14 at
       https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Rates are
@@ -1220,7 +1220,7 @@ models:
         - equals: gemini-2.5-pro-tts
         - equals: gemini-2.5-pro-preview-tts
     context_window: 8192
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://cloud.google.com/text-to-speech/pricing#gemini-tts. Batch rates verified on 2026-10-14 at
       https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Rates are
@@ -1245,7 +1245,7 @@ models:
         - equals: gemini-3-flash-preview
         - starts_with: gemini-3-flash-preview-
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Standard pricing shown; Batch API offers 50% discount on
       input/output. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab);
@@ -1285,7 +1285,7 @@ models:
         - equals: gemini-3-pro-image
         - starts_with: gemini-3-pro-image-preview
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image. Image output is priced at $120 per 1M
       tokens, with each 1K/2K image = 1120 tokens = $0.134/image and each 4K image = 2000 tokens = $0.24/image. Text and
@@ -1378,7 +1378,7 @@ models:
         - equals: gemini-3.1-flash-image
         - starts_with: gemini-3.1-flash-image-preview
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Text and thinking output is priced at $3 per 1M tokens and is
       the aggregate remainder when modality details omit text. Image output is priced at $60 per 1M tokens. Preview
@@ -1407,7 +1407,7 @@ models:
         - equals: gemini-3.1-flash-lite
         - starts_with: gemini-3.1-flash-lite-preview
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Batch rates verified on 2026-10-14 at
       https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves
@@ -1435,7 +1435,7 @@ models:
       Google's low-latency, cost-efficient image generation and editing model.
     match:
       starts_with: gemini-3.1-flash-lite-image
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite-image. Batch rates verified on 2026-10-14
       at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch
@@ -1457,7 +1457,7 @@ models:
     description: Google's low-latency audio-to-audio model with multimodal input support.
     match:
       starts_with: gemini-3.1-flash-live-preview
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: See https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-live-preview.
     prices:
       input_mtok: 0.75
@@ -1473,7 +1473,7 @@ models:
     description: Preview token-priced text-to-speech model in the Gemini 3.1 Flash family.
     match:
       equals: gemini-3.1-flash-tts-preview
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Token-priced TTS rates; batch is half input and output.
     prices:
@@ -1497,7 +1497,7 @@ models:
         # Family alias: the Gemini API's `modelVersion` resolved it to this model on 2026-09-29.
         # Move it when Google points it at a newer model.
         - equals: gemini-pro-latest
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history
       before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching is "Same as
@@ -1567,7 +1567,7 @@ models:
         # Move it when Google points it at a newer model.
         - equals: gemini-flash-lite-latest
     context_window: 1000000
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50%
       discount. Input rate is unified across text/image/video/audio (no separate audio rate). Batch rates verified on
@@ -1591,7 +1591,7 @@ models:
     description: Google's low-latency, real-time speech-to-speech translation model for more than 70 languages.
     match:
       equals: gemini-3.5-live-translate-preview
-    prices_checked: 2026-11-26
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing. Input and output are audio, at 25 tokens per second. Google also
       quotes per-minute prices, which have no unit here; the per-token prices are shown.
@@ -1606,7 +1606,7 @@ models:
       custom vocabulary biasing.
     match:
       equals: gemini-3.5-transcribe
-    prices_checked: 2026-11-26
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing. Input is audio and output is text, including thinking tokens.
       Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.
@@ -1621,7 +1621,7 @@ models:
       WebSockets.
     match:
       equals: gemini-3.5-transcribe-live
-    prices_checked: 2026-11-26
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing. Input is audio and output is text, including thinking tokens.
       Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.
@@ -1861,7 +1861,7 @@ models:
       # Also covers `gemini-3.8-live-extended-thinking`, which Google prices identically.
       starts_with: gemini-3.8-live
     context_window: 131072
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing - Gemini 3.8 Live and Gemini 3.8 Live Extended
       Thinking are priced the same as Gemini 3.1 Flash Live Preview, with thinking tokens included in the output price.
@@ -1886,7 +1886,7 @@ models:
         - starts_with: gemini-4-argon-preview
         - regex: '^gemini-4-argon-\d'
     context_window: 1048576
-    prices_checked: 2026-11-16
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing#gemini-4-argon. Standard tier pricing shown. Introductory rates
       apply through 2026-11-30. Batch and Flex are half of standard; Priority is 1.8x, at both the introductory and
@@ -1956,7 +1956,7 @@ models:
         - starts_with: gemini-4-carbon-preview
         - regex: '^gemini-4-carbon-\d'
     context_window: 1048576
-    prices_checked: 2026-11-16
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing#gemini-4-carbon. Standard tier shown. Introductory rates apply
       through 2026-11-30. Batch and Flex are half of standard; Priority is 1.8x, at both the introductory and the
@@ -2028,7 +2028,7 @@ models:
         - starts_with: gemini-4-hydrogen-preview
         - regex: '^gemini-4-hydrogen-\d'
     context_window: 1048576
-    prices_checked: 2026-11-16
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing#gemini-4-hydrogen. Standard tier shown. No promotional end
       date is published. Batch and Flex are half of standard; Priority is 1.8x. Batch, Flex and Priority
@@ -2071,7 +2071,7 @@ models:
     match:
       equals: gemini-4-live
     context_window: 131072
-    prices_checked: 2026-12-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing - Gemini 4 Live's token prices match Gemini 3.8 Live's, with
       thinking tokens included in the output price. Audio and image/video are also offered per minute, which has no
@@ -2096,7 +2096,7 @@ models:
         - starts_with: gemini-4-neon-preview
         - regex: '^gemini-4-neon-\d'
     context_window: 1048576
-    prices_checked: 2026-11-19
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing#gemini-4-neon. Standard tier shown. Paid tier only; flat across the
       1M context, with no prompt-size tiers, no promotional period and no separate audio input rate. Batch and Flex
@@ -2140,7 +2140,7 @@ models:
     match:
       equals: gemini-decision-1
     context_window: 262144
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-10
     price_comments: >-
       Released 2026-11-11 on the Gemini API. Input only: $0.10 per million tokens for every modality, and output is
       "Not applicable (0 output tokens)". Shared input is billed once per request. There is no context caching rate and
@@ -2156,7 +2156,7 @@ models:
       equals: gemini-embedding-001
     prices:
       input_mtok: 0.15
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
 
   - id: gemini-embedding-2
     name: Gemini Embedding 2
@@ -2166,7 +2166,7 @@ models:
         - equals: gemini-embedding-2
         - equals: gemini-embedding-2-preview
     context_window: 8192
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2. Batch rates verified on 2026-10-14 at
       https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves
@@ -2258,7 +2258,7 @@ models:
       See https://cloud.google.com/vertex-ai/generative-ai/pricing (Live API)
       and https://ai.google.dev/gemini-api/docs/pricing - GA pricing matches
       the preview. Both price video input at the $3 audio rate, and Vertex prices image input the same.
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     prices:
       input_mtok: 0.5
       input_audio_mtok: 3
@@ -2274,7 +2274,7 @@ models:
       separately from image output tokens.
     match:
       equals: gemini-nano-banana-2.1
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Image output is $30 per 1M tokens; text and thinking
       output is $7.50 per 1M tokens and is the aggregate remainder when modality details omit text.
@@ -2298,7 +2298,7 @@ models:
     description: Google's video generation and editing model with multimodal input.
     match:
       equals: gemini-omni-1.1-flash
-    prices_checked: 2026-11-03
+    prices_checked: 2026-12-10
     price_comments: >-
       Rates from https://ai.google.dev/gemini-api/docs/pricing (Gemini Omni Flash, GA): input
       $1.50 / 1M tokens across text, image, video and audio; output $9 / 1M tokens (text) and
@@ -2315,7 +2315,7 @@ models:
       Google's video generation and editing model, generating and editing up to 15 seconds of video with native audio.
     match:
       equals: gemini-omni-1.2-flash
-    prices_checked: 2026-11-26
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing. Input is $1.50 / 1M tokens across text, image and video; output is
       $9 / 1M tokens for text and $12 / 1M tokens for video, at 5,792 tokens per second of 720p video.
@@ -2518,7 +2518,7 @@ models:
       audio on the Interactions API.
     match:
       equals: genie-4
-    prices_checked: 2026-11-26
+    prices_checked: 2026-12-10
     price_comments: >-
       See https://aistudio.google.com/docs/pricing. Input is $1.50 / 1M tokens for text and reference images; output is
       $9 / 1M tokens for text and $17.50 / 1M tokens for video, at 240 tokens per frame, with the audio included in
@@ -2774,7 +2774,8 @@ models:
 
   - id: muse-spark-1.3
     name: Muse Spark 1.3
-    description: Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.
+    description: Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses
+      API.
     match:
       or:
         - equals: muse-spark-1.3
