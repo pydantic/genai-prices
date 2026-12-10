@@ -31741,6 +31741,74 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='sambanova',
+        name='SambaNova',
+        api_pattern='https://api\\.sambanova\\.ai',
+        pricing_urls=[
+            'https://cloud.sambanova.ai/plans/pricing',
+            'https://docs.sambanova.ai/docs/en/models/sambacloud-models',
+        ],
+        price_comments='SambaCloud lists four models for developer accounts and marks all of them Preview (https://docs.sambanova.ai/docs/en/models/sambacloud-models, checked 2026-12-05). Prices come from the official pricing page and the unauthenticated https://api.sambanova.ai/v1/models endpoint; context windows are from the supported-models page. Vision inputs are converted to 6,432 input tokens per image and billed at the text input rate.',
+        provider_match=ClauseContains(contains='sambanova'),
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            )
+        ],
+        models=[
+            ModelInfo(
+                id='GLM-5.3',
+                match=ClauseEquals(equals='GLM-5.3'),
+                name='GLM-5.3',
+                description="Z.ai's GLM-5.3 text model served by SambaNova Cloud.",
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.8'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('8.8')
+                ),
+            ),
+            ModelInfo(
+                id='MiniMax-M3.1-Flash',
+                match=ClauseEquals(equals='MiniMax-M3.1-Flash'),
+                name='MiniMax M3.1 Flash',
+                description="MiniMax's M3.1 Flash text, image, and video model served by SambaNova Cloud.",
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='gemma-4-31B-it',
+                match=ClauseEquals(equals='gemma-4-31B-it'),
+                name='Gemma 4 31B IT',
+                description="Google's Gemma 4 31B instruction-tuned text and image model served by SambaNova Cloud.",
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.38'), output_mtok=Decimal('1.15')),
+            ),
+            ModelInfo(
+                id='gpt-oss-120b',
+                match=ClauseEquals(equals='gpt-oss-120b'),
+                name='GPT-OSS 120B',
+                description="OpenAI's gpt-oss-120b open-weight text model served by SambaNova Cloud.",
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.22'), output_mtok=Decimal('0.59')),
+            ),
+        ],
+    ),
+    Provider(
         id='together',
         name='Together AI',
         api_pattern='https://api\\.together\\.xyz',

@@ -10443,6 +10443,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -10702,6 +10706,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -11029,6 +11037,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -11295,6 +11307,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -11543,6 +11559,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -11844,6 +11864,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -12123,6 +12147,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -12409,6 +12437,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -12670,6 +12702,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -12969,6 +13005,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -13248,6 +13288,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -13525,6 +13569,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -13808,6 +13856,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -14056,6 +14108,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -14353,6 +14409,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -14655,6 +14715,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -14954,6 +15018,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -15250,6 +15318,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -15530,6 +15602,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -15806,6 +15882,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -16074,6 +16154,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -16357,6 +16441,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -16627,6 +16715,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -16890,6 +16982,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -17189,6 +17285,12 @@
             "input_price": "0.00000948",
             "output_price": "0.00001776",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "input_price": "0.00001738",
+            "output_price": "0.00002183",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -17495,6 +17597,12 @@
           },
           {
             "api_flavor": "chat",
+            "input_price": "0.00002156",
+            "output_price": "0.00002773",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -17795,6 +17903,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -18048,6 +18160,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -18337,6 +18453,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -18642,6 +18762,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -30078,6 +30202,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -30596,6 +30724,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -30871,6 +31003,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -31169,6 +31305,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -31488,6 +31628,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -32028,6 +32172,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -32344,6 +32492,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -32958,6 +33110,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -33587,6 +33743,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -33866,6 +34026,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -34283,6 +34447,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -34674,6 +34842,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -34970,6 +35142,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -35274,6 +35450,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -35536,6 +35716,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -35844,6 +36028,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -36137,6 +36325,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -36399,6 +36591,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -36694,6 +36890,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -36971,6 +37171,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -37234,6 +37438,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -37549,6 +37757,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -37937,6 +38149,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -38973,6 +39189,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -39438,6 +39658,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -39896,6 +40120,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -40334,6 +40562,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -40613,6 +40845,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -41511,6 +41747,10 @@
             "provider_id": "perplexity"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -41947,6 +42187,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "x-ai"
           },
           {
@@ -42214,6 +42458,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -42905,6 +43153,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -43172,6 +43424,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -43626,6 +43882,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -43922,6 +44182,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -44583,6 +44847,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -44845,6 +45113,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -45618,6 +45890,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -45880,6 +46156,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -46286,6 +46566,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -46548,6 +46832,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -48379,6 +48667,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -48820,6 +49112,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -49082,6 +49378,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -49923,6 +50223,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -50400,6 +50704,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -51267,6 +51575,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -52100,6 +52412,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -52363,6 +52679,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -52672,6 +52992,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -52939,6 +53263,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -53353,6 +53681,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -53725,6 +54057,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -53988,6 +54324,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -54430,6 +54770,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -55686,6 +56030,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -55948,6 +56296,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -56775,6 +57127,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -57044,6 +57400,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -57311,6 +57671,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -57887,6 +58251,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -58164,6 +58532,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -58427,6 +58799,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -59162,6 +59538,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -59425,6 +59805,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -59761,6 +60145,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -60483,6 +60871,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -61174,6 +61566,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -62333,6 +62729,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -63380,6 +63780,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -63797,6 +64201,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -64060,6 +64468,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -64377,6 +64789,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -64640,6 +65056,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -66134,6 +66554,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -66403,6 +66827,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -66662,6 +67090,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -66961,6 +67393,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -67450,6 +67886,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -67712,6 +68152,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -68613,6 +69057,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -69122,6 +69570,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -69443,6 +69895,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -69867,6 +70323,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -70134,6 +70594,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -70651,6 +71115,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -71789,6 +72257,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -72213,6 +72685,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -72922,6 +73398,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -73185,6 +73665,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -73494,6 +73978,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -73761,6 +74249,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -74038,6 +74530,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -74400,6 +74896,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -74663,6 +75163,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -75081,6 +75585,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -75434,6 +75942,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -75698,6 +76210,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -76310,6 +76826,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -77369,6 +77889,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -77631,6 +78155,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -78124,6 +78652,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -78386,6 +78918,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -78828,6 +79364,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -81139,6 +81679,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -82166,6 +82710,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -82921,6 +83469,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -83183,6 +83735,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -83545,6 +84101,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -83808,6 +84368,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -84228,6 +84792,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -84490,6 +85058,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -85839,6 +86411,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -86135,6 +86711,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -86801,6 +87381,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -87068,6 +87652,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -87361,6 +87949,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -87908,6 +88500,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -88170,6 +88766,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -89329,6 +89929,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -89591,6 +90195,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -90937,6 +91545,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -91239,6 +91851,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -91502,6 +92118,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -91811,6 +92431,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -92080,6 +92704,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -92347,6 +92975,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -92894,6 +93526,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -93966,6 +94602,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -94229,6 +94869,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -94726,6 +95370,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -94988,6 +95636,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -95259,6 +95911,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -95521,6 +96177,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -96603,6 +97263,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -96865,6 +97529,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -99077,6 +99745,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -99339,6 +100011,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -99668,6 +100344,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -99935,6 +100615,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -100498,6 +101182,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -100764,6 +101452,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -101033,6 +101725,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -101391,6 +102087,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -101654,6 +102354,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -102058,6 +102762,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -102321,6 +103029,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -102675,6 +103387,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -102937,6 +103653,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -103666,6 +104386,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -103942,6 +104666,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -104227,6 +104955,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -104510,6 +105242,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -104791,6 +105527,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -105079,6 +105819,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -105356,6 +106100,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -105628,6 +106376,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -105913,6 +106665,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -106194,6 +106950,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -107828,6 +108588,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -108087,6 +108851,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -108350,6 +109118,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -108611,6 +109383,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -108870,6 +109646,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -109149,6 +109929,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -109410,6 +110194,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -109859,6 +110647,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -110120,6 +110912,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -110573,6 +111369,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -110854,6 +111654,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -111121,6 +111925,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -111382,6 +112190,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -111659,6 +112471,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -111811,6 +112627,10 @@
           {
             "api_flavor": "default",
             "provider_id": "perplexity"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -112214,6 +113034,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -112526,6 +113350,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -112805,6 +113633,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -113088,6 +113920,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -113365,6 +114201,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -113646,6 +114486,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -113923,6 +114767,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -114206,6 +115054,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -114485,6 +115337,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -114768,6 +115624,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -115047,6 +115907,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -115330,6 +116194,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -115608,6 +116476,12 @@
             "input_price": "0.00000888",
             "output_price": "0.00001728",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "input_price": "0.00001628",
+            "output_price": "0.00002124",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -115891,6 +116765,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -116172,6 +117050,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -116451,6 +117333,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -116860,6 +117746,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -117154,6 +118044,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -117471,6 +118365,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -117741,6 +118639,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -118005,6 +118907,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -118282,6 +119188,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -118565,6 +119475,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -118844,6 +119758,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -119127,6 +120045,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -119406,6 +120328,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -119689,6 +120615,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -119968,6 +120898,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -120251,6 +121185,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -120530,6 +121468,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -120813,6 +121755,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -121092,6 +122038,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -121360,6 +122310,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -121771,6 +122725,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -122050,6 +123008,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -122333,6 +123295,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -122614,6 +123580,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -122893,6 +123863,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -123156,6 +124130,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -123557,6 +124535,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -123838,6 +124820,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -124099,6 +125085,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -124552,6 +125542,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -124831,6 +125825,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -125119,6 +126117,10 @@
           {
             "api_flavor": "default",
             "provider_id": "perplexity"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -127742,6 +128744,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -128006,6 +129012,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -128274,6 +129284,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -128537,6 +129551,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -128798,6 +129816,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -129064,6 +130086,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -129342,6 +130368,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -129745,6 +130775,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -147967,6 +149001,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -148230,6 +149268,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -148511,6 +149553,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -148824,6 +149870,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -149097,6 +150147,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -149374,6 +150428,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -149659,6 +150717,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -149924,6 +150986,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -150207,6 +151273,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -150476,6 +151546,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -150743,6 +151817,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -151056,6 +152134,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -151352,6 +152434,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -151653,6 +152739,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -151949,6 +153039,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -152296,6 +153390,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -152609,6 +153707,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -152912,6 +154014,10 @@
             "input_price": "0.000098",
             "output_price": "0.000017696",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -153219,6 +154325,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -153523,6 +154633,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -153807,6 +154921,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -154099,6 +155217,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "input_price": "0.0000078",
             "output_price": "0.0005434",
             "provider_id": "zai"
@@ -154385,6 +155507,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -154676,6 +155802,10 @@
             "input_price": "0.0000224",
             "output_price": "0.00023584",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -154977,6 +156107,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "input_price": "0.0001295",
             "output_price": "0.0000657",
             "provider_id": "zai"
@@ -155275,6 +156409,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "input_price": "0.0000102",
             "output_price": "0.0003784",
             "provider_id": "zai"
@@ -155561,6 +156699,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -156547,6 +157689,10 @@
             "provider_id": "perplexity"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -156847,6 +157993,10 @@
           {
             "api_flavor": "default",
             "provider_id": "mistral"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -157263,6 +158413,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -157542,6 +158696,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -157825,6 +158983,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -158104,6 +159266,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -158387,6 +159553,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -158650,6 +159820,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -158967,6 +160141,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -159246,6 +160424,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -159529,6 +160711,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -159808,6 +160994,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -160091,6 +161281,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -160370,6 +161564,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -160653,6 +161851,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -160806,6 +162008,10 @@
           {
             "api_flavor": "default",
             "provider_id": "perplexity"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -161111,6 +162317,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "x-ai"
           },
           {
@@ -161408,6 +162618,10 @@
           {
             "api_flavor": "default",
             "provider_id": "mistral"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -161824,6 +163038,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -162103,6 +163321,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -162386,6 +163608,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -162667,6 +163893,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -162946,6 +164176,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -163803,6 +165037,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -164082,6 +165320,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -164365,6 +165607,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -164644,6 +165890,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -164927,6 +166177,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -165206,6 +166460,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -165489,6 +166747,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -165768,6 +167030,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -166051,6 +167317,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -166330,6 +167600,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -166613,6 +167887,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -166892,6 +168170,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -167175,6 +168457,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -167454,6 +168740,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -167737,6 +169027,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -168018,6 +169312,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -168297,6 +169595,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -168586,6 +169888,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -169046,6 +170352,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -169372,6 +170682,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -169638,6 +170952,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -169902,6 +171220,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -170200,6 +171522,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -170535,6 +171861,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -170839,6 +172169,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -171135,6 +172469,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -171464,6 +172802,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -171760,6 +173102,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -172095,6 +173441,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -172424,6 +173774,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -172759,6 +174113,10 @@
           },
           {
             "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
+            "api_flavor": "chat",
             "provider_id": "zai"
           },
           {
@@ -173055,6 +174413,12 @@
             "input_price": "0.0000096",
             "output_price": "0.0000216",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "input_price": "0.0000176",
+            "output_price": "0.00002655",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -173361,6 +174725,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -173657,6 +175025,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -173984,6 +175356,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -174315,6 +175691,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -174579,6 +175959,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -174856,6 +176240,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -175139,6 +176527,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -175418,6 +176810,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -175701,6 +177097,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -175980,6 +177380,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -176263,6 +177667,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -176544,6 +177952,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -176823,6 +178235,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -177247,6 +178663,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -177692,6 +179112,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -177971,6 +179395,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -178254,6 +179682,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -178533,6 +179965,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -178816,6 +180252,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -179095,6 +180535,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -179378,6 +180822,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -179657,6 +181105,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -179940,6 +181392,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -180219,6 +181675,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -180502,6 +181962,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -180781,6 +182245,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -181064,6 +182532,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -181343,6 +182815,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -184579,6 +186055,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -184858,6 +186338,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -185141,6 +186625,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -185420,6 +186908,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -185703,6 +187195,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -185982,6 +187478,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -186265,6 +187765,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -186544,6 +188048,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -194377,6 +195885,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -194675,6 +196187,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "chat",
@@ -195042,6 +196558,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -195913,6 +197433,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -196192,6 +197716,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -196475,6 +198003,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -196754,6 +198286,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -197943,6 +199479,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -198222,6 +199762,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -198505,6 +200049,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -198784,6 +200332,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -201758,6 +203310,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -202037,6 +203593,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -202320,6 +203880,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -202599,6 +204163,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -202882,6 +204450,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -203161,6 +204733,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -203444,6 +205020,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -203723,6 +205303,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -204006,6 +205590,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -204285,6 +205873,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -204568,6 +206160,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -204847,6 +206443,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -205130,6 +206730,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -205409,6 +207013,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -205692,6 +207300,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -205973,6 +207585,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -206242,6 +207858,10 @@
             "provider_id": "quicksilverpro"
           },
           {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
+          },
+          {
             "api_flavor": "default",
             "provider_id": "x-ai"
           },
@@ -206507,6 +208127,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -206787,6 +208411,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",
@@ -207137,6 +208765,10 @@
           {
             "api_flavor": "chat",
             "provider_id": "quicksilverpro"
+          },
+          {
+            "api_flavor": "chat",
+            "provider_id": "sambanova"
           },
           {
             "api_flavor": "default",

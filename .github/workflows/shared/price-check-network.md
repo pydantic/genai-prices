@@ -7,10 +7,12 @@ network:
     - api-docs.deepseek.com
     - api.arcee.ai
     - api.cerebras.ai
+    - api.sambanova.ai
     - avian.io
     - aws.amazon.com
     - azure.microsoft.com
     - cloud.google.com
+    - cloud.sambanova.ai
     - cohere.com
     - console.groq.com
     - cursor.com
@@ -28,6 +30,7 @@ network:
     - docs.grok.com
     - docs.mistral.ai
     - docs.perplexity.ai
+    - docs.sambanova.ai
     - docs.together.ai
     - docs.typesafe.ai
     - docs.voyageai.com
