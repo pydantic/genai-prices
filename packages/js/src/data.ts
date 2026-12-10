@@ -10855,6 +10855,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p3-flash-flex',
+        name: 'GLM 5.3 Flash Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-flex',
+        },
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.25,
+        },
+      },
+      {
         id: 'glm-5p3-flash-us',
         name: 'GLM 5.3 Flash US',
         match: {
@@ -10864,6 +10876,18 @@ export const data: Provider[] = [
           input_mtok: 0.225,
           cache_read_mtok: 0.045,
           output_mtok: 0.75,
+        },
+      },
+      {
+        id: 'glm-5p3-flex',
+        name: 'GLM 5.3 Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flex',
+        },
+        prices: {
+          input_mtok: 0.7,
+          cache_read_mtok: 0.13,
+          output_mtok: 2.2,
         },
       },
       {
@@ -11131,6 +11155,18 @@ export const data: Provider[] = [
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
+        },
+      },
+      {
+        id: 'kimi-k3p1-pro-ultrafast',
+        name: 'Kimi K3.1 Pro Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-ultrafast',
+        },
+        prices: {
+          input_mtok: 5,
+          cache_read_mtok: 0.5,
+          output_mtok: 25,
         },
       },
       {
@@ -25188,35 +25224,8 @@ export const data: Provider[] = [
               input_audio_hours: 0.24,
             },
           },
-          {
-            constraint: {
-              start_date: '2026-11-27',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.1,
-              cache_read_mtok: 0.01,
-              output_mtok: 0.3,
-              audio_hours: 0.24,
-              input_audio_hours: 0.24,
-            },
-          },
         ],
         price_variants: [
-          {
-            when: {
-              processing: 'batch',
-            },
-            prices: {
-              input_mtok: 0.05,
-              cache_read_mtok: 0.005,
-              output_mtok: 0.15,
-            },
-            constraint: {
-              start_date: '2026-11-27',
-              type: 'start_date',
-            },
-          },
           {
             when: {
               processing: 'batch',
