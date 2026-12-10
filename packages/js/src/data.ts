@@ -57733,6 +57733,229 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'uncensoredlabs',
+    name: 'UncensoredLabs',
+    pricing_urls: ['https://uncensoredlabs.dev/models', 'https://uncensoredlabs.dev/v1/models'],
+    api_pattern: 'https://uncensoredlabs\\.dev(?:[:/?#]|$)',
+    provider_match: {
+      contains: 'uncensoredlabs',
+    },
+    extractors: [
+      {
+        api_flavor: 'chat',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'responses',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['input_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'anthropic',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'thinking_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 'deepseek-v4.1-flash-1017-abliterated',
+        name: 'DeepSeek V4.1 Flash 1017 Abliterated',
+        description:
+          'Abliterated DeepSeek V4.1 Flash (1017) with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+        match: {
+          equals: 'deepseek-v4.1-flash-1017-abliterated',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.12,
+          cache_read_mtok: 0.019,
+          output_mtok: 0.45,
+        },
+      },
+      {
+        id: 'deepseek-v4.1-flash-abliterated-fast',
+        name: 'DeepSeek V4.1 Flash Abliterated Fast',
+        description:
+          'Low-latency abliterated DeepSeek V4.1 Flash with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+        match: {
+          equals: 'deepseek-v4.1-flash-abliterated-fast',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.12,
+          cache_read_mtok: 0.025,
+          output_mtok: 0.45,
+        },
+      },
+      {
+        id: 'deepseek-v4.1-flash-fast',
+        name: 'DeepSeek V4.1 Flash Fast',
+        description:
+          'High-speed DeepSeek V4.1 Flash variant with 1M context window, vision, tool calling, and configurable reasoning effort (none, low, high, max).',
+        match: {
+          equals: 'deepseek-v4.1-flash-fast',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.01,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.08,
+        },
+      },
+      {
+        id: 'glm-5.3-abliterated',
+        name: 'GLM 5.3 Abliterated',
+        description:
+          'Abliterated GLM-5.3 reasoning model with 1M context window, tool calling, and configurable reasoning effort (low, high, max).',
+        match: {
+          equals: 'glm-5.3-abliterated',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.15,
+          output_mtok: 2,
+        },
+      },
+      {
+        id: 'glm-5.3-flash-abliterated',
+        name: 'GLM 5.3 Flash Abliterated',
+        description:
+          'Abliterated GLM-5.3 Flash with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+        match: {
+          equals: 'glm-5.3-flash-abliterated',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.12,
+          cache_read_mtok: 0.025,
+          output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'kimi-k3.1-pro',
+        name: 'Kimi K3.1 Pro',
+        description: 'Kimi K3.1 Pro with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+        match: {
+          equals: 'kimi-k3.1-pro',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.25,
+          cache_read_mtok: 0.15,
+          output_mtok: 2.5,
+        },
+      },
+      {
+        id: 'kimi-k3.1-pro-abliterated',
+        name: 'Kimi K3.1 Pro Abliterated',
+        description:
+          'Abliterated Kimi K3.1 Pro with 1M context window, vision, tool calling, and configurable reasoning effort (low, high, max).',
+        match: {
+          equals: 'kimi-k3.1-pro-abliterated',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.15,
+          output_mtok: 3,
+        },
+      },
+      {
+        id: 'minimax-m3.1-flash',
+        name: 'MiniMax M3.1 Flash',
+        description:
+          'MiniMax M3.1 Flash with 1M context window, 512K max output tokens, vision, tool calling, and configurable reasoning effort (low, high, max).',
+        match: {
+          equals: 'minimax-m3.1-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.02,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.08,
+        },
+      },
+    ],
+  },
+  {
     id: 'voyageai',
     name: 'Voyage AI',
     pricing_urls: ['https://docs.voyageai.com/docs/pricing'],
