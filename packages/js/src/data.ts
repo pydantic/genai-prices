@@ -10668,18 +10668,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'deepseek-v4p1-flash-1017-spot',
-        name: 'DeepSeek V4.1 Flash 1017 Spot',
-        match: {
-          equals: 'accounts/fireworks/models/deepseek-v4p1-flash-1017-spot',
-        },
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.003,
-          output_mtok: 0.6,
-        },
-      },
-      {
         id: 'deepseek-v4p1-flash-1017-ultrafast',
         name: 'DeepSeek V4.1 Flash 1017 Ultra-fast (Preview)',
         match: {
@@ -10716,18 +10704,6 @@ export const data: Provider[] = [
           input_mtok: 0.45,
           cache_read_mtok: 0.009,
           output_mtok: 1.8,
-        },
-      },
-      {
-        id: 'deepseek-v4p1-flash-spot',
-        name: 'DeepSeek V4.1 Flash Spot',
-        match: {
-          equals: 'accounts/fireworks/models/deepseek-v4p1-flash-spot',
-        },
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.003,
-          output_mtok: 0.6,
         },
       },
       {
@@ -10879,18 +10855,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'glm-5p3-flash-flex',
-        name: 'GLM 5.3 Flash Flex',
-        match: {
-          equals: 'accounts/fireworks/routers/glm-5p3-flash-flex',
-        },
-        prices: {
-          input_mtok: 0.075,
-          cache_read_mtok: 0.015,
-          output_mtok: 0.25,
-        },
-      },
-      {
         id: 'glm-5p3-flash-us',
         name: 'GLM 5.3 Flash US',
         match: {
@@ -10900,30 +10864,6 @@ export const data: Provider[] = [
           input_mtok: 0.225,
           cache_read_mtok: 0.045,
           output_mtok: 0.75,
-        },
-      },
-      {
-        id: 'glm-5p3-flex',
-        name: 'GLM 5.3 Flex',
-        match: {
-          equals: 'accounts/fireworks/routers/glm-5p3-flex',
-        },
-        prices: {
-          input_mtok: 0.7,
-          cache_read_mtok: 0.13,
-          output_mtok: 2.2,
-        },
-      },
-      {
-        id: 'glm-5p3-spot',
-        name: 'GLM 5.3 Spot',
-        match: {
-          equals: 'accounts/fireworks/models/glm-5p3-spot',
-        },
-        prices: {
-          input_mtok: 0.7,
-          cache_read_mtok: 0.13,
-          output_mtok: 2.2,
         },
       },
       {
@@ -11152,18 +11092,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'kimi-k3-spot',
-        name: 'Kimi K3 Spot',
-        match: {
-          equals: 'accounts/fireworks/models/kimi-k3-spot',
-        },
-        prices: {
-          input_mtok: 1.5,
-          cache_read_mtok: 0.15,
-          output_mtok: 7.5,
-        },
-      },
-      {
         id: 'kimi-k3-us',
         name: 'Kimi K3 US',
         match: {
@@ -11203,18 +11131,6 @@ export const data: Provider[] = [
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
-        },
-      },
-      {
-        id: 'kimi-k3p1-pro-ultrafast',
-        name: 'Kimi K3.1 Pro Ultra-fast (Preview)',
-        match: {
-          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-ultrafast',
-        },
-        prices: {
-          input_mtok: 5,
-          cache_read_mtok: 0.5,
-          output_mtok: 25,
         },
       },
       {

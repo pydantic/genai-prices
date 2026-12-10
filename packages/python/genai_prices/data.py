@@ -6194,14 +6194,6 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='deepseek-v4p1-flash-1017-spot',
-                match=ClauseEquals(equals='accounts/fireworks/models/deepseek-v4p1-flash-1017-spot'),
-                name='DeepSeek V4.1 Flash 1017 Spot',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
-                ),
-            ),
-            ModelInfo(
                 id='deepseek-v4p1-flash-1017-ultrafast',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast'),
                 name='DeepSeek V4.1 Flash 1017 Ultra-fast (Preview)',
@@ -6225,14 +6217,6 @@ providers: list[Provider] = [
                 name='DeepSeek V4.1 Flash 1017 US',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.45'), cache_read_mtok=Decimal('0.009'), output_mtok=Decimal('1.8')
-                ),
-            ),
-            ModelInfo(
-                id='deepseek-v4p1-flash-spot',
-                match=ClauseEquals(equals='accounts/fireworks/models/deepseek-v4p1-flash-spot'),
-                name='DeepSeek V4.1 Flash Spot',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(
@@ -6332,35 +6316,11 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='glm-5p3-flash-flex',
-                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-flex'),
-                name='GLM 5.3 Flash Flex',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.25')
-                ),
-            ),
-            ModelInfo(
                 id='glm-5p3-flash-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-us'),
                 name='GLM 5.3 Flash US',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.045'), output_mtok=Decimal('0.75')
-                ),
-            ),
-            ModelInfo(
-                id='glm-5p3-flex',
-                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flex'),
-                name='GLM 5.3 Flex',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
-                ),
-            ),
-            ModelInfo(
-                id='glm-5p3-spot',
-                match=ClauseEquals(equals='accounts/fireworks/models/glm-5p3-spot'),
-                name='GLM 5.3 Spot',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
                 ),
             ),
             ModelInfo(
@@ -6510,14 +6470,6 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='kimi-k3-spot',
-                match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3-spot'),
-                name='Kimi K3 Spot',
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
-                ),
-            ),
-            ModelInfo(
                 id='kimi-k3-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3-us'),
                 name='Kimi K3 US',
@@ -6542,12 +6494,6 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3p1-pro'),
                 name='Kimi K3.1 Pro',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
-            ),
-            ModelInfo(
-                id='kimi-k3p1-pro-ultrafast',
-                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-ultrafast'),
-                name='Kimi K3.1 Pro Ultra-fast (Preview)',
-                prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('25')),
             ),
             ModelInfo(
                 id='kimi-k3p1-pro-us',
