@@ -58385,6 +58385,153 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'vuto',
+    name: 'Vuto',
+    pricing_urls: ['https://vuto.ai/pricing', 'https://vuto.ai/pricing.md', 'https://vuto.ai/.well-known/openapi.json'],
+    api_pattern: 'https://vuto\\.ai(?:/|$)',
+    description: 'Uncensored Vuto 2 API supporting OpenAI Chat Completions, stateless OpenAI Responses, and Anthropic Messages.',
+    price_comments:
+      'Published public token pricing for Vuto 2 (vuto-2) from https://vuto.ai/pricing and https://vuto.ai/pricing.md: $1.00 / 1M input tokens, $0.03 / 1M cached input reads, and $4.00 / 1M output tokens across 524,288-token context on OpenAI Chat Completions (/v2/chat/completions), stateless OpenAI Responses (/v2/responses), and Anthropic Messages (/v2/messages).',
+    provider_match: {
+      contains: 'vuto',
+    },
+    extractors: [
+      {
+        api_flavor: 'default',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'chat',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'responses',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['input_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'anthropic',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 'vuto-2',
+        name: 'Vuto 2',
+        match: {
+          equals: 'vuto-2',
+        },
+        context_window: 524288,
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.03,
+          output_mtok: 4,
+        },
+      },
+    ],
+  },
+  {
     id: 'x-ai',
     name: 'X AI',
     pricing_urls: ['https://docs.x.ai/docs/models'],

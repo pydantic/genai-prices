@@ -32760,6 +32760,96 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='vuto',
+        name='Vuto',
+        api_pattern='https://vuto\\.ai(?:/|$)',
+        pricing_urls=[
+            'https://vuto.ai/pricing',
+            'https://vuto.ai/pricing.md',
+            'https://vuto.ai/.well-known/openapi.json',
+        ],
+        description='Uncensored Vuto 2 API supporting OpenAI Chat Completions, stateless OpenAI Responses, and Anthropic Messages.',
+        price_comments='Published public token pricing for Vuto 2 (vuto-2) from https://vuto.ai/pricing and https://vuto.ai/pricing.md: $1.00 / 1M input tokens, $0.03 / 1M cached input reads, and $4.00 / 1M output tokens across 524,288-token context on OpenAI Chat Completions (/v2/chat/completions), stateless OpenAI Responses (/v2/responses), and Anthropic Messages (/v2/messages).',
+        provider_match=ClauseContains(contains='vuto'),
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='default',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='responses',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='cache_read_tokens', required=False),
+                    UsageExtractorMapping(path='cache_creation_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(
+                        path='cache_creation_input_tokens', dest='cache_write_tokens', required=False
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='anthropic',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='vuto-2',
+                match=ClauseEquals(equals='vuto-2'),
+                name='Vuto 2',
+                context_window=524288,
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('4')),
+            )
+        ],
+    ),
+    Provider(
         id='x-ai',
         name='X AI',
         api_pattern='https://api\\.x\\.ai',
