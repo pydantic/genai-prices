@@ -4353,6 +4353,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.24')),
             ),
             ModelInfo(
+                id='@cf/cloudflare/clef-2',
+                match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clef-2'), ClauseEquals(equals='clef-2')]),
+                name='Clef 2',
+                context_window=65536,
+                price_comments='Input only, $0.24 per million tokens; decision model output is free. https://developers.cloudflare.com/workers-ai/models/clef-2/',
+                prices=ModelPrice(input_mtok=Decimal('0.24')),
+            ),
+            ModelInfo(
                 id='@cf/cloudflare/clef-flash',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='@cf/cloudflare/clef-flash'), ClauseEquals(equals='clef-flash')]
@@ -20584,6 +20592,21 @@ providers: list[Provider] = [
                 name='Clef',
                 context_window=65536,
                 price_comments="Input only, at the rate of OpenRouter's Cloudflare endpoint. OpenRouter lists the model at $0.192, the discounted rate of its DeepInfra endpoint. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints",
+                prices=ModelPrice(input_mtok=Decimal('0.24')),
+            ),
+            ModelInfo(
+                id='cloudflare/clef-2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='cloudflare/clef-2'),
+                        ClauseEquals(equals='cloudflare/clef-2-20261211'),
+                        ClauseRegex(regex='^cloudflare/clef-2-\\d{8}$'),
+                        ClauseRegex(regex='^cloudflare/clef-2-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='Clef 2',
+                context_window=65536,
+                price_comments="Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints, https://developers.cloudflare.com/workers-ai/models/clef-2/",
                 prices=ModelPrice(input_mtok=Decimal('0.24')),
             ),
             ModelInfo(
