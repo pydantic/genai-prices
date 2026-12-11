@@ -23470,7 +23470,10 @@ providers: list[Provider] = [
                 context_window=1048576,
                 price_comments="Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits",
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.35')
+                    input_mtok=Decimal('0.07'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.35'),
+                    web_searches_kcount=Decimal('2.5'),
                 ),
             ),
             ModelInfo(

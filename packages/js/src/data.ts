@@ -41725,6 +41725,7 @@ export const data: Provider[] = [
           input_mtok: 0.07,
           cache_read_mtok: 0.002,
           output_mtok: 0.35,
+          web_searches_kcount: 2.5,
         },
       },
       {
