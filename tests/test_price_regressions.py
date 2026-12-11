@@ -15,6 +15,8 @@ from genai_prices.types import (
     TieredPrices,
 )
 
+from .prices_as_of import PRICES_AS_OF
+
 MILLION = Decimal(1_000_000)
 THOUSAND = Decimal(1_000)
 
@@ -25,18 +27,27 @@ def mtok(rate: str, tokens: int) -> Decimal:
 
 @pytest.mark.parametrize('model_ref', ['command-a', 'command-a-03-2025'])
 def test_cohere_command_a_known_ids(model_ref: str) -> None:
-    price = calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='cohere')
+    price = calc_price(
+        Usage(input_tokens=1), model_ref=model_ref, provider_id='cohere', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.model.id == 'command-a'
 
 
 def test_cohere_command_a_variants_do_not_use_command_a_prices() -> None:
     with pytest.raises(LookupError, match="Unable to find model with model_ref='command-a-plus-05-2026' in cohere"):
-        calc_price(Usage(input_tokens=1), model_ref='command-a-plus-05-2026', provider_id='cohere')
+        calc_price(
+            Usage(input_tokens=1),
+            model_ref='command-a-plus-05-2026',
+            provider_id='cohere',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_gemini_25_flash_context_window() -> None:
-    price = calc_price(Usage(), model_ref='gemini-2.5-flash', provider_id='google')
+    price = calc_price(
+        Usage(), model_ref='gemini-2.5-flash', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.model.context_window == 1_048_576
 
@@ -52,6 +63,7 @@ def test_google_claude_opus_45_global_prices() -> None:
         ),
         model_ref='claude-opus-4-5@20251101',
         provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'claude-opus-4-5'
@@ -65,7 +77,12 @@ def test_google_claude_opus_45_global_prices() -> None:
     [(200_000, '3'), (200_001, '6')],
 )
 def test_google_claude_sonnet_45_long_context_price_boundary(input_tokens: int, rate: str) -> None:
-    price = calc_price(Usage(input_tokens=input_tokens), model_ref='claude-sonnet-4-5@20250929', provider_id='google')
+    price = calc_price(
+        Usage(input_tokens=input_tokens),
+        model_ref='claude-sonnet-4-5@20250929',
+        provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.model.id == 'claude-sonnet-4-5'
     assert price.input_price == mtok(rate, input_tokens)
@@ -74,7 +91,9 @@ def test_google_claude_sonnet_45_long_context_price_boundary(input_tokens: int, 
 def test_google_claude_sonnet_45_long_context_cache_prices() -> None:
     usage = Usage(input_tokens=300_001, cache_read_tokens=100_000, cache_write_tokens=50_000)
 
-    price = calc_price(usage, model_ref='claude-sonnet-4-5@20250929', provider_id='google')
+    price = calc_price(
+        usage, model_ref='claude-sonnet-4-5@20250929', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
 
     expected_input = mtok('6', 150_001) + mtok('0.6', 100_000) + mtok('7.5', 50_000)
     assert price.input_price == expected_input
@@ -85,7 +104,9 @@ def test_google_claude_sonnet_45_long_context_cache_prices() -> None:
     ['claude-sonnet-4', 'claude-sonnet-4-0', 'claude-sonnet-4-20250514', 'anthropic/claude-sonnet-4'],
 )
 def test_google_claude_sonnet_4_aliases_do_not_fall_back_to_anthropic(model_ref: str) -> None:
-    price = calc_price(Usage(web_searches=1), model_ref=model_ref, provider_id='google')
+    price = calc_price(
+        Usage(web_searches=1), model_ref=model_ref, provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.model.id == 'claude-4-sonnet'
     assert price.total_price == 0
@@ -110,7 +131,9 @@ def test_google_claude_sonnet_4_aliases_do_not_fall_back_to_anthropic(model_ref:
     ],
 )
 def test_google_gemini_grounding_web_search_price(model_ref: str, rate: str) -> None:
-    price = calc_price(Usage(web_searches=2), model_ref=model_ref, provider_id='google')
+    price = calc_price(
+        Usage(web_searches=2), model_ref=model_ref, provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.total_price == Decimal(rate) * 2 / THOUSAND
 
@@ -206,6 +229,7 @@ def test_transcription_duration_prices(
         Usage(audio_seconds=seconds, input_audio_seconds=seconds),
         model_ref=model_ref,
         provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == expected_price
@@ -218,11 +242,14 @@ def test_openai_transcription_model_ids_fail_closed() -> None:
         Usage(input_tokens=1, input_audio_tokens=1),
         model_ref='gpt-4o-transcribe-diarize',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'gpt-4o-transcribe'
     with pytest.raises(LookupError, match="model_ref='gpt-transcribe-diarize'"):
-        calc_price(Usage(), model_ref='gpt-transcribe-diarize', provider_id='openai')
+        calc_price(
+            Usage(), model_ref='gpt-transcribe-diarize', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+        )
 
 
 @pytest.mark.parametrize(
@@ -246,7 +273,7 @@ def test_google_image_models_price_unclassified_output_as_text(
         output_reasoning_tokens=529,
     )
 
-    price = calc_price(usage, model_ref=model_ref, provider_id='google')
+    price = calc_price(usage, model_ref=model_ref, provider_id='google', genai_request_timestamp=PRICES_AS_OF)
 
     expected_output = mtok(text_rate, 1_189) + mtok(image_rate, 1_120)
     assert price.output_price == expected_output
@@ -263,7 +290,7 @@ def test_openai_image_model_prices_overlapping_input_modalities_and_cache() -> N
         cache_image_read_tokens=50,
     )
 
-    price = calc_price(usage, model_ref='gpt-image-1.5', provider_id='openai')
+    price = calc_price(usage, model_ref='gpt-image-1.5', provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     expected_input = mtok('5', 550) + mtok('8', 250) + mtok('1.25', 150) + mtok('2', 50)
     expected_output = mtok('10', 100) + mtok('32', 500)
@@ -284,7 +311,7 @@ def test_openai_realtime_prices_image_and_cached_image_input() -> None:
         cache_image_read_tokens=50,
     )
 
-    price = calc_price(usage, model_ref='gpt-realtime-2.1', provider_id='openai')
+    price = calc_price(usage, model_ref='gpt-realtime-2.1', provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     expected_input = (
         mtok('4', 350) + mtok('32', 150) + mtok('5', 100) + mtok('0.4', 250) + mtok('0.4', 100) + mtok('0.5', 50)
@@ -319,6 +346,19 @@ def test_openai_realtime_prices_image_and_cached_image_input() -> None:
         ),
         (
             'gemini-3.8-live',
+            Usage(
+                input_tokens=1_000,
+                output_tokens=500,
+                input_audio_tokens=200,
+                output_audio_tokens=300,
+                input_image_tokens=100,
+                input_video_tokens=100,
+            ),
+            mtok('0.75', 600) + mtok('3', 200) + mtok('1', 100) + mtok('1', 100),
+            mtok('4.5', 200) + mtok('12', 300),
+        ),
+        (
+            'gemini-4-live',
             Usage(
                 input_tokens=1_000,
                 output_tokens=500,
@@ -368,7 +408,7 @@ def test_new_google_multimodal_model_prices(
     expected_input: Decimal,
     expected_output: Decimal,
 ) -> None:
-    price = calc_price(usage, model_ref=model_ref, provider_id='google')
+    price = calc_price(usage, model_ref=model_ref, provider_id='google', genai_request_timestamp=PRICES_AS_OF)
 
     assert price.input_price == expected_input
     assert price.output_price == expected_output
@@ -402,6 +442,7 @@ def test_anthropic_prices_one_hour_cache_writes_at_the_ttl_rate() -> None:
         ),
         model_ref='claude-sonnet-4-5',
         provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     expected_input = mtok('6', 100_000) + mtok('7.5', 100_000) + mtok('12', 100_000)
@@ -933,8 +974,8 @@ def test_claude_opus_5_5_does_not_use_opus_5_prices(provider_id: str, opus_5_ref
     """
     usage = Usage(input_tokens=1_000_000, cache_read_tokens=1_000_000)
 
-    opus_5 = calc_price(usage, model_ref=opus_5_ref, provider_id=provider_id)
-    opus_5_5 = calc_price(usage, model_ref=opus_5_5_ref, provider_id=provider_id)
+    opus_5 = calc_price(usage, model_ref=opus_5_ref, provider_id=provider_id, genai_request_timestamp=PRICES_AS_OF)
+    opus_5_5 = calc_price(usage, model_ref=opus_5_5_ref, provider_id=provider_id, genai_request_timestamp=PRICES_AS_OF)
 
     assert opus_5.model.id != opus_5_5.model.id
     assert opus_5_5.total_price * Decimal('2.5') == opus_5.total_price
@@ -980,7 +1021,12 @@ def test_claude_opus_5_5_prices(provider_id: str, model_ref: str, expected_price
 )
 def test_tightened_claude_opus_5_matchers_keep_existing_forms(provider_id: str, model_ref: str, model_id: str) -> None:
     """The Opus 5 clauses were tightened to stop at Opus 5; its dated and `-v1:0` forms must still resolve."""
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id=provider_id)
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.model.id == model_id
 
@@ -1066,7 +1112,12 @@ def test_tightened_claude_sonnet_5_matchers_keep_existing_forms(
     provider_id: str, model_ref: str, model_id: str
 ) -> None:
     """The Sonnet 5 clauses were tightened to stop at Sonnet 5; its dated and `-v1:0` forms must still resolve."""
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id=provider_id)
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.model.id == model_id
 
@@ -1214,6 +1265,7 @@ def test_quicksilver_long_context_prices(
         Usage(input_tokens=input_tokens, cache_read_tokens=50_000, output_tokens=1_000_000),
         model_ref=model,
         provider_id='quicksilverpro',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.input_price == (mtok(input_rate, input_tokens - 50_000) + mtok(cache_rate, 50_000)) * (
         input_multiplier if long else 1

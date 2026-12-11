@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from decimal import Decimal
 
 import httpx2
@@ -10,18 +9,14 @@ from genai_prices import UpdatePrices, calc_price
 from genai_prices.data_snapshot import set_custom_snapshot
 from genai_prices.types import Usage
 
+from .prices_as_of import PRICES_AS_OF
+
 
 def test_python_provider_array_dynamic_price_key_flow(monkeypatch: pytest.MonkeyPatch) -> None:
-    class Response:
-        content = json.dumps(_provider_array()).encode()
-
-        def raise_for_status(self) -> None:
-            pass
-
-    def fake_get(url: str, timeout: httpx2.Timeout) -> Response:
+    def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert url == 'https://example.test/prices.json'
         assert timeout is not None
-        return Response()
+        return httpx2.Response(200, json=_provider_array(), request=httpx2.Request('GET', url))
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
 
@@ -37,6 +32,7 @@ def test_python_provider_array_dynamic_price_key_flow(monkeypatch: pytest.Monkey
             ),
             model_ref='image-cache',
             provider_id='testing',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         assert price.total_price == Decimal('4')

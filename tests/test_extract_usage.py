@@ -19,6 +19,8 @@ from genai_prices.types import (
 )
 from genai_prices.units import UnitRegistry
 
+from .prices_as_of import PRICES_AS_OF
+
 
 class MyMapping(dict[str, Any]):
     pass
@@ -46,7 +48,7 @@ def test_cursor_usage_event():
         cache_read_tokens=30,
         output_tokens=40,
     )
-    assert extracted.calc_price().total_price == Decimal('0.00099')
+    assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.00099')
 
 
 def test_github_copilot_chat_usage() -> None:
@@ -157,7 +159,7 @@ def test_baseten_messages_usage() -> None:
     extracted = extract_usage(response_data, provider_id='baseten', api_flavor='anthropic')
 
     assert extracted.usage == Usage(input_tokens=100, cache_read_tokens=30, output_tokens=40)
-    assert extracted.calc_price().total_price == Decimal('0.0000314')
+    assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.0000314')
 
 
 # The Databricks bodies follow the documented usage fields; no recorded response is public.
@@ -437,7 +439,7 @@ def test_openai():
     assert extracted_usage.model is not None
     assert extracted_usage.model.name == snapshot('gpt 4.1')
 
-    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.0018'))
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == snapshot(Decimal('0.0018'))
 
     response_data = {
         'model': 'gpt-5',
@@ -452,7 +454,7 @@ def test_openai():
     assert extracted_usage.model is not None
     assert extracted_usage.model.name == snapshot('GPT-5')
 
-    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.002125'))
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == snapshot(Decimal('0.002125'))
 
     with pytest.raises(ValueError, match=re.escape("Unknown api_flavor 'default', allowed values: chat, responses")):
         provider.extract_usage(response_data)
@@ -520,7 +522,7 @@ def test_cloudflare_chat_usage() -> None:
         output_tokens=1_000_000,
         output_reasoning_tokens=500_000,
     )
-    assert extracted_usage.calc_price().total_price == Decimal('1.774')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('1.774')
 
 
 def test_cloudflare_native_rest_usage() -> None:
@@ -543,7 +545,7 @@ def test_cloudflare_native_rest_usage() -> None:
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == '@cf/meta/llama-3.2-1b-instruct'
     assert extracted_usage.usage == Usage(input_tokens=2_000_000, output_tokens=1_000_000)
-    assert extracted_usage.calc_price().total_price == Decimal('0.255')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.255')
 
 
 @pytest.mark.parametrize(
@@ -571,7 +573,7 @@ def test_cloudflare_embeddings_usage() -> None:
     extracted_usage = extract_usage(response_data, provider_id='cloudflare', api_flavor='embeddings')
 
     assert extracted_usage.usage == Usage(input_tokens=1_000_000)
-    assert extracted_usage.calc_price().total_price == Decimal('0.012')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.012')
 
 
 def test_cloudflare_decisions_usage() -> None:
@@ -590,8 +592,8 @@ def test_cloudflare_decisions_usage() -> None:
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == '@cf/cloudflare/clef'
     assert extracted_usage.usage == Usage(input_tokens=1_000_000, output_tokens=12)
-    assert extracted_usage.calc_price().output_price == 0
-    assert extracted_usage.calc_price().total_price == Decimal('0.24')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).output_price == 0
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.24')
 
 
 @pytest.mark.parametrize('with_details', [True, False])
@@ -656,7 +658,7 @@ def test_perplexity_decisions_usage() -> None:
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == 'pplx-decider-v1.1-27b'
     assert extracted_usage.usage == Usage(input_tokens=367, output_tokens=3)
-    assert extracted_usage.calc_price().total_price == Decimal('0.00000734')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.00000734')
 
 
 def test_google_decisions_usage() -> None:
@@ -675,7 +677,9 @@ def test_google_decisions_usage() -> None:
 
     assert extracted_usage.model is None
     assert extracted_usage.usage == Usage(input_tokens=324, output_tokens=0)
-    price = calc_price(extracted_usage.usage, model_ref='gemini-decision-1', provider_id='google')
+    price = calc_price(
+        extracted_usage.usage, model_ref='gemini-decision-1', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
     assert price.total_price == Decimal('0.0000324')
 
 
@@ -696,7 +700,7 @@ def test_perplexity_agent_api_usage() -> None:
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == 'perplexity/sonar'
     assert extracted_usage.usage == Usage(input_tokens=1_000_000, cache_read_tokens=200_000, output_tokens=100_000)
-    assert extracted_usage.calc_price().total_price == Decimal('0.4625')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.4625')
 
 
 def test_openrouter_decisions_usage() -> None:
@@ -717,7 +721,7 @@ def test_openrouter_decisions_usage() -> None:
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == 'typesafe/jev-1.13'
     assert extracted_usage.usage == Usage(input_tokens=476, output_tokens=70)
-    assert extracted_usage.calc_price().total_price == Decimal('0.000019992')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.000019992')
 
 
 def test_openrouter_systemone_usage() -> None:
@@ -737,7 +741,7 @@ def test_openrouter_systemone_usage() -> None:
         assert extracted_usage.model is not None
         assert extracted_usage.model.id == 'typesafe/jev-1.14'
         assert extracted_usage.usage == Usage(input_tokens=285, output_tokens=23)
-        assert extracted_usage.calc_price().total_price == Decimal('0.00001197')
+        assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.00001197')
 
 
 def test_openrouter_default_flavor_keeps_responses_details() -> None:
@@ -778,7 +782,7 @@ def test_moonshot_chat_usage_bills_cache_writes() -> None:
         output_tokens=112,
         output_reasoning_tokens=71,
     )
-    price = extracted_usage.calc_price()
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.model_price.cache_write_mtok == Decimal('3')
     assert price.input_price == Decimal('0.001119')
     assert price.output_price == Decimal('0.00168')
@@ -812,9 +816,9 @@ def test_modal_responses_usage() -> None:
         output_tokens=188,
         output_reasoning_tokens=169,
     )
-    assert extracted_usage.calc_price().input_price == Decimal('0.0000972')
-    assert extracted_usage.calc_price().output_price == Decimal('0.00282')
-    assert extracted_usage.calc_price().total_price == Decimal('0.0029172')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).input_price == Decimal('0.0000972')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).output_price == Decimal('0.00282')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.0029172')
 
 
 @pytest.mark.parametrize(
@@ -848,7 +852,7 @@ def test_openai_cache_write_tokens(api_flavor: str, usage_data: dict[str, Any]):
         cache_read_tokens=0,
         output_tokens=300,
     )
-    assert extracted_usage.calc_price().total_price == Decimal('0.015944')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.02143')
 
 
 @pytest.mark.parametrize(
@@ -889,7 +893,7 @@ def test_azure_cache_write_tokens(api_flavor: str, usage_data: dict[str, Any]):
         cache_read_tokens=0,
         output_tokens=300,
     )
-    assert extracted_usage.calc_price().total_price == Decimal('0.015944')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.02143')
 
 
 @pytest.mark.parametrize('provider_id', ['openai', 'azure'])
@@ -983,7 +987,9 @@ def test_mistral():
     assert extracted_usage.provider.name == snapshot('Mistral')
     # The 1008 cached tokens are billed at `cache_read_mtok` (10% of the input rate), not the full
     # input rate: (1013 - 1008) * 0.5 + 1008 * 0.05 + 30 * 1.5, all per Mtok.
-    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.0000979'))
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == snapshot(
+        Decimal('0.0000979')
+    )
 
     # The nested mapping is optional: responses without prompt caching still extract cleanly.
     response_data_no_cache = {
@@ -1032,11 +1038,11 @@ def test_mistral_ocr():
     assert extracted_usage.usage == Usage(input_document_pages=29)
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == 'mistral-ocr-4-1'
-    assert extracted_usage.calc_price().total_price == Decimal('0.116')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.116')
 
     annotated_usage = extract_usage(response_data, provider_id='mistral', api_flavor='ocr_annotated')
     assert annotated_usage.usage == Usage(input_document_pages=29, input_annotated_document_pages=29)
-    assert annotated_usage.calc_price().total_price == Decimal('0.145')
+    assert annotated_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.145')
 
 
 def test_groq_cached_tokens():
@@ -1147,7 +1153,7 @@ def test_cohere_default_flavor_uses_billed_units_and_prices():
     assert extracted_usage.provider.name == snapshot('Cohere')
     assert extracted_usage.model is not None
     assert extracted_usage.model.id == snapshot('command-r-plus')
-    assert extracted_usage.calc_price().total_price == snapshot(Decimal('0.000159'))
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == snapshot(Decimal('0.000159'))
 
 
 def test_cohere_tokens_flavor_extracts_raw_tokens_and_cache():
@@ -1215,7 +1221,7 @@ def test_extracted_usage_calc_price_requires_model():
     )
 
     with pytest.raises(ValueError, match='No model reference found in response data and model not provided'):
-        extracted_usage.calc_price()
+        extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
 
 
 @pytest.mark.parametrize(
@@ -1592,11 +1598,12 @@ def test_google_caching_public_extraction_parity():
     )
     assert extracted_usage.model is not None
     assert (
-        extracted_usage.calc_price().total_price
+        extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price
         == calc_price(
             extracted_usage.usage,
             extracted_usage.model.id,
             provider_id='google',
+            genai_request_timestamp=PRICES_AS_OF,
         ).total_price
     )
 
@@ -2011,7 +2018,7 @@ def test_xai_responses_usage_and_price(with_details: bool) -> None:
         )
     else:
         assert extracted.usage == Usage(input_tokens=131, output_tokens=624)
-    price = extracted.calc_price()
+    price = extracted.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == (Decimal('0.00002935') if with_details else Decimal('0.00016375'))
     assert price.output_price == Decimal('0.00156')
     assert price.total_price == (Decimal('0.00158935') if with_details else Decimal('0.00172375'))
@@ -2036,7 +2043,7 @@ def test_xai_native():
 
     extracted_usage = extract_usage(response_data, provider_id='x-ai')
     assert extracted_usage.usage == usage
-    assert extracted_usage.calc_price().total_price == Decimal('0.0000349')
+    assert extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.0000349')
 
 
 def test_xai_realtime_duration_and_message_usage_and_price() -> None:
@@ -2067,8 +2074,8 @@ def test_xai_realtime_duration_and_message_usage_and_price() -> None:
         audio_seconds=60,
     )
     for model_ref, timestamp, expected_total in [
-        ('grok-voice-think-fast-1.0', None, Decimal('0.058')),
-        ('grok-voice-think-fast-2.0', None, Decimal('0.088')),
+        ('grok-voice-think-fast-1.0', PRICES_AS_OF, Decimal('0.058')),
+        ('grok-voice-think-fast-2.0', PRICES_AS_OF, Decimal('0.088')),
         ('grok-voice-latest', datetime(2026, 8, 4, tzinfo=UTC), Decimal('0.058')),
         ('grok-voice-latest', datetime(2026, 8, 5, tzinfo=UTC), Decimal('0.088')),
     ]:
@@ -2126,7 +2133,7 @@ def test_perplexity_deep_research_additive_output_categories():
         output_citation_tokens=19_028,
         web_searches=21,
     )
-    price = extracted.calc_price()
+    price = extracted.calc_price(genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == Decimal('0.000066')
     assert price.output_price == Decimal('0.711057')
     assert price.total_price == Decimal('0.816123')
@@ -2168,7 +2175,26 @@ def test_cloudflare_clairic_native_decision_response() -> None:
     result = extract_usage(response, provider_id='cloudflare', api_flavor='decisions')
     assert result.model is not None and result.model.id == '@cf/cloudflare/clairic'
     assert result.usage == Usage(input_tokens=655, output_tokens=0)
-    assert result.calc_price().total_price == Decimal('0.0000655')
+    assert result.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('0.0001572')
+
+
+@pytest.mark.parametrize(
+    'model,when,price',
+    [
+        # Clairic's $0.10 was a launch promotion that ended on 1 December 2026
+        ('clairic', datetime(2026, 11, 30, 23, 59, tzinfo=UTC), Decimal('0.1')),
+        ('clairic', datetime(2026, 12, 1, tzinfo=UTC), Decimal('0.24')),
+        # Clairic Flash has its own entry, and its price did not change
+        ('clairic-flash', datetime(2026, 11, 30, tzinfo=UTC), Decimal('0.1')),
+        ('clairic-flash', datetime(2026, 12, 1, tzinfo=UTC), Decimal('0.1')),
+    ],
+)
+def test_cloudflare_clairic_prices_by_date(model: str, when: datetime, price: Decimal) -> None:
+    result = calc_price(
+        Usage(input_tokens=1_000_000), model_ref=model, provider_id='cloudflare', genai_request_timestamp=when
+    )
+    assert result.model.id == f'@cf/cloudflare/{model}'
+    assert result.total_price == price
 
 
 @pytest.mark.parametrize(

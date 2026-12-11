@@ -4,6 +4,7 @@ import { calcPrice } from '../api'
 import * as providerDataModule from '../data'
 import { unitData } from '../dataUnits'
 import { UnitRegistry } from '../units'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 describe('QuickSilver long-context catalog tiers', () => {
   it.each([
@@ -19,6 +20,7 @@ describe('QuickSilver long-context catalog tiers', () => {
       const long = tokens > 200_000
       const price = calcPrice({ cache_read_tokens: 50_000, input_tokens: tokens, output_tokens: 1_000_000 }, model, {
         providerId: 'quicksilverpro',
+        timestamp: PRICES_AS_OF,
       })
       expect(price?.input_price).toBeCloseTo((((tokens - 50_000) * input + 50_000 * cache) / 1_000_000) * (long ? inputMultiplier : 1), 12)
       expect(price?.output_price).toBeCloseTo(output * (long ? outputMultiplier : 1), 12)
@@ -134,6 +136,7 @@ describe('generated data split', () => {
   ])('prices Cursor $model', ({ expectedTotalPrice, model }) => {
     const result = calcPrice({ cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }, model, {
       providerId: 'cursor',
+      timestamp: PRICES_AS_OF,
     })
 
     expect(result?.total_price).toBe(expectedTotalPrice)
@@ -147,6 +150,7 @@ describe('generated data split', () => {
   ])('prices Cursor $model at the 256K boundary', ({ expectedTotalPrice, inputTokens, model }) => {
     const result = calcPrice({ cache_read_tokens: 100_000, input_tokens: inputTokens, output_tokens: 1_000_000 }, model, {
       providerId: 'cursor',
+      timestamp: PRICES_AS_OF,
     })
 
     expect(result?.total_price).toBeCloseTo(expectedTotalPrice, 12)
@@ -163,6 +167,7 @@ describe('generated data split', () => {
   ])('prices Databricks $model', ({ expectedTotalPrice, model }) => {
     const result = calcPrice({ cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }, model, {
       providerId: 'databricks',
+      timestamp: PRICES_AS_OF,
     })
 
     expect(result?.total_price).toBeCloseTo(expectedTotalPrice, 12)
@@ -219,6 +224,7 @@ describe('generated data split', () => {
   ])('prices provider model $model', ({ expectedTotalPrice, model, providerId = 'arcee' }) => {
     const result = calcPrice({ cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }, model, {
       providerId,
+      timestamp: PRICES_AS_OF,
     })
 
     expect(result?.total_price).toBeCloseTo(expectedTotalPrice, 12)
@@ -228,7 +234,7 @@ describe('generated data split', () => {
     { expectedInputPrice: (200_000 * 3) / 1_000_000, inputTokens: 200_000 },
     { expectedInputPrice: (200_001 * 6) / 1_000_000, inputTokens: 200_001 },
   ])('prices Google Claude Sonnet 4.5 at the 200K boundary', ({ expectedInputPrice, inputTokens }) => {
-    const result = calcPrice({ input_tokens: inputTokens }, 'claude-sonnet-4-5@20250929', { providerId: 'google' })
+    const result = calcPrice({ input_tokens: inputTokens }, 'claude-sonnet-4-5@20250929', { providerId: 'google', timestamp: PRICES_AS_OF })
 
     expect(result?.model.id).toBe('claude-sonnet-4-5')
     expect(result?.input_price).toBe(expectedInputPrice)
@@ -238,7 +244,7 @@ describe('generated data split', () => {
     const result = calcPrice(
       { cache_read_tokens: 100_000, cache_write_tokens: 50_000, input_tokens: 300_001 },
       'claude-sonnet-4-5@20250929',
-      { providerId: 'google' }
+      { providerId: 'google', timestamp: PRICES_AS_OF }
     )
 
     const expectedInputPrice = (150_001 * 6 + 100_000 * 0.6 + 50_000 * 7.5) / 1_000_000
@@ -249,14 +255,14 @@ describe('generated data split', () => {
     { contextWindow: 200_000, model: 'anthropic/claude-sonnet-4.5', modelId: 'claude-sonnet-4-5' },
     { contextWindow: 1_000_000, model: 'anthropic/claude-sonnet-4.6', modelId: 'claude-sonnet-4-6' },
   ])('matches the direct Google offering for $model', ({ contextWindow, model, modelId }) => {
-    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google' })
+    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google', timestamp: PRICES_AS_OF })
 
     expect(result?.model.id).toBe(modelId)
     expect(result?.model.context_window).toBe(contextWindow)
   })
 
   it.each(['claude-sonnet-4-0', 'anthropic/claude-sonnet-4'])('keeps the Google Claude Sonnet 4 alias $model on Google', (model) => {
-    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google' })
+    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google', timestamp: PRICES_AS_OF })
 
     expect(result?.provider.id).toBe('google')
     expect(result?.model.id).toBe('claude-4-sonnet')
@@ -267,7 +273,7 @@ describe('generated data split', () => {
     { expectedModelId: 'pixtral-large', expectedTotalPrice: 0.0026, model: 'pixtral-large-2411' },
     { expectedModelId: 'mixtral-8x7b', expectedTotalPrice: 0.00077, model: 'mixtral-8x7b-instruct-v0.1' },
   ])('prices $model without a provider ID', ({ expectedModelId, expectedTotalPrice, model }) => {
-    const result = calcPrice({ input_tokens: 1000, output_tokens: 100 }, model)
+    const result = calcPrice({ input_tokens: 1000, output_tokens: 100 }, model, { timestamp: PRICES_AS_OF })
 
     expect(result?.provider.id).toBe('mistral')
     expect(result?.model.id).toBe(expectedModelId)
@@ -283,6 +289,7 @@ describe('generated data split', () => {
   ])('prices Gemini TTS model $model', ({ expectedInput, expectedOutput, model }) => {
     const result = calcPrice({ input_tokens: 1_000_000, output_audio_tokens: 1_000_000, output_tokens: 1_000_000 }, model, {
       providerId: 'google',
+      timestamp: PRICES_AS_OF,
     })
 
     expect(result?.input_price).toBe(expectedInput)
@@ -293,13 +300,13 @@ describe('generated data split', () => {
     { expectedModel: 'gemini-2.5-flash-lite', model: 'GEMINI-2.5-FLASH-LITE-PREVIEW-06-17' },
     { expectedModel: 'gemini-2.5-pro', model: 'GEMINI-2.5-PRO' },
   ])('preserves case-insensitive matching for $model', ({ expectedModel, model }) => {
-    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google' })
+    const result = calcPrice({ input_tokens: 1 }, model, { providerId: 'google', timestamp: PRICES_AS_OF })
 
     expect(result?.model.id).toBe(expectedModel)
   })
 
   it('prices a bare GLM-5.3 model with Zhipu AI', () => {
-    const result = calcPrice({ input_tokens: 1_000, output_tokens: 100 }, 'glm-5.3')
+    const result = calcPrice({ input_tokens: 1_000, output_tokens: 100 }, 'glm-5.3', { timestamp: PRICES_AS_OF })
 
     expect(result?.provider.id).toBe('zhipuai')
     expect(result?.model.id).toBe('GLM-5.3')
@@ -422,6 +429,30 @@ describe('generated data split', () => {
     },
     {
       expectedPrices: {
+        cache_read_mtok: { base: 0.4, tiers: [{ price: 0.8, start: 272_000 }] },
+        cache_write_mtok: { base: 5, tiers: [{ price: 10, start: 272_000 }] },
+        input_mtok: { base: 4, tiers: [{ price: 8, start: 272_000 }] },
+        output_mtok: { base: 20, tiers: [{ price: 30, start: 272_000 }] },
+        storage_searches_kcount: 2.5,
+        web_searches_kcount: 10,
+      },
+      model: 'gpt-5.6-sol',
+      timestamp: new Date('2026-11-30T23:59:59Z'),
+    },
+    {
+      expectedPrices: {
+        cache_read_mtok: { base: 0.5, tiers: [{ price: 1, start: 272_000 }] },
+        cache_write_mtok: { base: 6.25, tiers: [{ price: 12.5, start: 272_000 }] },
+        input_mtok: { base: 5, tiers: [{ price: 10, start: 272_000 }] },
+        output_mtok: { base: 30, tiers: [{ price: 45, start: 272_000 }] },
+        storage_searches_kcount: 2.5,
+        web_searches_kcount: 10,
+      },
+      model: 'gpt-5.6-sol',
+      timestamp: new Date('2026-12-01T00:00:00Z'),
+    },
+    {
+      expectedPrices: {
         cache_read_mtok: { base: 0.1, tiers: [{ price: 0.2, start: 272_000 }] },
         cache_write_mtok: { base: 1.25, tiers: [{ price: 2.5, start: 272_000 }] },
         input_mtok: { base: 1, tiers: [{ price: 2, start: 272_000 }] },
@@ -510,7 +541,7 @@ describe('generated data split', () => {
     { expectedPrice: 0.003, model: 'whisper-1', providerId: 'openai', seconds: 30 },
     { expectedPrice: 0.003, model: 'voxtral-mini-2602', providerId: 'mistral', seconds: 60 },
   ])('prices $model transcription duration', ({ expectedPrice, model, providerId, seconds }) => {
-    const result = calcPrice({ audio_seconds: seconds, input_audio_seconds: seconds }, model, { providerId })
+    const result = calcPrice({ audio_seconds: seconds, input_audio_seconds: seconds }, model, { providerId, timestamp: PRICES_AS_OF })
 
     expect(result?.input_price).toBeCloseTo(expectedPrice, 15)
     expect(result?.output_price).toBe(0)
@@ -518,10 +549,11 @@ describe('generated data split', () => {
   })
 
   it('matches only verified OpenAI diarization model IDs', () => {
-    expect(calcPrice({ input_audio_tokens: 1, input_tokens: 1 }, 'gpt-4o-transcribe-diarize', { providerId: 'openai' })?.model.id).toBe(
-      'gpt-4o-transcribe'
-    )
-    expect(calcPrice({}, 'gpt-transcribe-diarize', { providerId: 'openai' })).toBeNull()
+    expect(
+      calcPrice({ input_audio_tokens: 1, input_tokens: 1 }, 'gpt-4o-transcribe-diarize', { providerId: 'openai', timestamp: PRICES_AS_OF })
+        ?.model.id
+    ).toBe('gpt-4o-transcribe')
+    expect(calcPrice({}, 'gpt-transcribe-diarize', { providerId: 'openai', timestamp: PRICES_AS_OF })).toBeNull()
   })
 
   it.each([
@@ -787,7 +819,7 @@ describe('generated data split', () => {
   })
 
   it('infers Mistral for the native Voxtral alias', () => {
-    const result = calcPrice({ output_tokens: 1 }, 'voxtral-small-latest')
+    const result = calcPrice({ output_tokens: 1 }, 'voxtral-small-latest', { timestamp: PRICES_AS_OF })
 
     expect(result?.provider.id).toBe('mistral')
     expect(result?.model.id).toBe('voxtral-small-24b-2507')
@@ -796,9 +828,9 @@ describe('generated data split', () => {
   it('does not infer Mistral for a qualified OpenRouter Voxtral model', () => {
     const model = 'mistralai/voxtral-small-24b-2507'
 
-    expect(calcPrice({ output_tokens: 1 }, model)).toBeNull()
+    expect(calcPrice({ output_tokens: 1 }, model, { timestamp: PRICES_AS_OF })).toBeNull()
 
-    const result = calcPrice({ output_tokens: 1 }, model, { providerApiUrl: 'https://openrouter.ai/api/v1' })
+    const result = calcPrice({ output_tokens: 1 }, model, { providerApiUrl: 'https://openrouter.ai/api/v1', timestamp: PRICES_AS_OF })
     expect(result?.provider.id).toBe('openrouter')
     expect(result?.model.id).toBe(model)
   })

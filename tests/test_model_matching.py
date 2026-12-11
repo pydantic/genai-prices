@@ -10,6 +10,8 @@ from genai_prices import Usage
 from genai_prices.data import providers
 from genai_prices.data_snapshot import DataSnapshot, find_provider_by_id
 
+from .prices_as_of import PRICES_AS_OF
+
 mark_xfail_todo = pytest.mark.xfail(reason='todo')
 
 # Cases with xfail I think we can/should probably support eventually
@@ -43,6 +45,8 @@ test_cases: list[tuple[str, str, str]] = [
     ('google', 'gemini-3.8-live', snapshot(('google', 'gemini-3.8-live'))),
     ('google', 'gemini-3.8-live-extended-thinking', snapshot(('google', 'gemini-3.8-live'))),
     ('google-vertex', 'gemini-3.8-live', snapshot(('google', 'gemini-3.8-live'))),
+    ('google', 'gemini-4-live', snapshot(('google', 'gemini-4-live'))),
+    ('google-vertex', 'gemini-4-live', snapshot(('google', 'gemini-4-live'))),
     ('google', 'gemini-4-argon', snapshot(('google', 'gemini-4-argon'))),
     ('google', 'gemini-4-argon-preview', snapshot(('google', 'gemini-4-argon'))),
     ('google', 'gemini-4-argon-preview-10-2026', snapshot(('google', 'gemini-4-argon'))),
@@ -905,7 +909,7 @@ SHARED_MODEL_REF = 'claude-opus-4-6'
 def test_provider_specific_extraction_does_not_affect_unqualified_lookup():
     usage = Usage(input_tokens=1_000_000, output_tokens=1_000_000)
     baseline_snapshot = DataSnapshot(providers=providers, from_auto_update=False)
-    baseline = baseline_snapshot.calc(usage, SHARED_MODEL_REF, None, None, None)
+    baseline = baseline_snapshot.calc(usage, SHARED_MODEL_REF, None, None, PRICES_AS_OF)
 
     snapshot_after_google_lookup = DataSnapshot(providers=providers, from_auto_update=False)
     extracted = snapshot_after_google_lookup.extract_usage(
@@ -917,7 +921,7 @@ def test_provider_specific_extraction_does_not_affect_unqualified_lookup():
     )
     assert extracted.provider.id != baseline.provider.id
 
-    after = snapshot_after_google_lookup.calc(usage, SHARED_MODEL_REF, None, None, None)
+    after = snapshot_after_google_lookup.calc(usage, SHARED_MODEL_REF, None, None, PRICES_AS_OF)
 
     assert after.provider.id == baseline.provider.id
     assert after.total_price == baseline.total_price

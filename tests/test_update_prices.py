@@ -11,6 +11,7 @@ import pytest
 from inline_snapshot import snapshot
 from pydantic import ValidationError
 
+import genai_prices
 import genai_prices.update_prices as update_prices_module
 from genai_prices import (
     UpdatePrices,
@@ -22,6 +23,8 @@ from genai_prices import (
 )
 from genai_prices.units import _get_registry
 from genai_prices.update_prices import DEFAULT_UPDATE_URL
+
+from .prices_as_of import PRICES_AS_OF
 
 pytestmark = pytest.mark.anyio
 
@@ -50,25 +53,24 @@ class CountingNullUpdatePrices(UpdatePrices):
         return None
 
 
+def _response(
+    url: str, status_code: int = 200, content: bytes = PROVIDER_ARRAY_PAYLOAD, headers: dict[str, str] | None = None
+) -> httpx2.Response:
+    return httpx2.Response(status_code, content=content, headers=headers, request=httpx2.Request('GET', url))
+
+
 def _mock_update_prices_get(
     monkeypatch: pytest.MonkeyPatch,
     content: bytes = PROVIDER_ARRAY_PAYLOAD,
     expected_url: str | None = None,
 ) -> None:
-    class Response:
-        def __init__(self, content: bytes) -> None:
-            self.content = content
-
-        def raise_for_status(self) -> None:
-            pass
-
-    def fake_get(url: str, timeout: httpx2.Timeout) -> Response:
+    def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         if expected_url is None:
             assert url in {'https://example.test/prices.json', DEFAULT_UPDATE_URL}
         else:
             assert url == expected_url
         assert timeout is not None
-        return Response(content)
+        return _response(url, content=content)
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
 
@@ -109,6 +111,42 @@ def test_update_prices_fetch_parses_provider_array_without_registry_change(monke
     assert provider.id == 'openai'
     assert model.id == 'gpt-4o'
     assert _get_registry() is bundled
+
+
+def test_update_prices_fetch_identifies_client_and_keeps_snapshot_when_not_modified(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sent_headers: list[dict[str, str]] = []
+
+    def fake_get(url: str, headers: dict[str, str], **_kwargs: object) -> httpx2.Response:
+        sent_headers.append(headers)
+        if headers.get('If-None-Match') == '"v1"':
+            return _response(url, status_code=304, content=b'')
+        return _response(url, headers={'ETag': '"v1"'})
+
+    monkeypatch.setattr(httpx2, 'get', fake_get)
+    update_prices = UpdatePrices(url='https://example.test/prices.json')
+
+    first = update_prices.fetch()
+    assert update_prices.fetch() is first
+    update_prices.url = 'https://changed.test/prices.json'
+    assert update_prices.fetch() is not first
+
+    assert sent_headers == [
+        {'User-Agent': f'genai-prices-python/{genai_prices.__version__}'},
+        {'User-Agent': f'genai-prices-python/{genai_prices.__version__}', 'If-None-Match': '"v1"'},
+        {'User-Agent': f'genai-prices-python/{genai_prices.__version__}'},
+    ]
+
+
+def test_update_prices_fetch_raises_on_server_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_get(url: str, **_kwargs: object) -> httpx2.Response:
+        return _response(url, status_code=502, content=b'{"title":"Bad Gateway"}')
+
+    monkeypatch.setattr(httpx2, 'get', fake_get)
+
+    with pytest.raises(httpx2.HTTPStatusError):
+        UpdatePrices().fetch()
 
 
 def test_update_prices_fetch_provider_array_warns_for_invalid_extractor_without_state_changes(
@@ -162,13 +200,20 @@ def test_update_prices_context_manager_updates_and_keeps_snapshot_after_stop(mon
 
     with UpdatePrices() as update_prices:
         assert update_prices.wait(timeout=5)
-        price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref='gpt-4o', provider_id='openai')
+        price = calc_price(
+            Usage(input_tokens=1000, output_tokens=100),
+            model_ref='gpt-4o',
+            provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
         assert price.total_price == snapshot(Decimal('0.0035'))
         assert price.auto_update_timestamp is not None
 
     # Fetched prices stay in use after stop() instead of reverting to the bundled data.
     assert data_snapshot._custom_snapshot is not None
-    assert calc_price(Usage(input_tokens=1000), model_ref='gpt-4o', provider_id='openai').auto_update_timestamp
+    assert calc_price(
+        Usage(input_tokens=1000), model_ref='gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    ).auto_update_timestamp
 
 
 def test_wait_prices_updated_sync(monkeypatch: pytest.MonkeyPatch):
@@ -210,17 +255,11 @@ def test_distinct_instances_share_the_thread(monkeypatch: pytest.MonkeyPatch):
 def test_later_start_switches_settings_from_the_next_fetch(monkeypatch: pytest.MonkeyPatch):
     second_url_fetched = threading.Event()
 
-    class Response:
-        content = PROVIDER_ARRAY_PAYLOAD
-
-        def raise_for_status(self) -> None:
-            pass
-
-    def fake_get(url: str, timeout: httpx2.Timeout) -> Response:
+    def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert timeout is not None
         if url == 'https://second.test/prices.json':
             second_url_fetched.set()
-        return Response()
+        return _response(url)
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
     first = UpdatePrices(url='https://first.test/prices.json', update_interval=0.001)
@@ -304,18 +343,12 @@ def test_in_flight_fetch_completes_after_stop(monkeypatch: pytest.MonkeyPatch) -
     fetch_started = threading.Event()
     allow_fetch_return = threading.Event()
 
-    class Response:
-        content = PROVIDER_ARRAY_PAYLOAD
-
-        def raise_for_status(self) -> None:
-            pass
-
-    def fake_get(url: str, timeout: httpx2.Timeout) -> Response:
+    def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert url == DEFAULT_UPDATE_URL
         assert timeout is not None
         fetch_started.set()
         assert allow_fetch_return.wait(timeout=5)
-        return Response()
+        return _response(url)
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
     update_prices = UpdatePrices()
@@ -606,18 +639,12 @@ def test_settings_are_read_live(monkeypatch: pytest.MonkeyPatch):
     urls: list[str] = []
     changed_url_fetched = threading.Event()
 
-    class Response:
-        content = PROVIDER_ARRAY_PAYLOAD
-
-        def raise_for_status(self) -> None:
-            pass
-
-    def fake_get(url: str, timeout: httpx2.Timeout) -> Response:
+    def fake_get(url: str, timeout: httpx2.Timeout, **_kwargs: object) -> httpx2.Response:
         assert timeout is not None
         urls.append(url)
         if url == 'https://changed.test/prices.json':
             changed_url_fetched.set()
-        return Response()
+        return _response(url)
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
     update_prices = UpdatePrices(url='https://example.test/prices.json', update_interval=0.001)

@@ -30,11 +30,18 @@ from genai_prices.types import (
 )
 from genai_prices.units import UnitDef, UnitRegistry, _get_registry
 
+from .prices_as_of import PRICES_AS_OF
+
 pytestmark = pytest.mark.anyio
 
 
 def test_sync_success_with_provider():
-    price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref='gpt-4o', provider_id='openai')
+    price = calc_price(
+        Usage(input_tokens=1000, output_tokens=100),
+        model_ref='gpt-4o',
+        provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('0.0025'))
     assert price.output_price == snapshot(Decimal('0.001'))
@@ -172,7 +179,9 @@ def test_baseten_nemotron_does_not_match_other_suffixes(suffix: str):
     """These name different models or a separately priced build, so they must not get the base model's price."""
     for model_id in ('nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B', 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B'):
         with pytest.raises(LookupError):
-            calc_price(Usage(input_tokens=1), model_id + suffix, provider_id='baseten')
+            calc_price(
+                Usage(input_tokens=1), model_id + suffix, provider_id='baseten', genai_request_timestamp=PRICES_AS_OF
+            )
 
 
 @pytest.mark.parametrize(
@@ -187,7 +196,7 @@ def test_baseten_nemotron_does_not_match_other_suffixes(suffix: str):
     ],
 )
 def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_provider_id: str, expected_model_id: str):
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref)
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref, genai_request_timestamp=PRICES_AS_OF)
     assert price.provider.id == expected_provider_id
     assert price.model.id == expected_model_id
 
@@ -207,7 +216,10 @@ def test_provider_is_found_from_the_model_name_alone(model_ref: str, expected_pr
 )
 def test_perplexity_embed_v2_prices(model_ref: str, input_image_tokens: int, expected_total_price: Decimal) -> None:
     price = calc_price(
-        Usage(input_tokens=1_000_000, input_image_tokens=input_image_tokens), model_ref, provider_id='perplexity'
+        Usage(input_tokens=1_000_000, input_image_tokens=input_image_tokens),
+        model_ref,
+        provider_id='perplexity',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.model.id == model_ref
     assert price.total_price == expected_total_price
@@ -318,6 +330,26 @@ def test_partner_model_batch_rates_on_vertex_ai(model_ref: str, expected_total: 
     assert price.total_price == expected_total
 
 
+@pytest.mark.parametrize(
+    ('request_date', 'expected_total'),
+    [
+        # Realtime estimate before the batch rates were verified: 1M x $1 + 1M out x $3
+        (datetime(2026, 12, 5, tzinfo=UTC), Decimal('4')),
+        # Batch (24h) from the verification date: 1M x $0.5 + 1M out x $1.5
+        (datetime(2026, 12, 6, tzinfo=UTC), Decimal('2')),
+    ],
+)
+def test_doubleword_ergo_batch_rates_start_on_their_verification_date(request_date: datetime, expected_total: Decimal):
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        'Amazon-FMR/Ergo',
+        provider_id='doubleword',
+        genai_request_timestamp=request_date,
+        price_context={'processing': 'batch'},
+    )
+    assert price.total_price == expected_total
+
+
 def test_mistral_ocr_on_vertex_ai_bills_per_page():
     """Google lists $0.0005 per page."""
     price = calc_price(
@@ -333,14 +365,14 @@ def test_mistral_ocr_on_vertex_ai_bills_per_page():
 def test_partner_model_names_do_not_select_google_without_a_provider(model_ref: str):
     """Google's `model_match` does not claim partner model names, so a bare name still finds its vendor or nothing."""
     try:
-        price = calc_price(Usage(input_tokens=1), model_ref)
+        price = calc_price(Usage(input_tokens=1), model_ref, genai_request_timestamp=PRICES_AS_OF)
     except LookupError:
         return
     assert price.provider.id != 'google'
 
 
 def test_a_bare_muse_id_still_finds_meta():
-    price = calc_price(Usage(input_tokens=1_000_000), 'muse-wonder-1.0')
+    price = calc_price(Usage(input_tokens=1_000_000), 'muse-wonder-1.0', genai_request_timestamp=PRICES_AS_OF)
     assert price.provider.id == 'meta'
 
 
@@ -361,6 +393,7 @@ def test_openai_decisions_price_and_usage_extraction():
         Usage(input_tokens=1),
         model_ref='gpt-6-luna',
         provider_api_url='https://api.openai.com/v1/decisions',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert shared_url_price.provider.id == 'openai'
 
@@ -404,7 +437,12 @@ def test_openai_decisions_price_and_usage_extraction():
         assert tier_price.total_price == expected
 
     with pytest.raises(LookupError, match="Unable to find model with model_ref='gpt-6-sol'"):
-        calc_price(Usage(input_tokens=1), model_ref='gpt-6-sol', provider_id='openai-decisions')
+        calc_price(
+            Usage(input_tokens=1),
+            model_ref='gpt-6-sol',
+            provider_id='openai-decisions',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(
@@ -423,6 +461,7 @@ def test_cursor_model_prices(model_ref: str, expected_total_price: Decimal):
         Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
         model_ref=model_ref,
         provider_id='cursor',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.total_price == expected_total_price
@@ -442,6 +481,7 @@ def test_cursor_grok_4_7_long_context_prices(model_ref: str, input_tokens: int, 
         Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000),
         model_ref=model_ref,
         provider_id='cursor',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.total_price == expected_total_price
@@ -449,11 +489,14 @@ def test_cursor_grok_4_7_long_context_prices(model_ref: str, input_tokens: int, 
 
 
 def test_cursor_provider_inference():
-    composer_price = calc_price(Usage(input_tokens=1), model_ref='composer-2.5[fast=true]')
+    composer_price = calc_price(
+        Usage(input_tokens=1), model_ref='composer-2.5[fast=true]', genai_request_timestamp=PRICES_AS_OF
+    )
     grok_price = calc_price(
         Usage(input_tokens=1),
         model_ref='grok-4.6[fast=false]',
         provider_api_url='https://api.cursor.com/v1/agents',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert composer_price.provider.id == 'cursor'
@@ -513,12 +556,22 @@ def test_elevenlabs_realtime_selected_by_api_url(provider_api_url: str):
 )
 def test_elevenlabs_api_url_requires_the_real_host(provider_api_url: str):
     with pytest.raises(LookupError, match='Unable to find provider'):
-        calc_price(Usage(input_tokens=1), 'eleven_realtime_v1_max', provider_api_url=provider_api_url)
+        calc_price(
+            Usage(input_tokens=1),
+            'eleven_realtime_v1_max',
+            provider_api_url=provider_api_url,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_elevenlabs_does_not_price_other_models_in_its_namespace():
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=1), 'eleven_multilingual_v2', provider_id='elevenlabs')
+        calc_price(
+            Usage(input_tokens=1),
+            'eleven_multilingual_v2',
+            provider_id='elevenlabs',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(
@@ -580,6 +633,7 @@ def test_github_copilot_included_model_is_free():
         Usage(input_tokens=1_000_000, output_tokens=1_000_000),
         model_ref='gpt-4.1-2025-04-14',
         provider_id='github-copilot',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'gpt-4.1'
@@ -588,11 +642,14 @@ def test_github_copilot_included_model_is_free():
 
 
 def test_github_copilot_provider_inference():
-    by_alias = calc_price(Usage(input_tokens=1), model_ref='claude-haiku-4.5', provider_id='copilot')
+    by_alias = calc_price(
+        Usage(input_tokens=1), model_ref='claude-haiku-4.5', provider_id='copilot', genai_request_timestamp=PRICES_AS_OF
+    )
     by_api_url = calc_price(
         Usage(input_tokens=1),
         model_ref='gpt-5.4-2026-03-05',
         provider_api_url='https://api.githubcopilot.com/responses',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert by_alias.provider.id == 'github-copilot'
@@ -625,24 +682,31 @@ def test_arcee_model_prices(model_ref: str, expected_total_price: Decimal) -> No
         Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
         model_ref=model_ref,
         provider_id='arcee',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.total_price == expected_total_price
 
 
 def test_arcee_provider_inference() -> None:
-    explicit_price = calc_price(Usage(input_tokens=1), model_ref='trinity-large-thinking', provider_id='arcee')
+    explicit_price = calc_price(
+        Usage(input_tokens=1),
+        model_ref='trinity-large-thinking',
+        provider_id='arcee',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
     url_price = calc_price(
         Usage(input_tokens=1),
         model_ref='deepseek/deepseek-v4-pro',
         provider_api_url='https://api.arcee.ai/api/v1/chat/completions',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert explicit_price.provider.id == 'arcee'
     assert url_price.provider.id == 'arcee'
 
     with pytest.raises(LookupError, match='in deepseek'):
-        calc_price(Usage(input_tokens=1), model_ref='deepseek/deepseek-v4-pro')
+        calc_price(Usage(input_tokens=1), model_ref='deepseek/deepseek-v4-pro', genai_request_timestamp=PRICES_AS_OF)
 
 
 @pytest.mark.parametrize(
@@ -659,6 +723,7 @@ def test_anthropic_managed_claude_on_google_cloud(provider_api_url: str) -> None
         model_ref='claude-opus-5-5',
         provider_api_url=provider_api_url,
         price_context={'speed': 'fast'},
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.provider.id == 'anthropic'
     assert price.total_price == Decimal('48')
@@ -676,7 +741,12 @@ def test_anthropic_managed_claude_on_google_cloud(provider_api_url: str) -> None
 def test_provider_api_url_requires_the_real_host(provider_api_url: str) -> None:
     """The patterns are prefix matches (re.match), so a look-alike host must not select a provider."""
     with pytest.raises(LookupError):
-        calc_price(Usage(input_tokens=1), 'claude-opus-5-5', provider_api_url=provider_api_url)
+        calc_price(
+            Usage(input_tokens=1),
+            'claude-opus-5-5',
+            provider_api_url=provider_api_url,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(
@@ -695,6 +765,7 @@ def test_provider_api_url_accepts_the_real_host(provider_api_url: str) -> None:
         model_ref='claude-opus-5-5',
         provider_api_url=provider_api_url,
         price_context={'speed': 'fast'},
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.provider.id == 'anthropic'
     assert price.total_price == Decimal('48')
@@ -706,6 +777,7 @@ def test_vertex_ai_claude_still_uses_google_provider() -> None:
         Usage(input_tokens=1_000_000),
         model_ref='claude-3-5-sonnet',
         provider_api_url='https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1/publishers/anthropic/models/claude-3-5-sonnet:rawPredict',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.provider.id == 'google'
 
@@ -765,7 +837,12 @@ def test_databricks_api_url(provider_api_url: str) -> None:
 )
 def test_databricks_api_url_rejects_other_hosts_and_paths(provider_api_url: str) -> None:
     with pytest.raises(LookupError, match='Unable to find provider provider_api_url='):
-        calc_price(Usage(input_tokens=1), model_ref='databricks-gpt-oss-120b', provider_api_url=provider_api_url)
+        calc_price(
+            Usage(input_tokens=1),
+            model_ref='databricks-gpt-oss-120b',
+            provider_api_url=provider_api_url,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(
@@ -783,6 +860,7 @@ def test_anthropic_managed_fast_mode_on_google_cloud(speed: str | None, expected
         model_ref='claude-fable-5-2',
         provider_api_url='https://claude.googleapis.com/v1/projects/p/locations/global/messages',
         price_context=price_context,
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.provider.id == 'anthropic'
     assert price.total_price == expected_total_price
@@ -796,7 +874,10 @@ def test_databricks_provider_inference() -> None:
     assert snapshot_data.find_provider('kimi-k3', None, None).id == 'moonshotai'
 
     litellm_price = calc_price(
-        Usage(input_tokens=1), model_ref='databricks/databricks-gpt-oss-120b', provider_id='litellm'
+        Usage(input_tokens=1),
+        model_ref='databricks/databricks-gpt-oss-120b',
+        provider_id='litellm',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert litellm_price.provider.id == 'databricks'
     assert litellm_price.model.id == 'databricks-gpt-oss-120b'
@@ -805,7 +886,7 @@ def test_databricks_provider_inference() -> None:
 @pytest.mark.parametrize(
     ('model_ref', 'expected_input_price'),
     [
-        ('gpt-5.6-sol', Decimal('0.005')),
+        ('gpt-5.6-sol', Decimal('0.00625')),
         ('gpt-5.6-terra', Decimal('0.0025')),
         ('gpt-5.6-luna', Decimal('0.00025')),
     ],
@@ -815,6 +896,7 @@ def test_gpt_5_6_cache_write_price(model_ref: str, expected_input_price: Decimal
         Usage(input_tokens=1_000, cache_write_tokens=1_000),
         model_ref=model_ref,
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == expected_input_price
@@ -825,7 +907,7 @@ def test_gpt_5_6_cache_write_price(model_ref: str, expected_input_price: Decimal
 @pytest.mark.parametrize(
     ('model_ref', 'short_write_rate', 'long_write_rate'),
     [
-        ('gpt-5.6-sol', Decimal('5'), Decimal('10')),
+        ('gpt-5.6-sol', Decimal('6.25'), Decimal('12.5')),
         ('gpt-5.6-terra', Decimal('2.5'), Decimal('5')),
         ('gpt-5.6-luna', Decimal('0.25'), Decimal('0.5')),
     ],
@@ -840,6 +922,7 @@ def test_gpt_5_6_cache_write_price_context_boundary(
             Usage(input_tokens=tokens, cache_write_tokens=tokens),
             model_ref=model_ref,
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         expected_input_price = rate * tokens / 1_000_000
@@ -855,7 +938,12 @@ def test_gpt_5_6_cache_write_price_context_boundary(
 )
 def test_gpt_live_prices_session_duration(model_ref: str, audio_seconds: int, total: Decimal):
     """GPT-Live bills the voice session by the second, one rate for input and output audio."""
-    price = calc_price(Usage(audio_seconds=audio_seconds), model_ref=model_ref, provider_id='openai')
+    price = calc_price(
+        Usage(audio_seconds=audio_seconds),
+        model_ref=model_ref,
+        provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.model.id == 'gpt-live-1'
     assert price.total_price == total
@@ -866,7 +954,9 @@ def test_gpt_live_1_duration_is_extracted_from_live_usage():
     extracted = extract_usage({'usage': {'seconds': 60.0}}, provider_id='openai', api_flavor='live')
 
     assert extracted.usage == Usage(audio_seconds=60.0)
-    price = calc_price(extracted.usage, model_ref='gpt-live-1', provider_id='openai')
+    price = calc_price(
+        extracted.usage, model_ref='gpt-live-1', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    )
     assert price.total_price == Decimal('0.05')
 
 
@@ -885,6 +975,7 @@ def test_gpt_6_sol_luna_prices(model_ref: str, model_id: str, short_total: Decim
             Usage(input_tokens=input_tokens, cache_read_tokens=1_000, cache_write_tokens=1_000, output_tokens=1_000),
             model_ref=model_ref,
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         assert price.model.id == model_id
@@ -907,6 +998,7 @@ def test_gpt_6_sol_luna_long_context_boundary(model_ref: str, standard_total: De
             Usage(input_tokens=tokens, cache_read_tokens=1_000, cache_write_tokens=1_000, output_tokens=1_000),
             model_ref=model_ref,
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
         assert price.total_price == expected_total
 
@@ -914,7 +1006,7 @@ def test_gpt_6_sol_luna_long_context_boundary(model_ref: str, standard_total: De
 @pytest.mark.parametrize(
     ('model_ref', 'input_rate', 'cache_write_rate', 'cache_read_rate', 'output_rate'),
     [
-        ('gpt-5.6-sol', Decimal('8'), Decimal('10'), Decimal('0.8'), Decimal('30')),
+        ('gpt-5.6-sol', Decimal('10'), Decimal('12.5'), Decimal('1'), Decimal('45')),
         ('gpt-5.6-terra', Decimal('4'), Decimal('5'), Decimal('0.4'), Decimal('18')),
         ('gpt-5.6-luna', Decimal('0.4'), Decimal('0.5'), Decimal('0.04'), Decimal('1.8')),
     ],
@@ -935,6 +1027,7 @@ def test_gpt_5_6_long_context_mixed_price(
         ),
         model_ref=model_ref,
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     expected_input_price = (input_rate * 150_000 + cache_write_rate * 100_000 + cache_read_rate * 50_000) / 1_000_000
@@ -967,7 +1060,7 @@ def test_gpt_5_5_long_context_price(
     expected_input_price: Decimal,
     expected_output_price: Decimal,
 ) -> None:
-    price = calc_price(usage, model_ref=model_ref, provider_id='openai')
+    price = calc_price(usage, model_ref=model_ref, provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     assert price.input_price == expected_input_price
     assert price.output_price == expected_output_price
@@ -999,6 +1092,30 @@ def test_gpt_5_5_long_context_price(
                 cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
                 cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272_000, price=Decimal('0.8'))]),
                 output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272_000, price=Decimal('30'))]),
+            ),
+        ),
+        (
+            'gpt-5.6-sol',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            ModelPrice(
+                web_searches_kcount=Decimal('10'),
+                storage_searches_kcount=Decimal('2.5'),
+                input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272_000, price=Decimal('8'))]),
+                cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
+                cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272_000, price=Decimal('0.8'))]),
+                output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272_000, price=Decimal('30'))]),
+            ),
+        ),
+        (
+            'gpt-5.6-sol',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            ModelPrice(
+                web_searches_kcount=Decimal('10'),
+                storage_searches_kcount=Decimal('2.5'),
+                input_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272_000, price=Decimal('10'))]),
+                cache_write_mtok=TieredPrices(base=Decimal('6.25'), tiers=[Tier(start=272_000, price=Decimal('12.5'))]),
+                cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=272_000, price=Decimal('1'))]),
+                output_mtok=TieredPrices(base=Decimal('30'), tiers=[Tier(start=272_000, price=Decimal('45'))]),
             ),
         ),
         (
@@ -1069,6 +1186,7 @@ def test_gpt_6_astra_price():
         Usage(input_tokens=1_000, cache_read_tokens=100, output_tokens=100),
         model_ref='gpt-6-astra-2026-09-04',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'gpt-6-astra'
@@ -1082,6 +1200,7 @@ def test_gpt_6_astra_long_context_boundary():
         Usage(input_tokens=272_000, output_tokens=1_000),
         model_ref='gpt-6-astra',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert standard.input_price == Decimal('2.72')
     assert standard.output_price == Decimal('0.05')
@@ -1091,6 +1210,7 @@ def test_gpt_6_astra_long_context_boundary():
         Usage(input_tokens=272_001, output_tokens=1_000),
         model_ref='gpt-6-astra',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert long_context.input_price == Decimal('5.44002')
     assert long_context.output_price == Decimal('0.075')
@@ -1112,6 +1232,7 @@ def test_gpt_6_2_prices(model_ref: str, model_id: str, standard_total: Decimal, 
             Usage(input_tokens=tokens, cache_read_tokens=1_000, cache_write_tokens=1_000, output_tokens=1_000),
             model_ref=model_ref,
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         assert price.model.id == model_id
@@ -1131,6 +1252,7 @@ def test_gpt_6_2_standard_rates(model_ref: str, input_rate: Decimal, cache_read_
         Usage(input_tokens=1_000, cache_read_tokens=1_000, output_tokens=1_000_000),
         model_ref=model_ref,
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == cache_read_rate / 1_000
@@ -1146,7 +1268,9 @@ def test_gpt_6_2_standard_rates(model_ref: str, input_rate: Decimal, cache_read_
 )
 def test_gpt_6_2_matchers_reject_other_ids(model_ref: str):
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='openai')
+        calc_price(
+            Usage(input_tokens=1), model_ref=model_ref, provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+        )
 
 
 @pytest.mark.parametrize(
@@ -1226,14 +1350,18 @@ def test_aws_gpt_5_6_price_change(model_ref: str, request_timestamp: datetime, e
     [
         ('openai.gpt-5.6-sol', datetime(2026, 8, 20, tzinfo=UTC), Decimal('5.5'), Decimal('33')),
         ('openai.gpt-5.6-sol', datetime(2026, 8, 21, tzinfo=UTC), Decimal('4.4'), Decimal('22')),
+        ('openai.gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4.4'), Decimal('22')),
+        ('openai.gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5.5'), Decimal('33')),
         ('global.openai.gpt-5.6-sol', datetime(2026, 8, 20, tzinfo=UTC), Decimal('5'), Decimal('30')),
         ('global.openai.gpt-5.6-sol', datetime(2026, 8, 21, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('global.openai.gpt-5.6-sol', datetime(2026, 11, 30, tzinfo=UTC), Decimal('4'), Decimal('20')),
+        ('global.openai.gpt-5.6-sol', datetime(2026, 12, 1, tzinfo=UTC), Decimal('5'), Decimal('30')),
     ],
 )
 def test_aws_gpt_5_6_sol_price_cut(
     model_ref: str, request_timestamp: datetime, input_rate: Decimal, output_rate: Decimal
 ) -> None:
-    """AWS cut Sol prices on 2026-08-21; the regional and global entries both carry the dated change."""
+    """AWS cut Sol prices on 2026-08-21 and restored the baseline on 2026-12-01."""
     price = calc_price(
         Usage(input_tokens=1_000, output_tokens=1_000),
         model_ref=model_ref,
@@ -1246,18 +1374,126 @@ def test_aws_gpt_5_6_sol_price_cut(
 
 
 @pytest.mark.parametrize(
+    ('model_ref', 'request_timestamp', 'input_rate', 'cache_write_rate', 'cache_read_rate', 'output_rate'),
+    [
+        (
+            'openai/gpt-5.6-sol',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('4'),
+            Decimal('5'),
+            Decimal('0.4'),
+            Decimal('20'),
+        ),
+        (
+            'openai/gpt-5.6-sol',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('5'),
+            Decimal('6.25'),
+            Decimal('0.5'),
+            Decimal('30'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('4'),
+            Decimal('5'),
+            Decimal('0.4'),
+            Decimal('20'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('5'),
+            Decimal('6.25'),
+            Decimal('0.5'),
+            Decimal('30'),
+        ),
+        (
+            'openai/gpt-5.6-sol:batch',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('2'),
+            Decimal('2.5'),
+            Decimal('0.2'),
+            Decimal('10'),
+        ),
+        (
+            'openai/gpt-5.6-sol:batch',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.5'),
+            Decimal('3.125'),
+            Decimal('0.25'),
+            Decimal('15'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro:batch',
+            datetime(2026, 11, 30, tzinfo=UTC),
+            Decimal('2'),
+            Decimal('2.5'),
+            Decimal('0.2'),
+            Decimal('10'),
+        ),
+        (
+            'openai/gpt-5.6-sol-pro:batch',
+            datetime(2026, 12, 1, tzinfo=UTC),
+            Decimal('2.5'),
+            Decimal('3.125'),
+            Decimal('0.25'),
+            Decimal('15'),
+        ),
+    ],
+)
+def test_openrouter_gpt_5_6_sol_post_promo_pricing(
+    model_ref: str,
+    request_timestamp: datetime,
+    input_rate: Decimal,
+    cache_write_rate: Decimal,
+    cache_read_rate: Decimal,
+    output_rate: Decimal,
+) -> None:
+    """OpenRouter restored GPT-5.6 Sol and its batch/pro entries on 2026-12-01."""
+    for input_tokens, input_mult, output_mult in (
+        (272_000, Decimal('1'), Decimal('1')),
+        (272_001, Decimal('2'), Decimal('1.5')),
+    ):
+        cache_write_tokens = 10_000
+        cache_read_tokens = 50_000
+        output_tokens = 1_000
+        uncached_tokens = input_tokens - cache_write_tokens - cache_read_tokens
+        price = calc_price(
+            Usage(
+                input_tokens=input_tokens,
+                cache_write_tokens=cache_write_tokens,
+                cache_read_tokens=cache_read_tokens,
+                output_tokens=output_tokens,
+            ),
+            model_ref=model_ref,
+            provider_id='openrouter',
+            genai_request_timestamp=request_timestamp,
+        )
+
+        expected_input = (
+            uncached_tokens * input_rate * input_mult
+            + cache_write_tokens * cache_write_rate * input_mult
+            + cache_read_tokens * cache_read_rate * input_mult
+        ) / 1_000_000
+        expected_output = output_tokens * output_rate * output_mult / 1_000_000
+        assert price.input_price == expected_input
+        assert price.output_price == expected_output
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'short_input_rate', 'long_input_rate'),
     [
-        ('openai.gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('openai.gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('openai.gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
-        ('global.openai.gpt-5.6-sol', Decimal('4'), Decimal('8')),
+        ('global.openai.gpt-5.6-sol', Decimal('5'), Decimal('10')),
         ('global.openai.gpt-5.6-terra', Decimal('2'), Decimal('4')),
         ('global.openai.gpt-5.6-luna', Decimal('0.2'), Decimal('0.4')),
-        ('us.openai.gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('us.openai.gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('us.openai.gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('in.openai.gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
-        ('gpt-5.6-sol', Decimal('4.4'), Decimal('8.8')),
+        ('gpt-5.6-sol', Decimal('5.5'), Decimal('11')),
         ('gpt-5.6-terra', Decimal('2.2'), Decimal('4.4')),
         ('gpt-5.6-luna', Decimal('0.22'), Decimal('0.44')),
     ],
@@ -1269,6 +1505,7 @@ def test_aws_gpt_5_6_context_boundary(model_ref: str, short_input_rate: Decimal,
             Usage(input_tokens=tokens),
             model_ref=model_ref,
             provider_id='aws',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
         expected_input_price = rate * tokens / 1_000_000
@@ -1291,6 +1528,7 @@ def test_aws_gpt_5_6_cyber_regional(model_ref: str) -> None:
         Usage(input_tokens=1_000_000, cache_write_tokens=200_000, cache_read_tokens=300_000, output_tokens=1_000_000),
         model_ref=model_ref,
         provider_id='aws',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'regional.openai.gpt-5.6-cyber'
@@ -1302,7 +1540,12 @@ def test_aws_gpt_5_6_cyber_regional(model_ref: str) -> None:
 def test_aws_gpt_5_6_cyber_global_is_not_priced() -> None:
     """AWS publishes no Global cross-Region rate for GPT-5.6 Cyber."""
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=1), model_ref='global.openai.gpt-5.6-cyber', provider_id='aws')
+        calc_price(
+            Usage(input_tokens=1),
+            model_ref='global.openai.gpt-5.6-cyber',
+            provider_id='aws',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(
@@ -1375,7 +1618,7 @@ def test_aws_gpt_6_context_boundary(
 def test_aws_gpt_6_2_matchers_reject_other_ids(model_ref: str) -> None:
     """OpenAI's `-healthcare` configurations are separate models and must not get the Bedrock GPT-6.2 rates."""
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='aws')
+        calc_price(Usage(input_tokens=1), model_ref=model_ref, provider_id='aws', genai_request_timestamp=PRICES_AS_OF)
 
 
 @pytest.mark.parametrize(
@@ -1480,7 +1723,9 @@ def test_aws_gpt_6_2_matchers_reject_other_ids(model_ref: str) -> None:
 )
 def test_aws_cross_region_only_models(model_ref: str, model_id: str, expected_prices: ModelPrice) -> None:
     """Kimi K3, K3.1 and GLM 5.3 are cross-Region only, with `global.` and `us.` profiles; only Kimi also has `in.`."""
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id='aws')
+    price = calc_price(
+        Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id='aws', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.model.id == model_id
     assert price.model.context_window == 1_000_000
@@ -1524,7 +1769,9 @@ def test_aws_cross_region_only_models(model_ref: str, model_id: str, expected_pr
 )
 def test_aws_xai_grok_models(model_ref: str, model_id: str, context_window: int, expected_prices: ModelPrice) -> None:
     """Bedrock bills Grok at a flat rate, with no long-context tier and no cache-write charge."""
-    price = calc_price(Usage(input_tokens=300_000), model_ref=model_ref, provider_id='aws')
+    price = calc_price(
+        Usage(input_tokens=300_000), model_ref=model_ref, provider_id='aws', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.model.id == model_id
     assert price.model.context_window == context_window
@@ -1585,7 +1832,12 @@ def test_amazon_ergo_models(
     provider_id: str, model_ref: str, model_id: str, context_window: int, expected_prices: ModelPrice
 ) -> None:
     """Ergo is cross-Region only on Bedrock, and Bedrock bills the bare ID at the US Geo rate."""
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref=model_ref, provider_id=provider_id)
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.model.id == model_id
     assert price.model.context_window == context_window
@@ -1808,6 +2060,7 @@ def test_sync_success_with_url():
         Usage(input_tokens=1000, output_tokens=100, cache_write_tokens=20, cache_read_tokens=30),
         model_ref='claude-3.5-sonnet@abc',
         provider_api_url='https://api.anthropic.com/foo/bar',
+        genai_request_timestamp=PRICES_AS_OF,
     )
     assert price.input_price == snapshot(Decimal('0.002934'))
     assert price.output_price == snapshot(Decimal('0.0015'))
@@ -1818,7 +2071,9 @@ def test_sync_success_with_url():
 
 
 def test_sync_success_with_model():
-    price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref='gpt-4o')
+    price = calc_price(
+        Usage(input_tokens=1000, output_tokens=100), model_ref='gpt-4o', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == snapshot(Decimal('0.0025'))
     assert price.output_price == snapshot(Decimal('0.001'))
@@ -1829,7 +2084,9 @@ def test_sync_success_with_model():
 
 
 def test_sync_success_with_model_regex():
-    price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref='o3')
+    price = calc_price(
+        Usage(input_tokens=1000, output_tokens=100), model_ref='o3', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == snapshot(Decimal('0.002'))
     assert price.output_price == snapshot(Decimal('0.0008'))
@@ -1843,6 +2100,7 @@ def test_cloudflare_provider_api_url() -> None:
         Usage(input_tokens=1_000_000, output_tokens=1_000_000),
         model_ref='@cf/openai/gpt-oss-20b',
         provider_api_url='https://api.cloudflare.com/client/v4/accounts/test-account/ai/v1',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.provider.id == 'cloudflare'
@@ -1998,6 +2256,7 @@ def test_modal_kimi_k3_price_by_provider_id() -> None:
         Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
         model_ref='moonshotai/Kimi-K3',
         provider_id='modal',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert_modal_kimi_k3_price(price)
@@ -2008,6 +2267,7 @@ def test_modal_kimi_k3_price_by_api_url() -> None:
         Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
         model_ref='moonshotai/Kimi-K3',
         provider_api_url='https://example--kimi-k3.modal.run/v1',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert_modal_kimi_k3_price(price)
@@ -2022,6 +2282,7 @@ def test_modal_api_url_does_not_match_spoofed_hostname() -> None:
             Usage(input_tokens=1),
             model_ref='moonshotai/Kimi-K3',
             provider_api_url='https://example.modal.run.evil.test/v1',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
 
@@ -2030,6 +2291,7 @@ def test_modal_inkling_nvfp4_price() -> None:
         Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
         model_ref='thinkingmachines/Inkling-NVFP4',
         provider_id='modal',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.provider.id == 'modal'
@@ -2094,6 +2356,7 @@ def test_zhipuai_glm_52_price():
         Usage(input_tokens=1_000, output_tokens=100),
         model_ref='glm-5.2',
         provider_id='zhipuai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'GLM-5.2'
@@ -2151,14 +2414,18 @@ def test_zai_glm_53_price(provider_api_url: str):
     [('glm-4.7', 'GLM-4.7'), ('glm-5.2', 'GLM-5.2')],
 )
 def test_zai_does_not_shadow_zhipuai_model_matching(model_ref: str, model_id: str):
-    price = calc_price(Usage(input_tokens=1_000, output_tokens=100), model_ref=model_ref)
+    price = calc_price(
+        Usage(input_tokens=1_000, output_tokens=100), model_ref=model_ref, genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.provider.id == 'zhipuai'
     assert price.model.id == model_id
 
 
 def test_bare_glm_53_ref_prices_with_zhipuai():
-    price = calc_price(Usage(input_tokens=1_000, output_tokens=100), model_ref='glm-5.3')
+    price = calc_price(
+        Usage(input_tokens=1_000, output_tokens=100), model_ref='glm-5.3', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.provider.id == 'zhipuai'
     assert price.model.id == 'GLM-5.3'
@@ -2315,8 +2582,8 @@ def test_openrouter_modern_dated_aliases_price():
 def test_litellm_compact_dated_ref_price(model_ref: str, model_id: str):
     usage = Usage(input_tokens=1_000, output_tokens=100)
 
-    compact_price = calc_price(usage, model_ref=model_ref, provider_id='litellm')
-    canonical_price = calc_price(usage, model_ref=model_id, provider_id='openai')
+    compact_price = calc_price(usage, model_ref=model_ref, provider_id='litellm', genai_request_timestamp=PRICES_AS_OF)
+    canonical_price = calc_price(usage, model_ref=model_id, provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     assert compact_price == canonical_price
 
@@ -2335,7 +2602,12 @@ def test_openrouter_api_model_refs_priceable_by_api_url(model_ref: str):
 
 
 def test_tiered_prices():
-    price = calc_price(Usage(input_tokens=500_000), model_ref='gemini-1.5-flash', provider_id='google')
+    price = calc_price(
+        Usage(input_tokens=500_000),
+        model_ref='gemini-1.5-flash',
+        provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
     # Google uses threshold-based pricing: if context > 128K, ALL tokens charged at tier price
     # (0.15 * 500000) / 1_000_000 = 0.075
 
@@ -2467,7 +2739,9 @@ def test_requests_kcount_prices():
 
 
 def test_claude_opus_5_web_search_price():
-    price = calc_price(Usage(web_searches=2), model_ref='claude-opus-5', provider_id='anthropic')
+    price = calc_price(
+        Usage(web_searches=2), model_ref='claude-opus-5', provider_id='anthropic', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == Decimal('0')
     assert price.output_price == Decimal('0')
@@ -2476,7 +2750,10 @@ def test_claude_opus_5_web_search_price():
 
 def test_openai_web_search_price():
     price = calc_price(
-        Usage(input_tokens=1_000, output_tokens=100, web_searches=5), model_ref='gpt-4.1', provider_id='openai'
+        Usage(input_tokens=1_000, output_tokens=100, web_searches=5),
+        model_ref='gpt-4.1',
+        provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == Decimal('0.002')
@@ -2486,7 +2763,12 @@ def test_openai_web_search_price():
 
 @pytest.mark.parametrize('model_ref', ['o3-deep-research', 'o4-mini-deep-research-2025-06-26'])
 def test_openai_deep_research_tool_prices(model_ref: str):
-    price = calc_price(Usage(web_searches=2, storage_searches=3), model_ref=model_ref, provider_id='openai')
+    price = calc_price(
+        Usage(web_searches=2, storage_searches=3),
+        model_ref=model_ref,
+        provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == Decimal('0')
     assert price.output_price == Decimal('0')
@@ -2506,8 +2788,10 @@ def test_openai_gpt_56_sol_web_search_price():
 
 def test_gpt_4o_original_snapshot_price():
     usage = Usage(input_tokens=1_000, cache_read_tokens=500, output_tokens=100)
-    original = calc_price(usage, model_ref='gpt-4o-2024-05-13', provider_id='openai')
-    later = calc_price(usage, model_ref='gpt-4o-2024-08-06', provider_id='openai')
+    original = calc_price(
+        usage, model_ref='gpt-4o-2024-05-13', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    )
+    later = calc_price(usage, model_ref='gpt-4o-2024-08-06', provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     assert original.model.id == 'gpt-4o-2024-05-13'
     assert original.input_price == Decimal('0.005')
@@ -2519,7 +2803,10 @@ def test_gpt_4o_original_snapshot_price():
 
 def test_devstral_small_price():
     price = calc_price(
-        Usage(input_tokens=10_000, output_tokens=1_000), model_ref='devstral-small-2507', provider_id='mistral'
+        Usage(input_tokens=10_000, output_tokens=1_000),
+        model_ref='devstral-small-2507',
+        provider_id='mistral',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.model.id == 'devstral-small'
@@ -2527,7 +2814,9 @@ def test_devstral_small_price():
     assert price.output_price == Decimal('0.0003')
     assert price.total_price == Decimal('0.0013')
 
-    inferred = calc_price(Usage(input_tokens=10_000), model_ref='labs-devstral-small-2512')
+    inferred = calc_price(
+        Usage(input_tokens=10_000), model_ref='labs-devstral-small-2512', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert inferred.provider.id == 'mistral'
     assert inferred.model.id == 'devstral-small'
@@ -2536,7 +2825,10 @@ def test_devstral_small_price():
 
 def test_openai_file_search_price():
     price = calc_price(
-        Usage(input_tokens=1_000, output_tokens=100, storage_searches=4), model_ref='gpt-4.1', provider_id='openai'
+        Usage(input_tokens=1_000, output_tokens=100, storage_searches=4),
+        model_ref='gpt-4.1',
+        provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == Decimal('0.002')
@@ -2647,10 +2939,10 @@ def test_calc_unit_price_uses_decimal_fractional_count_directly() -> None:
 
 def test_calc_price_ignores_ambient_decimal_context() -> None:
     usage = Usage(input_tokens=1_234_567, cache_read_tokens=300_000, output_tokens=123_456)
-    expected = calc_price(usage, 'gpt-4o', provider_id='openai')
+    expected = calc_price(usage, 'gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
 
     with localcontext(prec=3, rounding=ROUND_DOWN, Emax=2, Emin=-2):
-        assert calc_price(usage, 'gpt-4o', provider_id='openai') == expected
+        assert calc_price(usage, 'gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF) == expected
 
 
 def test_model_price_handles_fractional_duration() -> None:
@@ -2770,7 +3062,7 @@ def test_price_constraint_before():
 
 
 def test_price_constraint_after():
-    price = calc_price(Usage(input_tokens=1000), model_ref='o3')
+    price = calc_price(Usage(input_tokens=1000), model_ref='o3', genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == snapshot(Decimal('0.002'))
     assert price.output_price == snapshot(Decimal('0'))
     assert price.total_price == snapshot(Decimal('0.002'))
@@ -3178,7 +3470,7 @@ def test_mistral_ocr_prices(
 
 
 def test_voxtral_provider_inference() -> None:
-    price = calc_price(Usage(output_tokens=1), model_ref='voxtral-small-latest')
+    price = calc_price(Usage(output_tokens=1), model_ref='voxtral-small-latest', genai_request_timestamp=PRICES_AS_OF)
 
     assert price.provider.id == 'mistral'
     assert price.model.id == 'voxtral-small-24b-2507'
@@ -3188,7 +3480,7 @@ def test_qualified_openrouter_voxtral_model_does_not_infer_mistral() -> None:
     model_ref = 'mistralai/voxtral-small-24b-2507'
 
     with pytest.raises(LookupError, match=f"Unable to find provider with model matching '{model_ref}'"):
-        calc_price(Usage(output_tokens=1), model_ref=model_ref)
+        calc_price(Usage(output_tokens=1), model_ref=model_ref, genai_request_timestamp=PRICES_AS_OF)
 
     price = calc_price(
         Usage(output_tokens=1),
@@ -3324,7 +3616,12 @@ PROXIED_OPENAI_API_URL = 'http://localhost:8080/proxy?u=https://api.openai.com/v
 def test_provider_api_url_matching_is_anchored():
     expected_error = re.escape(f"Unable to find provider provider_api_url='{PROXIED_OPENAI_API_URL}'")
     with pytest.raises(LookupError, match=expected_error):
-        calc_price(Usage(input_tokens=1_000), model_ref='gpt-4o', provider_api_url=PROXIED_OPENAI_API_URL)
+        calc_price(
+            Usage(input_tokens=1_000),
+            model_ref='gpt-4o',
+            provider_api_url=PROXIED_OPENAI_API_URL,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_provider_api_url_matches_at_the_start_of_the_url():
@@ -3332,6 +3629,7 @@ def test_provider_api_url_matches_at_the_start_of_the_url():
         Usage(input_tokens=1_000),
         model_ref='gpt-4o',
         provider_api_url='https://api.openai.com/v1/chat/completions',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.provider.id == 'openai'
@@ -3443,7 +3741,7 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         ('gpt-5.5', 272_001, Decimal('5'), Decimal('10')),
         ('gpt-5.5-pro', 272_001, Decimal('30'), Decimal('60')),
         ('gpt-5.6-luna', 272_001, Decimal('0.2'), Decimal('0.4')),
-        ('gpt-5.6-sol', 272_001, Decimal('4'), Decimal('8')),
+        ('gpt-5.6-sol', 272_001, Decimal('5'), Decimal('10')),
         ('gpt-5.6-terra', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-sol', 272_001, Decimal('2'), Decimal('4')),
         ('gpt-6.1-terra', 272_001, Decimal('1'), Decimal('2')),
@@ -3453,17 +3751,19 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
 )
 def test_price_long_context_cliff(model_ref: str, first_long_token: int, base_input: Decimal, long_input: Decimal):
     """xAI and OpenAI bill long-context requests as a cliff, not a marginal tier."""
-    under = calc_price(Usage(input_tokens=first_long_token - 1), model_ref=model_ref)
+    under = calc_price(
+        Usage(input_tokens=first_long_token - 1), model_ref=model_ref, genai_request_timestamp=PRICES_AS_OF
+    )
     assert under.input_price == (first_long_token - 1) * base_input / 1_000_000
 
-    over = calc_price(Usage(input_tokens=first_long_token), model_ref=model_ref)
+    over = calc_price(Usage(input_tokens=first_long_token), model_ref=model_ref, genai_request_timestamp=PRICES_AS_OF)
     assert over.input_price == first_long_token * long_input / 1_000_000
     assert over.input_price > under.input_price * Decimal('1.99')
 
 
 def test_price_long_context_cliff_is_not_marginal():
     """Pin the cliff against the marginal reading on a request well past the threshold."""
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref='gpt-5.5')
+    price = calc_price(Usage(input_tokens=1_000_000), model_ref='gpt-5.5', genai_request_timestamp=PRICES_AS_OF)
     assert price.input_price == Decimal('10')
     marginal = Decimal('272000') * Decimal('5') / 1_000_000 + Decimal('728000') * Decimal('10') / 1_000_000
     assert price.input_price != marginal
@@ -3471,17 +3771,27 @@ def test_price_long_context_cliff_is_not_marginal():
 
 def test_provider_not_found_id():
     with pytest.raises(LookupError, match="Unable to find provider provider_id='foobar'"):
-        calc_price(Usage(input_tokens=500_000), model_ref='gemini-1.5-flash', provider_id='foobar')
+        calc_price(
+            Usage(input_tokens=500_000),
+            model_ref='gemini-1.5-flash',
+            provider_id='foobar',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_provider_not_found_url():
     with pytest.raises(LookupError, match="Unable to find provider provider_api_url='foobar'"):
-        calc_price(Usage(input_tokens=500_000), model_ref='gemini-1.5-flash', provider_api_url='foobar')
+        calc_price(
+            Usage(input_tokens=500_000),
+            model_ref='gemini-1.5-flash',
+            provider_api_url='foobar',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_provider_not_found_model_ref():
     with pytest.raises(LookupError, match="Unable to find provider with model matching 'llama2-70b-4096'"):
-        calc_price(Usage(input_tokens=500_000), model_ref='llama2-70b-4096')
+        calc_price(Usage(input_tokens=500_000), model_ref='llama2-70b-4096', genai_request_timestamp=PRICES_AS_OF)
 
 
 @pytest.mark.parametrize(
@@ -3495,7 +3805,9 @@ def test_provider_not_found_model_ref():
 def test_mistral_models_found_without_provider(
     model_ref: str, expected_model_id: str, expected_total_price: Decimal
 ) -> None:
-    price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref=model_ref)
+    price = calc_price(
+        Usage(input_tokens=1000, output_tokens=100), model_ref=model_ref, genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.provider.id == 'mistral'
     assert price.model.id == expected_model_id
@@ -3504,7 +3816,9 @@ def test_mistral_models_found_without_provider(
 
 def test_model_not_found():
     with pytest.raises(LookupError, match="Unable to find model with model_ref='wrong' in google"):
-        calc_price(Usage(input_tokens=500_000), model_ref='wrong', provider_id='google')
+        calc_price(
+            Usage(input_tokens=500_000), model_ref='wrong', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+        )
 
 
 EXAMPLES: list[tuple[str, str, Decimal]] = [
@@ -3616,7 +3930,9 @@ def _unpriceable_model_refs(test_providers: list[Provider]) -> list[str]:
 
             for model_ref in candidate_refs:
                 try:
-                    calc_price(usage, model_ref=model_ref, provider_id=provider.id)
+                    calc_price(
+                        usage, model_ref=model_ref, provider_id=provider.id, genai_request_timestamp=PRICES_AS_OF
+                    )
                 except Exception as exc:
                     errors.append(f'{model_ref}: {type(exc).__name__}: {exc}')
                 else:
@@ -3747,6 +4063,7 @@ def test_gemini_tts_prices(model_ref: str, input_mtok: Decimal, output_mtok: Dec
         Usage(input_tokens=1_000_000, output_tokens=1_000_000, output_audio_tokens=1_000_000),
         model_ref,
         provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == input_mtok
@@ -3761,7 +4078,7 @@ def test_gemini_tts_prices(model_ref: str, input_mtok: Decimal, output_mtok: Dec
     ],
 )
 def test_gemini_tts_matching_preserves_case_insensitive_generic_models(model_ref: str, expected_model_id: str) -> None:
-    price = calc_price(Usage(input_tokens=1), model_ref, provider_id='google')
+    price = calc_price(Usage(input_tokens=1), model_ref, provider_id='google', genai_request_timestamp=PRICES_AS_OF)
 
     assert price.model.id == expected_model_id
 
@@ -3772,12 +4089,14 @@ def test_output_audio_usage():
     assert calc_price(
         Usage(output_tokens=mil),
         'gpt-4o-realtime-preview',
+        genai_request_timestamp=PRICES_AS_OF,
     ).total_price == snapshot(Decimal('20.0'))
 
     # All audio tokens
     assert calc_price(
         Usage(output_tokens=mil, output_audio_tokens=mil),
         'gpt-4o-realtime-preview',
+        genai_request_timestamp=PRICES_AS_OF,
     ).total_price == snapshot(Decimal('80.0'))
 
     output_text_tokens = mil
@@ -3787,6 +4106,7 @@ def test_output_audio_usage():
         calc_price(
             Usage(output_tokens=total_output_tokens, output_audio_tokens=output_audio_tokens),
             'gpt-4o-realtime-preview',
+            genai_request_timestamp=PRICES_AS_OF,
         ).total_price
         == snapshot(Decimal('80020.0'))
         == Decimal('20') * output_text_tokens / mil + Decimal('80') * output_audio_tokens / mil
@@ -3835,16 +4155,20 @@ def test_gemma_4_31b_prices():
     usage = Usage(input_tokens=1_000_000, cache_read_tokens=500_000, output_tokens=1_000_000)
 
     # Gemini API is free; Vertex AI has no per-token price for the self-deployed 31B.
-    google = calc_price(usage, model_ref='gemma-4-31b-it', provider_id='google')
+    google = calc_price(usage, model_ref='gemma-4-31b-it', provider_id='google', genai_request_timestamp=PRICES_AS_OF)
     assert google.model.id == snapshot('gemma-4-31b-it')
     assert google.total_price == snapshot(Decimal('0'))
 
     # The Gemini API ID for the 26B is free too; only the Vertex MaaS ID is paid.
-    gemini_26b = calc_price(usage, model_ref='gemma-4-26b-a4b-it', provider_id='google')
+    gemini_26b = calc_price(
+        usage, model_ref='gemma-4-26b-a4b-it', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
     assert gemini_26b.model.id == snapshot('gemma-4-26b-a4b-it')
     assert gemini_26b.total_price == snapshot(Decimal('0'))
 
-    vertex_26b = calc_price(usage, model_ref='gemma-4-26b-a4b-it-maas', provider_id='google')
+    vertex_26b = calc_price(
+        usage, model_ref='gemma-4-26b-a4b-it-maas', provider_id='google', genai_request_timestamp=PRICES_AS_OF
+    )
     assert vertex_26b.model.id == snapshot('gemma-4-26b-a4b-it-maas')
     assert vertex_26b.input_price == snapshot(Decimal('0.0825'))
     assert vertex_26b.output_price == snapshot(Decimal('0.6'))
@@ -3925,7 +4249,9 @@ def test_openrouter_gpt_6_sol_luna_prices(model_ref: str, openai_model: str):
         price = calc_price(
             usage, model_ref=model_ref, provider_id='openrouter', genai_request_timestamp=datetime(2026, 10, 17)
         )
-        direct_price = calc_price(usage, model_ref=openai_model, provider_id='openai')
+        direct_price = calc_price(
+            usage, model_ref=openai_model, provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+        )
 
         assert price.model.id == f'openai/{openai_model}'
         assert price.model.context_window == 1_050_000
@@ -4256,7 +4582,9 @@ def test_openai_decisions_bills_cache_tokens_from_general_availability(
 )
 def test_typesafe_served_id_match_is_exact(provider_id: str, model_ref: str) -> None:
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=285), model_ref=model_ref, provider_id=provider_id)
+        calc_price(
+            Usage(input_tokens=285), model_ref=model_ref, provider_id=provider_id, genai_request_timestamp=PRICES_AS_OF
+        )
 
 
 @pytest.mark.parametrize(
@@ -4512,12 +4840,22 @@ def test_trustedrouter_namespace_aliases_and_non_token_units() -> None:
 )
 def test_trustedrouter_api_url_requires_real_host(provider_api_url: str) -> None:
     with pytest.raises(LookupError, match='Unable to find provider'):
-        calc_price(Usage(input_tokens=1), 'trustedrouter/fast', provider_api_url=provider_api_url)
+        calc_price(
+            Usage(input_tokens=1),
+            'trustedrouter/fast',
+            provider_api_url=provider_api_url,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 def test_trustedrouter_does_not_price_unknown_models_in_its_namespace() -> None:
     with pytest.raises(LookupError, match='Unable to find model'):
-        calc_price(Usage(input_tokens=1), 'trustedrouter/unknown-model', provider_id='trustedrouter')
+        calc_price(
+            Usage(input_tokens=1),
+            'trustedrouter/unknown-model',
+            provider_id='trustedrouter',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
 
 
 @pytest.mark.parametrize(

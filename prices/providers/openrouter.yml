@@ -4599,6 +4599,32 @@ models:
       output_mtok: 0.5
     prices_checked: 2026-12-02
 
+  - id: meta/muse-ember-1.1
+    name: Muse Ember 1.1
+    match:
+      or:
+        - equals: meta/muse-ember-1.1
+        - equals: meta/muse-ember-1.1-20261208
+    context_window: 1048576
+    price_comments: >-
+      Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no
+      long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch
+      promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits
+    prices:
+      input_mtok: 0.07
+      cache_read_mtok: 0.002
+      output_mtok: 0.35
+      web_searches_kcount: 2.5
+    prices_checked: 2026-12-10
+
+  - id: meta/muse-ember-1.1:free
+    name: Muse Ember 1.1 (free)
+    match:
+      equals: meta/muse-ember-1.1:free
+    context_window: 1048576
+    prices: {}
+    prices_checked: 2026-12-10
+
   - id: meta/muse-glimmer-30b
     name: Muse Glimmer 30B
     match:
@@ -5030,6 +5056,22 @@ models:
       cache_read_mtok: 0.0448
       output_mtok: 0.88
     prices_checked: 2026-11-09
+
+  - id: minimax/minimax-m4
+    name: MiniMax M4
+    match:
+      or:
+        - equals: minimax/minimax-m4
+        - equals: minimax/minimax-m4-20261203
+    context_window: 1000000
+    prices:
+      input_mtok: 0.8
+      cache_read_mtok: 0.05
+      output_mtok: 3.1
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref:
+      https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints
 
   - id: ministral-3b
     name: Ministral 3B
@@ -7321,7 +7363,8 @@ models:
     context_window: 1050000
     price_comments: >-
       Cache writes are billed at 1.25x the uncached input rate. Long-context tier (>272K prompt
-      tokens) is 2x input and 1.5x output, matching OpenAI. Ref: https://openrouter.ai/api/v1/models
+      tokens) is 2x input and 1.5x output, matching OpenAI. Promotional rates ended on 2026-11-30 and
+      standard rates returned to $5/$30 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models
       (pricing.overrides).
     prices:
       - prices:
@@ -7368,7 +7411,30 @@ models:
             tiers:
               - start: 272000
                 price: 30
-    prices_checked: 2026-11-09
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 5
+            tiers:
+              - start: 272000
+                price: 10
+          cache_write_mtok:
+            base: 6.25
+            tiers:
+              - start: 272000
+                price: 12.5
+          cache_read_mtok:
+            base: 0.5
+            tiers:
+              - start: 272000
+                price: 1
+          output_mtok:
+            base: 30
+            tiers:
+              - start: 272000
+                price: 45
+    prices_checked: 2026-12-06
 
   - id: openai/gpt-5.6-sol-pro
     name: GPT-5.6 Sol Pro
@@ -7377,84 +7443,165 @@ models:
         - equals: openai/gpt-5.6-sol-pro
         - equals: openai/gpt-5.6-sol-pro-20260709
     context_window: 1050000
+    price_comments: >-
+      Promotional rates ended on 2026-11-30 and rates returned to $5/$30 on 2026-12-01.
+      Ref: https://openrouter.ai/api/v1/models
     prices:
-      input_mtok:
-        base: 4
-        tiers:
-          - start: 272000
-            price: 8
-      cache_write_mtok:
-        base: 5
-        tiers:
-          - start: 272000
-            price: 10
-      cache_read_mtok:
-        base: 0.4
-        tiers:
-          - start: 272000
-            price: 0.8
-      output_mtok:
-        base: 20
-        tiers:
-          - start: 272000
-            price: 30
-    prices_checked: 2026-11-09
+      - prices:
+          input_mtok:
+            base: 4
+            tiers:
+              - start: 272000
+                price: 8
+          cache_write_mtok:
+            base: 5
+            tiers:
+              - start: 272000
+                price: 10
+          cache_read_mtok:
+            base: 0.4
+            tiers:
+              - start: 272000
+                price: 0.8
+          output_mtok:
+            base: 20
+            tiers:
+              - start: 272000
+                price: 30
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 5
+            tiers:
+              - start: 272000
+                price: 10
+          cache_write_mtok:
+            base: 6.25
+            tiers:
+              - start: 272000
+                price: 12.5
+          cache_read_mtok:
+            base: 0.5
+            tiers:
+              - start: 272000
+                price: 1
+          output_mtok:
+            base: 30
+            tiers:
+              - start: 272000
+                price: 45
+    prices_checked: 2026-12-06
 
   - id: openai/gpt-5.6-sol-pro:batch
     name: GPT-5.6 Sol Pro (batch)
     match:
       equals: openai/gpt-5.6-sol-pro:batch
     context_window: 1050000
+    price_comments: >-
+      Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01.
+      Ref: https://openrouter.ai/api/v1/models
     prices:
-      input_mtok:
-        base: 2
-        tiers:
-          - start: 272000
-            price: 4
-      cache_write_mtok:
-        base: 2.5
-        tiers:
-          - start: 272000
-            price: 5
-      cache_read_mtok:
-        base: 0.2
-        tiers:
-          - start: 272000
-            price: 0.4
-      output_mtok:
-        base: 10
-        tiers:
-          - start: 272000
-            price: 15
-    prices_checked: 2026-11-09
+      - prices:
+          input_mtok:
+            base: 2
+            tiers:
+              - start: 272000
+                price: 4
+          cache_write_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_read_mtok:
+            base: 0.2
+            tiers:
+              - start: 272000
+                price: 0.4
+          output_mtok:
+            base: 10
+            tiers:
+              - start: 272000
+                price: 15
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_write_mtok:
+            base: 3.125
+            tiers:
+              - start: 272000
+                price: 6.25
+          cache_read_mtok:
+            base: 0.25
+            tiers:
+              - start: 272000
+                price: 0.5
+          output_mtok:
+            base: 15
+            tiers:
+              - start: 272000
+                price: 22.5
+    prices_checked: 2026-12-06
 
   - id: openai/gpt-5.6-sol:batch
     name: GPT-5.6 Sol (batch)
     match:
       equals: openai/gpt-5.6-sol:batch
     context_window: 1050000
+    price_comments: >-
+      Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01.
+      Ref: https://openrouter.ai/api/v1/models
     prices:
-      input_mtok:
-        base: 2
-        tiers:
-          - start: 272000
-            price: 4
-      cache_write_mtok:
-        base: 2.5
-        tiers:
-          - start: 272000
-            price: 5
-      cache_read_mtok:
-        base: 0.2
-        tiers:
-          - start: 272000
-            price: 0.4
-      output_mtok:
-        base: 10
-        tiers:
-          - start: 272000
-            price: 15
-    prices_checked: 2026-11-09
+      - prices:
+          input_mtok:
+            base: 2
+            tiers:
+              - start: 272000
+                price: 4
+          cache_write_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_read_mtok:
+            base: 0.2
+            tiers:
+              - start: 272000
+                price: 0.4
+          output_mtok:
+            base: 10
+            tiers:
+              - start: 272000
+                price: 15
+      - constraint:
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 2.5
+            tiers:
+              - start: 272000
+                price: 5
+          cache_write_mtok:
+            base: 3.125
+            tiers:
+              - start: 272000
+                price: 6.25
+          cache_read_mtok:
+            base: 0.25
+            tiers:
+              - start: 272000
+                price: 0.5
+          output_mtok:
+            base: 15
+            tiers:
+              - start: 272000
+                price: 22.5
+    prices_checked: 2026-12-06
 
   - id: openai/gpt-5.6-terra
     name: GPT-5.6 Terra
@@ -7990,6 +8137,76 @@ models:
           - start: 272000
             price: 3.75
     prices_checked: 2026-11-09
+
+  - id: openai/gpt-6.3-astra
+    name: GPT-6.3 Astra
+    match:
+      or:
+        - equals: openai/gpt-6.3-astra
+        - regex: ^openai/gpt-6\.3-astra-\d{8}$
+        - regex: ^openai/gpt-6\.3-astra-\d{4}-\d{2}-\d{2}$
+    context_window: 1050000
+    price_comments: >-
+      OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x;
+      web_searches_kcount is $10 per 1k searches regardless of context tier. Refs:
+      https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints,
+      https://developers.openai.com/api/docs/models/gpt-6.3-astra
+    prices:
+      input_mtok:
+        base: 8
+        tiers:
+          - start: 272000
+            price: 16
+      cache_write_mtok:
+        base: 10
+        tiers:
+          - start: 272000
+            price: 20
+      cache_read_mtok:
+        base: 0.4
+        tiers:
+          - start: 272000
+            price: 0.8
+      output_mtok:
+        base: 40
+        tiers:
+          - start: 272000
+            price: 60
+      web_searches_kcount: 10
+    prices_checked: 2026-12-11
+
+  - id: openai/gpt-6.3-astra:batch
+    name: GPT-6.3 Astra (batch)
+    match:
+      equals: openai/gpt-6.3-astra:batch
+    context_window: 1050000
+    price_comments: >-
+      OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount
+      remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models,
+      https://developers.openai.com/api/docs/pricing
+    prices:
+      input_mtok:
+        base: 4
+        tiers:
+          - start: 272000
+            price: 8
+      cache_write_mtok:
+        base: 5
+        tiers:
+          - start: 272000
+            price: 10
+      cache_read_mtok:
+        base: 0.2
+        tiers:
+          - start: 272000
+            price: 0.4
+      output_mtok:
+        base: 20
+        tiers:
+          - start: 272000
+            price: 30
+      web_searches_kcount: 10
+    prices_checked: 2026-12-11
 
   - id: openai/gpt-audio
     name: GPT Audio
@@ -9836,6 +10053,24 @@ models:
       cache_read_mtok: 0.016
       output_mtok: 0.47
     prices_checked: 2026-11-09
+
+  - id: qwen/qwen4-35b-a3b
+    # No context_window: endpoints range from 500,000 to 1,048,576: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints
+    name: Qwen4 35B A3B
+    match:
+      or:
+        - equals: qwen/qwen4-35b-a3b
+        - equals: qwen/qwen4-35b-a3b-20261203
+    prices:
+      input_mtok: 0.06
+      cache_read_mtok: 0.003
+      output_mtok: 0.36
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora,
+      PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice
+      0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref:
+      https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints
 
   - id: qwen/qwq-32b
     match:

@@ -6,6 +6,7 @@ import type { Usage } from '../types'
 
 import { calcPrice, extractUsage, findProvider, waitForUpdate } from '../'
 import { matchModel, matchProvider } from '../engine'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 // Mock data for tests
 const mockProviders = [
@@ -112,7 +113,7 @@ describe('Comprehensive API Tests', () => {
       },
     ])('should calculate price for $name with provider ID', ({ expectedModel, expectedProvider, model, providerId }) => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, model, { providerId })
+      const result = calcPrice(usage, model, { providerId, timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -129,7 +130,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should calculate tiered pricing for Gemini 1.5 Pro', () => {
       const usage: Usage = { input_tokens: 2_000_000, output_tokens: 1000 }
-      const result = calcPrice(usage, 'gemini-1.5-pro', { providerId: 'google' })
+      const result = calcPrice(usage, 'gemini-1.5-pro', { providerId: 'google', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -146,7 +147,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should calculate price for Claude 3 Opus', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, 'claude-3-opus', { providerId: 'anthropic' })
+      const result = calcPrice(usage, 'claude-3-opus', { providerId: 'anthropic', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -169,7 +170,7 @@ describe('Comprehensive API Tests', () => {
       { model: 'invalid-model', name: 'invalid model with valid provider', providerId: 'openai' },
     ])('should return null for $name', ({ model, providerId }) => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, model, { providerId })
+      const result = calcPrice(usage, model, { providerId, timestamp: PRICES_AS_OF })
       expect(result).toBeNull()
     })
   })
@@ -296,7 +297,7 @@ describe('Comprehensive API Tests', () => {
       ['openai', 'gpt-5.5', 272_001, 5, 10],
       ['openai', 'gpt-5.5-pro', 272_001, 30, 60],
       ['openai', 'gpt-5.6-luna', 272_001, 0.2, 0.4],
-      ['openai', 'gpt-5.6-sol', 272_001, 4, 8],
+      ['openai', 'gpt-5.6-sol', 272_001, 5, 10],
       ['openai', 'gpt-5.6-terra', 272_001, 2, 4],
       ['openai', 'gpt-6.1-sol', 272_001, 2, 4],
       ['openai', 'gpt-6.1-terra', 272_001, 1, 2],
@@ -307,11 +308,11 @@ describe('Comprehensive API Tests', () => {
     it.each(cases)(
       '%s/%s bills the whole request at the long-context rate from %i tokens',
       (providerId, modelRef, firstLongToken, baseInput, longInput) => {
-        const under = calcPrice({ input_tokens: firstLongToken - 1 }, modelRef, { providerId })
+        const under = calcPrice({ input_tokens: firstLongToken - 1 }, modelRef, { providerId, timestamp: PRICES_AS_OF })
         expect(under).not.toBeNull()
         expect(under!.input_price).toBeCloseTo(((firstLongToken - 1) * baseInput) / 1_000_000, 6)
 
-        const over = calcPrice({ input_tokens: firstLongToken }, modelRef, { providerId })
+        const over = calcPrice({ input_tokens: firstLongToken }, modelRef, { providerId, timestamp: PRICES_AS_OF })
         expect(over).not.toBeNull()
         expect(over!.input_price).toBeCloseTo((firstLongToken * longInput) / 1_000_000, 6)
 
@@ -320,7 +321,7 @@ describe('Comprehensive API Tests', () => {
     )
 
     it('is not marginal pricing well past the threshold', () => {
-      const result = calcPrice({ input_tokens: 1_000_000 }, 'gpt-5.5', { providerId: 'openai' })
+      const result = calcPrice({ input_tokens: 1_000_000 }, 'gpt-5.5', { providerId: 'openai', timestamp: PRICES_AS_OF })
       expect(result).not.toBeNull()
       expect(result!.input_price).toBeCloseTo(10, 6)
       const marginal = (272_000 * 5) / 1_000_000 + (728_000 * 10) / 1_000_000
@@ -337,12 +338,12 @@ describe('Comprehensive API Tests', () => {
         output_tokens: 10_000,
       }
 
-      const result = calcPrice(usage, 'gpt-5.6-sol', { providerId: 'openai' })
+      const result = calcPrice(usage, 'gpt-5.6-sol', { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
-      expect(result!.input_price).toBeCloseTo(2.24)
-      expect(result!.output_price).toBeCloseTo(0.3)
-      expect(result!.total_price).toBeCloseTo(2.54)
+      expect(result!.input_price).toBeCloseTo(2.8)
+      expect(result!.output_price).toBeCloseTo(0.45)
+      expect(result!.total_price).toBeCloseTo(3.25)
     })
   })
 
@@ -361,7 +362,7 @@ describe('Comprehensive API Tests', () => {
         usage: { input_tokens: 272_001, output_tokens: 1_000 },
       },
     ])('should apply long-context rates to $model', ({ expectedInput, expectedOutput, model, usage }) => {
-      const result = calcPrice(usage, model, { providerId: 'openai' })
+      const result = calcPrice(usage, model, { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result!.input_price).toBeCloseTo(expectedInput)
@@ -374,7 +375,7 @@ describe('Comprehensive API Tests', () => {
     it('should calculate prices for multiple models', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
       const models = ['gpt-5', 'gpt-4o', 'o1']
-      const results = models.map((model) => calcPrice(usage, model, { providerId: 'openai' }))
+      const results = models.map((model) => calcPrice(usage, model, { providerId: 'openai', timestamp: PRICES_AS_OF }))
 
       expect(results.length).toBe(models.length)
       for (const result of results) {
@@ -402,7 +403,7 @@ describe('Comprehensive API Tests', () => {
         { model: 'claude-3-opus', providerId: 'anthropic' },
       ]
 
-      const results = testCases.map(({ model, providerId }) => calcPrice(usage, model, { providerId }))
+      const results = testCases.map(({ model, providerId }) => calcPrice(usage, model, { providerId, timestamp: PRICES_AS_OF }))
 
       expect(results.length).toBe(testCases.length)
       for (const result of results) {
@@ -427,7 +428,7 @@ describe('Comprehensive API Tests', () => {
     it('should calculate price for gpt-5 (async)', async () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
       await waitForUpdate()
-      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai' })
+      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -445,7 +446,7 @@ describe('Comprehensive API Tests', () => {
     it('should calculate tiered pricing for Gemini 1.5 Pro (async)', async () => {
       const usage: Usage = { input_tokens: 2_000_000, output_tokens: 1000 }
       await waitForUpdate()
-      const result = calcPrice(usage, 'gemini-1.5-pro', { providerId: 'google' })
+      const result = calcPrice(usage, 'gemini-1.5-pro', { providerId: 'google', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -466,7 +467,7 @@ describe('Comprehensive API Tests', () => {
     ])('should return null for $name (async)', async ({ model, providerId }) => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
       await waitForUpdate()
-      const result = calcPrice(usage, model, { providerId })
+      const result = calcPrice(usage, model, { providerId, timestamp: PRICES_AS_OF })
       expect(result).toBeNull()
     })
 
@@ -496,9 +497,11 @@ describe('Comprehensive API Tests', () => {
       await waitForUpdate()
       const first = calcPrice(usage, 'gpt-5', {
         providerId: 'openai',
+        timestamp: PRICES_AS_OF,
       })
       const second = calcPrice(usage, 'gpt-5', {
         providerId: 'openai',
+        timestamp: PRICES_AS_OF,
       })
 
       expect(first).not.toBeNull()
@@ -563,7 +566,7 @@ describe('Comprehensive API Tests', () => {
         usage: {},
       },
     ])('should handle $name', ({ expected, usage }) => {
-      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai' })
+      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject(expected)
@@ -571,7 +574,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should handle large token counts', () => {
       const usage: Usage = { input_tokens: 1000000, output_tokens: 500000 }
-      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai' })
+      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -595,7 +598,7 @@ describe('Comprehensive API Tests', () => {
         },
       },
     ])('should handle $name', ({ usage }) => {
-      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai' })
+      const result = calcPrice(usage, 'gpt-5', { providerId: 'openai', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -662,7 +665,7 @@ describe('Comprehensive API Tests', () => {
         output_tokens: 194,
       })
 
-      const result = calcPrice(usage, model!, { provider: provider! })
+      const result = calcPrice(usage, model!, { provider: provider!, timestamp: PRICES_AS_OF })
       expect(result).not.toBeNull()
       expect(result!.model.name).toEqual('Kimi-K2-Thinking')
     })
@@ -671,7 +674,7 @@ describe('Comprehensive API Tests', () => {
   describe('calcPrice - LiteLLM Provider Handling', () => {
     it('should handle litellm provider_id with prefixed model names', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, 'openai/gpt-4.1', { providerId: 'litellm' })
+      const result = calcPrice(usage, 'openai/gpt-4.1', { providerId: 'litellm', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -686,7 +689,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should handle litellm provider_id with anthropic prefix', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, 'anthropic/claude-3-5-sonnet-20241022', { providerId: 'litellm' })
+      const result = calcPrice(usage, 'anthropic/claude-3-5-sonnet-20241022', { providerId: 'litellm', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -701,7 +704,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should handle litellm provider_id with non-prefixed model names', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, 'gpt-4o-mini', { providerId: 'litellm' })
+      const result = calcPrice(usage, 'gpt-4o-mini', { providerId: 'litellm', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -716,7 +719,7 @@ describe('Comprehensive API Tests', () => {
 
     it('should handle litellm provider_id with versioned model names', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
-      const result = calcPrice(usage, 'gpt-4o-mini-2024-07-18', { providerId: 'litellm' })
+      const result = calcPrice(usage, 'gpt-4o-mini-2024-07-18', { providerId: 'litellm', timestamp: PRICES_AS_OF })
 
       expect(result).not.toBeNull()
       expect(result).toMatchObject({
@@ -732,7 +735,7 @@ describe('Comprehensive API Tests', () => {
     it('should price compact dated OpenRouter model refs', () => {
       const usage: Usage = { input_tokens: 1000, output_tokens: 100 }
       const modelRef = 'openai/gpt-5.2-20251211'
-      const result = calcPrice(usage, modelRef, { providerId: 'litellm' })
+      const result = calcPrice(usage, modelRef, { providerId: 'litellm', timestamp: PRICES_AS_OF })
 
       expect(result).toMatchObject({
         input_price: 0.00175,

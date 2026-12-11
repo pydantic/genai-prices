@@ -12,9 +12,10 @@ from prices.utils import get_markdown, package_dir
 
 PRICING_URL = 'https://docs.fireworks.ai/serverless/pricing.md'
 MIN_MODEL_COUNT = 8
-TABLE_HEADER = '| Model | Standard | Priority |'
+TABLE_HEADER = '| Model | Standard | Priority | Spot |'
+# Spot rates are a column of the model's row. A Spot row would parse as its base model, so it is left unread.
 MODEL_CELL = re.compile(
-    r'\[(?P<name>[^]]+?)(?P<mode> Fast| Ultra-fast(?: \(Preview\))?| Flex| Spot)?(?P<us> \(US\))?]'
+    r'\[(?![^]]*\bSpot\b)(?P<name>[^]]+?)(?P<mode> Fast| Ultra-fast(?: \(Preview\))?| Flex)?(?P<us> \(US\))?]'
     r'\(https://app\.fireworks\.ai/models/fireworks/(?P<slug>[\w.-]+)\)'
 )
 MODE_SUFFIXES = {
@@ -23,13 +24,15 @@ MODE_SUFFIXES = {
     ' Ultra-fast': '-ultrafast',
     ' Ultra-fast (Preview)': '-ultrafast',
     ' Flex': '-flex',
-    ' Spot': '-spot',
 }
 STANDARD_CELL = re.compile(r'\\\$(\d+(?:\.\d+)?) / \\\$(\d+(?:\.\d+)?) / \\\$(\d+(?:\.\d+)?)')
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
-    """Parse the Standard serverless rates; Fast, Ultra-fast, Flex, Spot and US-only rows are separate models."""
+    """Parse the Standard serverless rates; Fast, Ultra-fast, Flex and US-only rows are separate models.
+
+    Priority and Spot are service tiers of the same model, so their columns are not read.
+    """
     lines = markdown.splitlines()
     if TABLE_HEADER not in lines:
         raise RuntimeError('Fireworks pricing page has no text and vision models table')
@@ -45,12 +48,12 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
                 raise UnreadableRowError(f'Unexpected Fireworks pricing row: {line}')
             suffix = MODE_SUFFIXES[model['mode']] + ('-us' if model['us'] else '')
             # https://docs.fireworks.ai/serverless/serverless-modes and /serverless/us-only-serverless
-            # name these routers, except Spot, whose ID is a model.
+            # name these routers.
             slug = model['slug'].removesuffix('-us') if model['us'] else model['slug']
-            namespace = 'routers' if suffix and model['mode'] != ' Spot' else 'models'
+            namespace = 'routers' if suffix else 'models'
             api_id = f'accounts/fireworks/{namespace}/{slug}{suffix}'
             row.model_ids.add(api_id)
-            rates = STANDARD_CELL.fullmatch(cells[1]) if len(cells) == 3 else None
+            rates = STANDARD_CELL.fullmatch(cells[1]) if len(cells) == 4 else None
             if rates is None:
                 raise UnreadableRowError(f'Unexpected Fireworks pricing row: {line}')
             if any(existing.id == api_id for existing in models):
