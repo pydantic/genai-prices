@@ -5773,12 +5773,7 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4.1-Flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
-                    ]
-                ),
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
                 name='DeepSeek V4.1 Flash',
                 price_comments='Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
                 prices=ModelPrice(
@@ -5791,6 +5786,24 @@ providers: list[Provider] = [
                             input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
+                        ),
                     )
                 ],
             ),
