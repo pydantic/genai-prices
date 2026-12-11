@@ -294,6 +294,7 @@ models:
       output_mtok: 0.60
     price_variants:
       - when: { processing: batch }
+        constraint: { start_date: 2026-12-02 }
         prices:
           input_mtok: 0.08
           cache_read_mtok: 0.01

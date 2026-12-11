@@ -5804,6 +5804,7 @@ providers: list[Provider] = [
                         prices=ModelPrice(
                             input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
                         ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
                     )
                 ],
             ),

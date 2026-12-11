@@ -10035,6 +10035,10 @@ export const data: Provider[] = [
               cache_read_mtok: 0.01,
               output_mtok: 0.3,
             },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
           },
         ],
       },
