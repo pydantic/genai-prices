@@ -158919,8 +158919,6 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.000026",
-            "output_price": "0.0002948",
             "provider_id": "inference-net"
           },
           {

@@ -9537,6 +9537,19 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-ember-1.1'), ClauseEndsWith(ends_with='/muse-ember-1.1')]
+                ),
+                name='Muse Ember 1.1',
+                description="Meta's Muse Ember 1.1, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-12-08, on the global endpoint only, at Meta's flat standard rates across the full 1M context window (no long-context premium). Introductory $0 pricing runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.1`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.35')
+                ),
+            ),
+            ModelInfo(
                 id='muse-spark-1.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='muse-spark-1.3'), ClauseEndsWith(ends_with='/muse-spark-1.3')]
@@ -13514,27 +13527,11 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='glm-5.2',
-                match=ClauseEquals(equals='glm-5.2'),
-                context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.3'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('4.4')
-                ),
-            ),
-            ModelInfo(
-                id='glm-5.2-fast',
-                match=ClauseEquals(equals='glm-5.2-fast'),
-                context_window=1000000,
-                prices=ModelPrice(
-                    input_mtok=Decimal('2.6'), cache_read_mtok=Decimal('0.4'), output_mtok=Decimal('8.8')
-                ),
-            ),
-            ModelInfo(
                 id='glm-5.3',
                 match=ClauseEquals(equals='glm-5.3'),
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.084'), cache_read_mtok=Decimal('0.079'), output_mtok=Decimal('3')
+                    input_mtok=Decimal('0.32'), cache_read_mtok=Decimal('0.064'), output_mtok=Decimal('3')
                 ),
             ),
             ModelInfo(
@@ -13542,7 +13539,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='glm-5.3-flash'),
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.35')
+                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.023'), output_mtok=Decimal('0.28')
                 ),
             ),
             ModelInfo(
@@ -13550,7 +13547,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='glm-5.3-with-ads'),
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.0798'), cache_read_mtok=Decimal('0.07505'), output_mtok=Decimal('2.85')
+                    input_mtok=Decimal('0.304'), cache_read_mtok=Decimal('0.0608'), output_mtok=Decimal('2.85')
                 ),
             ),
             ModelInfo(
@@ -13716,6 +13713,12 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='kimi-k3.1-pro-cyber',
+                match=ClauseEquals(equals='kimi-k3.1-pro-cyber'),
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
                 id='llama-3.2-1b-instruct',
                 match=ClauseEquals(equals='llama-3.2-1b-instruct'),
                 context_window=60000,
@@ -13746,7 +13749,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='moonshotai/kimi-k3'),
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.245'), cache_read_mtok=Decimal('0.224'), output_mtok=Decimal('15')
+                    input_mtok=Decimal('1.07'), cache_read_mtok=Decimal('0.107'), output_mtok=Decimal('15')
                 ),
             ),
             ModelInfo(
@@ -13754,7 +13757,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='moonshotai/kimi-k3-fast'),
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.45'), cache_read_mtok=Decimal('0.4'), output_mtok=Decimal('18')
+                    input_mtok=Decimal('1.87'), cache_read_mtok=Decimal('0.187'), output_mtok=Decimal('18')
                 ),
             ),
             ModelInfo(
@@ -13782,12 +13785,6 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='nemotron-3-super',
-                match=ClauseEquals(equals='nemotron-3-super'),
-                context_window=262144,
-                prices=ModelPrice(input_mtok=Decimal('0.102'), output_mtok=Decimal('0.48')),
-            ),
-            ModelInfo(
                 id='qwen3-14b',
                 match=ClauseEquals(equals='qwen3-14b'),
                 context_window=131072,
@@ -13798,14 +13795,6 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='qwen3-30b-a3b'),
                 context_window=40960,
                 prices=ModelPrice(input_mtok=Decimal('0.12'), output_mtok=Decimal('0.5')),
-            ),
-            ModelInfo(
-                id='qwen3.7-plus',
-                match=ClauseEquals(equals='qwen3.7-plus'),
-                context_window=1000000,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.08'), output_mtok=Decimal('1.6')
-                ),
             ),
         ],
     ),
@@ -13873,6 +13862,19 @@ providers: list[Provider] = [
                         base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]),
+                    web_searches_kcount=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseEquals(equals='muse-ember-1.1'),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                price_comments='Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.35'),
                     web_searches_kcount=Decimal('2.5'),
                 ),
             ),
@@ -24017,6 +24019,31 @@ providers: list[Provider] = [
                     cache_read_mtok=Decimal('0.004'),
                     output_mtok=Decimal('0.5'),
                 ),
+            ),
+            ModelInfo(
+                id='meta/muse-ember-1.1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta/muse-ember-1.1'),
+                        ClauseEquals(equals='meta/muse-ember-1.1-20261208'),
+                    ]
+                ),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                price_comments="Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.35'),
+                    web_searches_kcount=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
+                id='meta/muse-ember-1.1:free',
+                match=ClauseEquals(equals='meta/muse-ember-1.1:free'),
+                name='Muse Ember 1.1 (free)',
+                context_window=1048576,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='meta/muse-glimmer-30b',
