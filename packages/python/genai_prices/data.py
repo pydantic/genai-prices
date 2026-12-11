@@ -18482,6 +18482,80 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gpt-6.3-astra'),
+                        ClauseRegex(regex='^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                        ClauseRegex(regex='^gpt-6\\.3-astra-\\d{8}$'),
+                    ]
+                ),
+                name='GPT-6.3 Astra',
+                description='Flagship frontier reasoning model for complex coding, visual design, and research, with native audio and video perception.',
+                context_window=1050000,
+                price_comments="Released 2026-12-11. Carries forward GPT-6.2 Astra's rates ($8 input, $0.40 cached input, $40 output; audio understanding is also $8 input / $0.40 cached input). Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x. Docs explicitly state Ultrafast mode is not supported, and no Flex rate is published. Refs: https://developers.openai.com/api/docs/models/gpt-6.3-astra, https://developers.openai.com/api/docs/pricing",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                    web_searches_kcount=Decimal('10'),
+                    storage_searches_kcount=Decimal('2.5'),
+                ),
+                price_variants=[
+                    PriceVariant(when={'service_tier': 'default'}, prices=ModelPrice(), constraint=None),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
                 id='gpt-audio',
                 match=ClauseOr(
                     or_=[
@@ -26360,6 +26434,37 @@ providers: list[Provider] = [
                         base=Decimal('0.025'), tiers=[Tier(start=272000, price=Decimal('0.05'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('3.75'))]),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-6.3-astra'),
+                        ClauseRegex(regex='^openai/gpt-6\\.3-astra-\\d{8}$'),
+                    ]
+                ),
+                name='GPT-6.3 Astra',
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                    web_searches_kcount=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.3-astra:batch',
+                match=ClauseEquals(equals='openai/gpt-6.3-astra:batch'),
+                name='GPT-6.3 Astra (batch)',
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]),
+                    web_searches_kcount=Decimal('10'),
                 ),
             ),
             ModelInfo(

@@ -8138,6 +8138,66 @@ models:
             price: 3.75
     prices_checked: 2026-11-09
 
+  - id: openai/gpt-6.3-astra
+    name: GPT-6.3 Astra
+    match:
+      or:
+        - equals: openai/gpt-6.3-astra
+        - regex: ^openai/gpt-6\.3-astra-\d{8}$
+    context_window: 1050000
+    prices:
+      input_mtok:
+        base: 8
+        tiers:
+          - start: 272000
+            price: 16
+      cache_write_mtok:
+        base: 10
+        tiers:
+          - start: 272000
+            price: 20
+      cache_read_mtok:
+        base: 0.4
+        tiers:
+          - start: 272000
+            price: 0.8
+      output_mtok:
+        base: 40
+        tiers:
+          - start: 272000
+            price: 60
+      web_searches_kcount: 10
+    prices_checked: 2026-12-11
+
+  - id: openai/gpt-6.3-astra:batch
+    name: GPT-6.3 Astra (batch)
+    match:
+      equals: openai/gpt-6.3-astra:batch
+    context_window: 1050000
+    prices:
+      input_mtok:
+        base: 4
+        tiers:
+          - start: 272000
+            price: 8
+      cache_write_mtok:
+        base: 5
+        tiers:
+          - start: 272000
+            price: 10
+      cache_read_mtok:
+        base: 0.2
+        tiers:
+          - start: 272000
+            price: 0.4
+      output_mtok:
+        base: 20
+        tiers:
+          - start: 272000
+            price: 30
+      web_searches_kcount: 10
+    prices_checked: 2026-12-11
+
   - id: openai/gpt-audio
     name: GPT Audio
     match:
