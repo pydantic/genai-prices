@@ -229,13 +229,6 @@ models:
           cache_read_mtok: 0.02
           output_mtok: 1.50
 
-  - id: RecursiveSI/flint
-    name: Flint v1.1
-    match:
-      equals: RecursiveSI/flint
-    prices: {}
-    prices_checked: 2026-12-11
-
   - id: deepseek-ai/DeepSeek-V4-Flash
     name: DeepSeek V4 Flash
     match:

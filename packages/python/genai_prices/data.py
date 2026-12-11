@@ -5809,12 +5809,6 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
-                id='RecursiveSI/flint',
-                match=ClauseEquals(equals='RecursiveSI/flint'),
-                name='Flint v1.1',
-                prices=ModelPrice(),
-            ),
-            ModelInfo(
                 id='deepseek-ai/DeepSeek-V4-Flash',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4-Flash'),
                 name='DeepSeek V4 Flash',

@@ -10044,14 +10044,6 @@ export const data: Provider[] = [
         ],
       },
       {
-        id: 'RecursiveSI/flint',
-        name: 'Flint v1.1',
-        match: {
-          equals: 'RecursiveSI/flint',
-        },
-        prices: {},
-      },
-      {
         id: 'deepseek-ai/DeepSeek-V4-Flash',
         name: 'DeepSeek V4 Flash',
         match: {
