@@ -26225,9 +26225,6 @@ export const data: Provider[] = [
             {
               equals: 'deepseek/deepseek-v4-pro-0813-p',
             },
-            {
-              equals: 'deepseek/deepseek-v4-pro-0813-byteplus',
-            },
           ],
         },
         context_window: 1048576,
