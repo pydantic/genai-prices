@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=.schema.json
+id: vuto
+name: Vuto
+description: Uncensored Vuto 2 API supporting OpenAI Chat Completions, stateless OpenAI Responses, and Anthropic Messages.
+pricing_urls:
+  - https://vuto.ai/pricing
+  - https://vuto.ai/pricing.md
+  - https://vuto.ai/.well-known/openapi.json
+api_pattern: 'https://vuto\.ai(?:/|$)'
+provider_match:
+  contains: vuto
+price_comments: >-
+  Published public token pricing for Vuto 2 (vuto-2) from https://vuto.ai/pricing and https://vuto.ai/pricing.md:
+  $1.00 / 1M input tokens, $0.03 / 1M cached input reads, and $4.00 / 1M output tokens across 524,288-token context
+  on OpenAI Chat Completions (/v2/chat/completions), stateless OpenAI Responses (/v2/responses), and Anthropic Messages (/v2/messages).
+extractors:
+  - api_flavor: default
+    root: usage
+    mappings:
+      - path: prompt_tokens
+        dest: input_tokens
+      - path: [prompt_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [completion_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: completion_tokens
+        dest: output_tokens
+
+  - api_flavor: chat
+    root: usage
+    mappings:
+      - path: prompt_tokens
+        dest: input_tokens
+      - path: [prompt_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [completion_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: completion_tokens
+        dest: output_tokens
+
+  - api_flavor: responses
+    root: usage
+    mappings:
+      - path: input_tokens
+        dest: input_tokens
+      - path: [input_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [output_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: output_tokens
+        dest: output_tokens
+
+  - api_flavor: anthropic
+    root: usage
+    mappings:
+      - path: input_tokens
+        dest: input_tokens
+      - path: cache_read_input_tokens
+        dest: input_tokens
+        required: false
+      - path: cache_read_input_tokens
+        dest: cache_read_tokens
+        required: false
+      - path: cache_creation_input_tokens
+        dest: input_tokens
+        required: false
+      - path: cache_creation_input_tokens
+        dest: cache_write_tokens
+        required: false
+      - path: output_tokens
+        dest: output_tokens
+
+models:
+  - id: vuto-2
+    name: Vuto 2
+    match:
+      equals: vuto-2
+    context_window: 524288
+    prices_checked: 2026-12-10
+    prices:
+      input_mtok: 1.0
+      cache_read_mtok: 0.03
+      output_mtok: 4.0
