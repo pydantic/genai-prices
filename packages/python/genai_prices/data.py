@@ -33169,6 +33169,31 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='yoob',
+        name='Yoob',
+        api_pattern='https://tts-api\\.yoob\\.com(?:/|$)',
+        pricing_urls=['https://app.yoob.com/public/docs/speech-to-text'],
+        price_comments='Hosted Yoob speech-to-text API (`POST https://tts-api.yoob.com/v1/audio/transcriptions`, OpenAI-compatible multipart REST). Per https://app.yoob.com/public/docs/speech-to-text, file transcription costs $0.30 per audio hour for `yoob-asr-pro-v1` and $0.15 per audio hour for `yoob-asr-turbo-v1`. Optional add-ons (streaming, per-segment language, emotion) are priced separately and are not included here.',
+        model_match=ClauseStartsWith(starts_with='yoob-asr-'),
+        provider_match=ClauseContains(contains='yoob'),
+        models=[
+            ModelInfo(
+                id='yoob-asr-pro-v1',
+                match=ClauseEquals(equals='yoob-asr-pro-v1'),
+                name='Yoob-ASR-Pro v1',
+                price_comments='$0.30 per audio hour ($0.005 per audio minute) for file transcription per https://app.yoob.com/public/docs/speech-to-text.',
+                prices=ModelPrice(audio_hours=Decimal('0.3'), input_audio_hours=Decimal('0.3')),
+            ),
+            ModelInfo(
+                id='yoob-asr-turbo-v1',
+                match=ClauseEquals(equals='yoob-asr-turbo-v1'),
+                name='Yoob-ASR-Turbo v1',
+                price_comments='$0.15 per audio hour ($0.0025 per audio minute) for file transcription per https://app.yoob.com/public/docs/speech-to-text.',
+                prices=ModelPrice(audio_hours=Decimal('0.15'), input_audio_hours=Decimal('0.15')),
+            ),
+        ],
+    ),
+    Provider(
         id='zai',
         name='Z.AI',
         api_pattern='https://api\\.z\\.ai',
