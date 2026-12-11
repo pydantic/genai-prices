@@ -4381,7 +4381,14 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='@cf/cloudflare/clef',
-                match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clef'), ClauseEquals(equals='clef')]),
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='@cf/cloudflare/clef'),
+                        ClauseEquals(equals='clef'),
+                        ClauseEquals(equals='@cf/cloudflare/clef-2'),
+                        ClauseEquals(equals='clef-2'),
+                    ]
+                ),
                 name='Clef',
                 context_window=65536,
                 price_comments='Input only, $0.24 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef/',
@@ -18729,6 +18736,16 @@ providers: list[Provider] = [
                         ),
                     )
                 ],
+            ),
+            ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseEquals(equals='gpt-6.3-astra'),
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                ),
             ),
             ModelInfo(
                 id='gpt-audio',
