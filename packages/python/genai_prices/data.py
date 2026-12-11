@@ -21213,6 +21213,23 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-20261017'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek/deepseek-v4.1-flash-1017:batch',
                 match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017:batch'),
                 name='DeepSeek V4.1 Flash 1017 (batch)',

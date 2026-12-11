@@ -38151,6 +38151,34 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'deepseek/deepseek-v4.1-flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1017',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261017',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.045,
+          cache_read_mtok: 0.0025,
+          output_mtok: 0.25,
+        },
+      },
+      {
         id: 'deepseek/deepseek-v4.1-flash-1017:batch',
         name: 'DeepSeek V4.1 Flash 1017 (batch)',
         match: {
