@@ -34053,9 +34053,25 @@ export const data: Provider[] = [
       },
       {
         id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        description:
+          'Flagship frontier reasoning model for complex coding, visual design, and research, with native audio and video perception.',
         match: {
-          equals: 'gpt-6.3-astra',
+          or: [
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{8}$',
+            },
+          ],
         },
+        context_window: 1050000,
+        price_comments:
+          "Released 2026-12-11. Carries forward GPT-6.2 Astra's rates ($8 input, $0.40 cached input, $40 output; audio understanding is also $8 input / $0.40 cached input). Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x. Docs explicitly state Ultrafast mode is not supported, and no Flex rate is published. Refs: https://developers.openai.com/api/docs/models/gpt-6.3-astra, https://developers.openai.com/api/docs/pricing",
         prices: {
           input_mtok: {
             base: 8,
@@ -34093,7 +34109,146 @@ export const data: Provider[] = [
               },
             ],
           },
+          web_searches_kcount: 10,
+          storage_searches_kcount: 2.5,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'default',
+            },
+            prices: {},
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              service_tier: 'fast',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: {
+                base: 4,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 8,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.4,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 30,
+                  },
+                ],
+              },
+            },
+          },
+        ],
       },
       {
         id: 'gpt-audio',
@@ -47623,6 +47778,114 @@ export const data: Provider[] = [
               },
             ],
           },
+        },
+      },
+      {
+        id: 'openai/gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          or: [
+            {
+              equals: 'openai/gpt-6.3-astra',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{8}$',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x; web_searches_kcount is $10 per 1k searches regardless of context tier. Refs: https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints, https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+        },
+      },
+      {
+        id: 'openai/gpt-6.3-astra:batch',
+        name: 'GPT-6.3 Astra (batch)',
+        match: {
+          equals: 'openai/gpt-6.3-astra:batch',
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models, https://developers.openai.com/api/docs/pricing',
+        prices: {
+          input_mtok: {
+            base: 4,
+            tiers: [
+              {
+                start: 272000,
+                price: 8,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 5,
+            tiers: [
+              {
+                start: 272000,
+                price: 10,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.2,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.4,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 20,
+            tiers: [
+              {
+                start: 272000,
+                price: 30,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
         },
       },
       {
