@@ -50,7 +50,7 @@ The following providers are currently supported:
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
 - [Fireworks](prices/providers/fireworks.yml) - 57 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
-- [Google](prices/providers/google.yml) - 98 models
+- [Google](prices/providers/google.yml) - 99 models
 - [Groq](prices/providers/groq.yml) - 38 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
 - [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 6 models
@@ -71,7 +71,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 118 models
 - [OpenAI](prices/providers/openai.yml) - 122 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 971 models
+- [OpenRouter](prices/providers/openrouter.yml) - 973 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 89 models
