@@ -9537,6 +9537,19 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='muse-ember-1.1'), ClauseEndsWith(ends_with='/muse-ember-1.1')]
+                ),
+                name='Muse Ember 1.1',
+                description="Meta's Muse Ember 1.1, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+                context_window=1048576,
+                price_comments="In Preview on Vertex AI since 2026-12-08, on the global endpoint only, at Meta's flat standard rates across the full 1M context window (no long-context premium). Introductory $0 pricing runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.1`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.35')
+                ),
+            ),
+            ModelInfo(
                 id='muse-spark-1.3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='muse-spark-1.3'), ClauseEndsWith(ends_with='/muse-spark-1.3')]
@@ -13287,6 +13300,19 @@ providers: list[Provider] = [
                         base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]),
+                    web_searches_kcount=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseEquals(equals='muse-ember-1.1'),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                price_comments='Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.35'),
                     web_searches_kcount=Decimal('2.5'),
                 ),
             ),
@@ -23431,6 +23457,28 @@ providers: list[Provider] = [
                     cache_read_mtok=Decimal('0.004'),
                     output_mtok=Decimal('0.5'),
                 ),
+            ),
+            ModelInfo(
+                id='meta/muse-ember-1.1',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta/muse-ember-1.1'),
+                        ClauseEquals(equals='meta/muse-ember-1.1-20261208'),
+                    ]
+                ),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                price_comments="Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits",
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.35')
+                ),
+            ),
+            ModelInfo(
+                id='meta/muse-ember-1.1:free',
+                match=ClauseEquals(equals='meta/muse-ember-1.1:free'),
+                name='Muse Ember 1.1 (free)',
+                context_window=1048576,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='meta/muse-glimmer-30b',

@@ -4599,6 +4599,31 @@ models:
       output_mtok: 0.5
     prices_checked: 2026-12-02
 
+  - id: meta/muse-ember-1.1
+    name: Muse Ember 1.1
+    match:
+      or:
+        - equals: meta/muse-ember-1.1
+        - equals: meta/muse-ember-1.1-20261208
+    context_window: 1048576
+    price_comments: >-
+      Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no
+      long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch
+      promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits
+    prices:
+      input_mtok: 0.07
+      cache_read_mtok: 0.002
+      output_mtok: 0.35
+    prices_checked: 2026-12-10
+
+  - id: meta/muse-ember-1.1:free
+    name: Muse Ember 1.1 (free)
+    match:
+      equals: meta/muse-ember-1.1:free
+    context_window: 1048576
+    prices: {}
+    prices_checked: 2026-12-10
+
   - id: meta/muse-glimmer-30b
     name: Muse Glimmer 30B
     match:
