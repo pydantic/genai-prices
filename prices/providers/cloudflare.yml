@@ -168,6 +168,7 @@ models:
 
   - id: "@cf/cloudflare/clef"
     name: Clef
+    collapse: false
     match:
       or:
         - equals: "@cf/cloudflare/clef"
@@ -176,6 +177,21 @@ models:
     prices_checked: 2026-11-24
     price_comments: >-
       Input only, $0.24 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef/
+    prices:
+      input_mtok: 0.24
+
+  - id: "@cf/cloudflare/clef-2"
+    name: Clef 2
+    collapse: false
+    match:
+      or:
+        - equals: "@cf/cloudflare/clef-2"
+        - equals: clef-2
+    context_window: 65536
+    prices_checked: 2026-12-11
+    price_comments: >-
+      Input only, $0.24 per million tokens; decision model output is free.
+      https://developers.cloudflare.com/workers-ai/models/clef-2/
     prices:
       input_mtok: 0.24
 

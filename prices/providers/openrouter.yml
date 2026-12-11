@@ -1427,6 +1427,7 @@ models:
 
   - id: cloudflare/clef
     name: Clef
+    collapse: false
     match:
       equals: cloudflare/clef
     context_window: 65536
@@ -1434,6 +1435,24 @@ models:
     price_comments: >-
       Input only, at the rate of OpenRouter's Cloudflare endpoint. OpenRouter lists the model at $0.192, the
       discounted rate of its DeepInfra endpoint. https://openrouter.ai/api/v1/models/cloudflare/clef/endpoints
+    prices:
+      input_mtok: 0.24
+
+  - id: cloudflare/clef-2
+    name: Clef 2
+    collapse: false
+    match:
+      or:
+        - equals: cloudflare/clef-2
+        - equals: cloudflare/clef-2-20261211
+        - regex: ^cloudflare/clef-2-\d{8}$
+        - regex: ^cloudflare/clef-2-\d{4}-\d{2}-\d{2}$
+    context_window: 65536
+    prices_checked: 2026-12-11
+    price_comments: >-
+      Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare
+      endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints,
+      https://developers.cloudflare.com/workers-ai/models/clef-2/
     prices:
       input_mtok: 0.24
 
