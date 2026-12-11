@@ -57407,6 +57407,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017-spot',
+        name: 'DeepSeek V4.1 Flash 1017 Spot',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017-spot',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.2,
+          cache_read_mtok: 0.004,
+          output_mtok: 0.8,
+        },
+      },
+      {
         id: 'deepseek-ai/deepseek-coder-33b-instruct',
         match: {
           equals: 'deepseek-ai/deepseek-coder-33b-instruct',

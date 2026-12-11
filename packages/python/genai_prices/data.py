@@ -32290,6 +32290,15 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017-spot',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017-spot'),
+                name='DeepSeek V4.1 Flash 1017 Spot',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.004'), output_mtok=Decimal('0.8')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',
                 match=ClauseEquals(equals='deepseek-ai/deepseek-coder-33b-instruct'),
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('0.8')),

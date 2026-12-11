@@ -59,7 +59,7 @@ models:
           input_mtok: 1
           cache_read_mtok: 0.03
           output_mtok: 3
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo.
       The page states a 1M-token context window and notes that Realtime availability is limited. The page does not
@@ -87,7 +87,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.01
       output_mtok: 0.6
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
 
   - id: Qwen/Qwen3-14B-FP8
     name: Qwen3 14B
@@ -102,7 +102,7 @@ models:
     name: Qwen3 Embedding 8B
     match:
       equals: Qwen/Qwen3-Embedding-8B
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     prices:
       input_mtok: 0.04
     price_variants:
@@ -116,7 +116,7 @@ models:
     match:
       equals: Qwen/Qwen3-VL-235B-A22B-Instruct-FP8
     context_window: 262144
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     prices:
       - prices:
           input_mtok: 0.60
@@ -161,7 +161,7 @@ models:
       input_mtok: 0.35
       cache_read_mtok: 0.2
       output_mtok: 1.2
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -192,7 +192,7 @@ models:
     name: Qwen3.6 35B A3B
     match:
       equals: Qwen/Qwen3.6-35B-A3B-FP8
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     prices:
       - prices:
           input_mtok: 0.25
@@ -214,7 +214,7 @@ models:
     match:
       equals: Qwen/Qwen3.8-27B-FP8
     context_window: 262144
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/qwen-qwen3-8-27b-fp8.
     prices:
@@ -234,7 +234,7 @@ models:
     match:
       equals: RecursiveSI/flint
     prices: {}
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
 
   - id: deepseek-ai/DeepSeek-V4-Flash
     name: DeepSeek V4 Flash
@@ -249,7 +249,7 @@ models:
     name: DeepSeek V4 Flash 0731
     match:
       equals: deepseek-ai/DeepSeek-V4-Flash-0731
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-flash-0731.
     prices:
@@ -281,7 +281,7 @@ models:
       input_mtok: 1.32
       cache_read_mtok: 0.13
       output_mtok: 3.96
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -296,7 +296,7 @@ models:
       or:
         - equals: deepseek-ai/DeepSeek-V4.1-Flash
         - equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.
     prices:
@@ -315,7 +315,7 @@ models:
     name: Gemma 4 31B IT
     match:
       equals: google/gemma-4-31B-it
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     prices:
       - prices:
           input_mtok: 0.14
@@ -340,7 +340,7 @@ models:
       input_mtok: 0.11
       cache_read_mtok: 0.01
       output_mtok: 0.32
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -357,7 +357,7 @@ models:
       input_mtok: 1.25
       cache_read_mtok: 0.15
       output_mtok: 4.25
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -391,7 +391,7 @@ models:
       input_mtok: 2
       cache_read_mtok: 0.2
       output_mtok: 10
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -405,7 +405,7 @@ models:
     match:
       equals: moonshotai/kimi-k3
     context_window: 1048576
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/moonshotai-kimi-k3.
     prices:
@@ -439,7 +439,7 @@ models:
       input_mtok: 0.5
       cache_read_mtok: 0.13
       output_mtok: 2.2
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -473,7 +473,7 @@ models:
     match:
       equals: zai-org/GLM-5.2-FP8
     context_window: 1048576
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/zai-org-glm-5-2-fp8.
     prices:
@@ -496,7 +496,7 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.28
       output_mtok: 4.4
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
@@ -513,7 +513,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
-    prices_checked: 2026-12-10
+    prices_checked: 2026-12-11
     price_variants:
       - when: { processing: batch }
         constraint: { start_date: 2026-12-02 }
