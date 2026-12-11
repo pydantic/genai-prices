@@ -262,6 +262,7 @@ models:
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash
     name: DeepSeek V4.1 Flash
+    collapse: false
     match:
       equals: deepseek-ai/DeepSeek-V4.1-Flash
     prices_checked: 2026-12-02
@@ -281,6 +282,7 @@ models:
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
     name: DeepSeek V4.1 Flash 1017
+    collapse: false
     match:
       equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
     context_window: 1048576
