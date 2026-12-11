@@ -5781,14 +5781,28 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4.1-Flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
-                    ]
-                ),
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
                 name='DeepSeek V4.1 Flash',
                 price_comments='Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
                 ),
@@ -21308,6 +21322,23 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-20261017'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
+                ),
             ),
             ModelInfo(
                 id='deepseek/deepseek-v4.1-flash-1017:batch',

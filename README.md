@@ -46,7 +46,7 @@ The following providers are currently supported:
 - [Cursor](prices/providers/cursor.yml) - 8 models
 - [Databricks](prices/providers/databricks.yml) - 21 models
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
-- [Doubleword](prices/providers/doubleword.yml) - 30 models
+- [Doubleword](prices/providers/doubleword.yml) - 31 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
 - [Fireworks](prices/providers/fireworks.yml) - 54 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
@@ -71,7 +71,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 117 models
 - [OpenAI](prices/providers/openai.yml) - 123 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 976 models
+- [OpenRouter](prices/providers/openrouter.yml) - 977 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
