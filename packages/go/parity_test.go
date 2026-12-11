@@ -219,7 +219,7 @@ func TestGroqTranscriptionMinimum(t *testing.T) {
 		{model: "whisper-large-v3-turbo", usage: genai_prices.Usage{genai_prices.UsageAudioSeconds: 11}, want: 0.04 * 11 / 3600},
 	}
 	for _, test := range tests {
-		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{Usage: test.usage, Model: test.model, ProviderID: "groq"})
+		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{Usage: test.usage, Model: test.model, ProviderID: "groq", Timestamp: pricesAsOf})
 		if err != nil {
 			t.Fatal(err)
 		}

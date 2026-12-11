@@ -55,7 +55,7 @@ def parse_pricing_markdown(markdown: str, excluded: set[str] | None = None) -> l
                 name, label = model.groups()
                 source_row.model_ids.add(name)
                 rates = {PRICE_COLUMNS[column]: _price(cell) for column, cell in zip(header[1:], row[1:])}
-                if band := re.match(r' ([≤>]) ([0-9]+)k input tokens', label):
+                if band := re.fullmatch(r' ([≤>]) ([0-9]+)k input tokens(?:\\\*)?(?: Permanent [0-9]+% off)?', label):
                     tiered.setdefault(name, []).append((band.group(1), int(band.group(2)) * 1000, rates))
                 elif re.sub(r'Permanent [0-9]+% off', '', label).strip():
                     raise UnreadableRowError(f'Unexpected MiniMax pricing row: {row[0]}')

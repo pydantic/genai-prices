@@ -77,6 +77,9 @@ Add `prices/src/prices/source_<provider>.py`, following `source_novita.py` (JSON
   trusted
 - raise `UnreadableRowError` inside `skipping_unreadable_row(...)` for a problem confined to one row, such as a new price
   format or a duplicated model. The importer then reports that row for manual review and still updates the other models
+- match each row in a supported unit, and each of its price cells, with `fullmatch`, and raise `UnreadableRowError` for
+  one that fails it, because `search`, `match` and `findall` import the leading price of a cell with a new qualifier and
+  drop a row in a new shape without a note. Use `search` and `findall` only to locate a table and split it into rows
 - report every other change a person must apply with `report_manual_update`, not `print`. Only its notes reach the
   manual review issue
 
@@ -84,8 +87,8 @@ Expose `get_<provider>_prices` through `prices.__main__`. Add `<provider>-get` t
 and add `<provider>` to the `matrix.importer` list in `.github/workflows/update-prices.yml`, which runs every importer hourly
 and keeps one rolling PR.
 
-Pin tests that assert the provider's current rates to an explicit timestamp. Otherwise the first hourly rate change breaks CI
-on the rolling PR.
+Price the provider's rates in tests at an explicit request timestamp, such as `PRICES_AS_OF` (`AGENTS.md`, "Testing").
+Otherwise the first hourly rate change breaks CI on the rolling PR.
 
 Test the real HTTP boundary with `@pytest.mark.vcr`, recorded with `cassetter`. Record the official response, inspect the
 cassette, commit it, and prove replay with:

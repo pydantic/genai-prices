@@ -227,9 +227,16 @@ closure rules.
   synthetic behavior belongs in focused Python, JavaScript, Go and Rust tests. `tests/test_dataset.py` compares in
   memory and fails if the file is stale; regenerate with `python tests/dataset/extract_usages.py` and
   commit the diff.
-- Price changes are pinned by assertions in `tests/test_price_calc.py`, `tests/test_price_regressions.py`,
-  `packages/js/src/__tests__/` and `packages/go/api_test.go`. Update the expected values; don't weaken or delete
-  the assertion.
+- Give every test that prices the bundled data an explicit request timestamp: `genai_request_timestamp=PRICES_AS_OF`
+  (`tests/prices_as_of.py`), `timestamp: PRICES_AS_OF` (`packages/js/src/__tests__/pricesAsOf.ts`),
+  `Timestamp: pricesAsOf` (`packages/go/api_test.go`), `.with_timestamp(prices_as_of())`
+  (`packages/rust/tests/common/mod.rs`), or `--timestamp` for the CLI. A test without one prices at the current time,
+  so the next dated rate change from `Update prices` fails it and holds back every other provider's update. A test of
+  the current-time default takes no timestamp: mark its call with a `unpinned-request-timestamp: <reason>` comment on
+  the call or the line above.
+- Price changes are asserted in `tests/test_price_calc.py`, `tests/test_price_regressions.py`,
+  `packages/js/src/__tests__/`, `packages/go/api_test.go` and `packages/rust/tests/`. Update the expected values;
+  don't weaken or delete the assertion.
 - Use `make test-all-python` to test across Python 3.11-3.15
 
 ### Python/JS/Go/Rust parity

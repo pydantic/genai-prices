@@ -194,7 +194,10 @@ fn groq_transcription_minimum() {
         ("whisper-large-v3-turbo", usage([(UsageKey::AUDIO_SECONDS, 11.0)]), 0.04 * 11.0 / 3600.0),
     ];
     for (model, usage, want) in cases {
-        let calculation = genai_prices::calculate(&PriceRequest::new(model, &usage).with_provider_id("groq")).unwrap();
+        let calculation = genai_prices::calculate(
+            &PriceRequest::new(model, &usage).with_provider_id("groq").with_timestamp(common::prices_as_of()),
+        )
+        .unwrap();
         assert_close(calculation.total_price, want, 1e-12);
     }
 }
