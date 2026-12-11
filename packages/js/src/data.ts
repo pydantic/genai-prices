@@ -47364,9 +47364,14 @@ export const data: Provider[] = [
             {
               regex: '^openai/gpt-6\\.3-astra-\\d{8}$',
             },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
           ],
         },
         context_window: 1050000,
+        price_comments:
+          'OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x; web_searches_kcount is $10 per 1k searches regardless of context tier. Refs: https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints, https://developers.openai.com/api/docs/models/gpt-6.3-astra',
         prices: {
           input_mtok: {
             base: 8,
@@ -47414,6 +47419,8 @@ export const data: Provider[] = [
           equals: 'openai/gpt-6.3-astra:batch',
         },
         context_window: 1050000,
+        price_comments:
+          'OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models, https://developers.openai.com/api/docs/pricing',
         prices: {
           input_mtok: {
             base: 4,
