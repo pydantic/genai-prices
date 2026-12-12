@@ -262,13 +262,34 @@ models:
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash
     name: DeepSeek V4.1 Flash
+    collapse: false
     match:
-      or:
-        - equals: deepseek-ai/DeepSeek-V4.1-Flash
-        - equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
+      equals: deepseek-ai/DeepSeek-V4.1-Flash
     prices_checked: 2026-12-02
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.
+    prices:
+      input_mtok: 0.15
+      cache_read_mtok: 0.01
+      output_mtok: 0.60
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-02 }
+        prices:
+          input_mtok: 0.08
+          cache_read_mtok: 0.01
+          output_mtok: 0.30
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    name: DeepSeek V4.1 Flash 1017
+    collapse: false
+    match:
+      equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    context_window: 1048576
+    prices_checked: 2026-12-11
+    price_comments: >-
+      Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See
+      https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.
     prices:
       input_mtok: 0.15
       cache_read_mtok: 0.01

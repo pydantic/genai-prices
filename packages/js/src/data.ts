@@ -7513,6 +7513,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: '@cf/cloudflare/clef-2',
+            },
+            {
+              equals: 'clef-2',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          'Input only, $0.24 per million tokens; decision model output is free. https://developers.cloudflare.com/workers-ai/models/clef-2/',
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: '@cf/cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -9986,16 +10006,40 @@ export const data: Provider[] = [
         id: 'deepseek-ai/DeepSeek-V4.1-Flash',
         name: 'DeepSeek V4.1 Flash',
         match: {
-          or: [
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
-            },
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
-            },
-          ],
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
         },
         price_comments: 'Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.3,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
         prices: {
           input_mtok: 0.15,
           cache_read_mtok: 0.01,
@@ -16677,6 +16721,29 @@ export const data: Provider[] = [
               },
             ],
           },
+        },
+      },
+      {
+        id: 'muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        description: "Meta's Muse Ember 1.1, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+        match: {
+          or: [
+            {
+              equals: 'muse-ember-1.1',
+            },
+            {
+              ends_with: '/muse-ember-1.1',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "In Preview on Vertex AI since 2026-12-08, on the global endpoint only, at Meta's flat standard rates across the full 1M context window (no long-context premium). Introductory $0 pricing runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.1`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1",
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
         },
       },
       {
@@ -23736,6 +23803,22 @@ export const data: Provider[] = [
               },
             ],
           },
+          web_searches_kcount: 2.5,
+        },
+      },
+      {
+        id: 'muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        match: {
+          equals: 'muse-ember-1.1',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
           web_searches_kcount: 2.5,
         },
       },
@@ -34169,6 +34252,205 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        description:
+          'Flagship frontier reasoning model for complex coding, visual design, and research, with native audio and video perception.',
+        match: {
+          or: [
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          "Released 2026-12-11. Carries forward GPT-6.2 Astra's rates ($8 input, $0.40 cached input, $40 output; audio understanding is also $8 input / $0.40 cached input). Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x. Docs explicitly state Ultrafast mode is not supported, and no Flex rate is published. Refs: https://developers.openai.com/api/docs/models/gpt-6.3-astra, https://developers.openai.com/api/docs/pricing",
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+          storage_searches_kcount: 2.5,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'default',
+            },
+            prices: {},
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              service_tier: 'fast',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: {
+                base: 4,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 8,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.4,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 30,
+                  },
+                ],
+              },
+            },
+          },
+        ],
+      },
+      {
         id: 'gpt-audio',
         name: 'GPT Audio',
         description:
@@ -37559,6 +37841,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: 'cloudflare/clef-2',
+            },
+            {
+              equals: 'cloudflare/clef-2-20261211',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{8}$',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          "Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints, https://developers.cloudflare.com/workers-ai/models/clef-2/",
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: 'cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -38693,6 +39001,34 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1017',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261017',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.045,
+          cache_read_mtok: 0.0025,
+          output_mtok: 0.25,
+        },
       },
       {
         id: 'deepseek/deepseek-v4.1-flash-1017:batch',
@@ -42248,6 +42584,38 @@ export const data: Provider[] = [
           cache_read_mtok: 0.004,
           output_mtok: 0.5,
         },
+      },
+      {
+        id: 'meta/muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        match: {
+          or: [
+            {
+              equals: 'meta/muse-ember-1.1',
+            },
+            {
+              equals: 'meta/muse-ember-1.1-20261208',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits",
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
+          web_searches_kcount: 2.5,
+        },
+      },
+      {
+        id: 'meta/muse-ember-1.1:free',
+        name: 'Muse Ember 1.1 (free)',
+        match: {
+          equals: 'meta/muse-ember-1.1:free',
+        },
+        context_window: 1048576,
+        prices: {},
       },
       {
         id: 'meta/muse-glimmer-30b',
@@ -47664,6 +48032,114 @@ export const data: Provider[] = [
               },
             ],
           },
+        },
+      },
+      {
+        id: 'openai/gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          or: [
+            {
+              equals: 'openai/gpt-6.3-astra',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{8}$',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x; web_searches_kcount is $10 per 1k searches regardless of context tier. Refs: https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints, https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+        },
+      },
+      {
+        id: 'openai/gpt-6.3-astra:batch',
+        name: 'GPT-6.3 Astra (batch)',
+        match: {
+          equals: 'openai/gpt-6.3-astra:batch',
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models, https://developers.openai.com/api/docs/pricing',
+        prices: {
+          input_mtok: {
+            base: 4,
+            tiers: [
+              {
+                start: 272000,
+                price: 8,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 5,
+            tiers: [
+              {
+                start: 272000,
+                price: 10,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.2,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.4,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 20,
+            tiers: [
+              {
+                start: 272000,
+                price: 30,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
         },
       },
       {

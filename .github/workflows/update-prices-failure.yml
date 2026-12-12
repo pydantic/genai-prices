@@ -47,27 +47,35 @@ jobs:
             --status completed --created "<$CREATED_AT" --limit 200 --json databaseId,displayTitle,conclusion \
             --jq '[.[] | select(.conclusion != "cancelled"
               and (.displayTitle | endswith(" (weekly)")) == (env.TITLE | endswith(" (weekly)")))][:10][] | .databaseId')"
+          # Upstream price sources fail now and then for one run and recover by the next, so an hourly job alerts
+          # on its second failure in a row. A weekly job alerts on its first: the next run is a week away.
+          threshold=2
+          [[ "$TITLE" != *" (weekly)" ]] || threshold=1
           # Each lookup is assigned on its own, so a failed one fails the step instead of skewing the comparison.
           current="$(jobs_of "$RUN_ID")"
           mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$current")
-          newly=()
-          # A job is newly failing unless it also failed the last time it ran. A run where it didn't run,
-          # or ended another way, such as cancelled, doesn't decide.
+          declare -A failures=()
+          for job in "${open[@]}"; do failures[$job]=1; done
+          # Count each job's failures in a row, back to the last time it passed. A run where it didn't run,
+          # or ended another way, such as cancelled, doesn't break the count.
           for id in $runs; do
             [ "${#open[@]}" -gt 0 ] || break
             jobs="$(jobs_of "$id")"
             still=()
             for job in "${open[@]}"; do
               case "$(awk -F'\t' -v job="$job" '$1 == job { print $2 }' <<< "$jobs")" in
-                failure) ;;
-                success) newly+=("$job") ;;
+                # Past the threshold, the job alerted in an earlier run.
+                failure) failures[$job]=$(( ${failures[$job]} + 1 )); [ "${failures[$job]}" -gt "$threshold" ] || still+=("$job") ;;
+                success) ;;
                 *) still+=("$job") ;;
               esac
             done
             open=("${still[@]}")
           done
-          # A job that ran in none of those runs, such as a new importer, is newly failing too.
-          echo "newly-failing=$(printf '%s\n' "${newly[@]}" "${open[@]}" | sed '/^$/d' | sort | paste -sd ' ' -)" >> "$GITHUB_OUTPUT"
+          # A job that passed in none of those runs, such as a new importer, counts only the failures it has.
+          newly=()
+          for job in "${!failures[@]}"; do [ "${failures[$job]}" -ne "$threshold" ] || newly+=("$job"); done
+          echo "newly-failing=$(printf '%s\n' "${newly[@]}" | sed '/^$/d' | sort | paste -sd ' ' -)" >> "$GITHUB_OUTPUT"
 
   notify-failure:
     needs: importer-failure
@@ -127,8 +135,8 @@ jobs:
             latest_jobs="$(jobs_of "$latest")"
             mapfile -t open < <(awk -F'\t' '$2 == "failure" { print $1 }' <<< "$latest_jobs" | sort)
             [ "${#open[@]}" -gt 0 ] || continue
-            unset since
-            declare -A since=()
+            unset since failures
+            declare -A since=() failures=()
             # Walk back until each failing job last passed. A run where the job didn't run
             # or ended another way, such as cancelled, doesn't end the walk.
             while [ "${#open[@]}" -gt 0 ] && IFS=$'\t' read -r id created _; do
@@ -138,6 +146,7 @@ jobs:
                 conclusion="$(awk -F'\t' -v job="$job" '$1 == job { print $2 }' <<< "$jobs")"
                 if [ "$conclusion" = failure ]; then
                   since[$job]="$created"
+                  failures[$job]=$(( ${failures[$job]:-0} + 1 ))
                 fi
                 if [ "$conclusion" != success ]; then
                   still+=("$job")
@@ -147,6 +156,8 @@ jobs:
             done < "$RUNNER_TEMP/$kind.tsv"
             summary=()
             for job in "${!since[@]}"; do
+              # An hourly job that failed only its latest run has not alerted yet, as in importer-failure above.
+              [ "$kind" = weekly ] || [ "${failures[$job]}" -gt 1 ] || continue
               start="${since[$job]:0:10} ${since[$job]:11:5} UTC"
               # A job still open failed in every run of the lookback window.
               if printf '%s\n' "${open[@]}" | grep -qxF "$job"; then
@@ -155,6 +166,7 @@ jobs:
                 summary+=("$job (since $start)")
               fi
             done
+            [ "${#summary[@]}" -gt 0 ] || continue
             mapfile -t summary < <(printf '%s\n' "${summary[@]}" | sort)
             # Each kind's list is followed by a link to its own latest run. Slack appends the last link.
             if [ -n "$run_url" ]; then

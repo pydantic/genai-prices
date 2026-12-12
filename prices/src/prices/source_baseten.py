@@ -25,7 +25,9 @@ PRICING_NAME_ALIASES = {
 TOKEN_TABLE = re.compile(
     r'\\"columns\\":\[\\"Model\\",\\"Input\\",\\"Cache input\\",\\"Output\\"],\\"rows\\":\[(.*?)]]'
 )
+ROW_NAME = re.compile(r'\[\\"([^"\\]+)\\"')
 TABLE_ROW = re.compile(r'\[\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\"')
+CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+),maxOutput:[0-9]+')
 PRICE_CELL = re.compile(r'\$\$([0-9]+(?:\.[0-9]+)?)')
 
 
@@ -40,10 +42,13 @@ def parse_catalog(page: str) -> list[CatalogModel]:
     table = re.search(r'SupportedModelsTable=\(\)=>\{[^\[]*?const rows=\[(.*?)\];', page)
     if table is None:
         raise RuntimeError('Baseten model catalog table was not found')
-    rows = re.findall(r'\{model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+),maxOutput:[0-9]+\}', table.group(1))
-    models = [
-        CatalogModel(id=model_id, name=name, context_window=int(context) * 1000) for name, model_id, context in rows
-    ]
+    models: list[CatalogModel] = []
+    for entry in table.group(1).removeprefix('{').removesuffix('}').split('},{'):
+        with skipping_unreadable_row('Baseten'):
+            if (row := CATALOG_ROW.fullmatch(entry)) is None:
+                raise UnreadableRowError(f'Unexpected Baseten catalog entry: {entry}')
+            name, model_id, context = row.groups()
+            models.append(CatalogModel(id=model_id, name=name, context_window=int(context) * 1000))
     ids = [model.id for model in models]
     duplicates = sorted({model_id for model_id in ids if ids.count(model_id) > 1})
     for model_id in duplicates:
@@ -53,12 +58,18 @@ def parse_catalog(page: str) -> list[CatalogModel]:
     return [model for model in models if model.id not in duplicates]
 
 
-def parse_pricing_page(page: str) -> list[tuple[str, list[str]]]:
-    """Return the token pricing table's rows as display name and input, cached input and output cells."""
+def parse_pricing_page(page: str) -> list[tuple[str, str]]:
+    """Return the token pricing table's rows as display name and the row as written."""
     table = TOKEN_TABLE.search(page)
     if table is None:
         raise RuntimeError('Baseten token pricing table was not found')
-    return [(name, cells) for name, *cells in TABLE_ROW.findall(table.group(1))]
+    rows: list[tuple[str, str]] = []
+    for line in table.group(1).split('],'):
+        with skipping_unreadable_row('Baseten'):
+            if (name := ROW_NAME.match(line)) is None:
+                raise UnreadableRowError(f'Unexpected Baseten pricing row: {line}')
+            rows.append((name[1], line))
+    return rows
 
 
 def _rate(cell: str) -> Decimal | None:
@@ -81,7 +92,7 @@ def parse_models(catalog_page: str, pricing_page: str) -> list[ModelInfo]:
     duplicates: set[str] = set()
     # A model with a row the importer skips keeps its prices, even when another of its rows is readable.
     held: set[str] = set()
-    for name, cells in parse_pricing_page(pricing_page):
+    for name, line in parse_pricing_page(pricing_page):
         model_id = PRICING_NAME_ALIASES.get(name) or ids.get(_name_key(name))
         if model_id is None or model_id not in ids.values():
             continue
@@ -90,7 +101,10 @@ def parse_models(catalog_page: str, pricing_page: str) -> list[ModelInfo]:
             continue
         with skipping_unreadable_row('Baseten', held) as row:
             row.model_ids.add(model_id)
-            rates = [_rate(cell) for cell in cells]
+            # Read once the row names its model, so a row in a new shape holds the model.
+            if (cells := TABLE_ROW.fullmatch(line)) is None:
+                raise UnreadableRowError(f'Unexpected Baseten pricing row: {line}')
+            rates = [_rate(cell) for cell in cells.groups()[1:]]
             # The updater keeps a curated rate the source omits, so a rate that became free needs a manual edit.
             if Decimal(0) in rates:
                 held.add(model_id)
