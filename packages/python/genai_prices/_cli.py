@@ -12,6 +12,7 @@ from pydantic import AliasChoices, Field
 from pydantic.fields import FieldInfo
 
 from . import Usage, __version__, calc_price, update_prices
+from .data_snapshot import find_provider_by_id
 from .types import (
     ModelPrice,
     PriceCalculation,
@@ -706,6 +707,8 @@ def _render_calc_error(
         else:
             console.print(f'Error: {escape(message)}', highlight=False)
 
+    if provider_id and (matched := find_provider_by_id(providers, provider_id)):
+        provider_id = matched.id
     provider_ids = {provider.id for provider in providers}
     if provider_id and provider_id not in provider_ids:
         provider_suggestions = _suggest_values(provider_id, sorted(provider_ids))
