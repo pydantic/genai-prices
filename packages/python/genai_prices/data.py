@@ -4353,6 +4353,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.24')),
             ),
             ModelInfo(
+                id='@cf/cloudflare/clef-2',
+                match=ClauseOr(or_=[ClauseEquals(equals='@cf/cloudflare/clef-2'), ClauseEquals(equals='clef-2')]),
+                name='Clef 2',
+                context_window=65536,
+                price_comments='Input only, $0.24 per million tokens; decision model output is free. https://developers.cloudflare.com/workers-ai/models/clef-2/',
+                prices=ModelPrice(input_mtok=Decimal('0.24')),
+            ),
+            ModelInfo(
                 id='@cf/cloudflare/clef-flash',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='@cf/cloudflare/clef-flash'), ClauseEquals(equals='clef-flash')]
@@ -5773,14 +5781,28 @@ providers: list[Provider] = [
             ),
             ModelInfo(
                 id='deepseek-ai/DeepSeek-V4.1-Flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
-                    ]
-                ),
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
                 name='DeepSeek V4.1 Flash',
                 price_comments='Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.3')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
                 ),
@@ -19044,6 +19066,80 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gpt-6.3-astra'),
+                        ClauseRegex(regex='^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                        ClauseRegex(regex='^gpt-6\\.3-astra-\\d{8}$'),
+                    ]
+                ),
+                name='GPT-6.3 Astra',
+                description='Flagship frontier reasoning model for complex coding, visual design, and research, with native audio and video perception.',
+                context_window=1050000,
+                price_comments="Released 2026-12-11. Carries forward GPT-6.2 Astra's rates ($8 input, $0.40 cached input, $40 output; audio understanding is also $8 input / $0.40 cached input). Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x. Docs explicitly state Ultrafast mode is not supported, and no Flex rate is published. Refs: https://developers.openai.com/api/docs/models/gpt-6.3-astra, https://developers.openai.com/api/docs/pricing",
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                    web_searches_kcount=Decimal('10'),
+                    storage_searches_kcount=Decimal('2.5'),
+                ),
+                price_variants=[
+                    PriceVariant(when={'service_tier': 'default'}, prices=ModelPrice(), constraint=None),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(
+                                base=Decimal('16'), tiers=[Tier(start=272000, price=Decimal('32'))]
+                            ),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('40'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.8'), tiers=[Tier(start=272000, price=Decimal('1.6'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('80'), tiers=[Tier(start=272000, price=Decimal('120'))]
+                            ),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                            cache_write_mtok=TieredPrices(
+                                base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]
+                            ),
+                            cache_read_mtok=TieredPrices(
+                                base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]
+                            ),
+                            output_mtok=TieredPrices(
+                                base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]
+                            ),
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
                 id='gpt-audio',
                 match=ClauseOr(
                     or_=[
@@ -21075,6 +21171,21 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.24')),
             ),
             ModelInfo(
+                id='cloudflare/clef-2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='cloudflare/clef-2'),
+                        ClauseEquals(equals='cloudflare/clef-2-20261211'),
+                        ClauseRegex(regex='^cloudflare/clef-2-\\d{8}$'),
+                        ClauseRegex(regex='^cloudflare/clef-2-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='Clef 2',
+                context_window=65536,
+                price_comments="Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints, https://developers.cloudflare.com/workers-ai/models/clef-2/",
+                prices=ModelPrice(input_mtok=Decimal('0.24')),
+            ),
+            ModelInfo(
                 id='cloudflare/clef-flash',
                 match=ClauseEquals(equals='cloudflare/clef-flash'),
                 name='Clef Flash',
@@ -21773,6 +21884,23 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-20261017'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1017',
+                context_window=1048576,
+                price_comments='OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
+                ),
             ),
             ModelInfo(
                 id='deepseek/deepseek-v4.1-flash-1017:batch',
@@ -26922,6 +27050,40 @@ providers: list[Provider] = [
                         base=Decimal('0.025'), tiers=[Tier(start=272000, price=Decimal('0.05'))]
                     ),
                     output_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('3.75'))]),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-6.3-astra'),
+                        ClauseRegex(regex='^openai/gpt-6\\.3-astra-\\d{8}$'),
+                        ClauseRegex(regex='^openai/gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='GPT-6.3 Astra',
+                context_window=1050000,
+                price_comments='OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x; web_searches_kcount is $10 per 1k searches regardless of context tier. Refs: https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints, https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
+                    web_searches_kcount=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.3-astra:batch',
+                match=ClauseEquals(equals='openai/gpt-6.3-astra:batch'),
+                name='GPT-6.3 Astra (batch)',
+                context_window=1050000,
+                price_comments='OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models, https://developers.openai.com/api/docs/pricing',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('4'), tiers=[Tier(start=272000, price=Decimal('8'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('5'), tiers=[Tier(start=272000, price=Decimal('10'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.2'), tiers=[Tier(start=272000, price=Decimal('0.4'))]),
+                    output_mtok=TieredPrices(base=Decimal('20'), tiers=[Tier(start=272000, price=Decimal('30'))]),
+                    web_searches_kcount=Decimal('10'),
                 ),
             ),
             ModelInfo(
