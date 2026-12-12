@@ -10754,6 +10754,22 @@ export const data: Provider[] = [
           cache_read_mtok: 0.26,
           output_mtok: 4.4,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.7,
+              cache_read_mtok: 0.13,
+              output_mtok: 2.2,
+            },
+            constraint: {
+              start_date: '2026-11-24',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'glm-5p3-fast',

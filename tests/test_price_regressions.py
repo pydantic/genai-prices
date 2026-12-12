@@ -1271,3 +1271,23 @@ def test_quicksilver_long_context_prices(
         input_multiplier if long else 1
     )
     assert price.output_price == Decimal(output_rate) * (output_multiplier if long else 1)
+
+
+@pytest.mark.parametrize(
+    ('request_date', 'service_tier', 'expected_total'),
+    [
+        (datetime(2026, 11, 23, tzinfo=UTC), 'spot', '6.06'),
+        (datetime(2026, 11, 24, tzinfo=UTC), 'spot', '3.03'),
+        (PRICES_AS_OF, 'spot', '3.03'),
+        (PRICES_AS_OF, 'standard', '6.06'),
+    ],
+)
+def test_fireworks_glm_53_spot_pricing(request_date: datetime, service_tier: str, expected_total: str) -> None:
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='accounts/fireworks/models/glm-5p3',
+        provider_id='fireworks',
+        price_context={'service_tier': service_tier},
+        genai_request_timestamp=request_date,
+    )
+    assert price.total_price == Decimal(expected_total)

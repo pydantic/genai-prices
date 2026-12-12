@@ -260,6 +260,15 @@ models:
       cache_read_mtok: 0.26
       output_mtok: 4.4
     prices_checked: 2026-11-09
+    # Fireworks announced Spot Serverless for GLM 5.3 on November 24, 2026.
+    price_variants:
+      - when: { service_tier: spot }
+        constraint:
+          start_date: 2026-11-24
+        prices:
+          input_mtok: 0.70
+          cache_read_mtok: 0.13
+          output_mtok: 2.20
 
   - id: glm-5p3-fast
     name: GLM 5.3 Fast
