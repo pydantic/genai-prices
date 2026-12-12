@@ -39,6 +39,7 @@ network:
     - huggingface.co
     - inference-docs.cerebras.ai
     - learn.microsoft.com
+    - lunomi.io
     - mistral.ai
     - modal.com
     - novita.ai

@@ -13259,6 +13259,85 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='lunomi',
+        name='Lunomi',
+        api_pattern='https://api\\.lunomi\\.io(?:/|$)',
+        pricing_urls=['https://lunomi.io/pricing', 'https://lunomi.io/docs'],
+        price_comments='Standard Lunomi pricing verified against https://lunomi.io/pricing on 2026-12-11. Prompt caching is automatic with no cache write charge.',
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='responses',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='deepseek-v4.1-flash-uncensored',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-v4.1-flash-uncensored'),
+                        ClauseEquals(equals='deepseek-v4.1-flash-uncensored-nothink'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash Uncensored',
+                description='Uncensored DeepSeek V4.1 Flash with 1M-token context and automatic prompt caching.',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.18'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('0.75')
+                ),
+            ),
+            ModelInfo(
+                id='qwen4-35b-a3b-uncensored',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='qwen4-35b-a3b-uncensored'),
+                        ClauseEquals(equals='qwen4-35b-a3b-uncensored-nothink'),
+                        ClauseEquals(equals='web3-skeptic'),
+                        ClauseEquals(equals='web3-skeptic-nothink'),
+                        ClauseEquals(equals='web3-poc'),
+                        ClauseEquals(equals='web3-poc-nothink'),
+                    ]
+                ),
+                name='Qwen4 35B A3B Uncensored',
+                description='Uncensored Qwen4 35B A3B (EVM security specialist) with 1M-token context and automatic prompt caching.',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.09'), cache_read_mtok=Decimal('0.019'), output_mtok=Decimal('0.4')
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='meta',
         name='Meta',
         api_pattern='https://api\\.meta\\.ai(?:/|$)',

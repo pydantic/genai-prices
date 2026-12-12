@@ -81,6 +81,7 @@ safe-outputs:
       - prices/providers/huggingface_publicai.yml
       - prices/providers/huggingface_sambanova.yml
       - prices/providers/huggingface_together.yml
+      - prices/providers/lunomi.yml
       - prices/providers/meta.yml
       - prices/providers/minimax.yml
       - prices/providers/mistral.yml
