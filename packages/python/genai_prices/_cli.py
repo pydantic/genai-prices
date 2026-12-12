@@ -324,7 +324,11 @@ def calc_prices(args: CalcCLI, *, plain: bool) -> int:
     had_error = False
     if args.update_prices:
         price_update = update_prices.UpdatePrices()
-        price_update.start(wait=True)
+        try:
+            price_update.start(wait=True)
+        finally:
+            # Fetched prices stay in use after we release the background updater.
+            price_update.stop()
     for model in args.model:
         provider_id = None
         if ':' in model:
