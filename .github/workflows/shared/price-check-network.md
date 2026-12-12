@@ -38,6 +38,7 @@ network:
     - help.openai.com
     - huggingface.co
     - inference-docs.cerebras.ai
+    - latentide.com
     - learn.microsoft.com
     - mistral.ai
     - modal.com
