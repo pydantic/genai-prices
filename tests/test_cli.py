@@ -986,7 +986,7 @@ def test_calc_update_prices_stops_after_fetch_error(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(updater, 'fetch', fail_fetch)
     try:
         with pytest.raises(RuntimeError, match='price fetch failed'):
-            cli_logic(['calc', '--update-prices', 'gpt-4o'])
+            cli_logic(['calc', '--timestamp', PRICES_AS_OF.isoformat(), '--update-prices', 'gpt-4o'])
         assert not updater.wait(timeout=0)
     finally:
         updater.stop()
