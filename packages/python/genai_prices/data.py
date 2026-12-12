@@ -6246,9 +6246,19 @@ providers: list[Provider] = [
                 id='glm-5p3',
                 match=ClauseEquals(equals='accounts/fireworks/models/glm-5p3'),
                 name='GLM 5.3',
+                price_comments='Standard and Spot rates are listed in https://docs.fireworks.ai/guides/spot-serverless.md. Fireworks announced Spot Serverless for GLM 5.3 on November 24, 2026, in https://docs.fireworks.ai/updates/changelog.',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 24)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='glm-5p3-fast',
