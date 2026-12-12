@@ -139,6 +139,23 @@ def test_update_prices_fetch_identifies_client_and_keeps_snapshot_when_not_modif
     ]
 
 
+def test_update_prices_fetch_clears_etag_after_untagged_response(monkeypatch: pytest.MonkeyPatch) -> None:
+    validators: list[str | None] = []
+
+    def fake_get(url: str, headers: dict[str, str], **_kwargs: object) -> httpx2.Response:
+        validators.append(headers.get('If-None-Match'))
+        if len(validators) == 1:
+            return _response(url, headers={'ETag': '"v1"'})
+        return _response(url, content=PROVIDER_ARRAY_PAYLOAD.replace(b'2.5', b'3.5'))
+
+    monkeypatch.setattr(httpx2, 'get', fake_get)
+    updater = UpdatePrices(url='https://example.test/prices.json')
+    for _ in range(3):
+        updater.fetch()
+
+    assert validators == [None, '"v1"', None]
+
+
 def test_update_prices_fetch_raises_on_server_error(monkeypatch: pytest.MonkeyPatch) -> None:
     def fake_get(url: str, **_kwargs: object) -> httpx2.Response:
         return _response(url, status_code=502, content=b'{"title":"Bad Gateway"}')

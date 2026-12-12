@@ -78,7 +78,7 @@ class UpdatePrices:
     _last_fetch: tuple[str, str, data_snapshot.DataSnapshot] | None = field(
         default=None, init=False, repr=False, compare=False
     )
-    """The URL, ETag and snapshot of the last fetch whose response had an ETag."""
+    """The URL, ETag and snapshot of the last successful fetch, if it had an ETag."""
 
     def start(self, *, wait: bool | float = False):
         """Start this instance and keep the background task running.
@@ -155,6 +155,8 @@ class UpdatePrices:
         snapshot = data_snapshot.DataSnapshot(providers, from_auto_update=True)
         if etag := r.headers.get('ETag'):
             self._last_fetch = (url, etag, snapshot)
+        else:
+            self._last_fetch = None
         return snapshot
 
 
