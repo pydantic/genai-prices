@@ -10749,6 +10749,8 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/glm-5p3',
         },
+        price_comments:
+          'Standard and Spot rates are listed in https://docs.fireworks.ai/guides/spot-serverless.md. Fireworks announced Spot Serverless for GLM 5.3 on November 24, 2026, in https://docs.fireworks.ai/updates/changelog.',
         prices: {
           input_mtok: 1.4,
           cache_read_mtok: 0.26,

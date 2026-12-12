@@ -259,8 +259,11 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.26
       output_mtok: 4.4
-    prices_checked: 2026-11-09
-    # Fireworks announced Spot Serverless for GLM 5.3 on November 24, 2026.
+    prices_checked: 2026-12-12
+    price_comments: >-
+      Standard and Spot rates are listed in https://docs.fireworks.ai/guides/spot-serverless.md.
+      Fireworks announced Spot Serverless for GLM 5.3 on November 24, 2026, in
+      https://docs.fireworks.ai/updates/changelog.
     price_variants:
       - when: { service_tier: spot }
         constraint:
