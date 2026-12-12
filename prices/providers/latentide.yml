@@ -11,6 +11,64 @@ price_comments: >-
   Maintained by Latentide, the gateway operator. Prices are USD per 1M tokens, read from the
   public catalog at https://latentide.com/api/public/catalog (pricing_version 2026-12-11.1+a637) on 2026-12-12.
   Cache writes are priced for the 5-minute TTL only; 1-hour cache writes are not offered.
+# The three advertised endpoints return the usage shapes of the protocols they mirror.
+extractors:
+  # Anthropic Messages: https://docs.anthropic.com/en/api/messages
+  - root: usage
+    mappings:
+      - path: input_tokens
+        dest: input_tokens
+      - path: cache_creation_input_tokens
+        dest: input_tokens
+        required: false
+      - path: cache_read_input_tokens
+        dest: input_tokens
+        required: false
+      - path: cache_creation_input_tokens
+        dest: cache_write_tokens
+        required: false
+      - path: cache_read_input_tokens
+        dest: cache_read_tokens
+        required: false
+      - path: [output_tokens_details, thinking_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: output_tokens
+        dest: output_tokens
+  # OpenAI Chat Completions: prompt_tokens includes cached input tokens.
+  - api_flavor: chat
+    root: usage
+    mappings:
+      - path: prompt_tokens
+        dest: input_tokens
+      - path: [prompt_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [prompt_tokens_details, cache_write_tokens]
+        dest: cache_write_tokens
+        required: false
+      - path: [completion_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: completion_tokens
+        dest: output_tokens
+  # OpenAI Responses: input_tokens includes cached input tokens.
+  - api_flavor: responses
+    root: usage
+    mappings:
+      - path: input_tokens
+        dest: input_tokens
+      - path: [input_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [input_tokens_details, cache_write_tokens]
+        dest: cache_write_tokens
+        required: false
+      - path: [output_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: output_tokens
+        dest: output_tokens
 models:
   - id: "claude-fable-5-1"
     match:
