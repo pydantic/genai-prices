@@ -943,7 +943,7 @@ def test_suggest_models_case_insensitive_global_path():
 
 
 def test_calc_update_prices(monkeypatch: pytest.MonkeyPatch):
-    calls: dict[str, int | bool] = {'instances': 0, 'starts': 0}
+    calls: dict[str, int | bool] = {'instances': 0, 'starts': 0, 'stops': 0}
 
     class DummyUpdatePrices:
         def __init__(self) -> None:
@@ -952,6 +952,9 @@ def test_calc_update_prices(monkeypatch: pytest.MonkeyPatch):
         def start(self, *, wait: bool = False) -> None:
             calls['starts'] += 1
             calls['wait'] = wait
+
+        def stop(self) -> None:
+            calls['stops'] += 1
 
     monkeypatch.setattr(update_prices, 'UpdatePrices', DummyUpdatePrices)
     assert (
@@ -970,4 +973,20 @@ def test_calc_update_prices(monkeypatch: pytest.MonkeyPatch):
         )
         == 0
     )
-    assert calls == {'instances': 1, 'starts': 1, 'wait': True}
+    assert calls == {'instances': 1, 'starts': 1, 'stops': 1, 'wait': True}
+
+
+def test_calc_update_prices_stops_after_fetch_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    updater = update_prices.UpdatePrices()
+    monkeypatch.setattr(update_prices, 'UpdatePrices', lambda: updater)
+
+    def fail_fetch() -> None:
+        raise RuntimeError('price fetch failed')
+
+    monkeypatch.setattr(updater, 'fetch', fail_fetch)
+    try:
+        with pytest.raises(RuntimeError, match='price fetch failed'):
+            cli_logic(['calc', '--update-prices', 'gpt-4o'])
+        assert not updater.wait(timeout=0)
+    finally:
+        updater.stop()
