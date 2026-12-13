@@ -6,6 +6,7 @@ import type { ModelInfo, Provider } from '../types'
 import { calcPrice, updatePrices, waitForUpdate } from '../api'
 import { data } from '../data'
 import { getActiveModelPrice } from '../engine'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 afterEach(() => {
   updatePrices(({ setProviderData }) => {
@@ -30,6 +31,7 @@ describe('provider array integration', () => {
       'image-cache',
       {
         providerId: 'testing',
+        timestamp: PRICES_AS_OF,
       }
     )
 
@@ -77,7 +79,7 @@ describe('provider array integration', () => {
         setProviderData(downloadedConditionalProviderArray(constraint as Record<string, string>))
       })
     }).toThrow("Expected a start-date or time-of-day price constraint for provider 'testing' model 'conditional-model'")
-    expect(calcPrice({ input_tokens: 1_000_000 }, 'image-cache', { providerId: 'testing' })?.input_price).toBe(1)
+    expect(calcPrice({ input_tokens: 1_000_000 }, 'image-cache', { providerId: 'testing', timestamp: PRICES_AS_OF })?.input_price).toBe(1)
   })
 
   it('keeps active data and warns when an async update carries malformed constraints', async () => {
@@ -93,7 +95,7 @@ describe('provider array integration', () => {
       })
       await expect(waitForUpdate()).rejects.toThrow('Expected a start-date or time-of-day price constraint')
 
-      expect(calcPrice({ input_tokens: 1_000_000 }, 'image-cache', { providerId: 'testing' })?.input_price).toBe(1)
+      expect(calcPrice({ input_tokens: 1_000_000 }, 'image-cache', { providerId: 'testing', timestamp: PRICES_AS_OF })?.input_price).toBe(1)
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('keeping previously active data'))
     } finally {
       warnSpy.mockRestore()
@@ -116,7 +118,7 @@ describe('provider array integration', () => {
     const [provider] = downloadedConditionalProviderArray({ start_date: 'not-a-date' })
     if (provider === undefined) throw new Error('Expected a provider')
 
-    expect(() => calcPrice({ input_tokens: 1_000_000 }, 'conditional-model', { provider })).toThrow(
+    expect(() => calcPrice({ input_tokens: 1_000_000 }, 'conditional-model', { provider, timestamp: PRICES_AS_OF })).toThrow(
       "Expected a start-date or time-of-day price constraint for provider 'testing' model 'conditional-model'"
     )
   })

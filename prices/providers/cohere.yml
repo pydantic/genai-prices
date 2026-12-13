@@ -209,3 +209,59 @@ models:
     prices_checked: 2025-12-10
     prices:
       input_mtok: 0.12
+
+  - id: embed-v5.0-fast
+    name: Embed 5 Fast
+    description: >-
+      A lightweight embedding model for latency-sensitive retrieval, sharing an embedding space with Embed 5 Pro.
+    match:
+      equals: embed-v5.0-fast
+    context_window: 128000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      https://cohere.com/pricing lists Embed 5 Fast at $0.08/1M tokens. Model ID and 128k context from
+      https://docs.cohere.com/docs/models.
+    prices:
+      input_mtok: 0.08
+
+  - id: embed-v5.0-pro
+    name: Embed 5 Pro
+    description: >-
+      Cohere's most capable embedding model, for text, images and mixed text/image inputs across 100+ languages.
+    match:
+      equals: embed-v5.0-pro
+    context_window: 128000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      https://cohere.com/pricing lists Embed 5 Pro at $0.12/1M tokens. Model ID and 128k context from
+      https://docs.cohere.com/docs/models.
+    prices:
+      input_mtok: 0.12
+
+  - id: rerank-v5.0-fast
+    name: Rerank 5 Fast
+    description: >-
+      A low-latency multilingual reranking model for high-throughput retrieval.
+    match:
+      equals: rerank-v5.0-fast
+    context_window: 32768
+    prices_checked: 2026-12-03
+    price_comments: >-
+      https://cohere.com/pricing lists Rerank 5 Fast at $0.02/1M tokens. Model ID and 32k context from
+      https://docs.cohere.com/docs/models.
+    prices:
+      input_mtok: 0.02
+
+  - id: rerank-v5.0-pro
+    name: Rerank 5 Pro
+    description: >-
+      Cohere's highest-quality multilingual reranker, with Context Focus and calibrated relevance scores.
+    match:
+      equals: rerank-v5.0-pro
+    context_window: 32768
+    prices_checked: 2026-12-03
+    price_comments: >-
+      https://cohere.com/pricing lists Rerank 5 Pro at $0.05/1M tokens. Model ID and 32,768 token context from
+      https://cohere.com/pricing and https://docs.cohere.com/docs/models.
+    prices:
+      input_mtok: 0.05

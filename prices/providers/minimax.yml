@@ -182,6 +182,26 @@ models:
       output_mtok: 0.6
     prices_checked: 2026-10-19
 
+  - id: MiniMax-M4
+    name: MiniMax-M4
+    description: >-
+      2.74T-parameter (66B active) natively multimodal open-weight flagship with a 1M token context window and major
+      advances in long-horizon coding.
+    match:
+      or:
+        - equals: MiniMax-M4
+        - equals: minimax-m4
+    context_window: 1000000
+    prices:
+      input_mtok: 0.8
+      cache_read_mtok: 0.05
+      output_mtok: 3.1
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read
+      2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from
+      https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.
+
   - id: minimax-01
     name: MiniMax-01
     description: >-

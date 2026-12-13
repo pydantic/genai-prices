@@ -18,6 +18,10 @@ type Calculator struct {
 
 var bundledCalculator = mustNewCalculator()
 
+// now is the time a request without a timestamp is priced at. The tests replace it to run as of a future price
+// start date.
+var now = time.Now
+
 // NewCalculator constructs a calculator using the data bundled with this release.
 func NewCalculator() (*Calculator, error) {
 	return NewCalculatorFromJSON(bundledProviderData)
@@ -98,7 +102,7 @@ func (calculator *Calculator) Calculate(request PriceRequest) (PriceCalculation,
 	}
 	timestamp := request.Timestamp
 	if timestamp.IsZero() {
-		timestamp = time.Now()
+		timestamp = now()
 	}
 	prices := resolvePriceVariants(matchedModel, selected, timestamp, request.PriceContext)
 	if len(request.PriceContext) > 0 {

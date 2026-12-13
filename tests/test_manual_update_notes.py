@@ -72,12 +72,18 @@ def test_skipping_unreadable_row_skips_a_row_whose_data_does_not_parse(capsys: p
         ModelPrice.model_validate({'input_mtok': 'TBD'})
     with skipping_unreadable_row('Source'):
         item['meterName']
+    with skipping_unreadable_row('Source'):
+        # A JSON field that holds a string where the importer reads an object.
+        item['unitOfMeasure'].get('amount')  # pyright: ignore[reportAttributeAccessIssue, reportUnknownMemberType]
 
-    decimal_note, validation_note, key_note = capsys.readouterr().out.splitlines()
+    decimal_note, validation_note, key_note, attribute_note = capsys.readouterr().out.splitlines()
     assert decimal_note.startswith('Source: skipped a row it cannot read; update it by hand. InvalidOperation: ')
     assert validation_note.startswith('Source: skipped a row it cannot read; update it by hand. ')
     assert 'validation error' in validation_note
     assert key_note == "Source: skipped a row it cannot read; update it by hand. KeyError: 'meterName'"
+    assert attribute_note == (
+        "Source: skipped a row it cannot read; update it by hand. AttributeError: 'str' object has no attribute 'get'"
+    )
 
 
 def test_skipping_unreadable_row_holds_the_models_of_a_skipped_row(capsys: pytest.CaptureFixture[str]) -> None:

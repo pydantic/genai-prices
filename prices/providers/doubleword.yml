@@ -43,6 +43,29 @@ extractors:
       - path: prompt_tokens
         dest: input_tokens
 models:
+  - id: Amazon-FMR/Ergo
+    name: Amazon Ergo
+    match:
+      equals: Amazon-FMR/Ergo
+    context_window: 1000000
+    prices:
+      input_mtok: 1
+      cache_read_mtok: 0.3
+      output_mtok: 3
+    prices_checked: 2026-12-06
+    price_comments: >-
+      Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo.
+      The page states a 1M-token context window and notes that Realtime availability is limited. The page does not
+      date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier
+      batch requests get the Realtime estimate.
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-06 }
+        prices:
+          input_mtok: 0.5
+          cache_read_mtok: 0.15
+          output_mtok: 1.5
+
   - id: Qwen/Qwen3-14B-FP8
     name: Qwen3 14B
     match:
@@ -239,13 +262,34 @@ models:
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash
     name: DeepSeek V4.1 Flash
+    collapse: false
     match:
-      or:
-        - equals: deepseek-ai/DeepSeek-V4.1-Flash
-        - equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
+      equals: deepseek-ai/DeepSeek-V4.1-Flash
     prices_checked: 2026-12-02
     price_comments: >-
       Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.
+    prices:
+      input_mtok: 0.15
+      cache_read_mtok: 0.01
+      output_mtok: 0.60
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-12-02 }
+        prices:
+          input_mtok: 0.08
+          cache_read_mtok: 0.01
+          output_mtok: 0.30
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    name: DeepSeek V4.1 Flash 1017
+    collapse: false
+    match:
+      equals: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    context_window: 1048576
+    prices_checked: 2026-12-11
+    price_comments: >-
+      Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See
+      https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.
     prices:
       input_mtok: 0.15
       cache_read_mtok: 0.01
@@ -315,6 +359,8 @@ models:
     match:
       equals: mistralai/Devstral-2-123B-Instruct-2512
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 404 for this model as of 2026-12-03.
     prices:
       input_mtok: 0.40
       output_mtok: 2.00
@@ -370,6 +416,8 @@ models:
     match:
       equals: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 410, shut down on 2026-10-30.
     prices:
       input_mtok: 0.30
       output_mtok: 0.75
@@ -396,6 +444,8 @@ models:
     match:
       equals: openai/gpt-oss-20b
     prices_checked: 2026-06-05
+    deprecated: true
+    price_comments: Doubleword answers 410, shut down on 2026-10-30.
     prices:
       input_mtok: 0.04
       output_mtok: 0.30

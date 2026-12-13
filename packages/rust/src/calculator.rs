@@ -1,6 +1,5 @@
 use std::borrow::Cow;
 use std::fmt;
-use std::time::SystemTime;
 
 use crate::data_units::UNIT_COUNT;
 use crate::decode::decode_providers;
@@ -80,7 +79,7 @@ impl Calculator {
         };
         let provider = &self.providers[selected];
 
-        let timestamp = Timestamp::from(request.timestamp.unwrap_or_else(SystemTime::now));
+        let timestamp = request.timestamp.map_or_else(Timestamp::now, Timestamp::from);
         let (prices, unknown_price_keys) = self.resolve_prices(&matched, selected, timestamp, request);
         if !request.price_context.is_empty() {
             validate_price_set(&prices, self.registry)

@@ -292,3 +292,23 @@ models:
           input_mtok: 0.110
           cache_read_mtok: 0.032
           output_mtok: 0.386
+
+  - id: GLM-5.4
+    name: GLM-5.4
+    description: >-
+      Zhipu AI flagship model built on a Loop Transformer architecture, with a 1,000,000
+      token context window, image, video and file input, function calling, and context caching.
+    match:
+      or:
+        - equals: GLM-5.4
+        - equals: glm-5.4
+    context_window: 1000000
+    prices_checked: "2026-12-03"
+    price_comments: >-
+      Standard API rates are 8 CNY input, 2 CNY cached input, and 28 CNY output per million
+      tokens (https://docs.bigmodel.cn/cn/guide/start/pricing), converted to USD at
+      1 USD = 7.25 CNY. Model code and 1M context from https://docs.bigmodel.cn/cn/guide/models/glm-5.4.
+    prices:
+      input_mtok: 1.103
+      cache_read_mtok: 0.276
+      output_mtok: 3.862

@@ -5,6 +5,7 @@ import type { ModelPrice, PriceContext, Provider, Usage } from '../types'
 
 import { data } from '../data'
 import { calcPrice, extractUsage, findProvider, updatePrices } from '../index'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 const fixture = JSON.parse(readFileSync(new URL('../../../../tests/fixtures/price_context.json', import.meta.url), 'utf8')) as {
   cases: {
@@ -115,6 +116,37 @@ it.each([
 })
 
 it.each([
+  ['service_tier', 'default', '2026-11-30', 200_000, 2.63],
+  ['service_tier', 'default', '2026-12-01', 200_000, 3.7875],
+  ['service_tier', 'default', '2026-11-30', 1_000_000, 10.66],
+  ['service_tier', 'default', '2026-12-01', 1_000_000, 14.075],
+  ['service_tier', 'flex', '2026-11-30', 200_000, 1.315],
+  ['service_tier', 'flex', '2026-12-01', 200_000, 1.89375],
+  ['service_tier', 'flex', '2026-11-30', 1_000_000, 5.33],
+  ['service_tier', 'flex', '2026-12-01', 1_000_000, 7.0375],
+  ['service_tier', 'priority', '2026-11-30', 200_000, 5.26],
+  ['service_tier', 'priority', '2026-12-01', 200_000, 7.575],
+  ['service_tier', 'priority', '2026-11-30', 1_000_000, 21.32],
+  ['service_tier', 'priority', '2026-12-01', 1_000_000, 28.15],
+  ['service_tier', 'fast', '2026-11-30', 200_000, 5.26],
+  ['service_tier', 'fast', '2026-12-01', 200_000, 7.575],
+  ['service_tier', 'fast', '2026-11-30', 1_000_000, 21.32],
+  ['service_tier', 'fast', '2026-12-01', 1_000_000, 28.15],
+  ['processing', 'batch', '2026-11-30', 200_000, 1.315],
+  ['processing', 'batch', '2026-12-01', 200_000, 1.89375],
+  ['processing', 'batch', '2026-11-30', 1_000_000, 5.33],
+  ['processing', 'batch', '2026-12-01', 1_000_000, 7.0375],
+] as const)('prices OpenAI gpt-5.6-sol with %s %s on %s at %i input tokens', (key, value, date, inputTokens, total) => {
+  expect(
+    calcPrice({ cache_read_tokens: 50_000, cache_write_tokens: 10_000, input_tokens: inputTokens, output_tokens: 100_000 }, 'gpt-5.6-sol', {
+      priceContext: { [key]: value },
+      providerId: 'openai',
+      timestamp: new Date(`${date}T00:00:00Z`),
+    })?.total_price
+  ).toBeCloseTo(total, 12)
+})
+
+it.each([
   ['gpt-6.2-astra', '2026-11-17', 200_000, 15.72],
   ['gpt-6.2-astra', '2026-11-17', 1_000_000, 63.84],
   ['gpt-6.2-astra', '2027-02-28', 200_000, 15.72],
@@ -216,7 +248,7 @@ it.each([{}, { service_tier: null }, { service_tier: true }])('rejects invalid v
   const variant = provider.models[0]?.price_variants?.[0]
   assert(variant)
   variant.when = when as unknown as PriceContext
-  expect(() => calcPrice({}, 'context-model', { provider })).toThrow('Price variant when')
+  expect(() => calcPrice({}, 'context-model', { provider, timestamp: PRICES_AS_OF })).toThrow('Price variant when')
 })
 
 it('prices unresearched history and unsupported models at standard rates', () => {
@@ -241,7 +273,7 @@ it('rejects a missing variant price map', () => {
   const variant = provider.models[0]?.price_variants?.[0]
   assert(variant)
   variant.prices = null as unknown as ModelPrice
-  expect(() => calcPrice({}, 'context-model', { provider })).toThrow('Price variant prices must be an object')
+  expect(() => calcPrice({}, 'context-model', { provider, timestamp: PRICES_AS_OF })).toThrow('Price variant prices must be an object')
 })
 
 it('does not inherit tier rates from a fallback provider', () => {

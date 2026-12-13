@@ -6,7 +6,7 @@
 
 mod common;
 
-use common::{assert_close, calculator, date, error_kind, usage};
+use common::{assert_close, calculator, date, error_kind, prices_as_of, usage};
 use genai_prices::{Calculator, ErrorKind, ExtractRequest, PriceRequest, Usage, UsageKey};
 
 #[test]
@@ -96,7 +96,7 @@ fn pydantic_gateway_provider_url() {
 #[test]
 fn provider_selectors_follow_python() {
     let usage = usage([(UsageKey::INPUT_TOKENS, 1_000.0)]);
-    let price = |request: PriceRequest<'_>| genai_prices::calculate(&request);
+    let price = |request: PriceRequest<'_>| genai_prices::calculate(&request.with_timestamp(prices_as_of()));
     // Whitespace around a provider ID is ignored, and the ID takes precedence over an API URL.
     let request = PriceRequest::new("gpt-5", &usage).with_provider_id(" OpenAI ").with_provider_api_url("https://x");
     assert_eq!(price(request).unwrap().provider_id, "openai");
@@ -116,7 +116,10 @@ fn provider_selectors_follow_python() {
 #[test]
 fn reports_unsupported_usage() {
     let usage = Usage::from([("input_tokens", 1.0), ("unknown_tokens", 2.0)]);
-    let calculation = genai_prices::calculate(&PriceRequest::new("gpt-5", &usage).with_provider_id("openai")).unwrap();
+    let calculation = genai_prices::calculate(
+        &PriceRequest::new("gpt-5", &usage).with_provider_id("openai").with_timestamp(prices_as_of()),
+    )
+    .unwrap();
     assert_eq!(calculation.warnings, ["Unsupported usage key for standard pricing: unknown_tokens"]);
 }
 
@@ -142,7 +145,7 @@ fn calculate_errors() {
         ("non-finite usage", PriceRequest::new("gpt-5", &infinite).with_provider_id("openai"), ErrorKind::InvalidUsage),
     ];
     for (name, request, kind) in cases {
-        assert_eq!(error_kind(&genai_prices::calculate(&request)), Some(kind), "{name}");
+        assert_eq!(error_kind(&genai_prices::calculate(&request.with_timestamp(prices_as_of()))), Some(kind), "{name}");
     }
 }
 
@@ -228,16 +231,23 @@ fn databricks_provider_selection() {
     let one_million = usage([(UsageKey::INPUT_TOKENS, 1_000_000.0)]);
     for request in [
         PriceRequest::new(model, &one_million)
-            .with_provider_api_url("https://my-workspace.cloud.databricks.com/serving-endpoints/chat/completions"),
-        PriceRequest::new(model, &one_million).with_provider_api_url(
-            "https://adb-1234567890123456.7.azuredatabricks.net/serving-endpoints/databricks-gpt-oss-120b/invocations",
-        ),
-        PriceRequest::new(model, &one_million).with_provider_api_url(
-            "https://1234567890123456.7.gcp.databricks.com/ai-gateway/mlflow/v1/chat/completions",
-        ),
-        PriceRequest::new(model, &one_million),
-        PriceRequest::new("system.ai.gpt-oss-120b", &one_million),
-        PriceRequest::new("databricks/databricks-gpt-oss-120b", &one_million).with_provider_id("litellm"),
+            .with_provider_api_url("https://my-workspace.cloud.databricks.com/serving-endpoints/chat/completions")
+            .with_timestamp(prices_as_of()),
+        PriceRequest::new(model, &one_million)
+            .with_provider_api_url(
+                "https://adb-1234567890123456.7.azuredatabricks.net/serving-endpoints/databricks-gpt-oss-120b/invocations",
+            )
+            .with_timestamp(prices_as_of()),
+        PriceRequest::new(model, &one_million)
+            .with_provider_api_url(
+                "https://1234567890123456.7.gcp.databricks.com/ai-gateway/mlflow/v1/chat/completions",
+            )
+            .with_timestamp(prices_as_of()),
+        PriceRequest::new(model, &one_million).with_timestamp(prices_as_of()),
+        PriceRequest::new("system.ai.gpt-oss-120b", &one_million).with_timestamp(prices_as_of()),
+        PriceRequest::new("databricks/databricks-gpt-oss-120b", &one_million)
+            .with_provider_id("litellm")
+            .with_timestamp(prices_as_of()),
     ] {
         let calculation = genai_prices::calculate(&request).unwrap();
         assert_eq!(
@@ -249,7 +259,12 @@ fn databricks_provider_selection() {
     }
 
     let one = usage([(UsageKey::INPUT_TOKENS, 1.0)]);
-    assert_eq!(genai_prices::calculate(&PriceRequest::new("kimi-k3", &one)).unwrap().provider_id, "moonshotai");
+    assert_eq!(
+        genai_prices::calculate(&PriceRequest::new("kimi-k3", &one).with_timestamp(prices_as_of()))
+            .unwrap()
+            .provider_id,
+        "moonshotai"
+    );
 
     for url in [
         "https://my-workspace.cloud.databricks.com.evil.test/serving-endpoints/chat/completions",
@@ -257,7 +272,7 @@ fn databricks_provider_selection() {
         "https://1234567890123456.7.gcp.databricks.com.evil.test/ai-gateway/mlflow/v1/chat/completions",
         "https://my-workspace.cloud.databricks.com/api/2.0/clusters/list",
     ] {
-        let request = PriceRequest::new(model, &one).with_provider_api_url(url);
+        let request = PriceRequest::new(model, &one).with_provider_api_url(url).with_timestamp(prices_as_of());
         assert_eq!(error_kind(&genai_prices::calculate(&request)), Some(ErrorKind::ProviderNotFound), "{url}");
     }
 }
@@ -324,7 +339,8 @@ fn xai_responses_usage_and_price() {
                 genai_prices::extract_usage(&request.with_provider_id("x-ai").with_api_flavor("responses")).unwrap();
             assert_eq!(extracted.model_id.as_deref(), Some("grok-4.20"));
             assert_eq!(extracted.usage, want_usage);
-            let price = genai_prices::calculate(&extracted.price_request().unwrap()).unwrap();
+            let price =
+                genai_prices::calculate(&extracted.price_request().unwrap().with_timestamp(prices_as_of())).unwrap();
             assert_eq!(price.model_id, "grok-4.20");
             assert_close(price.input_price, want_input, 1e-12);
             assert_close(price.output_price, 0.001_56, 1e-12);
@@ -392,7 +408,10 @@ fn usage_keys() {
 #[test]
 fn error_messages_name_the_failure() {
     let usage = Usage::new();
-    let error = genai_prices::calculate(&PriceRequest::new("missing", &usage).with_provider_id("openai")).unwrap_err();
+    let error = genai_prices::calculate(
+        &PriceRequest::new("missing", &usage).with_provider_id("openai").with_timestamp(prices_as_of()),
+    )
+    .unwrap_err();
     assert_eq!(error.kind(), ErrorKind::ModelNotFound);
     assert_eq!(error.to_string(), r#"model not found: unable to find model with model_ref="missing" in openai"#);
 }

@@ -172,12 +172,18 @@ apply Groq's documented 10-second minimum. A missing or zero duration costs zero
 You can optionally use `updatePrices` to implement logic that can periodically update the data used by `calcPrice`.
 See the `src/examples/browser` directory for an example that implements a local storage-backed auto-update and `src/examples/node-script.ts` for an example of a file-based asynchronous auto-update implementation.
 
-`calcPrice` is a synchronous function that uses the currently available data - either the bundled one, or the last data fetched from the `updatePrices` setup. To force `calcPrice` to await potential in-progress data updates that can happen in `enableAutoUpdate`, await the `waitForUpdate()` return value before calling `calcPrice`
+The factory receives `remoteDataUrl`, `https://genai-prices.pydantic.dev/v1/prices`, a service run by Pydantic that
+serves the live v2 `prices/new_data/v2/data.json` published in this repository. In Node, send
+`User-Agent: genai-prices-js/<version>` with the request so we can count downloads per client. Browsers can't set that
+header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
+none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.
+
+The synchronous `calcPrice` uses whichever data is currently active: bundled data or data activated by your `updatePrices` setup. To ensure an in-progress update has completed before calculating, await `waitForUpdate()` after configuring the updater and before calling `calcPrice`:
 
 ```ts
-import { calcPrice, updatePrices } from '@pydantic/genai-prices'
+import { calcPrice, updatePrices, waitForUpdate } from '@pydantic/genai-prices'
 
-enableAutoUpdate(/** auto-update logic */)
+updatePrices(/** auto-update logic */)
 
 // ...
 
@@ -204,7 +210,7 @@ The library uses intelligent provider matching:
 
 - Always specify `providerId` if you know it (e.g., `openai`, `google`, etc.) for best results
 - Use `provider:model` format in CLI for explicit provider selection
-- The async API with `--auto-update` provides the most up-to-date pricing
+- The CLI's `--auto-update` flag fetches the latest pricing before calculating
 
 ### Custom Pricing / New Models
 
@@ -268,14 +274,6 @@ if (result === null) {
   console.log('No pricing information available for this model')
 } else {
   console.log(`Total Price: $${result.total_price} (input: $${result.input_price}, output: $${result.output_price})`)
-}
-
-// Async version also returns null
-const asyncResult = await calcPrice(usage, 'non-existent-model', { awaitAutoUpdate: true, providerId: 'unknown-provider' })
-if (asyncResult === null) {
-  console.log('No pricing information available for this model/provider combination')
-} else {
-  console.log(`Total Price: $${asyncResult.total_price} (input: $${asyncResult.input_price}, output: $${asyncResult.output_price})`)
 }
 ```
 

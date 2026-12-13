@@ -85,7 +85,7 @@ func TestVerifiedPriceCheckAdditions(t *testing.T) {
 		t.Fatalf("grok-4.20-multi-agent-0309 batch: got %+v, %v, want 4.4", batch, err)
 	}
 	for _, alias := range []string{"grok-4.20-multi-agent", "grok-4.20-multi-agent-beta-0309", "grok-4.20-multi-agent-latest"} {
-		price, err := genai_prices.Calculate(genai_prices.PriceRequest{Model: alias, ProviderID: "x-ai"})
+		price, err := genai_prices.Calculate(genai_prices.PriceRequest{Model: alias, ProviderID: "x-ai", Timestamp: pricesAsOf})
 		if err != nil || price.ModelID != "grok-4.20-multi-agent-0309" {
 			t.Fatalf("%s: got %+v, %v", alias, price, err)
 		}
@@ -124,6 +124,7 @@ func TestTypeSafeJevServedIDs(t *testing.T) {
 	for providerID, modelID := range map[string]string{"openrouter": "typesafe/jev-1.14", "typesafe": "jev-1.14.0"} {
 		price, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Model: extracted.Model, ProviderID: providerID, Usage: extracted.Usage,
+			Timestamp: pricesAsOf,
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -132,7 +133,7 @@ func TestTypeSafeJevServedIDs(t *testing.T) {
 			t.Fatalf("%s: unexpected price or model: %+v", providerID, price)
 		}
 		for _, model := range []string{"typesafe/jev-1.140", "typesafe/jev-1.14-2026101", "typesafe/jev-router"} {
-			if _, err := genai_prices.Calculate(genai_prices.PriceRequest{Model: model, ProviderID: providerID}); err == nil {
+			if _, err := genai_prices.Calculate(genai_prices.PriceRequest{Model: model, ProviderID: providerID, Timestamp: pricesAsOf}); err == nil {
 				t.Fatalf("%s: %s matched a Jev version", providerID, model)
 			}
 		}

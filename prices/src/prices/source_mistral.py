@@ -7,10 +7,10 @@ from decimal import Decimal
 from pathlib import Path
 
 import httpx2
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, JsonValue
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
-from prices.update import ProviderYaml, report_manual_update
+from prices.update import ProviderYaml, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
 
 PRICING_URL = 'https://docs.mistral.ai/inference/pricing'
@@ -34,19 +34,25 @@ class MistralRate(BaseModel):
     price_usd: Decimal = Field(alias='priceUsd')
 
 
+class MistralModelIds(BaseModel):
+    """An entry's API names, read leniently so an entry with one malformed name still names its model."""
+
+    api_ids: list[JsonValue] = Field(alias='modelIds')
+
+
 class MistralModel(BaseModel):
-    name: str
     api_ids: list[str] = Field(alias='modelIds')
+    name: str
     is_free: bool = Field(alias='isFree')
     pricing: list[MistralRate]
 
 
 def parse_pricing_page(page: str) -> list[ModelInfo]:
-    records: list[MistralModel] = []
+    records: list[dict[str, object]] = []
 
     def collect(obj: dict[str, object]) -> dict[str, object]:
         if 'modelIds' in obj:
-            records.append(MistralModel.model_validate(obj))
+            records.append(obj)
         return obj
 
     payload = ''.join(json.loads(f'"{chunk}"') for chunk in FLIGHT_CHUNK.findall(page))
@@ -55,37 +61,45 @@ def parse_pricing_page(page: str) -> list[ModelInfo]:
 
     models: dict[str, ModelInfo] = {}
     conflicting: set[str] = set()
-    for record in records:
-        # A catalog entry without an API name is a legacy or self-hosted model nobody can call.
-        if not record.api_ids or record.is_free:
-            continue
-        prices: dict[str, Decimal] = {}
-        for rate in record.pricing:
-            if not (value := rate.price_usd * (60 if rate.unit == '/Min' else 1)):
+    unreadable: set[str] = set()
+    for entry in records:
+        with skipping_unreadable_row('Mistral', unreadable) as row:
+            # Named before the rest is read, so an entry with unreadable rates still holds its model.
+            api_ids = MistralModelIds.model_validate(entry).api_ids
+            if api_ids and isinstance(api_ids[0], str):
+                row.model_ids.add(api_ids[0])
+            record = MistralModel.model_validate(entry)
+            # A catalog entry without an API name is a legacy or self-hosted model nobody can call.
+            if not record.api_ids or record.is_free:
                 continue
-            keys = PRICE_KEYS.get((rate.label, rate.unit))
-            if keys is None:
-                # e.g. TTS output per million characters, which the unit registry has no key for.
-                prices = {}
-                break
-            prices |= dict.fromkeys(keys, value.normalize())
-        if not prices:
-            continue
-        model = ModelInfo(
-            id=record.api_ids[0],
-            name=record.name,
-            match=ClauseEquals(equals=record.api_ids[0]),
-            prices=ModelPrice(**prices),
-            prices_checked=date.today(),
-        )
-        # The page repeats a model under other models' related models, normally at the same rates.
-        if models.setdefault(model.id, model).prices != model.prices:
-            conflicting.add(model.id)
+            prices: dict[str, Decimal] = {}
+            for rate in record.pricing:
+                if not (value := rate.price_usd * (60 if rate.unit == '/Min' else 1)):
+                    continue
+                keys = PRICE_KEYS.get((rate.label, rate.unit))
+                if keys is None:
+                    # e.g. TTS output per million characters, which the unit registry has no key for.
+                    prices = {}
+                    break
+                prices |= dict.fromkeys(keys, value.normalize())
+            if not prices:
+                continue
+            model = ModelInfo(
+                id=record.api_ids[0],
+                name=record.name,
+                match=ClauseEquals(equals=record.api_ids[0]),
+                prices=ModelPrice(**prices),
+                prices_checked=date.today(),
+            )
+            # The page repeats a model under other models' related models, normally at the same rates.
+            if models.setdefault(model.id, model).prices != model.prices:
+                conflicting.add(model.id)
     for model_id in sorted(conflicting):
         report_manual_update(
             f'Mistral: kept {model_id} unchanged, the pricing page lists it at conflicting rates; update it by hand'
         )
-    return [model for model_id, model in models.items() if model_id not in conflicting]
+    # A model with an unreadable entry keeps its prices, rather than taking them from another entry.
+    return [model for model_id, model in models.items() if model_id not in conflicting | unreadable]
 
 
 def main(provider_path: Path | None = None) -> None:

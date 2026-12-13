@@ -5,6 +5,7 @@ import json
 import logging
 import threading
 from dataclasses import dataclass, field
+from importlib.metadata import version as _metadata_version
 from time import time
 from types import TracebackType
 
@@ -20,9 +21,8 @@ __all__ = (
 )
 
 logger = logging.getLogger('genai-prices')
-DEFAULT_UPDATE_URL = (
-    'https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v2/data.json'
-)
+DEFAULT_UPDATE_URL = 'https://genai-prices.pydantic.dev/v1/prices'
+_USER_AGENT = f'genai-prices-python/{_metadata_version("genai_prices")}'
 
 
 def wait_prices_updated_sync(timeout: float | None = None) -> bool:
@@ -75,6 +75,10 @@ class UpdatePrices:
     """The timeout for HTTP requests."""
     _started: bool = field(default=False, init=False, repr=False, compare=False)
     """Whether this instance currently counts towards keeping the shared thread running."""
+    _last_fetch: tuple[str, str, data_snapshot.DataSnapshot] | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
+    """The URL, ETag and snapshot of the last fetch whose response had an ETag."""
 
     def start(self, *, wait: bool | float = False):
         """Start this instance and keep the background task running.
@@ -128,17 +132,30 @@ class UpdatePrices:
         self.stop()
 
     def fetch(self) -> data_snapshot.DataSnapshot | None:
-        """Fetches the latest provider data from the configured URL."""
+        """Fetches the latest provider data from the configured URL.
+
+        Returns the previously fetched snapshot when the server answers `304 Not Modified`.
+        """
         from .types import _providers_from_raw  # pyright: ignore[reportPrivateUsage]
 
-        r = httpx2.get(self.url, timeout=self.request_timeout)
+        url = self.url
+        last_fetch = self._last_fetch if self._last_fetch is not None and self._last_fetch[0] == url else None
+        headers = {'User-Agent': _USER_AGENT}
+        if last_fetch is not None:
+            headers['If-None-Match'] = last_fetch[1]
+        r = httpx2.get(url, headers=headers, timeout=self.request_timeout)
+        if r.status_code == 304 and last_fetch is not None:
+            return last_fetch[2]
         r.raise_for_status()
         raw_payload = json.loads(r.content)
         if not isinstance(raw_payload, list):
             raise ValueError('Expected fetched prices payload to be a provider array')
 
         providers = _providers_from_raw(raw_payload)
-        return data_snapshot.DataSnapshot(providers, from_auto_update=True)
+        snapshot = data_snapshot.DataSnapshot(providers, from_auto_update=True)
+        if etag := r.headers.get('ETag'):
+            self._last_fetch = (url, etag, snapshot)
+        return snapshot
 
 
 @dataclass

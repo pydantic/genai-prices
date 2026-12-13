@@ -1,6 +1,7 @@
 import * as fs from 'fs'
 import * as path from 'path'
 
+import { version } from '../../package.json'
 import { calcPrice, Provider, updatePrices, waitForUpdate } from '../index'
 
 // You can bump this to a longer TTL if you want to cache the data for longer
@@ -30,12 +31,19 @@ updatePrices(async ({ remoteDataUrl, setProviderData }) => {
 
   try {
     console.log('fetching fresh genai-prices data')
-    const dataPromise = fetch(remoteDataUrl, { cache: 'no-store' }).then(async (response) => {
+    const dataPromise = fetch(remoteDataUrl, {
+      cache: 'no-store',
+      headers: { 'User-Agent': `genai-prices-js/${version}` },
+    }).then(async (response) => {
+      if (!response.ok) {
+        throw new Error(`genai-prices data download failed: ${String(response.status)}`)
+      }
       return (await response.json()) as Provider[]
     })
     setProviderData(dataPromise)
+    const freshData = await dataPromise
     try {
-      await fs.promises.writeFile(GENAI_DATA_FILE, JSON.stringify(await dataPromise, null, 2))
+      await fs.promises.writeFile(GENAI_DATA_FILE, JSON.stringify(freshData, null, 2))
     } catch (writeError) {
       console.warn('Failed to write fresh data to file, will use it only in memory:', writeError)
     }

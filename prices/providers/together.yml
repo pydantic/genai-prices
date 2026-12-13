@@ -661,6 +661,21 @@ models:
       input_mtok: 0.2
       output_mtok: 0.2
 
+  - id: stepfun-ai/Step-5
+    name: Step 5
+    match:
+      equals: stepfun-ai/Step-5
+    context_window: 1000000
+    prices_checked: 2026-12-03
+    price_comments: >-
+      Rates, API model string and 1M context window from https://www.together.ai/models/step-5 and
+      https://www.together.ai/pricing. The serverless catalog (https://docs.together.ai/docs/serverless/models)
+      does not list this model yet.
+    prices:
+      input_mtok: 1
+      cache_read_mtok: 0.1
+      output_mtok: 2.7
+
   - id: teknium/OpenHermes-2-Mistral-7B
     match:
       equals: teknium/OpenHermes-2-Mistral-7B

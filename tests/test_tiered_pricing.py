@@ -9,6 +9,8 @@ from genai_prices import Usage, calc_price, types
 from genai_prices.data_snapshot import DataSnapshot
 from genai_prices.update_prices import UpdatePrices
 
+from .prices_as_of import PRICES_AS_OF
+
 pytestmark = pytest.mark.anyio
 
 
@@ -75,7 +77,12 @@ def test_claude_sonnet_4_5_tiered_pricing_below_threshold():
     Calculation for 100,000 tokens:
     - All tokens at base price: (3 * 100,000) / 1,000,000 = $0.30
     """
-    price = calc_price(Usage(input_tokens=100_000), model_ref='claude-sonnet-4.5', provider_id='anthropic')
+    price = calc_price(
+        Usage(input_tokens=100_000),
+        model_ref='claude-sonnet-4.5',
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('0.3'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -94,7 +101,12 @@ def test_claude_sonnet_4_5_tiered_pricing_above_threshold():
     Calculation for 1,000,000 tokens:
     - ALL tokens at tier price: (6 * 1,000,000) / 1,000,000 = $6.00
     """
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref='claude-sonnet-4.5', provider_id='anthropic')
+    price = calc_price(
+        Usage(input_tokens=1_000_000),
+        model_ref='claude-sonnet-4.5',
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('6'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -110,7 +122,12 @@ def test_claude_sonnet_4_5_tiered_pricing_at_threshold():
     - Threshold is '> 200000', so exactly 200K still uses base price
     - All tokens at base price: (3 * 200,000) / 1,000,000 = $0.60
     """
-    price = calc_price(Usage(input_tokens=200_000), model_ref='claude-sonnet-4.5', provider_id='anthropic')
+    price = calc_price(
+        Usage(input_tokens=200_000),
+        model_ref='claude-sonnet-4.5',
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('0.6'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -126,7 +143,12 @@ def test_claude_sonnet_4_5_tiered_pricing_just_above_threshold():
     - Threshold crossed, so ALL tokens pay tier price
     - ALL tokens at tier price: (6 * 200,001) / 1,000,000 = $1.200006
     """
-    price = calc_price(Usage(input_tokens=200_001), model_ref='claude-sonnet-4.5', provider_id='anthropic')
+    price = calc_price(
+        Usage(input_tokens=200_001),
+        model_ref='claude-sonnet-4.5',
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('1.200006'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -154,6 +176,7 @@ def test_claude_sonnet_4_5_with_output_below_threshold():
         Usage(input_tokens=100_000, output_tokens=100_000),
         model_ref='claude-sonnet-4.5',
         provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == snapshot(Decimal('0.3'))
@@ -182,6 +205,7 @@ def test_claude_sonnet_4_5_with_output_above_threshold():
         Usage(input_tokens=300_000, output_tokens=100_000),
         model_ref='claude-sonnet-4.5',
         provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == snapshot(Decimal('1.8'))
@@ -201,7 +225,9 @@ def test_openai_gpt_5_4_tiered_pricing_below_threshold():
     Calculation for 200,000 tokens:
     - All tokens at base price: (2.5 * 200,000) / 1,000,000 = $0.50
     """
-    price = calc_price(Usage(input_tokens=200_000), model_ref='gpt-5.4', provider_id='openai')
+    price = calc_price(
+        Usage(input_tokens=200_000), model_ref='gpt-5.4', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == snapshot(Decimal('0.5'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -220,7 +246,9 @@ def test_openai_gpt_5_4_tiered_pricing_above_threshold():
     Calculation for 500,000 tokens:
     - ALL tokens at tier price: (5 * 500,000) / 1,000,000 = $2.50
     """
-    price = calc_price(Usage(input_tokens=500_000), model_ref='gpt-5.4', provider_id='openai')
+    price = calc_price(
+        Usage(input_tokens=500_000), model_ref='gpt-5.4', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == snapshot(Decimal('2.5'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -248,6 +276,7 @@ def test_openai_gpt_5_4_tiered_pricing_with_output():
         Usage(input_tokens=300_000, output_tokens=100_000),
         model_ref='gpt-5.4',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == snapshot(Decimal('1.5'))
@@ -273,6 +302,7 @@ def test_openai_gpt_5_4_tiered_pricing_with_cache():
         Usage(input_tokens=100_000, cache_read_tokens=100_000),
         model_ref='gpt-5.4',
         provider_id='openai',
+        genai_request_timestamp=PRICES_AS_OF,
     )
 
     assert price.input_price == snapshot(Decimal('0.025'))
@@ -347,7 +377,12 @@ def test_google_gemini_tiered_pricing_below_threshold():
     Calculation for 100,000 tokens:
     - All tokens at base price: (0.075 * 100,000) / 1,000,000 = $0.0075
     """
-    price = calc_price(Usage(input_tokens=100_000), model_ref='gemini-1.5-flash', provider_id='google')
+    price = calc_price(
+        Usage(input_tokens=100_000),
+        model_ref='gemini-1.5-flash',
+        provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('0.0075'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -366,7 +401,12 @@ def test_google_gemini_tiered_pricing_above_threshold():
     Calculation for 500,000 tokens:
     - Threshold crossed, ALL tokens at tier price: (0.15 * 500,000) / 1,000,000 = $0.075
     """
-    price = calc_price(Usage(input_tokens=500_000), model_ref='gemini-1.5-flash', provider_id='google')
+    price = calc_price(
+        Usage(input_tokens=500_000),
+        model_ref='gemini-1.5-flash',
+        provider_id='google',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
 
     assert price.input_price == snapshot(Decimal('0.075'))
     assert price.output_price == snapshot(Decimal('0'))
@@ -387,6 +427,7 @@ def test_multi_tier_base_pricing():
             Usage(input_tokens=50_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('0.05'))
@@ -406,6 +447,7 @@ def test_multi_tier_at_base_threshold():
             Usage(input_tokens=100_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('0.1'))
@@ -425,6 +467,7 @@ def test_multi_tier_first_tier():
             Usage(input_tokens=200_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('0.4'))
@@ -444,6 +487,7 @@ def test_multi_tier_at_second_threshold():
             Usage(input_tokens=500_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('1'))
@@ -463,6 +507,7 @@ def test_multi_tier_second_tier():
             Usage(input_tokens=750_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('2.25'))
@@ -482,6 +527,7 @@ def test_multi_tier_at_third_threshold():
             Usage(input_tokens=1_000_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('3'))
@@ -501,6 +547,7 @@ def test_multi_tier_third_tier():
             Usage(input_tokens=2_000_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('10'))
@@ -529,6 +576,7 @@ def test_multi_tier_with_output_base_tier():
             Usage(input_tokens=50_000, output_tokens=10_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('0.05'))
@@ -557,6 +605,7 @@ def test_multi_tier_with_output_second_tier():
             Usage(input_tokens=600_000, output_tokens=250_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('1.8'))
@@ -585,6 +634,7 @@ def test_multi_tier_with_output_highest_tier():
             Usage(input_tokens=1_500_000, output_tokens=500_000),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('7.5'))
@@ -606,6 +656,7 @@ def test_multi_tier_boundary_transitions():
             Usage(input_tokens=100_001),
             model_ref='mock-multi-tier',
             provider_id='mock-provider',
+            genai_request_timestamp=PRICES_AS_OF,
         )
 
     assert price.input_price == snapshot(Decimal('0.200002'))
