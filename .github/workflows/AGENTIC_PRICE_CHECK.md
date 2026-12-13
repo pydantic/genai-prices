@@ -10,7 +10,7 @@ gh variable set AGENTIC_WORKFLOWS_ENABLED --body true
 gh workflow run agentic-price-check.lock.yml
 ```
 
-This [gh-aw](https://github.com/github/gh-aw) workflow schedules a check of all twenty-six covered provider records
+This [gh-aw](https://github.com/github/gh-aw) workflow schedules a check of all twenty-seven covered provider records
 each Monday at 06:00 UTC and supports manual dispatch. The same invocation also revisits pending requested-model rollouts from Genie Pricer. See the [gh-aw schedule syntax] and
 [GitHub Actions schedule syntax]. The workflow combines
 verified new models and rate changes into one ready-for-review PR titled `Update provider prices`. Scheduled runs target

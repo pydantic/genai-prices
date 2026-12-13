@@ -93,6 +93,7 @@ safe-outputs:
       - prices/providers/ovhcloud.yml
       - prices/providers/perplexity.yml
       - prices/providers/quicksilverpro.yml
+      - prices/providers/sambanova.yml
       - prices/providers/together.yml
       - prices/providers/typesafe.yml
       - prices/providers/voyageai.yml

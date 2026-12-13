@@ -281,3 +281,17 @@ providers:
       rows as unchecked. The page publishes no cached-input rate, so leave the recorded cache_read_mtok unchecked. Exclude
       burst pricing, included minutes, plan fees, and every non-Realtime product. The pricing page is not a complete catalog,
       so do not infer removals from it.
+
+  - name: SambaNova
+    file: prices/providers/sambanova.yml
+    scope: SambaCloud developer-account models priced per token.
+    sources:
+      - https://api.sambanova.ai/v1/models
+      - https://cloud.sambanova.ai/plans/pricing
+      - https://docs.sambanova.ai/docs/en/models/sambacloud-models
+    notes: >-
+      The unauthenticated /v1/models response is the catalog and pricing source. Its prompt, input_cache_read, and completion
+      values are USD per token, so multiply them by 1,000,000 before comparing with input_mtok, cache_read_mtok, and
+      output_mtok. Ignore input_cache_write while it is zero. All four listed models are Preview models; compare only those
+      IDs. Reasoning tokens use the completion rate. Use the supported-models page for context windows, and do not infer
+      removals from either page beyond the four IDs the API returns.
