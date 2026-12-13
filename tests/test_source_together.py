@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -44,6 +45,39 @@ def test_together_parses_chat_models_and_skips_free_ones() -> None:
         ModelPrice(input_mtok=Decimal('0.042')),
     ]
     assert models[0].prices_checked == date.today()
+
+
+@pytest.mark.parametrize('input_cell', [r'\$0.042', 'Free'])
+def test_together_reports_free_cells_that_would_leave_a_paid_rate(
+    input_cell: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    provider_path = tmp_path / 'together.yml'
+    provider_path.write_text(
+        """\
+id: together
+name: Together AI
+api_pattern: 'https://api.together.xyz'
+models:
+  - id: together/Tev1-4B
+    match:
+      equals: together/Tev1-4B
+    prices:
+      input_mtok: 0.042
+      cache_read_mtok: 0.01
+      output_mtok: 0.10
+"""
+    )
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    markdown = MODELS_MARKDOWN.replace(r'\$0.042', input_cell)
+    monkeypatch.setattr(source_together, 'get_markdown', lambda _: markdown)
+    monkeypatch.setattr(source_together, 'MIN_MODEL_COUNT', 1)
+    source_together.main(provider_path)
+
+    fields = 'input, output' if input_cell == 'Free' else 'output'
+    assert notes.read_text() == (
+        f'Together lists {fields} as Free for together/Tev1-4B; record the free rate by hand\n'
+    )
 
 
 @pytest.mark.parametrize(
