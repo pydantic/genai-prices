@@ -31768,6 +31768,17 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseEquals(equals='gpt-6.3-astra'),
+                name='GPT-6.3 Astra',
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=200000, price=Decimal('16'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=200000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=200000, price=Decimal('60'))]),
+                ),
+            ),
+            ModelInfo(
                 id='gpt-oss-120b',
                 match=ClauseEquals(equals='gpt-oss-120b'),
                 name='GPT-OSS 120B',

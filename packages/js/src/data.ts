@@ -56745,6 +56745,43 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          equals: 'gpt-6.3-astra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 200000,
+                price: 16,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 200000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 200000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
         id: 'gpt-oss-120b',
         name: 'GPT-OSS 120B',
         match: {
