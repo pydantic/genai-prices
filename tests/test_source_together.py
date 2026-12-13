@@ -5,6 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+import time_machine
 
 from prices import source_together
 from prices.prices_types import ModelPrice, Provider
@@ -110,6 +111,47 @@ def test_together_does_not_report_a_future_paid_rate_as_active(tmp_path: Path, m
     models = source_together.parse_models_markdown(MODELS_MARKDOWN, provider=provider)
     assert any(model.id == 'together/Tev1-4B' for model in models)
     assert not notes.exists()
+
+
+@pytest.mark.parametrize(
+    ('start', 'end', 'when', 'expect_note'),
+    [
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-13T22:59:59Z', False),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-13T23:00:00Z', True),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-14T00:59:59Z', True),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-14T01:00:00Z', False),
+        ('10:00:00Z', '12:00:00Z', '2026-12-13T11:00:00Z', True),
+        ('10:00:00Z', '12:00:00Z', '2026-12-13T12:00:00Z', False),
+    ],
+)
+def test_together_respects_the_current_daily_rate(
+    start: str, end: str, when: str, expect_note: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    provider = Provider.model_validate(
+        {
+            'id': 'together',
+            'name': 'Together AI',
+            'api_pattern': 'https://api.together.xyz',
+            'models': [
+                {
+                    'id': 'together/Tev1-4B',
+                    'match': {'equals': 'together/Tev1-4B'},
+                    'prices': [
+                        {'prices': {'input_mtok': Decimal('0.042')}},
+                        {
+                            'constraint': {'start_time': start, 'end_time': end},
+                            'prices': {'output_mtok': Decimal('0.10')},
+                        },
+                    ],
+                }
+            ],
+        }
+    )
+    with time_machine.travel(when, tick=False):
+        source_together.parse_models_markdown(MODELS_MARKDOWN, provider=provider)
+    assert notes.exists() == expect_note
 
 
 @pytest.mark.parametrize(
