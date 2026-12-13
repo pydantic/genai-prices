@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
 from prices import source_together
-from prices.prices_types import ModelPrice
+from prices.prices_types import ModelPrice, Provider
 
 from .fixtures import ProviderSnapshot
 
@@ -70,7 +70,11 @@ models:
     notes = tmp_path / 'notes.txt'
     monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
     markdown = MODELS_MARKDOWN.replace(r'\$0.042', input_cell)
-    monkeypatch.setattr(source_together, 'get_markdown', lambda _: markdown)
+
+    def get_markdown(_url: str) -> str:
+        return markdown
+
+    monkeypatch.setattr(source_together, 'get_markdown', get_markdown)
     monkeypatch.setattr(source_together, 'MIN_MODEL_COUNT', 1)
     source_together.main(provider_path)
 
@@ -78,6 +82,34 @@ models:
     assert notes.read_text() == (
         f'Together lists {fields} as Free for together/Tev1-4B; record the free rate by hand\n'
     )
+
+
+def test_together_does_not_report_a_future_paid_rate_as_active(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    provider = Provider.model_validate(
+        {
+            'id': 'together',
+            'name': 'Together AI',
+            'api_pattern': 'https://api.together.xyz',
+            'models': [
+                {
+                    'id': 'together/Tev1-4B',
+                    'match': {'equals': 'together/Tev1-4B'},
+                    'prices': [
+                        {'prices': {'input_mtok': Decimal('0.042')}},
+                        {
+                            'constraint': {'start_date': date.today() + timedelta(days=1)},
+                            'prices': {'output_mtok': Decimal('0.10')},
+                        },
+                    ],
+                }
+            ],
+        }
+    )
+    models = source_together.parse_models_markdown(MODELS_MARKDOWN, provider=provider)
+    assert any(model.id == 'together/Tev1-4B' for model in models)
+    assert not notes.exists()
 
 
 @pytest.mark.parametrize(

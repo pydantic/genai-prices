@@ -67,8 +67,6 @@ def _report_free_rates(provider: Provider, model_id: str, cells: tuple[str, str,
             for entry in current
             if not isinstance(entry.constraint, StartDateConstraint) or entry.constraint.start_date <= today
         ]
-        if not active:
-            return
         current = active[-1]
     fields = [
         label
