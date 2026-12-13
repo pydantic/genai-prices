@@ -981,7 +981,6 @@ models:
           - start: 272000
             price: 15
 
-
   - id: global.openai.gpt-6.3-astra
     name: GPT-6.3 Astra (global)
     match:
@@ -2571,7 +2570,6 @@ models:
         tiers:
           - start: 272000
             price: 16.5
-
 
   - id: regional.openai.gpt-6.3-astra
     name: GPT-6.3 Astra (regional)
