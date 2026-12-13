@@ -106,6 +106,7 @@ MODEL_IDS: dict[str, dict[str, tuple[str, str | None]]] = {
                 'OpenAI GPT-6 Astra': 'openai.gpt-6-astra',
                 'OpenAI GPT-6.2 Astra': 'openai.gpt-6.2-astra',
                 'OpenAI GPT-6.2 Sol': 'openai.gpt-6.2-sol',
+                'OpenAI GPT-6.3 Astra': 'openai.gpt-6.3-astra',
             }.items()
         },
         'Palmyra X4': ('writer.palmyra-x4-v1:0', None),
