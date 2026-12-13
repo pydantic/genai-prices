@@ -84,6 +84,20 @@ describe('genai-prices CLI', () => {
     expect(claudeV1).not.toContain('Context Window')
   })
 
+  it('keeps the model suffix after the provider separator', async () => {
+    const { code, stderr, stdout } = await runCli(
+      'calc',
+      'openai:gpt-4o:extended',
+      '--input-tokens=1000000',
+      `--timestamp=${PRICES_AS_OF.toISOString()}`
+    )
+
+    expect({ code, stderr }).toEqual({ code: 0, stderr: '' })
+    const extended = calcPrice({ input_tokens: 1_000_000 }, 'gpt-4o:extended', { providerId: 'openai', timestamp: PRICES_AS_OF })
+    expect(stdout).toContain('Model: GPT-4o (extended)\n')
+    expect(stdout).toContain(`Total Price: $${String(extended?.total_price)}\n`)
+  })
+
   it('prices a bare model name without the calc command', async () => {
     const { code, stdout } = await runCli('gpt-4o', '--input-tokens', '1000', `--timestamp=${PRICES_AS_OF.toISOString()}`)
 
