@@ -10,7 +10,7 @@ import httpx2
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
-from prices.utils import package_dir
+from prices.utils import html_table_rows, package_dir
 
 PRICING_URL = 'https://docs.arcee.ai/get-started/pricing.md'
 MIN_MODEL_COUNT = 6
@@ -33,7 +33,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     seen_ids: set[str] = set()
     duplicates: set[str] = set()
     unreadable: set[str] = set()
-    for row in re.findall(r'<tr>(.*?)</tr>', section_match.group(1), flags=re.DOTALL):
+    for row in html_table_rows(section_match.group(1)):
         with skipping_unreadable_row('Arcee', unreadable) as source_row:
             cells = [
                 html.unescape(re.sub(r'<[^>]+>', '', cell)).strip() for cell in re.findall(r'<td[^>]*>(.*?)</td>', row)

@@ -63,6 +63,15 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
     )
 
 
+def test_databricks_parses_pricing_row_with_html_attributes() -> None:
+    row = '<tr><td>Kimi K3 ⌖</td>'
+    attributed_row = '<tr class="price-row" data-note="price > threshold"><td>Kimi K3 ⌖</td>'
+    attributed = TABLE.replace(row, attributed_row, 1)
+    assert source_databricks.parse_page_data(page_data(attributed)) == source_databricks.parse_page_data(
+        page_data(TABLE)
+    )
+
+
 @pytest.mark.parametrize(
     ('data', 'error'),
     [
