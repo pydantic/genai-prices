@@ -37,18 +37,18 @@ The following providers are currently supported:
 - [Anthropic](prices/providers/anthropic.yml) - 29 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 130 models
+- [AWS Bedrock](prices/providers/aws.yml) - 135 models
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
 - [Baseten](prices/providers/baseten.yml) - 24 models
 - [Cerebras](prices/providers/cerebras.yml) - 8 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 58 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
-- [Databricks](prices/providers/databricks.yml) - 21 models
+- [Databricks](prices/providers/databricks.yml) - 23 models
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
-- [Doubleword](prices/providers/doubleword.yml) - 31 models
+- [Doubleword](prices/providers/doubleword.yml) - 32 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 54 models
+- [Fireworks](prices/providers/fireworks.yml) - 57 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
 - [Google](prices/providers/google.yml) - 99 models
 - [Groq](prices/providers/groq.yml) - 38 models
@@ -66,16 +66,16 @@ The following providers are currently supported:
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
 - [Mistral](prices/providers/mistral.yml) - 53 models
-- [Modal](prices/providers/modal.yml) - 12 models
+- [Modal](prices/providers/modal.yml) - 16 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
-- [Novita](prices/providers/novita.yml) - 117 models
-- [OpenAI](prices/providers/openai.yml) - 123 models
+- [Novita](prices/providers/novita.yml) - 118 models
+- [OpenAI](prices/providers/openai.yml) - 126 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 977 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
-- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
-- [Together AI](prices/providers/together.yml) - 101 models
+- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 89 models
+- [Together AI](prices/providers/together.yml) - 102 models
 - [TypeSafe](prices/providers/typesafe.yml) - 2 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
 - [X AI](prices/providers/x_ai.yml) - 22 models
