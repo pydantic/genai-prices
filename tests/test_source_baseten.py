@@ -74,6 +74,45 @@ def test_parse_pricing_page_rejects_a_page_without_the_token_table() -> None:
         source_baseten.parse_pricing_page('<html></html>')
 
 
+def test_parse_pricing_page_reports_a_row_in_a_new_shape_and_reads_the_others(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    page = pricing_page(r'[null,\"$$0.12\",\"$$2.20\"]', GPT_ROW)
+
+    assert source_baseten.parse_pricing_page(page) == [('GPT OSS 120B', GPT_ROW.removesuffix(']'))]
+    assert capsys.readouterr().out == (
+        'Baseten: skipped a row it cannot read; update it by hand. '
+        'Unexpected Baseten pricing row: [null,\\"$$0.12\\",\\"$$2.20\\"\n'
+    )
+
+
+@pytest.mark.parametrize(
+    ('old', 'new', 'entry'),
+    [
+        ('context:200,', 'context:2e2,', 'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:2e2,maxOutput:200'),
+        (
+            'maxOutput:200}',
+            'maxOutput:200,tags:{new:true}}',
+            'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:200,maxOutput:200,tags:{new:true}',
+        ),
+        (
+            '{model:`GLM 4.7`,slug:`zai-org/GLM-4.7`',
+            '{slug:`zai-org/GLM-4.7`,model:`GLM 4.7`',
+            'slug:`zai-org/GLM-4.7`,model:`GLM 4.7`,context:200,maxOutput:200',
+        ),
+    ],
+)
+def test_parse_catalog_reports_an_entry_in_a_new_shape_and_reads_the_others(
+    old: str, new: str, entry: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = CATALOG_PAGE.replace(old, new)
+
+    assert [model.id for model in source_baseten.parse_catalog(page)] == ['openai/gpt-oss-120b']
+    assert capsys.readouterr().out == (
+        f'Baseten: skipped a row it cannot read; update it by hand. Unexpected Baseten catalog entry: {entry}\n'
+    )
+
+
 def test_parse_models_reports_an_unreadable_row_and_reads_the_others(capsys: pytest.CaptureFixture[str]) -> None:
     page = pricing_page(GLM_ROW.replace('$$2.20', 'Contact us'), GPT_ROW)
 
@@ -87,8 +126,12 @@ def test_parse_models_reports_an_unreadable_row_and_reads_the_others(capsys: pyt
 
 @pytest.mark.parametrize(
     'skipped_row',
-    [GLM_ROW.replace('$$2.20', 'Contact us'), GLM_ROW.replace('$$0.12', '$$0.00')],
-    ids=['unreadable', 'free rate'],
+    [
+        GLM_ROW.replace('$$2.20', 'Contact us'),
+        GLM_ROW.replace('\\"$$0.60\\"', 'null'),
+        GLM_ROW.replace('$$0.12', '$$0.00'),
+    ],
+    ids=['unreadable price', 'row in a new shape', 'free rate'],
 )
 @pytest.mark.parametrize('skipped_first', [True, False], ids=['skipped first', 'readable first'])
 def test_parse_models_keeps_a_model_unchanged_when_one_of_its_rows_is_skipped(

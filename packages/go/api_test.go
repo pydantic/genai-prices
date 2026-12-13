@@ -10,6 +10,11 @@ import (
 	"github.com/pydantic/genai-prices/packages/go"
 )
 
+// pricesAsOf is the request timestamp at which tests price the bundled data. A rate change dated after it leaves their
+// expected prices unchanged, so `Update prices` can add one without breaking the tests (see
+// tests/test_pinned_price_tests.py).
+var pricesAsOf = time.Date(2026, 12, 9, 0, 0, 0, 0, time.UTC)
+
 func TestCalculate(t *testing.T) {
 	calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
 		Usage: genai_prices.Usage{
@@ -43,7 +48,7 @@ func TestQuickSilverLongContextCatalogTiers(t *testing.T) {
 	} {
 		for _, tokens := range []float64{200_000, 200_001} {
 			price, err := genai_prices.Calculate(genai_prices.PriceRequest{Model: test.model, ProviderID: "quicksilverpro",
-				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: tokens, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageOutputTokens: 1_000_000}})
+				Usage: genai_prices.Usage{genai_prices.UsageInputTokens: tokens, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageOutputTokens: 1_000_000}, Timestamp: pricesAsOf})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -68,7 +73,7 @@ func TestCloudflareClairicNativeDecisionResponse(t *testing.T) {
 	if extracted.Model != "clairic" || !maps.Equal(extracted.Usage, genai_prices.Usage{genai_prices.UsageInputTokens: 655, genai_prices.UsageOutputTokens: 0}) {
 		t.Fatalf("unexpected extracted usage: %#v", extracted)
 	}
-	price, err := genai_prices.Calculate(genai_prices.PriceRequest{ProviderID: extracted.ProviderID, Model: extracted.Model, Usage: extracted.Usage})
+	price, err := genai_prices.Calculate(genai_prices.PriceRequest{ProviderID: extracted.ProviderID, Model: extracted.Model, Usage: extracted.Usage, Timestamp: pricesAsOf})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,6 +101,7 @@ func TestCursorGrok47LongContextPrices(t *testing.T) {
 			},
 			Model:      test.model,
 			ProviderID: "cursor",
+			Timestamp:  pricesAsOf,
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -186,6 +192,7 @@ func TestOpenAIDecisionsPricingAndExtraction(t *testing.T) {
 	sharedURL, err := genai_prices.Calculate(genai_prices.PriceRequest{
 		Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1}, Model: "gpt-6-luna",
 		ProviderAPIURL: "https://api.openai.com/v1/decisions",
+		Timestamp:      pricesAsOf,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -196,6 +203,7 @@ func TestOpenAIDecisionsPricingAndExtraction(t *testing.T) {
 
 	_, err = genai_prices.Calculate(genai_prices.PriceRequest{
 		Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1}, Model: "gpt-6-sol", ProviderID: "openai-decisions",
+		Timestamp: pricesAsOf,
 	})
 	if !errors.Is(err, genai_prices.ErrModelNotFound) {
 		t.Fatalf("unsupported sibling model error = %v, want ErrModelNotFound", err)
@@ -233,6 +241,7 @@ func TestOpenAILongContextBoundary(t *testing.T) {
 					Usage:      genai_prices.Usage{genai_prices.UsageInputTokens: boundary.tokens},
 					Model:      test.model,
 					ProviderID: "openai",
+					Timestamp:  pricesAsOf,
 				})
 				if err != nil {
 					t.Fatal(err)
@@ -252,6 +261,7 @@ func TestCalculateTreatsWhitespaceProviderIDAsAbsent(t *testing.T) {
 		Model:          "gpt-5",
 		ProviderID:     "  ",
 		ProviderAPIURL: "https://api.openai.com",
+		Timestamp:      pricesAsOf,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -269,6 +279,7 @@ func TestCalculateReportsUnsupportedUsage(t *testing.T) {
 		},
 		Model:      "gpt-5",
 		ProviderID: "openai",
+		Timestamp:  pricesAsOf,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -325,7 +336,9 @@ func TestCalculateErrors(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			_, err := genai_prices.Calculate(test.request)
+			request := test.request
+			request.Timestamp = pricesAsOf
+			_, err := genai_prices.Calculate(request)
 			if !errors.Is(err, test.target) {
 				t.Fatalf("got %v, want %v", err, test.target)
 			}
@@ -777,6 +790,7 @@ func TestTightenedClaudeOpus5MatchersKeepExistingForms(t *testing.T) {
 	} {
 		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000}, Model: test.model, ProviderID: test.providerID,
+			Timestamp: pricesAsOf,
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -871,6 +885,7 @@ func TestTightenedClaudeSonnet5MatchersKeepExistingForms(t *testing.T) {
 	} {
 		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000}, Model: test.model, ProviderID: test.providerID,
+			Timestamp: pricesAsOf,
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -996,6 +1011,7 @@ func TestDatabricksProviderSelection(t *testing.T) {
 
 	upstream, err := genai_prices.Calculate(genai_prices.PriceRequest{
 		Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1}, Model: "kimi-k3",
+		Timestamp: pricesAsOf,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1012,6 +1028,7 @@ func TestDatabricksProviderSelection(t *testing.T) {
 	} {
 		_, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1}, Model: "databricks-gpt-oss-120b", ProviderAPIURL: providerAPIURL,
+			Timestamp: pricesAsOf,
 		})
 		if !errors.Is(err, genai_prices.ErrProviderNotFound) {
 			t.Fatalf("%s: got %v, want ErrProviderNotFound", providerAPIURL, err)
@@ -1092,6 +1109,7 @@ func TestDatabricksExtractUsage(t *testing.T) {
 		}
 		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Usage: extracted.Usage, Model: extracted.Model, ProviderID: extracted.ProviderID,
+			Timestamp: pricesAsOf,
 		})
 		if err != nil {
 			t.Fatal(err)

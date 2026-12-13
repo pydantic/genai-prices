@@ -62,7 +62,12 @@ fn calculate_allocates_only_its_result() {
     let requests = [
         ("by provider ID", PriceRequest::new("gpt-5", &tokens).with_provider_id("openai").with_timestamp(october)),
         ("inferred provider", PriceRequest::new("claude-sonnet-5", &tokens).with_timestamp(october)),
-        ("by API URL", PriceRequest::new("gpt-5", &tokens).with_provider_api_url("https://api.openai.com/v1")),
+        (
+            "by API URL",
+            PriceRequest::new("gpt-5", &tokens)
+                .with_provider_api_url("https://api.openai.com/v1")
+                .with_timestamp(october),
+        ),
         ("tiered price", PriceRequest::new("gpt-5.4", &tokens).with_provider_id("openai").with_timestamp(october)),
         (
             "price variant",
@@ -72,10 +77,19 @@ fn calculate_allocates_only_its_result() {
                 .with_price_context("service_tier", "flex"),
         ),
         ("fallback provider", PriceRequest::new("gpt-5", &tokens).with_provider_id("azure").with_timestamp(october)),
-        ("LiteLLM route", PriceRequest::new("openai/gpt-5", &tokens).with_provider_id("litellm")),
-        ("missing usage key", PriceRequest::new("gpt-5", &sparse).with_provider_id("openai")),
-        ("lookahead regex", PriceRequest::new("gemini-3.8-flash-tts", &tokens).with_provider_id("google")),
-        ("lookahead regex, last model", PriceRequest::new("mistral-large-4", &tokens).with_provider_id("mistral")),
+        (
+            "LiteLLM route",
+            PriceRequest::new("openai/gpt-5", &tokens).with_provider_id("litellm").with_timestamp(october),
+        ),
+        ("missing usage key", PriceRequest::new("gpt-5", &sparse).with_provider_id("openai").with_timestamp(october)),
+        (
+            "lookahead regex",
+            PriceRequest::new("gemini-3.8-flash-tts", &tokens).with_provider_id("google").with_timestamp(october),
+        ),
+        (
+            "lookahead regex, last model",
+            PriceRequest::new("mistral-large-4", &tokens).with_provider_id("mistral").with_timestamp(october),
+        ),
     ];
     for (name, request) in &requests {
         // Warm up lazily initialised data and per-thread regex caches.
@@ -86,7 +100,7 @@ fn calculate_allocates_only_its_result() {
     }
 
     // IDs that are not already lowercase are copied once each to fold them.
-    let request = PriceRequest::new("GPT-5", &tokens).with_provider_id("OpenAI");
+    let request = PriceRequest::new("GPT-5", &tokens).with_provider_id("OpenAI").with_timestamp(october);
     calculator.calculate(&request).unwrap();
     assert_eq!(allocations_during(|| drop(calculator.calculate(&request).unwrap())), 4);
 }

@@ -18,6 +18,12 @@ pub fn date(year: i32, month: u32, day: u32) -> SystemTime {
     utc(year, month, day, 0, 0, 0)
 }
 
+/// The request timestamp at which tests price the bundled data. A rate change dated after it leaves their expected
+/// prices unchanged, so `Update prices` can add one without breaking the tests (see `tests/test_pinned_price_tests.py`).
+pub fn prices_as_of() -> SystemTime {
+    date(2026, 12, 9)
+}
+
 pub fn usage<const N: usize>(values: [(UsageKey, f64); N]) -> Usage {
     Usage::from(values)
 }

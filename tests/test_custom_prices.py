@@ -11,6 +11,8 @@ from genai_prices import Usage, calc_price, data, types
 from genai_prices.data_snapshot import DataSnapshot, set_custom_snapshot
 from genai_prices.update_prices import UpdatePrices
 
+from .prices_as_of import PRICES_AS_OF
+
 
 class CustomModelPrice(types.ModelPrice):
     sausage_price: Decimal | None = None
@@ -107,6 +109,7 @@ def test_alt_source():
             Usage(input_tokens=1_000_000, output_tokens=1_000_000),
             model_ref='foobar',
             provider_id='testing',
+            genai_request_timestamp=PRICES_AS_OF,
         )
         assert price.input_price == snapshot(Decimal('1'))
         assert price.output_price == snapshot(Decimal('2'))
@@ -116,7 +119,9 @@ def test_alt_source():
         assert price.auto_update_timestamp is None
 
     # Fetched prices stay in use after stop().
-    price = calc_price(Usage(input_tokens=1_000_000), model_ref='foobar', provider_id='testing')
+    price = calc_price(
+        Usage(input_tokens=1_000_000), model_ref='foobar', provider_id='testing', genai_request_timestamp=PRICES_AS_OF
+    )
     assert price.total_price == snapshot(Decimal('1'))
 
 
@@ -127,6 +132,7 @@ def test_alt_source_sausage():
             CustomUsage(sausages=3, input_tokens=1_000_000, output_tokens=1_000_000),
             model_ref='sausage',
             provider_id='testing',
+            genai_request_timestamp=PRICES_AS_OF,
         )
         assert price.input_price == snapshot(Decimal('1'))
         assert price.output_price == snapshot(Decimal('2'))
@@ -145,6 +151,7 @@ def test_extra_source_normal():
             CustomUsage(sausages=3, input_tokens=1_000_000, output_tokens=1_000_000),
             model_ref='gpt-4',
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
         assert price.input_price == snapshot(Decimal('30'))
         assert price.output_price == snapshot(Decimal('60'))
@@ -161,6 +168,7 @@ def test_extra_source_sausage():
             CustomUsage(sausages=3, input_tokens=1_000_000, output_tokens=1_000_000),
             model_ref='gpt-4o',
             provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
         )
         assert price.input_price == snapshot(Decimal('1'))
         assert price.output_price == snapshot(Decimal('2'))
@@ -201,17 +209,21 @@ def test_custom_price_override_gets_original_usage_and_super_prices_registered_f
         prices=BonusModelPrice(input_mtok=Decimal('1'), bonus_price=Decimal('2')),
     )
 
-    price = model.calc_price(BonusUsage(input_tokens=1_000_000, bonus_units=3), provider)
+    price = model.calc_price(
+        BonusUsage(input_tokens=1_000_000, bonus_units=3), provider, genai_request_timestamp=PRICES_AS_OF
+    )
 
     assert price.input_price == Decimal('1')
     assert price.output_price == Decimal('0')
     assert price.total_price == Decimal('7')
 
     # A non-BonusUsage skips the bonus branch, returning only the super() prices.
-    plain_price = model.calc_price(types.Usage(input_tokens=1_000_000), provider)
+    plain_price = model.calc_price(types.Usage(input_tokens=1_000_000), provider, genai_request_timestamp=PRICES_AS_OF)
     assert plain_price.total_price == Decimal('1')
 
-    fractional_price = model.calc_price(BonusUsage(input_tokens=0.5, bonus_units=3), provider)
+    fractional_price = model.calc_price(
+        BonusUsage(input_tokens=0.5, bonus_units=3), provider, genai_request_timestamp=PRICES_AS_OF
+    )
     assert fractional_price.input_price == Decimal('0.0000005')
     assert fractional_price.total_price == Decimal('6.0000005')
 

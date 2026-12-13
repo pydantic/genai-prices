@@ -17,6 +17,8 @@ from prices import prices_types
 from prices.build import load_units
 from prices.export_validation import validate_export_payload
 
+from .prices_as_of import PRICES_AS_OF
+
 FIXTURE: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/price_context.json').read_text())
 
 
@@ -430,7 +432,14 @@ def test_variant_preserves_model_price_subclass() -> None:
     )
     provider = Provider(id='custom', name='Custom', api_pattern='custom', models=[model])
     assert (
-        model.calc_price(Usage(input_tokens=1_000_000), provider, price_context={'service_tier': 'flex'}).total_price
+        model.calc_price(
+            Usage(input_tokens=1_000_000),
+            provider,
+            price_context={'service_tier': 'flex'},
+            genai_request_timestamp=PRICES_AS_OF,
+        ).total_price
         == 3
     )
-    assert model.calc_price(Usage(input_tokens=1_000_000), provider).total_price == 5
+    assert (
+        model.calc_price(Usage(input_tokens=1_000_000), provider, genai_request_timestamp=PRICES_AS_OF).total_price == 5
+    )

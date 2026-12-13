@@ -154,10 +154,38 @@ def test_aws_keeps_models_it_cannot_price_unchanged(capsys: pytest.CaptureFixtur
 
     assert models == [model('meta.llama3-1-8b-instruct-v1:0', input_mtok='0.22')]
     assert capsys.readouterr().out == (
-        'AWS: kept meta.llama3-8b-instruct-v1:0 unchanged, the price list has conflicting input_mtok rates; '
-        'update it by hand\n'
-        'AWS: kept meta.llama3-70b-instruct-v1:0 unchanged, the price list has an unrecognised token usage type '
-        "'llama370bthinkingtokens'; update it by hand\n"
+        'AWS: skipped a row it cannot read for meta.llama3-8b-instruct-v1:0; update it by hand. '
+        'conflicting input_mtok rates\n'
+        'AWS: skipped a row it cannot read for meta.llama3-70b-instruct-v1:0; update it by hand. '
+        "unrecognised token usage type 'llama370bthinkingtokens'\n"
+    )
+
+
+def test_aws_keeps_a_model_with_an_unreadable_sku_unchanged_and_reads_the_others(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rows = [
+        ('Llama 3 8B', 'USE1-Llama3-8B-input-tokens', '1K tokens', '0.0003'),
+        ('Llama 3 8B', 'USE1-Llama3-8B-output-tokens', '1K tokens', 'TBD'),
+        ('Llama 3.1 8B', 'USE1-Llama3-1-8B-input-tokens', '1K tokens', '0.00022'),
+        # A price the importer skips anyway never makes its model unreadable.
+        ('Llama 3.1 8B', 'USE1-Llama3-1-8B-input-tokens-batch', '1K tokens', 'TBD'),
+        ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-input-tokens-standard', '1K tokens', '0.0006'),
+        ('Kimi K3', 'USE1-moonshotai.kimi-k3-mantle-output-tokens-standard', '1K tokens', '0.0025'),
+    ]
+    price_lists = offers(rows, [])
+    del price_lists['AmazonBedrock']['products']['SKU5']['attributes']['usagetype']
+
+    models = source_aws.parse_price_lists(price_lists)
+
+    assert models == [model('meta.llama3-1-8b-instruct-v1:0', input_mtok='0.22')]
+    invalid_price, missing_usage = capsys.readouterr().out.splitlines()
+    assert invalid_price.startswith(
+        'AWS: skipped a row it cannot read for meta.llama3-8b-instruct-v1:0; update it by hand. InvalidOperation: '
+    )
+    assert missing_usage == (
+        'AWS: skipped a row it cannot read for global.moonshotai.kimi-k3, moonshotai.kimi-k3; update it by hand. '
+        "KeyError: 'usagetype'"
     )
 
 

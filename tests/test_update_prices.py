@@ -24,6 +24,8 @@ from genai_prices import (
 from genai_prices.units import _get_registry
 from genai_prices.update_prices import DEFAULT_UPDATE_URL
 
+from .prices_as_of import PRICES_AS_OF
+
 pytestmark = pytest.mark.anyio
 
 
@@ -198,13 +200,20 @@ def test_update_prices_context_manager_updates_and_keeps_snapshot_after_stop(mon
 
     with UpdatePrices() as update_prices:
         assert update_prices.wait(timeout=5)
-        price = calc_price(Usage(input_tokens=1000, output_tokens=100), model_ref='gpt-4o', provider_id='openai')
+        price = calc_price(
+            Usage(input_tokens=1000, output_tokens=100),
+            model_ref='gpt-4o',
+            provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
         assert price.total_price == snapshot(Decimal('0.0035'))
         assert price.auto_update_timestamp is not None
 
     # Fetched prices stay in use after stop() instead of reverting to the bundled data.
     assert data_snapshot._custom_snapshot is not None
-    assert calc_price(Usage(input_tokens=1000), model_ref='gpt-4o', provider_id='openai').auto_update_timestamp
+    assert calc_price(
+        Usage(input_tokens=1000), model_ref='gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    ).auto_update_timestamp
 
 
 def test_wait_prices_updated_sync(monkeypatch: pytest.MonkeyPatch):
