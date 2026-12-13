@@ -3,7 +3,7 @@ name: Doubleword
 id: doubleword
 pricing_urls:
   - https://docs.doubleword.ai/inference-api/models
-api_pattern: 'https://api\.doubleword\.ai'
+api_pattern: 'https://(api\.doubleword\.ai|(gateway-[a-z]+\.pydantic\.dev|gateway\.pydantic\.info)/proxy/doubleword(/|$))'
 price_comments: >-
   Doubleword publishes Realtime, Async, and Batch prices. The standard prices are the Realtime prices.
   The `processing: batch` variants are the Batch (24h) prices, verified on 2026-12-02. Earlier batch
