@@ -37,7 +37,7 @@ The following providers are currently supported:
 - [Anthropic](prices/providers/anthropic.yml) - 29 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 130 models
+- [AWS Bedrock](prices/providers/aws.yml) - 132 models
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
 - [Baseten](prices/providers/baseten.yml) - 24 models
 - [Cerebras](prices/providers/cerebras.yml) - 8 models
