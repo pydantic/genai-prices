@@ -84,7 +84,9 @@ fn pydantic_gateway_provider_url() {
     let usage = usage([(UsageKey::INPUT_TOKENS, 1_000.0)]);
     let price = |url: &str| {
         genai_prices::calculate(
-            &PriceRequest::new("deepseek-ai/DeepSeek-V4.1-Flash", &usage).with_provider_api_url(url),
+            &PriceRequest::new("deepseek-ai/DeepSeek-V4.1-Flash", &usage)
+                .with_provider_api_url(url)
+                .with_timestamp(prices_as_of()),
         )
     };
     for gateway in ["https://gateway-us.pydantic.dev/proxy", "https://gateway.pydantic.info/proxy"] {

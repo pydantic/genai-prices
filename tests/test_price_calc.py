@@ -3649,8 +3649,10 @@ def test_provider_api_url_matches_at_the_start_of_the_url():
 @pytest.mark.parametrize('host', ['gateway-eu.pydantic.dev', 'gateway.pydantic.info'])
 def test_pydantic_gateway_uses_upstream_prices(host: str, route: str, provider_id: str, model: str):
     usage = Usage(input_tokens=1_000, output_tokens=100)
-    expected = calc_price(usage, model, provider_id=provider_id)
-    price = calc_price(usage, model, provider_api_url=f'https://{host}/proxy/{route}')
+    expected = calc_price(usage, model, provider_id=provider_id, genai_request_timestamp=PRICES_AS_OF)
+    price = calc_price(
+        usage, model, provider_api_url=f'https://{host}/proxy/{route}', genai_request_timestamp=PRICES_AS_OF
+    )
     assert price.provider.id == provider_id
     assert price.total_price == expected.total_price
 
@@ -3667,7 +3669,7 @@ def test_pydantic_gateway_uses_upstream_prices(host: str, route: str, provider_i
 )
 def test_pydantic_gateway_does_not_guess_custom_routes(url: str):
     with pytest.raises(LookupError, match='Unable to find provider'):
-        calc_price(Usage(input_tokens=1_000), 'gpt-4o', provider_api_url=url)
+        calc_price(Usage(input_tokens=1_000), 'gpt-4o', provider_api_url=url, genai_request_timestamp=PRICES_AS_OF)
 
 
 @pytest.mark.parametrize(
