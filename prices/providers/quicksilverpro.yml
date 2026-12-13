@@ -1430,7 +1430,7 @@ models:
       input_mtok: 1
       cache_read_mtok: 0.1
       output_mtok: 2.7
-    prices_checked: 2026-12-13
+    prices_checked: 2026-11-24
 
   - id: trio-spark-v1.3
     name: Trio-Spark v1.3
