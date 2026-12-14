@@ -26333,6 +26333,9 @@ export const data: Provider[] = [
             {
               equals: 'deepseek/deepseek-v4.1-flash-1017',
             },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1214',
+            },
           ],
         },
         context_window: 1048576,
@@ -56134,6 +56137,19 @@ export const data: Provider[] = [
           input_mtok: 0.098,
           cache_read_mtok: 0.00294,
           output_mtok: 0.294,
+        },
+      },
+      {
+        id: 'deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-v4.1-flash-1214',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.165,
+          cache_read_mtok: 0.0033,
+          output_mtok: 0.66,
         },
       },
       {

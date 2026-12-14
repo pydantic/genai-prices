@@ -357,6 +357,17 @@ models:
       output_mtok: 0.294
     prices_checked: 2026-12-14
 
+  - id: deepseek-v4.1-flash-1214
+    name: DeepSeek V4.1 Flash 1214
+    match:
+      equals: deepseek-v4.1-flash-1214
+    context_window: 1048576
+    prices:
+      input_mtok: 0.165
+      cache_read_mtok: 0.0033
+      output_mtok: 0.66
+    prices_checked: 2026-12-14
+
   - id: ergo-1.0
     name: Amazon Ergo
     match:

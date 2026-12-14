@@ -74,7 +74,7 @@ The following providers are currently supported:
 - [OpenRouter](prices/providers/openrouter.yml) - 978 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
-- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 90 models
+- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 91 models
 - [Together AI](prices/providers/together.yml) - 102 models
 - [TypeSafe](prices/providers/typesafe.yml) - 2 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models

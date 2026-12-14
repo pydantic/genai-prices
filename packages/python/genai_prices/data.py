@@ -15156,6 +15156,7 @@ providers: list[Provider] = [
                         ClauseEquals(equals='deepseek/deepseek-v4.1-flash-dst'),
                         ClauseEquals(equals='deepseek/deepseek-v4.1-flash-p'),
                         ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1214'),
                     ]
                 ),
                 name='DeepSeek V4.1 Flash',
@@ -31447,6 +31448,15 @@ providers: list[Provider] = [
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.098'), cache_read_mtok=Decimal('0.00294'), output_mtok=Decimal('0.294')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4.1-flash-1214',
+                match=ClauseEquals(equals='deepseek-v4.1-flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.165'), cache_read_mtok=Decimal('0.0033'), output_mtok=Decimal('0.66')
                 ),
             ),
             ModelInfo(

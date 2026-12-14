@@ -191,6 +191,7 @@ models:
         - equals: deepseek/deepseek-v4.1-flash-dst
         - equals: deepseek/deepseek-v4.1-flash-p
         - equals: deepseek/deepseek-v4.1-flash-1017
+        - equals: deepseek/deepseek-v4.1-flash-1214
     context_window: 1048576
     prices:
       input_mtok: 0.3
