@@ -23919,7 +23919,6 @@ export const data: Provider[] = [
       {
         id: 'MiniMax-M4-Highspeed',
         name: 'MiniMax-M4-Highspeed',
-        description: 'High-speed version of MiniMax-M4 with the same performance and \\~2–3x output speed. Pay-as-you-go only.',
         match: {
           or: [
             {
@@ -23930,7 +23929,6 @@ export const data: Provider[] = [
             },
           ],
         },
-        context_window: 1000000,
         prices: {
           input_mtok: 1.6,
           cache_read_mtok: 0.1,
