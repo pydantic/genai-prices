@@ -7513,6 +7513,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: '@cf/cloudflare/clef-2',
+            },
+            {
+              equals: 'clef-2',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          'Input only, $0.24 per million tokens; decision model output is free. https://developers.cloudflare.com/workers-ai/models/clef-2/',
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: '@cf/cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -7618,6 +7638,21 @@ export const data: Provider[] = [
         match: {
           equals: '@cf/deepseek-ai/deepseek-v4.1-flash-1017',
         },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
+        id: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output). Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/',
         prices: {
           input_mtok: 0.3,
           cache_read_mtok: 0.006,
@@ -9986,16 +10021,40 @@ export const data: Provider[] = [
         id: 'deepseek-ai/DeepSeek-V4.1-Flash',
         name: 'DeepSeek V4.1 Flash',
         match: {
-          or: [
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
-            },
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
-            },
-          ],
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
         },
         price_comments: 'Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.3,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
         prices: {
           input_mtok: 0.15,
           cache_read_mtok: 0.01,
@@ -37214,6 +37273,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: 'cloudflare/clef-2',
+            },
+            {
+              equals: 'cloudflare/clef-2-20261211',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{8}$',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          "Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints, https://developers.cloudflare.com/workers-ai/models/clef-2/",
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: 'cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -38350,6 +38435,34 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'deepseek/deepseek-v4.1-flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1017',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261017',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.045,
+          cache_read_mtok: 0.0025,
+          output_mtok: 0.25,
+        },
+      },
+      {
         id: 'deepseek/deepseek-v4.1-flash-1017:batch',
         name: 'DeepSeek V4.1 Flash 1017 (batch)',
         match: {
@@ -38360,6 +38473,34 @@ export const data: Provider[] = [
           input_mtok: 0.011,
           cache_read_mtok: 0.002,
           output_mtok: 0.2,
+        },
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1214',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261214',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output; Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
         },
       },
       {
