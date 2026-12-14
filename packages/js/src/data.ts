@@ -7710,6 +7710,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        name: 'deepseek-v4.1-flash-1214',
+        match: {
+          equals: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: '@cf/google/embeddinggemma-2',
         name: 'embeddinggemma-2',
         match: {

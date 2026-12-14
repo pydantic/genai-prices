@@ -4457,6 +4457,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+                match=ClauseEquals(equals='@cf/deepseek-ai/deepseek-v4.1-flash-1214'),
+                name='deepseek-v4.1-flash-1214',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='@cf/google/embeddinggemma-2',
                 match=ClauseEquals(equals='@cf/google/embeddinggemma-2'),
                 name='embeddinggemma-2',
