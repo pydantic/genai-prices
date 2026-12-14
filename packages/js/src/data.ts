@@ -8873,11 +8873,60 @@ export const data: Provider[] = [
             },
           ],
         },
-        price_comments: '4.286 input, 17.143 output and 0.429 cache-read DBU per 1M tokens.',
+        price_comments:
+          '4.286 input, 17.143 output and 0.429 cache-read DBU per 1M tokens. Retired on 2026-11-19, replaced by DeepSeek V4.1 Flash (1017).',
         prices: {
           input_mtok: 0.3,
           cache_read_mtok: 0.03,
           output_mtok: 1.2,
+        },
+        deprecated: true,
+      },
+      {
+        id: 'databricks-deepseek-v4-1-flash-1017',
+        name: 'DeepSeek V4.1 Flash (1017)',
+        match: {
+          or: [
+            {
+              equals: 'databricks-deepseek-v4-1-flash-1017',
+            },
+            {
+              equals: 'system.ai.deepseek-v4-1-flash-1017',
+            },
+            {
+              equals: 'deepseek-ai/deepseek-v4.1-flash-1017',
+            },
+          ],
+        },
+        price_comments: '4.286 input, 17.143 output and 0.1 cache-read DBU per 1M tokens.',
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.007,
+          output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'databricks-deepseek-v4-1-flash-1017-fast',
+        name: 'DeepSeek V4.1 Flash (1017) Fast',
+        match: {
+          or: [
+            {
+              equals: 'databricks-deepseek-v4-1-flash-1017-fast',
+            },
+            {
+              equals: 'system.ai.deepseek-v4-1-flash-1017-fast',
+            },
+            {
+              equals: 'deepseek-ai/deepseek-v4.1-flash-1017-fast',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments: '8.571 input, 34.286 output and 0.2 cache-read DBU per 1M tokens.',
+        prices: {
+          input_mtok: 0.6,
+          cache_read_mtok: 0.014,
+          output_mtok: 2.4,
         },
       },
       {
@@ -8893,12 +8942,13 @@ export const data: Provider[] = [
             },
           ],
         },
-        price_comments: '2 input, 4 output and 0.4 cache-read DBU per 1M tokens.',
+        price_comments: '2 input, 4 output and 0.4 cache-read DBU per 1M tokens. Retired on 2026-11-05.',
         prices: {
           input_mtok: 0.14,
           cache_read_mtok: 0.028,
           output_mtok: 0.28,
         },
+        deprecated: true,
       },
       {
         id: 'databricks-deepseek-v4-pro-0813',

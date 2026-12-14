@@ -5080,9 +5080,41 @@ providers: list[Provider] = [
                     ]
                 ),
                 name='DeepSeek V4.1 Flash',
-                price_comments='4.286 input, 17.143 output and 0.429 cache-read DBU per 1M tokens.',
+                price_comments='4.286 input, 17.143 output and 0.429 cache-read DBU per 1M tokens. Retired on 2026-11-19, replaced by DeepSeek V4.1 Flash (1017).',
+                deprecated=True,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='databricks-deepseek-v4-1-flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-deepseek-v4-1-flash-1017'),
+                        ClauseEquals(equals='system.ai.deepseek-v4-1-flash-1017'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash (1017)',
+                price_comments='4.286 input, 17.143 output and 0.1 cache-read DBU per 1M tokens.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.007'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='databricks-deepseek-v4-1-flash-1017-fast',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-deepseek-v4-1-flash-1017-fast'),
+                        ClauseEquals(equals='system.ai.deepseek-v4-1-flash-1017-fast'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017-fast'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash (1017) Fast',
+                context_window=1048576,
+                price_comments='8.571 input, 34.286 output and 0.2 cache-read DBU per 1M tokens.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.014'), output_mtok=Decimal('2.4')
                 ),
             ),
             ModelInfo(
@@ -5094,7 +5126,8 @@ providers: list[Provider] = [
                     ]
                 ),
                 name='DeepSeek V4 Flash (0731)',
-                price_comments='2 input, 4 output and 0.4 cache-read DBU per 1M tokens.',
+                price_comments='2 input, 4 output and 0.4 cache-read DBU per 1M tokens. Retired on 2026-11-05.',
+                deprecated=True,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.28')
                 ),
