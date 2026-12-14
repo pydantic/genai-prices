@@ -4882,3 +4882,29 @@ def test_december_2026_model_price_variants(
     )
 
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'price_context', 'expected_total'),
+    [
+        ('models/glm-5p3', None, Decimal('5.8')),
+        ('models/glm-5p3', {'service_tier': 'spot'}, Decimal('2.9')),
+        ('models/glm-5p3-spot', None, Decimal('2.9')),
+        ('routers/kimi-k3-spot', None, Decimal('9')),
+        ('routers/kimi-k3-us-spot', None, Decimal('13.5')),
+        ('routers/deepseek-v4p1-flash-1017-flex-spot', None, Decimal('0.375')),
+        ('models/inkling-2-mini', {'service_tier': 'spot'}, Decimal('0.325')),
+        ('models/inkling-2-mini', {'service_tier': 'priority'}, Decimal('0.8125')),
+        ('routers/glm-5p3-fast', None, Decimal('8.7')),
+    ],
+)
+def test_fireworks_spot_pricing(model_ref: str, price_context: dict[str, str] | None, expected_total: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=f'accounts/fireworks/{model_ref}',
+        provider_id='fireworks',
+        genai_request_timestamp=datetime(2026, 12, 14, tzinfo=UTC),
+        price_context=price_context,
+    )
+
+    assert price.total_price == expected_total

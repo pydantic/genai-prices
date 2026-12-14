@@ -10562,11 +10562,24 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/deepseek-v4p1-flash',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.3,
           cache_read_mtok: 0.006,
           output_mtok: 1.2,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.6,
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-v4p1-flash-1017',
@@ -10574,11 +10587,24 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/deepseek-v4p1-flash-1017',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.3,
           cache_read_mtok: 0.006,
           output_mtok: 1.2,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.6,
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-v4p1-flash-1017-flex',
@@ -10586,6 +10612,34 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex',
         },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
+        },
+      },
+      {
+        id: 'deepseek-v4p1-flash-1017-flex-spot',
+        name: 'DeepSeek V4.1 Flash 1017 Flex Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0.0015,
+          output_mtok: 0.3,
+        },
+      },
+      {
+        id: 'deepseek-v4p1-flash-1017-spot',
+        name: 'DeepSeek V4.1 Flash 1017 Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
         prices: {
           input_mtok: 0.15,
           cache_read_mtok: 0.003,
@@ -10632,6 +10686,34 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-v4p1-flash-1017-us-spot',
+        name: 'DeepSeek V4.1 Flash 1017 US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.225,
+          cache_read_mtok: 0.0045,
+          output_mtok: 0.9,
+        },
+      },
+      {
+        id: 'deepseek-v4p1-flash-spot',
+        name: 'DeepSeek V4.1 Flash Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
+        },
+      },
+      {
         id: 'deepseek-v4p1-flash-us',
         name: 'DeepSeek V4.1 Flash US',
         match: {
@@ -10644,15 +10726,56 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-v4p1-flash-us-spot',
+        name: 'DeepSeek V4.1 Flash US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-us-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.225,
+          cache_read_mtok: 0.0045,
+          output_mtok: 0.9,
+        },
+      },
+      {
         id: 'ember-1',
         name: 'Ember-1',
         match: {
           equals: 'accounts/fireworks/models/ember-1',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 3,
           cache_read_mtok: 0.3,
           output_mtok: 15,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 1.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 7.5,
+            },
+          },
+        ],
+      },
+      {
+        id: 'ember-1-spot',
+        name: 'Ember-1 Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/ember-1-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.15,
+          output_mtok: 7.5,
         },
       },
       {
@@ -10749,11 +10872,24 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/glm-5p3',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 1.4,
           cache_read_mtok: 0.26,
           output_mtok: 4.4,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.7,
+              cache_read_mtok: 0.13,
+              output_mtok: 2.2,
+            },
+          },
+        ],
       },
       {
         id: 'glm-5p3-fast',
@@ -10773,10 +10909,51 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/glm-5p3-flash',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.15,
           cache_read_mtok: 0.03,
           output_mtok: 0.5,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.015,
+              output_mtok: 0.25,
+            },
+          },
+        ],
+      },
+      {
+        id: 'glm-5p3-flash-flex-spot',
+        name: 'GLM 5.3 Flash Flex Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-flex-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.0375,
+          cache_read_mtok: 0.0075,
+          output_mtok: 0.125,
+        },
+      },
+      {
+        id: 'glm-5p3-flash-spot',
+        name: 'GLM 5.3 Flash Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.25,
         },
       },
       {
@@ -10792,6 +10969,48 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p3-flash-us-spot',
+        name: 'GLM 5.3 Flash US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-us-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.1125,
+          cache_read_mtok: 0.0225,
+          output_mtok: 0.375,
+        },
+      },
+      {
+        id: 'glm-5p3-flex-spot',
+        name: 'GLM 5.3 Flex Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flex-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.35,
+          cache_read_mtok: 0.065,
+          output_mtok: 1.1,
+        },
+      },
+      {
+        id: 'glm-5p3-spot',
+        name: 'GLM 5.3 Spot',
+        match: {
+          equals: 'accounts/fireworks/models/glm-5p3-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.7,
+          cache_read_mtok: 0.13,
+          output_mtok: 2.2,
+        },
+      },
+      {
         id: 'glm-5p3-us',
         name: 'GLM 5.3 US',
         match: {
@@ -10801,6 +11020,20 @@ export const data: Provider[] = [
           input_mtok: 2.1,
           cache_read_mtok: 0.39,
           output_mtok: 6.6,
+        },
+      },
+      {
+        id: 'glm-5p3-us-spot',
+        name: 'GLM 5.3 US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-us-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 1.05,
+          cache_read_mtok: 0.195,
+          output_mtok: 3.3,
         },
       },
       {
@@ -10856,10 +11089,37 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/hy4-flash',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.07,
           cache_read_mtok: 0.003,
           output_mtok: 0.281,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.035,
+              cache_read_mtok: 0.0015,
+              output_mtok: 0.1405,
+            },
+          },
+        ],
+      },
+      {
+        id: 'hy4-flash-spot',
+        name: 'HY4 Flash Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/hy4-flash-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.035,
+          cache_read_mtok: 0.0015,
+          output_mtok: 0.1405,
         },
       },
       {
@@ -10902,7 +11162,32 @@ export const data: Provider[] = [
               output_mtok: 0.625,
             },
           },
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0075,
+              output_mtok: 0.25,
+            },
+          },
         ],
+      },
+      {
+        id: 'inkling-2-mini-spot',
+        name: 'Inkling 2 Mini Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/inkling-2-mini-spot',
+        },
+        context_window: 1040000,
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0.0075,
+          output_mtok: 0.25,
+        },
       },
       {
         id: 'inkling-2-small',
@@ -11001,6 +11286,18 @@ export const data: Provider[] = [
           cache_read_mtok: 0.3,
           output_mtok: 15,
         },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 1.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 7.5,
+            },
+          },
+        ],
       },
       {
         id: 'kimi-k3-fast',
@@ -11014,6 +11311,21 @@ export const data: Provider[] = [
           input_mtok: 4.5,
           cache_read_mtok: 0.45,
           output_mtok: 22.5,
+        },
+      },
+      {
+        id: 'kimi-k3-spot',
+        name: 'Kimi K3 Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3-spot',
+        },
+        context_window: 1040000,
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.15,
+          output_mtok: 7.5,
         },
       },
       {
@@ -11047,15 +11359,57 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'kimi-k3-us-spot',
+        name: 'Kimi K3 US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3-us-spot',
+        },
+        context_window: 1040000,
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 2.25,
+          cache_read_mtok: 0.225,
+          output_mtok: 11.25,
+        },
+      },
+      {
         id: 'kimi-k3p1-pro',
         name: 'Kimi K3.1 Pro',
         match: {
           equals: 'accounts/fireworks/models/kimi-k3p1-pro',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.1,
+              output_mtok: 5,
+            },
+          },
+        ],
+      },
+      {
+        id: 'kimi-k3p1-pro-spot',
+        name: 'Kimi K3.1 Pro Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 5,
         },
       },
       {
@@ -11068,6 +11422,20 @@ export const data: Provider[] = [
           input_mtok: 2.5,
           cache_read_mtok: 0.25,
           output_mtok: 12.5,
+        },
+      },
+      {
+        id: 'kimi-k3p1-pro-us-spot',
+        name: 'Kimi K3.1 Pro US Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-us-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 1.25,
+          cache_read_mtok: 0.125,
+          output_mtok: 6.25,
         },
       },
       {
@@ -11146,10 +11514,37 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/muse-spark-open',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 1.25,
           cache_read_mtok: 0.15,
           output_mtok: 4.25,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.625,
+              cache_read_mtok: 0.075,
+              output_mtok: 2.125,
+            },
+          },
+        ],
+      },
+      {
+        id: 'muse-spark-open-spot',
+        name: 'Muse Spark Open Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/muse-spark-open-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.625,
+          cache_read_mtok: 0.075,
+          output_mtok: 2.125,
         },
       },
       {
@@ -11161,10 +11556,38 @@ export const data: Provider[] = [
           equals: 'accounts/fireworks/models/nemotron-3-ultra-nvfp4',
         },
         context_window: 262000,
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.6,
           cache_read_mtok: 0.12,
           output_mtok: 2.4,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.3,
+              cache_read_mtok: 0.06,
+              output_mtok: 1.2,
+            },
+          },
+        ],
+      },
+      {
+        id: 'nemotron-3-ultra-nvfp4-spot',
+        name: 'NVIDIA Nemotron 3 Ultra NVFP4 Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot',
+        },
+        context_window: 262000,
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.06,
+          output_mtok: 1.2,
         },
       },
       {
@@ -11173,10 +11596,37 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 0.05,
           cache_read_mtok: 0.01,
           output_mtok: 0.2,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.025,
+              cache_read_mtok: 0.005,
+              output_mtok: 0.1,
+            },
+          },
+        ],
+      },
+      {
+        id: 'nemotron-lightning-3p5-30b-a3b-spot',
+        name: 'NVIDIA Nemotron 3.5 Lightning 30B A3B Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.025,
+          cache_read_mtok: 0.005,
+          output_mtok: 0.1,
         },
       },
       {
@@ -11252,10 +11702,37 @@ export const data: Provider[] = [
         match: {
           equals: 'accounts/fireworks/models/qwen4-max',
         },
+        price_comments: 'Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
         prices: {
           input_mtok: 1.5,
           cache_read_mtok: 0.075,
           output_mtok: 4.5,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'spot',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.0375,
+              output_mtok: 2.25,
+            },
+          },
+        ],
+      },
+      {
+        id: 'qwen4-max-spot',
+        name: 'Qwen 4 Max Spot',
+        match: {
+          equals: 'accounts/fireworks/routers/qwen4-max-spot',
+        },
+        price_comments:
+          'Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.0375,
+          output_mtok: 2.25,
         },
       },
       {
