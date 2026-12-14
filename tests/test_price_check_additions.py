@@ -92,6 +92,27 @@ def test_grok_multi_agent_dated_id_takes_its_published_long_context_rate() -> No
     assert price.total_price == Decimal('5.5')
 
 
+@pytest.mark.parametrize(
+    ('model', 'provider_id', 'total'),
+    [
+        # gemini-4-carbon: $4.00 input, $0.20 cache read and $20.00 output per 1M tokens.
+        ('gemini-4-carbon', 'github-copilot', '20.2'),
+        # Dated ids for GPT-6.2 Astra's variants resolve through the same match rules.
+        ('gpt-6.2-astra-law-2026-11-24', 'github-copilot', '95'),
+        ('gpt-6.2-astra-healthcare-2026-11-24', 'github-copilot', '76'),
+        # gpt-6.3-astra: $8.00 input and $40.00 output per 1M tokens, with long-context tiers.
+        ('gpt-6.3-astra', 'github-copilot', '76'),
+        ('gpt-6.3-astra-2026-12-01', 'github-copilot', '76'),
+    ],
+)
+def test_price_check_copilot_model_ids(model: str, provider_id: str, total: str) -> None:
+    usage = Usage(input_tokens=1_000_000, output_tokens=1_000_000)
+    if model == 'gemini-4-carbon':
+        usage = Usage(input_tokens=1_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000)
+    price = calc_price(usage, model, provider_id=provider_id, genai_request_timestamp=PRICES_AS_OF)
+    assert price.total_price == Decimal(total)
+
+
 @pytest.mark.parametrize('model', ['grok-4.20', 'grok-4.20-multi-agent'])
 @pytest.mark.parametrize(('day', 'total'), [(29, Decimal('12.8')), (30, Decimal('5.5'))])
 def test_grok_4_20_price_cut(model: str, day: int, total: Decimal) -> None:

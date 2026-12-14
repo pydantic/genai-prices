@@ -49,7 +49,7 @@ The following providers are currently supported:
 - [Doubleword](prices/providers/doubleword.yml) - 31 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
 - [Fireworks](prices/providers/fireworks.yml) - 54 models
-- [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
+- [GitHub Copilot](prices/providers/github_copilot.yml) - 52 models
 - [Google](prices/providers/google.yml) - 99 models
 - [Groq](prices/providers/groq.yml) - 38 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
