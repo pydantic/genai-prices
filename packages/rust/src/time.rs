@@ -28,6 +28,23 @@ impl From<SystemTime> for Timestamp {
 }
 
 impl Timestamp {
+    /// The time a request without a timestamp is priced at. A build with `--cfg genai_prices_test_date` uses
+    /// midnight UTC on `GENAI_PRICES_TEST_DATE` when it is set, so the tests can run as of a future price start date.
+    pub(crate) fn now() -> Self {
+        #[cfg(genai_prices_test_date)]
+        {
+            static TEST_DATE: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
+            let test_date = TEST_DATE.get_or_init(|| {
+                let date = std::env::var("GENAI_PRICES_TEST_DATE").ok().filter(|date| !date.is_empty())?;
+                Some(parse_date(&date).expect("GENAI_PRICES_TEST_DATE is a YYYY-MM-DD date"))
+            });
+            if let Some(seconds) = *test_date {
+                return Self { seconds, nanos: 0 };
+            }
+        }
+        Self::from(SystemTime::now())
+    }
+
     /// Seconds since midnight UTC, including the fraction.
     pub(crate) fn utc_seconds_of_day(self) -> f64 {
         #[allow(clippy::cast_precision_loss)] // always below 86,400

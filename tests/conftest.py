@@ -1,5 +1,8 @@
+import os
 import threading
 from collections.abc import Iterator
+from contextlib import nullcontext
+from datetime import UTC, datetime
 from pathlib import Path
 from shutil import copyfile
 
@@ -9,6 +12,17 @@ import time_machine
 from genai_prices.data_snapshot import set_custom_snapshot
 
 from .fixtures import IMPORT_TIME, ProviderSnapshot, provider_snapshots_dir
+
+
+@pytest.fixture(autouse=True, scope='session')
+def run_as_of_test_date() -> Iterator[None]:
+    """Run the session as of midnight UTC on `GENAI_PRICES_TEST_DATE` when it is set.
+
+    `scripts/run_at_future_start_dates.sh` sets it to each future price `start_date`.
+    """
+    date = os.environ.get('GENAI_PRICES_TEST_DATE')
+    with time_machine.travel(datetime.fromisoformat(date).replace(tzinfo=UTC), tick=True) if date else nullcontext():
+        yield
 
 
 @pytest.fixture

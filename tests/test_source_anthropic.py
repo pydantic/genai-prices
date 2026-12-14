@@ -86,6 +86,26 @@ def skipped_for(model_id: str) -> str:
             ['claude-fable-5-1', 'claude-opus-4-0', 'claude-haiku-5-5'],
         ),
         (
+            # A row with an unknown qualifier, such as introductory pricing, is not the model's standard price.
+            PRICING_MARKDOWN.replace('| Claude Haiku 3.5 |', '| Claude Haiku 3.5 (introductory pricing) |'),
+            [
+                f'{skipped_for("claude-3-5-haiku-latest")}Unexpected Anthropic pricing row: '
+                f'| Claude Haiku 3.5 (introductory pricing) | {HAIKU_3_5_RATES}'
+            ],
+            ['claude-fable-5-1', 'claude-opus-4-0', 'claude-haiku-5-5'],
+        ),
+        (
+            # The standard row does not price the model alone when a qualified row of it is unreadable.
+            PRICING_MARKDOWN.replace(
+                '\n\n## Cloud', f'\n| Claude Haiku 3.5 (introductory pricing) | {HAIKU_3_5_RATES}\n\n## Cloud'
+            ),
+            [
+                f'{skipped_for("claude-3-5-haiku-latest")}Unexpected Anthropic pricing row: '
+                f'| Claude Haiku 3.5 (introductory pricing) | {HAIKU_3_5_RATES}'
+            ],
+            ['claude-fable-5-1', 'claude-opus-4-0', 'claude-haiku-5-5'],
+        ),
+        (
             PRICING_MARKDOWN.replace('| $1.60 / MTok |', '|'),
             [
                 f'{skipped_for("claude-3-5-haiku-latest")}Unexpected Anthropic pricing row: '
@@ -167,6 +187,17 @@ def test_anthropic_reports_an_unreadable_row_and_reads_the_others(
 
     assert [model.id for model in models] == model_ids
     assert capsys.readouterr().out == ''.join(f'{note}\n' for note in notes)
+
+
+def test_anthropic_skips_a_limited_availability_model_whatever_its_note_adds(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    markdown = PRICING_MARKDOWN.replace('[limited availability]', '[limited availability in the US]')
+
+    assert source_anthropic.parse_pricing_markdown(markdown) == source_anthropic.parse_pricing_markdown(
+        PRICING_MARKDOWN
+    )
+    assert capsys.readouterr().out == ''
 
 
 @pytest.mark.vcr()

@@ -72,22 +72,10 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
 
 
 def update_arcee_provider(provider_yaml: ProviderYaml, models: list[ModelInfo]) -> tuple[int, int]:
-    if len(models) < MIN_MODEL_COUNT:
-        raise RuntimeError(f'Arcee pricing returned only {len(models)} models; expected at least {MIN_MODEL_COUNT}')
     existing_count = len(provider_yaml.provider.models)
     if len(models) * 2 < existing_count:
         raise RuntimeError(f'Arcee pricing returned only {len(models)} models; tracked provider has {existing_count}')
-
-    models_added = 0
-    models_updated = 0
-    for model in models:
-        matching_model = provider_yaml.provider.find_model(model.id)
-        if matching_model is None:
-            models_added += provider_yaml.add_model(model)
-        else:
-            models_updated += provider_yaml.update_model(matching_model.id, model, set_prices=True)
-    provider_yaml.save()
-    return models_added, models_updated
+    return provider_yaml.upsert_models(models, source='Arcee pricing', min_count=MIN_MODEL_COUNT)
 
 
 def main(provider_path: Path | None = None) -> None:

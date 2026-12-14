@@ -6,6 +6,7 @@ import type { Provider } from '../types'
 import { data } from '../data'
 import { matchLogic, matchModel, matchModelWithFallback, matchProvider, normalizeCompactDatedRef } from '../engine'
 import { calcPrice } from '../index'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 const actualProviders = data
 
@@ -212,20 +213,23 @@ describe('Provider Matching', () => {
     it('prices only known Command A model IDs', () => {
       const usage = { input_tokens: 1 }
 
-      expect(calcPrice(usage, 'command-a', { providerId: 'cohere' })?.model.id).toBe('command-a')
-      expect(calcPrice(usage, 'command-a-03-2025', { providerId: 'cohere' })?.model.id).toBe('command-a')
-      expect(calcPrice(usage, 'command-a-plus-05-2026', { providerId: 'cohere' })).toBeNull()
+      expect(calcPrice(usage, 'command-a', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.model.id).toBe('command-a')
+      expect(calcPrice(usage, 'command-a-03-2025', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.model.id).toBe('command-a')
+      expect(calcPrice(usage, 'command-a-plus-05-2026', { providerId: 'cohere', timestamp: PRICES_AS_OF })).toBeNull()
     })
 
     it('prices Command R aliases as their 03-2024 and 04-2024 snapshots', () => {
       const usage = { input_tokens: 1000, output_tokens: 100 }
 
-      expect(calcPrice(usage, 'command-r', { providerId: 'cohere' })?.total_price).toBeCloseTo(0.00065, 10)
-      expect(calcPrice(usage, 'command-r-03-2024', { providerId: 'cohere' })?.model.id).toBe('command-r')
-      expect(calcPrice(usage, 'command-r-08-2024', { providerId: 'cohere' })?.total_price).toBeCloseTo(0.00021, 10)
-      expect(calcPrice(usage, 'command-r-plus', { providerId: 'cohere' })?.total_price).toBeCloseTo(0.0045, 10)
-      expect(calcPrice(usage, 'command-r-plus-04-2024', { providerId: 'cohere' })?.model.id).toBe('command-r-plus')
-      expect(calcPrice(usage, 'command-r-plus-08-2024', { providerId: 'cohere' })?.total_price).toBeCloseTo(0.0035, 10)
+      expect(calcPrice(usage, 'command-r', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.00065, 10)
+      expect(calcPrice(usage, 'command-r-03-2024', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.model.id).toBe('command-r')
+      expect(calcPrice(usage, 'command-r-08-2024', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.00021, 10)
+      expect(calcPrice(usage, 'command-r-plus', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.0045, 10)
+      expect(calcPrice(usage, 'command-r-plus-04-2024', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.model.id).toBe('command-r-plus')
+      expect(calcPrice(usage, 'command-r-plus-08-2024', { providerId: 'cohere', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(
+        0.0035,
+        10
+      )
     })
   })
 
@@ -261,7 +265,7 @@ describe('Provider Matching', () => {
       })
       expect(price?.provider.id).toBe('openai-decisions')
       expect(price?.total_price).toBeCloseTo(0.0001, 10)
-      expect(calcPrice({ input_tokens: 1 }, 'gpt-6-sol', { providerId: 'openai-decisions' })).toBeNull()
+      expect(calcPrice({ input_tokens: 1 }, 'gpt-6-sol', { providerId: 'openai-decisions', timestamp: PRICES_AS_OF })).toBeNull()
 
       const inferredPrice = calcPrice({ cache_read_tokens: 200, input_tokens: 1_000, output_tokens: 100 }, 'gpt-6-luna', {
         timestamp: new Date('2026-10-18T00:00:00Z'),
@@ -300,7 +304,7 @@ describe('Provider Matching', () => {
 
     it('should not match a provider embedded later in the URL', () => {
       expect(matchProvider(actualProviders, { providerApiUrl: proxiedOpenaiApiUrl })).toBeUndefined()
-      expect(calcPrice({ input_tokens: 1_000 }, 'gpt-4o', { providerApiUrl: proxiedOpenaiApiUrl })).toBeNull()
+      expect(calcPrice({ input_tokens: 1_000 }, 'gpt-4o', { providerApiUrl: proxiedOpenaiApiUrl, timestamp: PRICES_AS_OF })).toBeNull()
     })
   })
 })
@@ -544,7 +548,7 @@ describe('Gemini family aliases', () => {
     ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite'],
     ['gemini-pro-latest', 'gemini-3.1-pro-preview'],
   ])('resolves %s to %s', (modelRef, modelId) => {
-    expect(calcPrice({ input_tokens: 1 }, modelRef, { providerId: 'google' })!.model.id).toBe(modelId)
+    expect(calcPrice({ input_tokens: 1 }, modelRef, { providerId: 'google', timestamp: PRICES_AS_OF })!.model.id).toBe(modelId)
   })
 })
 
@@ -751,7 +755,7 @@ describe('Claude Opus 5 vs 5.5', () => {
     ['aws', 'global.anthropic.claude-opus-5-v1:0', 'global.anthropic.claude-opus-5'],
     ['aws', 'us.anthropic.claude-opus-5-v1:0', 'regional.anthropic.claude-opus-5'],
   ])('keeps the %s Opus 5 form %s on Opus 5', (providerId, modelRef, modelId) => {
-    expect(calcPrice(usage, modelRef, { providerId })!.model.id).toBe(modelId)
+    expect(calcPrice(usage, modelRef, { providerId, timestamp: PRICES_AS_OF })!.model.id).toBe(modelId)
   })
 
   it.each([
@@ -802,7 +806,7 @@ describe('Claude Sonnet 5 vs 5.5', () => {
     ['aws', 'us.anthropic.claude-sonnet-5-v1:0', 'regional.anthropic.claude-sonnet-5-v1:0'],
     ['aws', 'anthropic.claude-sonnet-5', 'regional.anthropic.claude-sonnet-5-v1:0'],
   ])('keeps the %s Sonnet 5 form %s on Sonnet 5', (providerId, modelRef, modelId) => {
-    expect(calcPrice(usage, modelRef, { providerId })!.model.id).toBe(modelId)
+    expect(calcPrice(usage, modelRef, { providerId, timestamp: PRICES_AS_OF })!.model.id).toBe(modelId)
   })
 
   it.each([

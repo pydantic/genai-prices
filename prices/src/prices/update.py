@@ -67,8 +67,9 @@ class SourceRow:
 def skipping_unreadable_row(source: str, unreadable: set[str] | None = None) -> Iterator[SourceRow]:
     """Skip a source row the importer cannot read and report it for manual review, instead of failing the importer.
 
-    Wrap the code that reads one row. An `UnreadableRowError`, or any `ValueError`, `LookupError`, `TypeError` or
-    `ArithmeticError` from reading the row's data (a missing key, a malformed number), skips only that row.
+    Wrap the code that reads one row. An `UnreadableRowError`, or any `ValueError`, `LookupError`, `TypeError`,
+    `AttributeError` or `ArithmeticError` from reading the row's data (a missing key, a malformed number, a string where
+    an object belongs), skips only that row.
     `upsert_models` still fails when too few rows were readable. When a model can
     span several rows or appear twice, pass `unreadable` and add each row's model ids to the yielded `SourceRow`. A
     skipped row then adds its ids to `unreadable`, and the caller must drop those models so they keep their prices.
@@ -76,7 +77,7 @@ def skipping_unreadable_row(source: str, unreadable: set[str] | None = None) -> 
     row = SourceRow()
     try:
         yield row
-    except (ValueError, LookupError, TypeError, ArithmeticError) as e:
+    except (ValueError, LookupError, TypeError, AttributeError, ArithmeticError) as e:
         if unreadable is not None:
             unreadable.update(row.model_ids)
         models = f' for {", ".join(sorted(row.model_ids))}' if row.model_ids else ''

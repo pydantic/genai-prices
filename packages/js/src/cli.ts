@@ -5,7 +5,7 @@ import type { Provider } from './types'
 
 import { version } from '../package.json'
 import { data as embeddedData } from './data'
-import { calcPrice } from './index'
+import { calcPrice, updatePrices, waitForUpdate } from './index'
 
 const HELP = `genai-prices <command>
 
@@ -22,7 +22,7 @@ Options:
   --cache-audio-read-tokens <number>
   --output-audio-tokens <number>
   --provider <id>
-  --auto-update                 Enable auto-update from GitHub
+  --auto-update                 Fetch the latest prices before running
   --timestamp <RFC3339>
   -v, --version                 Show version number
   -h, --help                    Show help`
@@ -60,7 +60,45 @@ function parseCliArgs(): ReturnType<typeof parseArgs<typeof PARSE_ARGS_CONFIG>> 
   }
 }
 
-function main(): never {
+const AUTO_UPDATE_TIMEOUT_MS = 10_000
+
+function isProviderArray(value: unknown): value is Provider[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item: unknown) => typeof item === 'object' && item !== null && 'id' in item && 'models' in item && Array.isArray(item.models)
+    )
+  )
+}
+
+async function refreshProviderData(): Promise<Provider[]> {
+  updatePrices(({ remoteDataUrl, setProviderData }) => {
+    setProviderData(
+      fetch(remoteDataUrl, {
+        cache: 'no-store',
+        headers: { 'User-Agent': `genai-prices-js/${version}` },
+        signal: AbortSignal.timeout(AUTO_UPDATE_TIMEOUT_MS),
+      }).then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`genai-prices data download failed: ${String(response.status)}`)
+        }
+        const payload: unknown = await response.json()
+        if (!isProviderArray(payload)) {
+          throw new Error('Expected Provider[] in downloaded genai-prices data')
+        }
+        return payload
+      })
+    )
+  })
+  try {
+    return (await waitForUpdate()) ?? embeddedData
+  } catch (error: unknown) {
+    console.error('Failed to update genai-prices data:', error instanceof Error ? error.message : String(error))
+    process.exit(1)
+  }
+}
+
+async function main(): Promise<never> {
   const parsed = parseCliArgs()
   const { positionals, values } = parsed
   if (values.version) {
@@ -73,7 +111,7 @@ function main(): never {
   }
 
   if (positionals[0] === 'list') {
-    const providers = embeddedData
+    const providers = values['auto-update'] ? await refreshProviderData() : embeddedData
     const providerId = values.provider ?? positionals[1]
     if (providerId) {
       const p = providers.find((p: Provider) => p.id === providerId)
@@ -100,6 +138,9 @@ function main(): never {
   const models = isCalcCommand ? positionals.slice(1) : positionals
 
   if (models.length > 0) {
+    if (values['auto-update']) {
+      await refreshProviderData()
+    }
     const usage = {
       cache_audio_read_tokens: values['cache-audio-read-tokens'] === undefined ? undefined : Number(values['cache-audio-read-tokens']),
       cache_read_tokens: values['cache-read-tokens'] === undefined ? undefined : Number(values['cache-read-tokens']),
@@ -154,4 +195,4 @@ function main(): never {
   process.exit(1)
 }
 
-main()
+await main()

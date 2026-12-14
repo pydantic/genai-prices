@@ -878,3 +878,55 @@ def test_update_openrouter_provider_fetches_recorded_models(
     source_openrouter.update_openrouter_provider(provider_path)
 
     assert capsys.readouterr().out == snapshot('OpenRouter prices updated: 36 added, 404 updated\n')
+
+
+def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list_and_reads_the_others(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    listed = [
+        openrouter_model('vendor/good').model_dump(mode='json'),
+        openrouter_model('vendor/unknown-context').model_dump(mode='json') | {'context_length': 'unknown'},
+        openrouter_model('vendor/odd-endpoints').model_dump(mode='json'),
+        {'name': 'A model without an id'},
+        None,
+        openrouter_model('vendor/listed-twice').model_dump(mode='json'),
+    ]
+    # The decision models list repeats a model; its unreadable copy holds the readable one.
+    listed_twice = openrouter_model('vendor/listed-twice').model_dump(mode='json') | {'pricing': None}
+    endpoint = {'tag': 'vendor', 'service_tier': None, 'pricing': {'prompt': '0.000001', 'completion': '0.000002'}}
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == '/api/v1/models':
+            return httpx2.Response(200, json={'data': [listed_twice] if request.url.params else listed})
+        if 'odd-endpoints' in request.url.path:
+            endpoint_list = [endpoint | {'pricing': {'prompt': 'variable'}}]
+        else:
+            endpoint_list = [endpoint]
+        return httpx2.Response(200, json={'data': {'endpoints': endpoint_list}})
+
+    real_client = httpx2.Client
+
+    def mock_client(*, timeout: float, follow_redirects: bool) -> httpx2.Client:
+        return real_client(transport=httpx2.MockTransport(handler), timeout=timeout, follow_redirects=follow_redirects)
+
+    monkeypatch.setattr(httpx2, 'Client', mock_client)
+    monkeypatch.setattr(source_openrouter, 'MIN_MODEL_COUNT', 1)
+    provider_path = tmp_path / 'openrouter.yml'
+    provider_path.write_text('id: openrouter\nname: OpenRouter\napi_pattern: openrouter\nmodels: []\n')
+
+    source_openrouter.update_openrouter_provider(provider_path)
+
+    unknown_context, without_id, not_an_object, repeated, odd_endpoints, summary = capsys.readouterr().out.splitlines()
+    assert unknown_context.startswith(
+        'OpenRouter: skipped a row it cannot read for vendor/unknown-context; update it by hand. '
+    )
+    assert 'context_length' in unknown_context
+    assert without_id.startswith('OpenRouter: skipped a row it cannot read; update it by hand. ')
+    assert not_an_object.startswith('OpenRouter: skipped a row it cannot read; update it by hand. ')
+    assert repeated.startswith('OpenRouter: skipped a row it cannot read for vendor/listed-twice; update it by hand. ')
+    assert odd_endpoints.startswith(
+        'OpenRouter: skipped a row it cannot read for vendor/odd-endpoints; update it by hand. '
+    )
+    assert 'pricing.prompt' in odd_endpoints
+    assert summary == 'OpenRouter prices updated: 1 added, 0 updated'
+    assert [model.id for model in update.ProviderYaml(provider_path).provider.models] == ['vendor/good']

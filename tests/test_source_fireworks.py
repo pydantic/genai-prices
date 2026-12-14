@@ -15,10 +15,10 @@ PRICING_MARKDOWN = f"""\
 ## Text and vision models
 
 {source_fireworks.TABLE_HEADER}
-| - | - | - |
-| [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \\$3.00 / \\$0.30 / \\$15.00 | \\$3.75 / \\$0.375 / \\$18.75 |
-| [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \\$4.50 / \\$0.45 / \\$22.50 | — |
-| [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \\$0.225 / \\$0.045 / \\$0.75 | — |
+| - | - | - | - |
+| [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \\$3.00 / \\$0.30 / \\$15.00 | \\$3.75 / \\$0.375 / \\$18.75 | \\$1.50 / \\$0.15 / \\$7.50 |
+| [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \\$4.50 / \\$0.45 / \\$22.50 | — | — |
+| [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \\$0.225 / \\$0.045 / \\$0.75 | — | — |
 
 **—** in the Priority column means Priority is not available for that model.
 """
@@ -32,6 +32,9 @@ def test_fireworks_fast_and_us_rows_are_router_models() -> None:
         ('accounts/fireworks/routers/kimi-k3-fast', 'Kimi K3 Fast'),
         ('accounts/fireworks/routers/glm-5p3-flash-us', 'GLM 5.3 Flash US'),
     ]
+    assert models[0].prices == ModelPrice(
+        input_mtok=Decimal('3.00'), cache_read_mtok=Decimal('0.30'), output_mtok=Decimal('15.00')
+    )
     assert models[2].prices == ModelPrice(
         input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.045'), output_mtok=Decimal('0.75')
     )
@@ -40,10 +43,10 @@ def test_fireworks_fast_and_us_rows_are_router_models() -> None:
 def test_fireworks_us_slug_does_not_double_the_router_suffix() -> None:
     row = (
         '| [Ultramarine 1 Flash (US)](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash-us)'
-        ' | \\$0.225 / \\$0.045 / \\$0.75 | — |'
+        ' | \\$0.225 / \\$0.045 / \\$0.75 | — | — |'
     )
 
-    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - |\n{row}\n')
+    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{row}\n')
 
     assert [model.id for model in models] == ['accounts/fireworks/routers/ultramarine-1-flash-us']
 
@@ -52,11 +55,11 @@ def test_fireworks_us_slug_does_not_double_the_router_suffix() -> None:
 def test_fireworks_ultra_fast_row_is_a_router_model(mode: str) -> None:
     url = 'https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017'
     rows = (
-        f'| [DeepSeek V4.1 Flash 1017]({url}) | \\$0.30 / \\$0.006 / \\$1.20 | — |\n'
-        f'| [DeepSeek V4.1 Flash 1017 {mode}]({url}) | \\$2.40 / \\$0.048 / \\$9.60 | — |\n'
+        f'| [DeepSeek V4.1 Flash 1017]({url}) | \\$0.30 / \\$0.006 / \\$1.20 | — | — |\n'
+        f'| [DeepSeek V4.1 Flash 1017 {mode}]({url}) | \\$2.40 / \\$0.048 / \\$9.60 | — | — |\n'
     )
 
-    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - |\n{rows}')
+    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{rows}')
 
     assert [(model.id, model.name) for model in models] == [
         ('accounts/fireworks/models/deepseek-v4p1-flash-1017', 'DeepSeek V4.1 Flash 1017'),
@@ -64,25 +67,34 @@ def test_fireworks_ultra_fast_row_is_a_router_model(mode: str) -> None:
     ]
 
 
-def test_fireworks_spot_row_is_a_spot_model() -> None:
+@pytest.mark.parametrize('label', ['GLM 5.3 Spot', 'GLM 5.3 Spot (US)'])
+def test_fireworks_reports_a_spot_row_and_reads_the_base_model(label: str, capsys: pytest.CaptureFixture[str]) -> None:
     url = 'https://app.fireworks.ai/models/fireworks/glm-5p3'
     rows = (
-        f'| [GLM 5.3]({url}) | \\$1.40 / \\$0.26 / \\$4.40 | — |\n'
-        f'| [GLM 5.3 Spot]({url}) | \\$0.70 / \\$0.13 / \\$2.20 | — |\n'
+        f'| [GLM 5.3]({url}) | \\$1.40 / \\$0.26 / \\$4.40 | — | \\$0.70 / \\$0.13 / \\$2.20 |\n'
+        f'| [{label}]({url}) | \\$0.70 / \\$0.13 / \\$2.20 | — | — |\n'
     )
 
-    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - |\n{rows}')
+    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{rows}')
 
-    assert [(model.id, model.name) for model in models] == [
-        ('accounts/fireworks/models/glm-5p3', 'GLM 5.3'),
-        ('accounts/fireworks/models/glm-5p3-spot', 'GLM 5.3 Spot'),
-    ]
+    assert [model.id for model in models] == ['accounts/fireworks/models/glm-5p3']
+    assert models[0].prices == ModelPrice(
+        input_mtok=Decimal('1.40'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.40')
+    )
+    assert capsys.readouterr().out.startswith(
+        'Fireworks: skipped a row it cannot read; update it by hand. Unexpected Fireworks pricing row'
+    )
 
 
 @pytest.mark.parametrize(
     ('markdown', 'error'),
     [
         ('# Pricing\n', 'Fireworks pricing page has no text and vision models table'),
+        (
+            '| Model | Standard | Priority |\n| - | - | - |\n'
+            '| [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \\$3.00 / \\$0.30 / \\$15.00 | — |\n',
+            'Fireworks pricing page has no text and vision models table',
+        ),
     ],
 )
 def test_fireworks_rejects_an_unexpected_pricing_table(markdown: str, error: str) -> None:
@@ -138,9 +150,9 @@ def test_fireworks_keeps_a_model_unchanged_when_one_of_its_rows_is_unreadable(
 
 def test_fireworks_flex_row_is_a_router_model() -> None:
     url = 'https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017'
-    row = f'| [DeepSeek V4.1 Flash 1017 Flex]({url}) | \\$0.15 / \\$0.003 / \\$0.60 | — |\n'
+    row = f'| [DeepSeek V4.1 Flash 1017 Flex]({url}) | \\$0.15 / \\$0.003 / \\$0.60 | — | — |\n'
 
-    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - |\n{row}')
+    models = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{row}')
 
     assert [(model.id, model.name) for model in models] == [
         ('accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex', 'DeepSeek V4.1 Flash 1017 Flex')
@@ -175,7 +187,7 @@ models:
 
     source_fireworks.main(provider_path)
 
-    assert capsys.readouterr().out == 'Fireworks prices updated: 16 added, 1 updated\n'
+    assert capsys.readouterr().out == 'Fireworks prices updated: 29 added, 1 updated\n'
     provider = ProviderYaml(provider_path).provider
     fast = provider.find_model('accounts/fireworks/routers/kimi-k3-fast')
     assert fast is not None and isinstance(fast.prices, list)
@@ -197,4 +209,4 @@ def test_fireworks_main_keeps_the_tracked_models_in_sync(
 
     source_fireworks.main(provider_path)
 
-    assert capsys.readouterr().out == 'Fireworks prices updated: 0 added, 17 updated\n'
+    assert capsys.readouterr().out == 'Fireworks prices updated: 9 added, 21 updated\n'

@@ -53,6 +53,7 @@ func TestXAIResponsesUsageAndPrice(t *testing.T) {
 			}
 			price, err := genai_prices.Calculate(genai_prices.PriceRequest{
 				Usage: extracted.Usage, Model: extracted.Model, ProviderID: extracted.ProviderID,
+				Timestamp: pricesAsOf,
 			})
 			if err != nil {
 				t.Fatal(err)

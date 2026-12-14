@@ -17,6 +17,8 @@ from prices import prices_types
 from prices.build import load_units
 from prices.export_validation import validate_export_payload
 
+from .prices_as_of import PRICES_AS_OF
+
 FIXTURE: dict[str, Any] = json.loads((Path(__file__).parent / 'fixtures/price_context.json').read_text())
 
 
@@ -139,6 +141,45 @@ def test_openai_gpt_6_2_price_variants(model: str, context: dict[str, str], inpu
         model,
         provider_id='openai',
         genai_request_timestamp=datetime(2026, 11, 17),
+        price_context=context,
+    )
+    assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'context,timestamp,input_tokens,total',
+    [
+        ({'service_tier': 'default'}, datetime(2026, 11, 30), 200_000, '2.63'),
+        ({'service_tier': 'default'}, datetime(2026, 12, 1), 200_000, '3.7875'),
+        ({'service_tier': 'default'}, datetime(2026, 11, 30), 1_000_000, '10.66'),
+        ({'service_tier': 'default'}, datetime(2026, 12, 1), 1_000_000, '14.075'),
+        ({'service_tier': 'flex'}, datetime(2026, 11, 30), 200_000, '1.315'),
+        ({'service_tier': 'flex'}, datetime(2026, 12, 1), 200_000, '1.89375'),
+        ({'service_tier': 'flex'}, datetime(2026, 11, 30), 1_000_000, '5.33'),
+        ({'service_tier': 'flex'}, datetime(2026, 12, 1), 1_000_000, '7.0375'),
+        ({'service_tier': 'priority'}, datetime(2026, 11, 30), 200_000, '5.26'),
+        ({'service_tier': 'priority'}, datetime(2026, 12, 1), 200_000, '7.575'),
+        ({'service_tier': 'priority'}, datetime(2026, 11, 30), 1_000_000, '21.32'),
+        ({'service_tier': 'priority'}, datetime(2026, 12, 1), 1_000_000, '28.15'),
+        ({'service_tier': 'fast'}, datetime(2026, 11, 30), 200_000, '5.26'),
+        ({'service_tier': 'fast'}, datetime(2026, 12, 1), 200_000, '7.575'),
+        ({'service_tier': 'fast'}, datetime(2026, 11, 30), 1_000_000, '21.32'),
+        ({'service_tier': 'fast'}, datetime(2026, 12, 1), 1_000_000, '28.15'),
+        ({'processing': 'batch'}, datetime(2026, 11, 30), 200_000, '1.315'),
+        ({'processing': 'batch'}, datetime(2026, 12, 1), 200_000, '1.89375'),
+        ({'processing': 'batch'}, datetime(2026, 11, 30), 1_000_000, '5.33'),
+        ({'processing': 'batch'}, datetime(2026, 12, 1), 1_000_000, '7.0375'),
+    ],
+)
+def test_openai_gpt_5_6_sol_post_promo_price_variants(
+    context: dict[str, str], timestamp: datetime, input_tokens: int, total: str
+) -> None:
+    """GPT-5.6 Sol standard and variant rates return to baseline on 2026-12-01."""
+    result = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=50_000, cache_write_tokens=10_000, output_tokens=100_000),
+        'gpt-5.6-sol',
+        provider_id='openai',
+        genai_request_timestamp=timestamp,
         price_context=context,
     )
     assert result.total_price == Decimal(total)
@@ -391,7 +432,14 @@ def test_variant_preserves_model_price_subclass() -> None:
     )
     provider = Provider(id='custom', name='Custom', api_pattern='custom', models=[model])
     assert (
-        model.calc_price(Usage(input_tokens=1_000_000), provider, price_context={'service_tier': 'flex'}).total_price
+        model.calc_price(
+            Usage(input_tokens=1_000_000),
+            provider,
+            price_context={'service_tier': 'flex'},
+            genai_request_timestamp=PRICES_AS_OF,
+        ).total_price
         == 3
     )
-    assert model.calc_price(Usage(input_tokens=1_000_000), provider).total_price == 5
+    assert (
+        model.calc_price(Usage(input_tokens=1_000_000), provider, genai_request_timestamp=PRICES_AS_OF).total_price == 5
+    )

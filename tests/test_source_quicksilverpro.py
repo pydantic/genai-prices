@@ -107,27 +107,42 @@ def test_quicksilverpro_imports_recorded_long_context_tiers() -> None:
         {'prompt_tokens_over': 200_000, 'input_per_1m': 2, 'output_per_1m': 3, 'unknown_price': 4},
     ],
 )
-def test_quicksilverpro_rejects_unsupported_long_context_shapes(long_context: object) -> None:
-    from pydantic import ValidationError
+def test_quicksilverpro_reports_unsupported_long_context_shapes(
+    long_context: object, capsys: pytest.CaptureFixture[str]
+) -> None:
+    unsupported = {'id': 'm', 'pricing_unit': 'tokens', 'input_per_1m': 1, 'long_context': long_context}
 
-    with pytest.raises(ValidationError):
-        list(get_model_infos([{'id': 'm', 'pricing_unit': 'tokens', 'input_per_1m': 1, 'long_context': long_context}]))
+    assert get_model_infos([unsupported]) == []
+    assert capsys.readouterr().out.startswith(
+        'QuickSilver Pro: skipped a row it cannot read for m; update it by hand. '
+    )
 
 
-def test_quicksilverpro_rejects_tier_without_a_base_rate() -> None:
-    with pytest.raises(ValueError, match='long_context output_mtok has no base rate'):
-        list(
-            get_model_infos(
-                [
-                    {
-                        'id': 'm',
-                        'pricing_unit': 'tokens',
-                        'input_per_1m': 1,
-                        'long_context': {'prompt_tokens_over': 200_000, 'input_per_1m': 2, 'output_per_1m': 3},
-                    }
-                ]
-            )
-        )
+def test_quicksilverpro_reports_a_tier_without_a_base_rate_and_reads_the_other_models(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    infos = get_model_infos(
+        [
+            {
+                'id': 'm',
+                'pricing_unit': 'tokens',
+                'input_per_1m': 1,
+                'long_context': {'prompt_tokens_over': 200_000, 'input_per_1m': 2, 'output_per_1m': 3},
+            },
+            {'id': 'n', 'pricing_unit': 'tokens', 'input_per_1m': '1.00/M'},
+            {'id': 'ok', 'pricing_unit': 'tokens', 'input_per_1m': 1},
+        ]
+    )
+
+    assert [info.id for info in infos] == ['ok']
+    note, invalid = capsys.readouterr().out.splitlines()
+    assert note == (
+        'QuickSilver Pro: skipped a row it cannot read for m; update it by hand. '
+        'm: long_context output_mtok has no base rate'
+    )
+    assert invalid.startswith(
+        'QuickSilver Pro: skipped a row it cannot read for n; update it by hand. InvalidOperation'
+    )
 
 
 def test_quicksilverpro_reads_explicit_cache_write_tier() -> None:

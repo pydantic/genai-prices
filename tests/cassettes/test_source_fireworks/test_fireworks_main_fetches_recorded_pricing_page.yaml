@@ -13,16 +13,20 @@ interactions:
       host:
       - docs.fireworks.ai
       user-agent:
-      - python-httpx2/2.2.0
+      - python-httpx2/2.16.2
     body:
       type: none
   response:
     status: 200
     headers:
       age:
-      - "1795"
+      - "21813"
       cache-control:
-      - public, max-age=0, must-revalidate
+      - no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0
+      cf-cache-status:
+      - HIT
+      cf-ray:
+      - a67c52f31ce3391f-IAD
       content-disposition:
       - inline
       content-security-policy:
@@ -30,13 +34,19 @@ interactions:
       content-type:
       - text/markdown; charset=utf-8
       date:
-      - Sun, 18 Oct 2026 18:03:07 GMT
+      - Thu, 10 Dec 2026 12:41:28 GMT
+      expires:
+      - "0"
+      last-modified:
+      - Thu, 10 Dec 2026 06:37:55 GMT
       link:
       - >-
         </llms.txt>; rel="llms-txt", </llms-full.txt>; rel="llms-full-txt",
         </.well-known/api-catalog>; rel="api-catalog", </.well-known/mcp/server-card.json>;
         rel="mcp-server-card", </.well-known/agent-card.json>; rel="agent-card",
         </.well-known/agent-skills/index.json>; rel="agent-skills"
+      pragma:
+      - no-cache
       server:
       - Vercel
       strict-transport-security:
@@ -44,21 +54,29 @@ interactions:
       transfer-encoding:
       - chunked
       vary:
-      - rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+      - accept-encoding
       x-content-type-options:
       - nosniff
       x-frame-options:
       - DENY
       x-llms-txt:
       - /llms.txt
-      x-matched-path:
-      - /_mintlify/_markdown/_sites/[subdomain]/[[...slug]]
+      x-mint-proxy-version:
+      - 1.0.0-prod
+      x-mintlify-client-version:
+      - 0.0.4517
       x-robots-tag:
       - noindex
+      x-served-version:
+      - dpl_FMqw4sst5pqkZe9mF9gemydJDZzD
       x-vercel-cache:
-      - HIT
+      - MISS
       x-vercel-id:
-      - fra1::iad1::687cg-1792399115628-0ac73127a38d
+      - iad1:arn1:iad1::iad1::j2ll7-1796906488786-958ae9e8fef3
+      x-vercel-project-id:
+      - prj_yXOeaGKuDidfrNqkveqTlVxPRlX9
+      x-version:
+      - dpl_FMqw4sst5pqkZe9mF9gemydJDZzD
     body:
       type: text
       content: |
@@ -66,18 +84,18 @@ interactions:
         > Fetch the complete documentation index at: https://docs.fireworks.ai/llms.txt
         > Use this file to discover all available pages before exploring further.
         
-        # Serverless Pricing
+        # Serverless pricing
         
-        > Per-token serverless pricing for text, vision, and embedding models on Fireworks, including Standard, Priority, and Fast serverless mode rates.
+        > Per-token serverless pricing for text, vision, and embedding models on Fireworks, including Standard, Priority, Fast, Ultra-fast, Flex, and Spot serverless mode rates.
         
         ## Overview
         
-        Serverless inference is priced per token. For how Standard, Priority, and Fast modes work and how to select one, see [Serverless Modes](/serverless/serverless-modes).
+        Serverless inference is priced per token. For how Standard, Priority, Fast, Ultra-fast, Flex, and Spot modes work and how to select one, see [Serverless Modes](https://docs.fireworks.ai/serverless/serverless-modes.md).
         
         Every text or vision request is billed across three dimensions:
         
         * **Input tokens** — what you send to the model.
-        * **Cached input tokens** — input tokens served from [prompt cache](/guides/prompt-caching), priced lower.
+        * **Cached input tokens** — input tokens served from [prompt cache](https://docs.fireworks.ai/guides/prompt-caching.md), priced lower.
         * **Output tokens** — what the model generates.
         
         Embeddings are billed only on input tokens.
@@ -85,33 +103,71 @@ interactions:
         ## How pricing works
         
         * Prices below are **per 1 million tokens** in US dollars.
-        * **Batch inference** is billed at **50% of serverless pricing** on both input and output. See [Batch inference](/guides/batch-inference).
         
         ## Text and vision models
         
-        Per-model pricing for headline models. Fast variants appear as adjacent rows. In each **Standard** or **Priority** cell, prices are **input / cached input / output** (USD per 1M tokens), in that order.
+        Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appear as adjacent rows. In each **Standard**, **Priority**, or **Spot** cell, prices are **input / cached input / output** (USD per 1M tokens), in that order.
+        
+        | Model | Standard | Priority | Spot |
+        | - | - | - | - |
+        | [Ember-1](https://app.fireworks.ai/models/fireworks/ember-1) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 | \$1.50 / \$0.15 / \$7.50 |
+        | [Muse Spark Open](https://app.fireworks.ai/models/fireworks/muse-spark-open) | \$1.25 / \$0.15 / \$4.25 | \$1.875 / \$0.225 / \$6.375 | \$0.625 / \$0.075 / \$2.125 |
+        | [Inkling 2 Small](https://app.fireworks.ai/models/fireworks/inkling-2-small) | \$0.30 / \$0.03 / \$1.00 | \$0.375 / \$0.0375 / \$1.25 | — |
+        | [Inkling 2 Mini](https://app.fireworks.ai/models/fireworks/inkling-2-mini) | \$0.15 / \$0.015 / \$0.50 | \$0.1875 / \$0.01875 / \$0.625 | \$0.075 / \$0.0075 / \$0.25 |
+        | [Kimi K3.1 Pro](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.00 / \$0.20 / \$10.00 | \$3.00 / \$0.30 / \$15.00 | \$1.00 / \$0.10 / \$5.00 |
+        | [Kimi K3.1 Pro (US)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.50 / \$0.25 / \$12.50 | \$3.75 / \$0.375 / \$18.75 | \$1.25 / \$0.125 / \$6.25 |
+        | [Kimi K3.1 Pro Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$5.00 / \$0.50 / \$25.00 | — | — |
+        | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 | \$1.50 / \$0.15 / \$7.50 |
+        | [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | — | — |
+        | [Kimi K3 (US)](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | \$5.625 / \$0.5625 / \$28.125 | \$2.25 / \$0.225 / \$11.25 |
+        | [DeepSeek V4.1 Flash](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 | \$0.15 / \$0.003 / \$0.60 |
+        | [DeepSeek V4.1 Flash (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash) | \$0.45 / \$0.009 / \$1.80 | \$0.5625 / \$0.01125 / \$2.25 | \$0.225 / \$0.0045 / \$0.90 |
+        | [DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 | \$0.15 / \$0.003 / \$0.60 |
+        | [DeepSeek V4.1 Flash 1017 Flex](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.15 / \$0.003 / \$0.60 | — | \$0.075 / \$0.0015 / \$0.30 |
+        | [DeepSeek V4.1 Flash 1017 Ultra-fast](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$1.20 / \$0.024 / \$4.80 | — | — |
+        | [DeepSeek V4.1 Flash 1017 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.45 / \$0.009 / \$1.80 | \$0.5625 / \$0.01125 / \$2.25 | \$0.225 / \$0.0045 / \$0.90 |
+        | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | \$0.075 / \$0.015 / \$0.25 |
+        | [GLM 5.3 Flash Flex](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.075 / \$0.015 / \$0.25 | — | \$0.0375 / \$0.0075 / \$0.125 |
+        | [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.225 / \$0.045 / \$0.75 | \$0.28125 / \$0.05625 / \$0.9375 | \$0.1125 / \$0.0225 / \$0.375 |
+        | [Ultramarine 1 Flash (US)](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash-us) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | — |
+        | [GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 | \$0.70 / \$0.13 / \$2.20 |
+        | [GLM 5.3 Flex](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$0.70 / \$0.13 / \$2.20 | — | \$0.35 / \$0.065 / \$1.10 |
+        | [GLM 5.3 (US)](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | \$2.625 / \$0.4875 / \$8.25 | \$1.05 / \$0.195 / \$3.30 |
+        | [GLM 5.3 Fast](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | — | — |
+        | [HY4 Flash](https://app.fireworks.ai/models/fireworks/hy4-flash) | \$0.07 / \$0.003 / \$0.281 | \$0.0875 / \$0.00375 / \$0.35125 | \$0.035 / \$0.0015 / \$0.1405 |
+        | [Qwen 4 Max](https://app.fireworks.ai/models/fireworks/qwen4-max) | \$1.50 / \$0.075 / \$4.50 | \$1.875 / \$0.09375 / \$5.625 | \$0.75 / \$0.0375 / \$2.25 |
+        | [Qwen 3.8 Max](https://app.fireworks.ai/models/fireworks/qwen3p8-max) | \$2.00 / \$0.25 / \$6.00 | \$3.00 / \$0.375 / \$9.00 | — |
+        | [MiniMax M3](https://app.fireworks.ai/models/fireworks/minimax-m3) | \$0.30 / \$0.06 / \$1.20 | \$0.45 / \$0.09 / \$1.80 | — |
+        | [NVIDIA Nemotron 3.5 Lightning 30B A3B](https://app.fireworks.ai/models/fireworks/nemotron-lightning-3p5-30b-a3b) | \$0.05 / \$0.01 / \$0.20 | \$0.0625 / \$0.0125 / \$0.25 | \$0.025 / \$0.005 / \$0.10 |
+        | [NVIDIA Nemotron 3 Ultra (Preview)](https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4) | \$0.60 / \$0.12 / \$2.40 | \$0.75 / \$0.15 / \$3.00 | \$0.30 / \$0.06 / \$1.20 |
+        
+        **—** in the Priority column means Priority is not available for that model. This pricing table is the source of truth for Priority availability.
+        
+        Spot is 50% off each model's price. It's available for [select serverless models](https://docs.fireworks.ai/guides/spot-serverless.md#use-spot), with more serverless models to follow. Spot is best-effort, with no availability guarantee. See [Spot Serverless](https://docs.fireworks.ai/guides/spot-serverless.md).
+        
+        Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay.
+        
+        ## Specialized Model Inference on Serverless
+        
+        LoRA adapters served with [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) are billed per token at their base model's price. In each **Standard** or **Priority** cell, prices are **input / cached input / output** (USD per 1M tokens), in that order.
         
         | Model | Standard | Priority |
         | - | - | - |
-        | [Ember-1](https://app.fireworks.ai/models/fireworks/ember-1) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
-        | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
-        | [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | — |
-        | [Kimi K3 (US)](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | \$5.625 / \$0.5625 / \$28.125 |
-        | [DeepSeek V4.1 Flash](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 |
-        | [DeepSeek V4.1 Flash (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash) | \$0.45 / \$0.009 / \$1.80 | \$0.5625 / \$0.01125 / \$2.25 |
-        | [DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 |
         | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 |
-        | [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.225 / \$0.045 / \$0.75 | \$0.28125 / \$0.05625 / \$0.9375 |
-        | [GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 |
-        | [GLM 5.3 (US)](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | \$2.625 / \$0.4875 / \$8.25 |
-        | [GLM 5.3 Fast](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | — |
-        | [Qwen 3.8 Max](https://app.fireworks.ai/models/fireworks/qwen3p8-max) | \$2.00 / \$0.25 / \$6.00 | \$3.00 / \$0.375 / \$9.00 |
-        | [MiniMax M3](https://app.fireworks.ai/models/fireworks/minimax-m3) | \$0.30 / \$0.06 / \$1.20 | \$0.45 / \$0.09 / \$1.80 |
-        | [OpenAI GPT OSS 120B](https://app.fireworks.ai/models/fireworks/gpt-oss-120b) | \$0.15 / \$0.015 / \$0.60 | \$0.18 / \$0.018 / \$0.72 |
-        | [NVIDIA Nemotron 3.5 Lightning 30B A3B](https://app.fireworks.ai/models/fireworks/nemotron-lightning-3p5-30b-a3b) | \$0.05 / \$0.01 / \$0.20 | \$0.0625 / \$0.0125 / \$0.25 |
-        | [NVIDIA Nemotron 3 Ultra (Preview)](https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4) | \$0.60 / \$0.12 / \$2.40 | \$0.75 / \$0.15 / \$3.00 |
+        | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
+        | [Muse Glimmer 30B](https://app.fireworks.ai/models/fireworks/muse-glimmer-30b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
         
-        **—** in the Priority column means Priority is not available for that model. This pricing table is the source of truth for Priority availability.
+        ## Decision models
+        
+        [Rune 26B-A4B](https://app.fireworks.ai/models/fireworks/rune) is a System One decision model. It reads the input once and returns calibrated probabilities for a set of typed questions, and it never generates output tokens. You pay for input only, so the rates below cover the full cost of a request.
+        
+        | Model | Standard | Priority |
+        | - | - | - |
+        | [Rune 26B-A4B](https://app.fireworks.ai/models/fireworks/rune) | \$0.042 / \$0.0084 / \$0.00 | — |
+        
+        Cached input is 20% of the input rate. Call it with `model: "accounts/fireworks/models/rune"`; see the [System One decisions API](https://docs.fireworks.ai/api-reference/post-systemone.md) for the request shape.
+        
+        Rune runs on US capacity. There is no US-capacity premium, so the rates above are what you pay.
         
         ## Other base models — by size and architecture
         
@@ -137,5 +193,5 @@ interactions:
         
         ## Notes
         
-        * For account-level controls (spend tiers, monthly spend limits, on-demand GPU quotas), see [Account quotas](/guides/quotas_usage/account-quotas).
-  recorded_at: 2026-10-19T08:38:35.739937+00:00
+        * For account-level controls (spend tiers, monthly spend limits, on-demand GPU quotas), see [Account quotas](https://docs.fireworks.ai/guides/quotas_usage/account-quotas.md).
+  recorded_at: 2026-12-10T12:41:28.877568+00:00

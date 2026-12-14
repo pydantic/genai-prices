@@ -2918,7 +2918,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          "Global cross-Region inference, priced 10% below in-Region and Geo, and identical to OpenAI's own list price. Cross-Region inference launched 2026-08-17. Cache writes (30m TTL) are billed at 1.25x the input rate. Above 272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. AWS cut Sol input prices by 20% and output prices by 33.3% on 2026-08-21, quoting the global rates ($4 input, $20 output); the unconstrained entry keeps the four days of rates between global availability and the cut. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/",
+          "Global cross-Region inference, priced 10% below in-Region/Geo and matching OpenAI's list price (launched 2026-08-17). Cache writes (30m) are 1.25x input; >272K input tokens are 2x input/cache and 1.5x output (tier start 272000). AWS cut Sol to $4/$20 on 2026-08-21 and restored $5/$30 on 2026-12-01 (effectiveDate 2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/",
         prices: [
           {
             prices: {
@@ -2999,6 +2999,50 @@ export const data: Provider[] = [
                   {
                     start: 272000,
                     price: 30,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
                   },
                 ],
               },
@@ -5150,7 +5194,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m TTL) are billed at 1.25x input; above 272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Sol input prices fell 20% and output prices 33.3% on 2026-08-21; the announcement quotes the global rates, and the in-Region and Geo rates moved with them. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/',
+          'In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m) are 1.25x input; >272K input tokens are 2x input/cache and 1.5x output (tier start 272000). Sol dropped to $4.40/$22 on 2026-08-21 and returned to $5.50/$33 on 2026-12-01 (effectiveDate 2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html, https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/, https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/',
         prices: [
           {
             prices: {
@@ -5231,6 +5275,50 @@ export const data: Provider[] = [
                   {
                     start: 272000,
                     price: 33,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 11,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.875,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 13.75,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.55,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 33,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 49.5,
                   },
                 ],
               },
@@ -7425,6 +7513,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: '@cf/cloudflare/clef-2',
+            },
+            {
+              equals: 'clef-2',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          'Input only, $0.24 per million tokens; decision model output is free. https://developers.cloudflare.com/workers-ai/models/clef-2/',
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: '@cf/cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -9565,6 +9673,37 @@ export const data: Provider[] = [
     ],
     models: [
       {
+        id: 'Amazon-FMR/Ergo',
+        name: 'Amazon Ergo',
+        match: {
+          equals: 'Amazon-FMR/Ergo',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.3,
+          output_mtok: 3,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.5,
+              cache_read_mtok: 0.15,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-06',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
         id: 'Qwen/Qwen3-14B-FP8',
         name: 'Qwen3 14B',
         match: {
@@ -9867,16 +10006,40 @@ export const data: Provider[] = [
         id: 'deepseek-ai/DeepSeek-V4.1-Flash',
         name: 'DeepSeek V4.1 Flash',
         match: {
-          or: [
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
-            },
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
-            },
-          ],
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash',
         },
         price_comments: 'Realtime pricing. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash.',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.3,
+            },
+            constraint: {
+              start_date: '2026-12-02',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Realtime pricing ($0.15 input, $0.01 cached, $0.60 output); batch (24h) is $0.08/$0.01/$0.30. See https://docs.doubleword.ai/inference-api/models/deepseek-ai-deepseek-v4-1-flash-1017.',
         prices: {
           input_mtok: 0.15,
           cache_read_mtok: 0.01,
@@ -16561,6 +16724,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        description: "Meta's Muse Ember 1.1, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
+        match: {
+          or: [
+            {
+              equals: 'muse-ember-1.1',
+            },
+            {
+              ends_with: '/muse-ember-1.1',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "In Preview on Vertex AI since 2026-12-08, on the global endpoint only, at Meta's flat standard rates across the full 1M context window (no long-context premium). Introductory $0 pricing runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. Google lists no cache-write, web search or batch rate. Requests pass the bare ID to `publishers/meta/v1/responses`; the model page writes it as `meta/muse-ember-1.1`. Refs: https://cloud.google.com/model-garden/partner-models/pricing (Meta's models), https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1",
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
+        },
+      },
+      {
         id: 'muse-spark-1.3',
         name: 'Muse Spark 1.3',
         description: "Meta's Muse Spark 1.3, served on Vertex AI's global endpoint through the OpenAI-compatible Responses API.",
@@ -17627,69 +17813,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
-        name: 'MiniMax-M3.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'minimaxai/minimax-m3.1-flash',
-            },
-            {
-              equals: 'minimaxai/minimax-m3.1-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.6,
-        },
-      },
-      {
-        id: 'Qwen/Qwen3.8-2.4T-A95B',
-        name: 'Qwen3.8-2.4T-A95B',
-        match: {
-          or: [
-            {
-              equals: 'qwen/qwen3.8-2.4t-a95b',
-            },
-            {
-              equals: 'qwen/qwen3.8-2.4t-a95b-fast',
-            },
-          ],
-        },
-        context_window: 1000000,
-        prices: {
-          input_mtok: 2,
-          output_mtok: 6,
-        },
-      },
-      {
-        id: 'deepseek-ai/DeepSeek-V4.1-Flash',
-        name: 'DeepSeek-V4.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-fast',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.6,
-        },
-      },
-      {
         id: 'meta-llama/Llama-3.3-70B-Instruct',
         name: 'Llama-3.3-70B-Instruct',
         match: {
@@ -17709,25 +17832,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'meta-models/Muse-Spark-Open-816B-A42B',
-        name: 'Muse-Spark-Open-816B-A42B',
-        match: {
-          or: [
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b',
-            },
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.25,
-          output_mtok: 4.25,
-        },
-      },
-      {
         id: 'moonshotai/Kimi-K3',
         name: 'Kimi-K3',
         match: {
@@ -17741,61 +17845,9 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1048576,
-        prices: [
-          {
-            prices: {
-              input_mtok: 3,
-              output_mtok: 15,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 2.1,
-              output_mtok: 10.5,
-            },
-          },
-        ],
-      },
-      {
-        id: 'moonshotai/Kimi-K3.1-Pro',
-        name: 'Kimi-K3.1-Pro',
-        match: {
-          or: [
-            {
-              equals: 'moonshotai/kimi-k3.1-pro',
-            },
-            {
-              equals: 'moonshotai/kimi-k3.1-pro-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
         prices: {
-          input_mtok: 2,
-          output_mtok: 10,
-        },
-      },
-      {
-        id: 'nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
-        name: 'NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
-        match: {
-          or: [
-            {
-              equals: 'nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16',
-            },
-            {
-              equals: 'nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16-fast',
-            },
-          ],
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.6,
-          output_mtok: 2.4,
+          input_mtok: 3,
+          output_mtok: 15,
         },
       },
       {
@@ -17815,25 +17867,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.6,
           output_mtok: 2.4,
-        },
-      },
-      {
-        id: 'nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',
-        name: 'NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',
-        match: {
-          or: [
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16',
-            },
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16-fast',
-            },
-          ],
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.05,
-          output_mtok: 0.2,
         },
       },
       {
@@ -17872,82 +17905,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.05,
           output_mtok: 0.2,
-        },
-      },
-      {
-        id: 'tencent/Hy4-flash',
-        name: 'Hy4-flash',
-        match: {
-          or: [
-            {
-              equals: 'tencent/hy4-flash',
-            },
-            {
-              equals: 'tencent/hy4-flash-fast',
-            },
-          ],
-        },
-        context_window: 524288,
-        prices: {
-          input_mtok: 0.07,
-          output_mtok: 0.281,
-        },
-      },
-      {
-        id: 'thinkingmachines/Inkling-2-Small',
-        name: 'Inkling-2-Small',
-        match: {
-          or: [
-            {
-              equals: 'thinkingmachines/inkling-2-small',
-            },
-            {
-              equals: 'thinkingmachines/inkling-2-small-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 1,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.3',
-        name: 'GLM-5.3',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.3',
-            },
-            {
-              equals: 'zai-org/glm-5.3-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.7,
-          output_mtok: 2.2,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.3-Flash',
-        name: 'GLM-5.3-Flash',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.3-flash',
-            },
-            {
-              equals: 'zai-org/glm-5.3-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.5,
         },
       },
     ],
@@ -18055,25 +18012,6 @@ export const data: Provider[] = [
     ],
     models: [
       {
-        id: 'MiniMaxAI/MiniMax-M2.7',
-        name: 'MiniMax-M2.7',
-        match: {
-          or: [
-            {
-              equals: 'minimaxai/minimax-m2.7',
-            },
-            {
-              equals: 'minimaxai/minimax-m2.7-fast',
-            },
-          ],
-        },
-        context_window: 196608,
-        prices: {
-          input_mtok: 0.6,
-          output_mtok: 1.8,
-        },
-      },
-      {
         id: 'Qwen/Qwen3-32B',
         name: 'Qwen3-32B',
         match: {
@@ -18090,25 +18028,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.29,
           output_mtok: 0.59,
-        },
-      },
-      {
-        id: 'meta-llama/Llama-3.1-8B-Instruct',
-        name: 'Llama-3.1-8B-Instruct',
-        match: {
-          or: [
-            {
-              equals: 'meta-llama/llama-3.1-8b-instruct',
-            },
-            {
-              equals: 'meta-llama/llama-3.1-8b-instruct-fast',
-            },
-          ],
-        },
-        context_window: 131072,
-        prices: {
-          input_mtok: 0.05,
-          output_mtok: 0.08,
         },
       },
       {
@@ -18163,24 +18082,10 @@ export const data: Provider[] = [
           ],
         },
         context_window: 131072,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.15,
-              output_mtok: 0.75,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.33,
-              output_mtok: 0.71,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.15,
+          output_mtok: 0.75,
+        },
       },
       {
         id: 'openai/gpt-oss-20b',
@@ -18196,42 +18101,9 @@ export const data: Provider[] = [
           ],
         },
         context_window: 131072,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.1,
-              output_mtok: 0.5,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.17,
-              output_mtok: 0.36,
-            },
-          },
-        ],
-      },
-      {
-        id: 'openai/gpt-oss-safeguard-20b',
-        name: 'gpt-oss-safeguard-20b',
-        match: {
-          or: [
-            {
-              equals: 'openai/gpt-oss-safeguard-20b',
-            },
-            {
-              equals: 'openai/gpt-oss-safeguard-20b-fast',
-            },
-          ],
-        },
-        context_window: 131072,
         prices: {
-          input_mtok: 0.17,
-          output_mtok: 0.36,
+          input_mtok: 0.1,
+          output_mtok: 0.5,
         },
       },
     ],
@@ -18671,25 +18543,6 @@ export const data: Provider[] = [
     ],
     models: [
       {
-        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
-        name: 'MiniMax-M3.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'minimaxai/minimax-m3.1-flash',
-            },
-            {
-              equals: 'minimaxai/minimax-m3.1-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.6,
-        },
-      },
-      {
         id: 'NousResearch/Hermes-4-405B',
         name: 'Hermes-4-405B',
         match: {
@@ -18918,25 +18771,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'Qwen/Qwen3.8-27B',
-        name: 'Qwen3.8-27B',
-        match: {
-          or: [
-            {
-              equals: 'qwen/qwen3.8-27b',
-            },
-            {
-              equals: 'qwen/qwen3.8-27b-fast',
-            },
-          ],
-        },
-        context_window: 1000000,
-        prices: {
-          input_mtok: 0.45,
-          output_mtok: 3,
-        },
-      },
-      {
         id: 'deepseek-ai/DeepSeek-R1-0528',
         name: 'DeepSeek-R1-0528',
         match: {
@@ -18972,63 +18806,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.75,
           output_mtok: 2.25,
-        },
-      },
-      {
-        id: 'deepseek-ai/DeepSeek-V4-Flash-0731',
-        name: 'DeepSeek-V4-Flash-0731',
-        match: {
-          or: [
-            {
-              equals: 'deepseek-ai/deepseek-v4-flash-0731',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4-flash-0731-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.14,
-          output_mtok: 0.28,
-        },
-      },
-      {
-        id: 'deepseek-ai/DeepSeek-V4-Pro-0813',
-        name: 'DeepSeek-V4-Pro-0813',
-        match: {
-          or: [
-            {
-              equals: 'deepseek-ai/deepseek-v4-pro-0813',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4-pro-0813-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.32,
-          output_mtok: 3.96,
-        },
-      },
-      {
-        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
-        name: 'DeepSeek-V4.1-Flash-1017',
-        match: {
-          or: [
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 1.2,
         },
       },
       {
@@ -19083,24 +18860,10 @@ export const data: Provider[] = [
           ],
         },
         context_window: 110000,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.2,
-              output_mtok: 0.6,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-11-30',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.1,
-              output_mtok: 0.3,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.2,
+          output_mtok: 0.6,
+        },
       },
       {
         id: 'meta-llama/Llama-3.1-8B-Instruct',
@@ -19138,25 +18901,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.25,
           output_mtok: 0.75,
-        },
-      },
-      {
-        id: 'meta-models/Muse-Spark-Open-816B-A42B',
-        name: 'Muse-Spark-Open-816B-A42B',
-        match: {
-          or: [
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b',
-            },
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.25,
-          output_mtok: 4.25,
         },
       },
       {
@@ -19198,25 +18942,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'moonshotai/Kimi-K3.1-Pro',
-        name: 'Kimi-K3.1-Pro',
-        match: {
-          or: [
-            {
-              equals: 'moonshotai/kimi-k3.1-pro',
-            },
-            {
-              equals: 'moonshotai/kimi-k3.1-pro-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 2,
-          output_mtok: 10,
-        },
-      },
-      {
         id: 'nvidia/Llama-3_1-Nemotron-Ultra-253B-v1',
         name: 'Llama-3_1-Nemotron-Ultra-253B-v1',
         match: {
@@ -19233,44 +18958,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.6,
           output_mtok: 1.8,
-        },
-      },
-      {
-        id: 'nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16',
-        name: 'NVIDIA-Nemotron-3-Nano-30B-A3B-BF16',
-        match: {
-          or: [
-            {
-              equals: 'nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16',
-            },
-            {
-              equals: 'nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16-fast',
-            },
-          ],
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.06,
-          output_mtok: 0.24,
-        },
-      },
-      {
-        id: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
-        name: 'NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
-        match: {
-          or: [
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16',
-            },
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 0.9,
         },
       },
       {
@@ -19312,44 +18999,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'reflection/Beam-1.0-501B-A23B',
-        name: 'Beam-1.0-501B-A23B',
-        match: {
-          or: [
-            {
-              equals: 'reflection/beam-1.0-501b-a23b',
-            },
-            {
-              equals: 'reflection/beam-1.0-501b-a23b-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.25,
-          output_mtok: 1,
-        },
-      },
-      {
-        id: 'thinkingmachines/Inkling-2-Small',
-        name: 'Inkling-2-Small',
-        match: {
-          or: [
-            {
-              equals: 'thinkingmachines/inkling-2-small',
-            },
-            {
-              equals: 'thinkingmachines/inkling-2-small-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 1,
-        },
-      },
-      {
         id: 'zai-org/GLM-4.5',
         name: 'GLM-4.5',
         match: {
@@ -19385,63 +19034,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.2,
           output_mtok: 1.2,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.2',
-        name: 'GLM-5.2',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.2',
-            },
-            {
-              equals: 'zai-org/glm-5.2-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.4,
-          output_mtok: 4.4,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.3',
-        name: 'GLM-5.3',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.3',
-            },
-            {
-              equals: 'zai-org/glm-5.3-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.4,
-          output_mtok: 4.4,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.3-Flash',
-        name: 'GLM-5.3-Flash',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.3-flash',
-            },
-            {
-              equals: 'zai-org/glm-5.3-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.5,
         },
       },
     ],
@@ -22528,25 +22120,6 @@ export const data: Provider[] = [
     ],
     models: [
       {
-        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
-        name: 'MiniMax-M3.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'minimaxai/minimax-m3.1-flash',
-            },
-            {
-              equals: 'minimaxai/minimax-m3.1-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.6,
-        },
-      },
-      {
         id: 'Qwen/Qwen3-32B',
         name: 'Qwen3-32B',
         match: {
@@ -22674,24 +22247,10 @@ export const data: Provider[] = [
           ],
         },
         context_window: 131072,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.22,
-              output_mtok: 0.59,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-11-30',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.14,
-              output_mtok: 0.95,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.22,
+          output_mtok: 0.59,
+        },
       },
       {
         id: 'tokyotech-llm/Llama-3.3-Swallow-70B-Instruct-v0.4',
@@ -22710,25 +22269,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.6,
           output_mtok: 1.2,
-        },
-      },
-      {
-        id: 'zai-org/GLM-5.3',
-        name: 'GLM-5.3',
-        match: {
-          or: [
-            {
-              equals: 'zai-org/glm-5.3',
-            },
-            {
-              equals: 'zai-org/glm-5.3-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.4,
-          output_mtok: 4.4,
         },
       },
     ],
@@ -22871,25 +22411,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.3,
           output_mtok: 1.2,
-        },
-      },
-      {
-        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
-        name: 'MiniMax-M3.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'minimaxai/minimax-m3.1-flash',
-            },
-            {
-              equals: 'minimaxai/minimax-m3.1-flash-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.6,
         },
       },
       {
@@ -23232,31 +22753,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'deepseek-ai/DeepSeek-V4.1-Flash',
-        name: 'DeepSeek-V4.1-Flash',
-        match: {
-          or: [
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-fast',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017',
-            },
-            {
-              equals: 'deepseek-ai/deepseek-v4.1-flash-1017-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 1.2,
-        },
-      },
-      {
         id: 'google/gemma-3n-E4B-it',
         name: 'gemma-3n-E4B-it',
         match: {
@@ -23347,25 +22843,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'meta-models/Muse-Spark-Open-816B-A42B',
-        name: 'Muse-Spark-Open-816B-A42B',
-        match: {
-          or: [
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b',
-            },
-            {
-              equals: 'meta-models/muse-spark-open-816b-a42b-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 1.25,
-          output_mtok: 4.25,
-        },
-      },
-      {
         id: 'moonshotai/Kimi-K2.5',
         name: 'Kimi-K2.5',
         match: {
@@ -23401,44 +22878,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 3,
           output_mtok: 15,
-        },
-      },
-      {
-        id: 'moonshotai/Kimi-K3.1-Pro',
-        name: 'Kimi-K3.1-Pro',
-        match: {
-          or: [
-            {
-              equals: 'moonshotai/kimi-k3.1-pro',
-            },
-            {
-              equals: 'moonshotai/kimi-k3.1-pro-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 2,
-          output_mtok: 10,
-        },
-      },
-      {
-        id: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
-        name: 'NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
-        match: {
-          or: [
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16',
-            },
-            {
-              equals: 'nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16-fast',
-            },
-          ],
-        },
-        context_window: 262144,
-        prices: {
-          input_mtok: 0.15,
-          output_mtok: 0.5,
         },
       },
       {
@@ -23512,44 +22951,6 @@ export const data: Provider[] = [
         prices: {},
       },
       {
-        id: 'reflection/Beam-1.0-501B-A23B',
-        name: 'Beam-1.0-501B-A23B',
-        match: {
-          or: [
-            {
-              equals: 'reflection/beam-1.0-501b-a23b',
-            },
-            {
-              equals: 'reflection/beam-1.0-501b-a23b-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.4,
-          output_mtok: 1.2,
-        },
-      },
-      {
-        id: 'tencent/Hy4',
-        name: 'Hy4',
-        match: {
-          or: [
-            {
-              equals: 'tencent/hy4',
-            },
-            {
-              equals: 'tencent/hy4-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.834,
-          output_mtok: 2.501,
-        },
-      },
-      {
         id: 'thinkingmachines/Inkling',
         name: 'Inkling',
         match: {
@@ -23566,25 +22967,6 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 1,
           output_mtok: 4.05,
-        },
-      },
-      {
-        id: 'thinkingmachines/Inkling-2-Small',
-        name: 'Inkling-2-Small',
-        match: {
-          or: [
-            {
-              equals: 'thinkingmachines/inkling-2-small',
-            },
-            {
-              equals: 'thinkingmachines/inkling-2-small-fast',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.3,
-          output_mtok: 1,
         },
       },
       {
@@ -23838,6 +23220,22 @@ export const data: Provider[] = [
               },
             ],
           },
+          web_searches_kcount: 2.5,
+        },
+      },
+      {
+        id: 'muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        match: {
+          equals: 'muse-ember-1.1',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
           web_searches_kcount: 2.5,
         },
       },
@@ -24219,6 +23617,30 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.015,
           output_mtok: 0.6,
+        },
+      },
+      {
+        id: 'MiniMax-M4',
+        name: 'MiniMax-M4',
+        description:
+          '2.74T-parameter (66B active) natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.',
+        match: {
+          or: [
+            {
+              equals: 'MiniMax-M4',
+            },
+            {
+              equals: 'minimax-m4',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read 2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.',
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
         },
       },
       {
@@ -31057,7 +30479,7 @@ export const data: Provider[] = [
         },
         context_window: 1050000,
         price_comments:
-          'Flex/priority/fast rates verified on 2026-10-12 at https://developers.openai.com/api/docs/pricing. Batch rates verified on 2026-10-14 at https://developers.openai.com/api/docs/pricing. Tier history before this verification is not modeled. Flex cached rates retain half-rate precision. Cache writes are billed at 1.25x the uncached input rate. The 2x input and 1.5x output long-context rates apply to prompts with more than 272K input tokens. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. OpenAI reduced Sol input prices by 20% and output prices by 33% on 2026-08-21. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol, https://developers.openai.com/api/docs/changelog',
+          'Flex/priority/fast rates verified on 2026-10-12 and 2026-12-06 at https://developers.openai.com/api/docs/pricing. Batch rates verified on 2026-10-14 and 2026-12-06 at https://developers.openai.com/api/docs/pricing. Tier history before this verification is not modeled. Flex cached rates retain half-rate precision. Cache writes are billed at 1.25x the uncached input rate. The 2x input and 1.5x output long-context rates apply to prompts with more than 272K input tokens. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. OpenAI reduced Sol input prices by 20% and output prices by 33% on 2026-08-21 for a promotional period that ended on 2026-11-30; standard and tier rates returned to the $5/$30 baseline on 2026-12-01. Refs: https://developers.openai.com/api/docs/models/gpt-5.6-sol, https://developers.openai.com/api/docs/pricing, https://developers.openai.com/api/docs/changelog',
         prices: [
           {
             prices: {
@@ -31147,6 +30569,52 @@ export const data: Provider[] = [
               storage_searches_kcount: 2.5,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 6.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 12.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 30,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 45,
+                  },
+                ],
+              },
+              web_searches_kcount: 10,
+              storage_searches_kcount: 2.5,
+            },
+          },
         ],
         price_variants: [
           {
@@ -31154,6 +30622,53 @@ export const data: Provider[] = [
               service_tier: 'default',
             },
             prices: {},
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
           },
           {
             when: {
@@ -31199,6 +30714,53 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-12',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 20,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 12.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 2,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 60,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 90,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
               type: 'start_date',
             },
           },
@@ -31255,6 +30817,53 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: {
+                base: 10,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 20,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 12.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 1,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 2,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 60,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 90,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'fast',
+            },
+            prices: {
+              input_mtok: {
                 base: 8,
                 tiers: [
                   {
@@ -31293,6 +30902,53 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-12',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 5,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 3.125,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 6.25,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.25,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.5,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 15,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 22.5,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-12-01',
               type: 'start_date',
             },
           },
@@ -34013,6 +33669,205 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        description:
+          'Flagship frontier reasoning model for complex coding, visual design, and research, with native audio and video perception.',
+        match: {
+          or: [
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          "Released 2026-12-11. Carries forward GPT-6.2 Astra's rates ($8 input, $0.40 cached input, $40 output; audio understanding is also $8 input / $0.40 cached input). Cache writes are the 30-minute rate (1.25x input); the 12-hour rate (2x input) is not modeled. Above 272K input tokens, input and cache cost 2x and output 1.5x; tier starts use 272000 because the engines select a tier when token count exceeds start. Batch is 0.5x; fast (formerly priority) is 2x. Docs explicitly state Ultrafast mode is not supported, and no Flex rate is published. Refs: https://developers.openai.com/api/docs/models/gpt-6.3-astra, https://developers.openai.com/api/docs/pricing",
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+          storage_searches_kcount: 2.5,
+        },
+        price_variants: [
+          {
+            when: {
+              service_tier: 'default',
+            },
+            prices: {},
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              service_tier: 'fast',
+            },
+            prices: {
+              input_mtok: {
+                base: 16,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 32,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 40,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.8,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 1.6,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 80,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 120,
+                  },
+                ],
+              },
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: {
+                base: 4,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 8,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 10,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.2,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 0.4,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 20,
+                tiers: [
+                  {
+                    start: 272000,
+                    price: 30,
+                  },
+                ],
+              },
+            },
+          },
+        ],
+      },
+      {
         id: 'gpt-audio',
         name: 'GPT Audio',
         description:
@@ -35661,6 +35516,19 @@ export const data: Provider[] = [
           input_mtok: 1,
           cache_read_mtok: 0.03,
           output_mtok: 3,
+        },
+      },
+      {
+        id: 'amazon/ergo-1.0:tee',
+        name: 'Amazon Ergo (TEE)',
+        match: {
+          equals: 'amazon/ergo-1.0:tee',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.6375,
+          cache_read_mtok: 0.02135625,
+          output_mtok: 1.9875,
         },
       },
       {
@@ -37562,6 +37430,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'cloudflare/clef-2',
+        name: 'Clef 2',
+        match: {
+          or: [
+            {
+              equals: 'cloudflare/clef-2',
+            },
+            {
+              equals: 'cloudflare/clef-2-20261211',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{8}$',
+            },
+            {
+              regex: '^cloudflare/clef-2-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          "Input only ($0.24 per million tokens; decision model output is free), served by OpenRouter's Cloudflare endpoint. Refs: https://openrouter.ai/api/v1/models/cloudflare/clef-2-20261211/endpoints, https://developers.cloudflare.com/workers-ai/models/clef-2/",
+        prices: {
+          input_mtok: 0.24,
+        },
+      },
+      {
         id: 'cloudflare/clef-flash',
         name: 'Clef Flash',
         match: {
@@ -38180,6 +38074,17 @@ export const data: Provider[] = [
               output_mtok: 1,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.25,
+              cache_read_mtok: 0.13,
+              output_mtok: 0.95,
+            },
+          },
         ],
       },
       {
@@ -38542,13 +38447,13 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-11-30',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
-              input_mtok: 0.132,
-              cache_read_mtok: 0.0042,
-              output_mtok: 0.396,
+              input_mtok: 0.13,
+              cache_read_mtok: 0.05,
+              output_mtok: 0.27,
             },
           },
         ],
@@ -38640,6 +38545,17 @@ export const data: Provider[] = [
               output_mtok: 2.832,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 1.3,
+              cache_read_mtok: 0.1,
+              output_mtok: 2.6,
+            },
+          },
         ],
       },
       {
@@ -38729,6 +38645,34 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1017',
+        name: 'DeepSeek V4.1 Flash 1017',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1017',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261017',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1017-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.045,
+          cache_read_mtok: 0.0025,
+          output_mtok: 0.25,
+        },
       },
       {
         id: 'deepseek/deepseek-v4.1-flash-1017:batch',
@@ -39734,6 +39678,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'google/gemini-3.1-flash-lite-image:batch',
+        name: 'Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)',
+        match: {
+          equals: 'google/gemini-3.1-flash-lite-image:batch',
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.125,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.75,
+        },
+      },
+      {
         id: 'google/gemini-3.1-flash-lite:batch',
         name: 'Gemini 3.1 Flash Lite (batch)',
         match: {
@@ -40286,6 +40243,38 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'google/gemini-nano-banana-2.1:batch',
+        name: 'Nano Banana 2.1 (batch)',
+        match: {
+          equals: 'google/gemini-nano-banana-2.1:batch',
+        },
+        context_window: 65536,
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.075,
+          output_mtok: 3.75,
+        },
+      },
+      {
+        id: 'google/gemini-nano-banana-3',
+        name: 'Nano Banana 3',
+        match: {
+          or: [
+            {
+              equals: 'google/gemini-nano-banana-3',
+            },
+            {
+              equals: 'google/gemini-nano-banana-3-20261208',
+            },
+          ],
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 1.5,
+          output_mtok: 7.5,
+        },
+      },
+      {
         id: 'google/gemini-omni-1.1-flash',
         name: 'Gemini Omni 1.1 Flash',
         match: {
@@ -40457,6 +40446,17 @@ export const data: Provider[] = [
               output_mtok: 0.35,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.08,
+              cache_read_mtok: 0.04,
+              output_mtok: 0.45,
+            },
+          },
         ],
       },
       {
@@ -40586,6 +40586,19 @@ export const data: Provider[] = [
         prices: {},
       },
       {
+        id: 'google/gemma-4-26b-a4b-it:tee',
+        name: 'Gemma 4 26B A4B  (TEE)',
+        match: {
+          equals: 'google/gemma-4-26b-a4b-it:tee',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.032,
+          cache_read_mtok: 0.00864,
+          output_mtok: 0.117,
+        },
+      },
+      {
         id: 'google/gemma-4-31b-it',
         name: 'Gemma 4 31B',
         match: {
@@ -40644,11 +40657,12 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
               input_mtok: 0.14,
+              cache_read_mtok: 0.06,
               output_mtok: 0.4,
             },
           },
@@ -40662,6 +40676,19 @@ export const data: Provider[] = [
         },
         context_window: 262144,
         prices: {},
+      },
+      {
+        id: 'google/gemma-4-31b-it:tee',
+        name: 'Gemma 4 31B (TEE)',
+        match: {
+          equals: 'google/gemma-4-31b-it:tee',
+        },
+        context_window: 131072,
+        prices: {
+          input_mtok: 0.096,
+          cache_read_mtok: 0.05664,
+          output_mtok: 0.296,
+        },
       },
       {
         id: 'google/learnlm-1.5-pro-experimental:free',
@@ -41212,6 +41239,26 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'inclusionai/ling-3.2-flash',
+        name: 'Ling 3.2 Flash',
+        match: {
+          or: [
+            {
+              equals: 'inclusionai/ling-3.2-flash',
+            },
+            {
+              equals: 'inclusionai/ling-3.2-flash-20261113',
+            },
+          ],
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.06,
+          output_mtok: 0.9,
+        },
+      },
+      {
         id: 'inclusionai/lingsante-3.1-air-vl',
         name: 'LingSante 3.1 Air VL',
         match: {
@@ -41226,9 +41273,9 @@ export const data: Provider[] = [
         },
         context_window: 131072,
         prices: {
-          input_mtok: 0.06,
-          cache_read_mtok: 0.012,
-          output_mtok: 0.18,
+          input_mtok: 0.12,
+          cache_read_mtok: 0.024,
+          output_mtok: 0.36,
         },
       },
       {
@@ -42495,6 +42542,38 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'meta/muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        match: {
+          or: [
+            {
+              equals: 'meta/muse-ember-1.1',
+            },
+            {
+              equals: 'meta/muse-ember-1.1-20261208',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Standard rates matching Meta's Model API ($0.07 input, $0.002 cached input, $0.35 output per million tokens, no long-context premium). OpenRouter serves `meta/muse-ember-1.1:free` during Meta's 2026-12-08 to 2026-12-15 launch promotion; standard rates apply thereafter. https://dev.meta.ai/docs/pricing-rate-limits",
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
+          web_searches_kcount: 2.5,
+        },
+      },
+      {
+        id: 'meta/muse-ember-1.1:free',
+        name: 'Muse Ember 1.1 (free)',
+        match: {
+          equals: 'meta/muse-ember-1.1:free',
+        },
+        context_window: 1048576,
+        prices: {},
+      },
+      {
         id: 'meta/muse-glimmer-30b',
         name: 'Muse Glimmer 30B',
         match: {
@@ -42508,26 +42587,11 @@ export const data: Provider[] = [
           ],
         },
         context_window: 131072,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.3,
-              cache_read_mtok: 0.04,
-              output_mtok: 1.2,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.35,
-              cache_read_mtok: 0.04,
-              output_mtok: 1.5,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.04,
+          output_mtok: 1.2,
+        },
       },
       {
         id: 'meta/muse-glimmer-30b:batch',
@@ -43172,6 +43236,8 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1000000,
+        price_comments:
+          'Single endpoint (MiniMax), so the model list and endpoint rates agree. Ref: https://openrouter.ai/api/v1/models/minimax/minimax-m4-20261203/endpoints',
         prices: {
           input_mtok: 0.8,
           cache_read_mtok: 0.05,
@@ -45215,13 +45281,13 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-11-30',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
-              input_mtok: 0.06,
-              cache_read_mtok: 0.03,
-              output_mtok: 0.16,
+              input_mtok: 0.025,
+              cache_read_mtok: 0.005,
+              output_mtok: 0.1,
             },
           },
         ],
@@ -45837,11 +45903,26 @@ export const data: Provider[] = [
           ],
         },
         context_window: 400000,
-        prices: {
-          input_mtok: 0.25,
-          cache_read_mtok: 0.025,
-          output_mtok: 2,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.25,
+              cache_read_mtok: 0.025,
+              output_mtok: 2,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.25,
+              cache_read_mtok: 0.03,
+              output_mtok: 2,
+            },
+          },
+        ],
       },
       {
         id: 'openai/gpt-5-mini:batch',
@@ -45886,6 +45967,17 @@ export const data: Provider[] = [
             prices: {
               input_mtok: 0.05,
               cache_read_mtok: 0.005,
+              output_mtok: 0.4,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.05,
+              cache_read_mtok: 0.01,
               output_mtok: 0.4,
             },
           },
@@ -46782,7 +46874,7 @@ export const data: Provider[] = [
         },
         context_window: 1050000,
         price_comments:
-          'Cache writes are billed at 1.25x the uncached input rate. Long-context tier (>272K prompt tokens) is 2x input and 1.5x output, matching OpenAI. Ref: https://openrouter.ai/api/v1/models (pricing.overrides).',
+          'Cache writes are billed at 1.25x the uncached input rate. Long-context tier (>272K prompt tokens) is 2x input and 1.5x output, matching OpenAI. Promotional rates ended on 2026-11-30 and standard rates returned to $5/$30 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models (pricing.overrides).',
         prices: [
           {
             prices: {
@@ -46870,7 +46962,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -46928,6 +47020,8 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1050000,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and rates returned to $5/$30 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
         prices: [
           {
             prices: {
@@ -46971,7 +47065,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -47022,6 +47116,8 @@ export const data: Provider[] = [
           equals: 'openai/gpt-5.6-sol-pro:batch',
         },
         context_window: 1050000,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
         prices: [
           {
             prices: {
@@ -47065,7 +47161,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -47116,6 +47212,8 @@ export const data: Provider[] = [
           equals: 'openai/gpt-5.6-sol:batch',
         },
         context_window: 1050000,
+        price_comments:
+          'Promotional rates ended on 2026-11-30 and batch rates returned to $2.50/$15 on 2026-12-01. Ref: https://openrouter.ai/api/v1/models',
         prices: [
           {
             prices: {
@@ -47159,7 +47257,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -48399,6 +48497,117 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'openai/gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          or: [
+            {
+              equals: 'openai/gpt-6.3-astra',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{8}$',
+            },
+            {
+              regex: '^openai/gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+            {
+              equals: 'openai/gpt-6.3-astra-20261211',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter rates mirror OpenAI Standard: above 272K input tokens, input and cache cost 2x and output 1.5x; web_searches_kcount is $10 per 1k searches regardless of context tier. Refs: https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints, https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+        },
+      },
+      {
+        id: 'openai/gpt-6.3-astra:batch',
+        name: 'GPT-6.3 Astra (batch)',
+        match: {
+          equals: 'openai/gpt-6.3-astra:batch',
+        },
+        context_window: 1050000,
+        price_comments:
+          'OpenRouter batch rates are 0.5x Standard across both short- and long-context (>272K) tiers; web_searches_kcount remains $10 per 1k searches. Refs: https://openrouter.ai/api/v1/models, https://developers.openai.com/api/docs/pricing',
+        prices: {
+          input_mtok: {
+            base: 4,
+            tiers: [
+              {
+                start: 272000,
+                price: 8,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 5,
+            tiers: [
+              {
+                start: 272000,
+                price: 10,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.2,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.4,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 20,
+            tiers: [
+              {
+                start: 272000,
+                price: 30,
+              },
+            ],
+          },
+          web_searches_kcount: 10,
+        },
+      },
+      {
         id: 'openai/gpt-audio',
         name: 'GPT Audio',
         match: {
@@ -48474,6 +48683,17 @@ export const data: Provider[] = [
             prices: {
               input_mtok: 0.1,
               output_mtok: 0.5,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.1,
+              cache_read_mtok: 0.055,
+              output_mtok: 0.75,
             },
           },
         ],
@@ -48883,15 +49103,6 @@ export const data: Provider[] = [
             },
           },
         ],
-      },
-      {
-        id: 'particle-ai/particle-1:free',
-        name: 'Particle-1 (free)',
-        match: {
-          equals: 'particle-ai/particle-1:free',
-        },
-        context_window: 1048576,
-        prices: {},
       },
       {
         id: 'perceptron/perceptron-mk1',
@@ -49854,17 +50065,6 @@ export const data: Provider[] = [
               output_mtok: 0.55,
             },
           },
-          {
-            constraint: {
-              start_date: '2026-11-16',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.14,
-              cache_read_mtok: 0.05,
-              output_mtok: 0.8,
-            },
-          },
         ],
       },
       {
@@ -50322,6 +50522,17 @@ export const data: Provider[] = [
               output_mtok: 1.9,
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.2,
+              cache_read_mtok: 0.11,
+              output_mtok: 0.88,
+            },
+          },
         ],
       },
       {
@@ -50517,6 +50728,19 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'qwen/qwen3.5-27b:tee',
+        name: 'Qwen3.5-27B (TEE)',
+        match: {
+          equals: 'qwen/qwen3.5-27b:tee',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.18,
+          cache_read_mtok: 0.045,
+          output_mtok: 1.5,
+        },
       },
       {
         id: 'qwen/qwen3.5-35b-a3b',
@@ -50788,6 +51012,19 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'qwen/qwen3.6-27b:tee',
+        name: 'Qwen3.6 27B (TEE)',
+        match: {
+          equals: 'qwen/qwen3.6-27b:tee',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.249,
+          cache_read_mtok: 0.09462,
+          output_mtok: 2.43,
+        },
       },
       {
         id: 'qwen/qwen3.6-35b-a3b',
@@ -51158,6 +51395,50 @@ export const data: Provider[] = [
               },
             },
           },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: {
+                base: 0.2208,
+                tiers: [
+                  {
+                    start: 256000,
+                    price: 0.6608,
+                  },
+                ],
+              },
+              cache_write_mtok: {
+                base: 0.2752,
+                tiers: [
+                  {
+                    start: 256000,
+                    price: 0.8256,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.0448,
+                tiers: [
+                  {
+                    start: 256000,
+                    price: 0.1328,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 0.8808,
+                tiers: [
+                  {
+                    start: 256000,
+                    price: 2.6408,
+                  },
+                ],
+              },
+            },
+          },
         ],
       },
       {
@@ -51259,6 +51540,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'qwen/qwen3.8-27b:tee',
+        name: 'Qwen3.8 27B (TEE)',
+        match: {
+          equals: 'qwen/qwen3.8-27b:tee',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.06,
+          cache_read_mtok: 0.01632,
+          output_mtok: 1.25,
+        },
+      },
+      {
         id: 'qwen/qwen3.8-flash',
         name: 'Qwen3.8 Flash',
         match: {
@@ -51272,11 +51566,27 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.016,
-          output_mtok: 0.47,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.016,
+              output_mtok: 0.47,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_write_mtok: 0.2,
+              cache_read_mtok: 0.016,
+              output_mtok: 0.47,
+            },
+          },
+        ],
       },
       {
         id: 'qwen/qwen3.8-max-0902',
@@ -51292,11 +51602,27 @@ export const data: Provider[] = [
           ],
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 2,
-          cache_read_mtok: 0.25,
-          output_mtok: 6,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 2,
+              cache_read_mtok: 0.25,
+              output_mtok: 6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 2,
+              cache_write_mtok: 2.5,
+              cache_read_mtok: 0.25,
+              output_mtok: 6,
+            },
+          },
+        ],
       },
       {
         id: 'qwen/qwen3.8-max-0902:batch',
@@ -51307,6 +51633,7 @@ export const data: Provider[] = [
         context_window: 262144,
         prices: {
           input_mtok: 1.15,
+          cache_write_mtok: 1.4375,
           output_mtok: 3.45,
         },
       },
@@ -51363,12 +51690,41 @@ export const data: Provider[] = [
             },
           ],
         },
+        price_comments:
+          'Headline rates from the OpenRouter model list, which most endpoints (Alibaba, AkashML, Featherless, Makora, PrimeIntellect fp8) match. Cheaper endpoints exist (PrimeIntellect flex 0.03/0.18, Chutes 0.04/0.25, Venice 0.04/0.30) and a PrimeIntellect priority tier costs 0.12/0.72. Ref: https://openrouter.ai/api/v1/models/qwen/qwen4-35b-a3b-20261203/endpoints',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.06,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.36,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-14',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.06,
+              cache_write_mtok: 0.075,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.36,
+            },
+          },
+        ],
+      },
+      {
+        id: 'qwen/qwen4-35b-a3b:tee',
+        name: 'Qwen4 35B A3B (TEE)',
+        match: {
+          equals: 'qwen/qwen4-35b-a3b:tee',
+        },
         context_window: 1048576,
         prices: {
-          input_mtok: 0.06,
-          cache_write_mtok: 0.075,
-          cache_read_mtok: 0.003,
-          output_mtok: 0.36,
+          input_mtok: 0.029,
+          cache_read_mtok: 0.00145,
+          output_mtok: 0.175,
         },
       },
       {
@@ -52195,15 +52551,6 @@ export const data: Provider[] = [
         prices: {},
       },
       {
-        id: 'stealth/tinsel-alpha',
-        name: 'Tinsel Alpha',
-        match: {
-          equals: 'stealth/tinsel-alpha',
-        },
-        context_window: 1048576,
-        prices: {},
-      },
-      {
         id: 'steelskull/l3.3-electra-r1-70b',
         match: {
           equals: 'steelskull/l3.3-electra-r1-70b',
@@ -52456,26 +52803,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'tencent/hy4-preview',
-        name: 'Hy4 preview',
-        match: {
-          or: [
-            {
-              equals: 'tencent/hy4-preview',
-            },
-            {
-              equals: 'tencent/hy4-preview-20260827',
-            },
-          ],
-        },
-        context_window: 1048576,
-        prices: {
-          input_mtok: 0.834,
-          cache_read_mtok: 0.042,
-          output_mtok: 2.501,
-        },
-      },
-      {
         id: 'thedrummer/anubis-pro-105b-v1',
         match: {
           equals: 'thedrummer/anubis-pro-105b-v1',
@@ -52611,9 +52938,22 @@ export const data: Provider[] = [
         },
         context_window: 1048576,
         prices: {
-          input_mtok: 0.06,
-          cache_read_mtok: 0.012,
-          output_mtok: 0.24,
+          input_mtok: 0.075,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.3,
+        },
+      },
+      {
+        id: 'thinkingmachines/inkling-2-mini:tee',
+        name: 'Inkling 2 Mini (TEE)',
+        match: {
+          equals: 'thinkingmachines/inkling-2-mini:tee',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.0241,
+          cache_read_mtok: 0.0113993,
+          output_mtok: 0.0965,
         },
       },
       {
@@ -53760,9 +54100,9 @@ export const data: Provider[] = [
         },
         context_window: 1048576,
         prices: {
-          input_mtok: 0.25,
-          cache_read_mtok: 0.025,
-          output_mtok: 0.5,
+          input_mtok: 0.5,
+          cache_read_mtok: 0.05,
+          output_mtok: 1,
         },
       },
       {
@@ -54183,6 +54523,19 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'z-ai/glm-5.1:tee',
+        name: 'GLM 5.1 (TEE)',
+        match: {
+          equals: 'z-ai/glm-5.1:tee',
+        },
+        context_window: 202752,
+        prices: {
+          input_mtok: 0.94,
+          cache_read_mtok: 0.17014,
+          output_mtok: 2.95,
+        },
       },
       {
         id: 'z-ai/glm-5.2',

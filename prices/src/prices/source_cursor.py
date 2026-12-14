@@ -16,8 +16,9 @@ MIN_MODEL_COUNT = 6
 LONG_CONTEXT_START = 256_000
 PRICE_KEYS = ('input_mtok', 'cache_write_mtok', 'cache_read_mtok', 'output_mtok')
 PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?(?:/M)?')
+NAMED_ROW = re.compile(r'[*+-] (?P<name>.+?) \([^()]+\): ')
 ROW = re.compile(
-    r'\* (?P<name>.+?) \([^()]+\): input (?P<input>[^,]+), cache write (?P<cache_write>[^,]+), '
+    NAMED_ROW.pattern + r'input (?P<input>[^,]+), cache write (?P<cache_write>[^,]+), '
     r'cache read (?P<cache_read>[^,]+), output (?P<output>.+)'
 )
 
@@ -31,12 +32,17 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     duplicates: set[str] = set()
     unreadable: set[str] = set()
     for line in section_match.group(1).splitlines():
+        # Every bullet in the section is a model's rates; prose around the list is not.
+        if not re.match(r'\s*[*+-] ', line):
+            continue
         with skipping_unreadable_row('Cursor', unreadable) as row:
+            # Named before the row is read, so an unreadable row of a model still holds the model.
+            if named := NAMED_ROW.match(line.strip()):
+                row.model_ids.add(_model_id(named['name']))
             if (match := ROW.fullmatch(line.strip())) is None:
-                continue
-            name = re.sub(r'\[([^]]+)]\([^)]*\)', r'\1', match['name']).replace(' (Fast)', ' Fast')
-            model_id = name.lower().replace(' ', '-')
-            row.model_ids.add(model_id)
+                raise UnreadableRowError(f'Unexpected Cursor pricing row: {line}')
+            name = _display_name(match['name'])
+            model_id = _model_id(match['name'])
             if model_id in rows:
                 duplicates.add(model_id)
                 continue
@@ -98,6 +104,14 @@ def main(provider_path: Path | None = None) -> None:
 def get_cursor_prices() -> None:  # pragma: no cover - thin CLI alias for main
     """Download and update Cursor model prices."""
     main()
+
+
+def _display_name(cell: str) -> str:
+    return re.sub(r'\[([^]]+)]\([^)]*\)', r'\1', cell).replace(' (Fast)', ' Fast')
+
+
+def _model_id(cell: str) -> str:
+    return _display_name(cell).lower().replace(' ', '-')
 
 
 if __name__ == '__main__':

@@ -15,5 +15,6 @@ export default defineConfig({
         statements: 95,
       },
     },
+    setupFiles: ['src/__tests__/setupTestDate.ts'],
   },
 })

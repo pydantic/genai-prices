@@ -619,14 +619,12 @@ models:
     match:
       contains: global.openai.gpt-5.6-sol
     context_window: 1000000
-    prices_checked: 2026-09-29
+    prices_checked: 2026-12-06
     price_comments: >-
-      Global cross-Region inference, priced 10% below in-Region and Geo, and identical to OpenAI's own list price.
-      Cross-Region inference launched 2026-08-17. Cache writes (30m TTL) are billed at 1.25x the input rate. Above
-      272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines
-      select a tier when the token count is greater than start. AWS cut Sol input prices by 20% and output prices by
-      33.3% on 2026-08-21, quoting the global rates ($4 input, $20 output); the unconstrained entry keeps the four
-      days of rates between global availability and the cut. Refs:
+      Global cross-Region inference, priced 10% below in-Region/Geo and matching OpenAI's list price (launched
+      2026-08-17). Cache writes (30m) are 1.25x input; >272K input tokens are 2x input/cache and 1.5x output
+      (tier start 272000). AWS cut Sol to $4/$20 on 2026-08-21 and restored $5/$30 on 2026-12-01 (effectiveDate
+      2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs:
       https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html,
       https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/,
       https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-bedrock-cross-region-openai-v2/,
@@ -677,6 +675,30 @@ models:
             tiers:
               - start: 272000
                 price: 30
+      - constraint:
+          # AmazonBedrockFoundationModels effectiveDate 2026-12-01T00:00:00Z
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 5
+            tiers:
+              - start: 272000
+                price: 10
+          cache_write_mtok:
+            base: 6.25
+            tiers:
+              - start: 272000
+                price: 12.5
+          cache_read_mtok:
+            base: 0.5
+            tiers:
+              - start: 272000
+                price: 1
+          output_mtok:
+            base: 30
+            tiers:
+              - start: 272000
+                price: 45
 
   - id: global.openai.gpt-5.6-terra
     name: GPT-5.6 Terra (global)
@@ -2138,12 +2160,11 @@ models:
         - starts_with: gpt-5.6-sol
         - contains: us.openai.gpt-5.6-sol
     context_window: 1000000
-    prices_checked: 2026-09-29
+    prices_checked: 2026-12-06
     price_comments: >-
-      In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m TTL) are billed at 1.25x input; above
-      272K input tokens, input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines
-      select a tier when the token count is greater than start. Sol input prices fell 20% and output prices 33.3% on
-      2026-08-21; the announcement quotes the global rates, and the in-Region and Geo rates moved with them. Refs:
+      In-Region and Geo (`us.`) inference, 10% above global. Cache writes (30m) are 1.25x input; >272K input tokens
+      are 2x input/cache and 1.5x output (tier start 272000). Sol dropped to $4.40/$22 on 2026-08-21 and returned to
+      $5.50/$33 on 2026-12-01 (effectiveDate 2026-12-01T00:00:00Z in AmazonBedrockFoundationModels). Refs:
       https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html,
       https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-openai-gpt-56-sol-reduced-pricing/,
       https://aws.amazon.com/about-aws/whats-new/2026/08/gpt-sol-terra-luna-long-context-bedrock/
@@ -2193,6 +2214,30 @@ models:
             tiers:
               - start: 272000
                 price: 33
+      - constraint:
+          # AmazonBedrockFoundationModels effectiveDate 2026-12-01T00:00:00Z
+          start_date: 2026-12-01
+        prices:
+          input_mtok:
+            base: 5.5
+            tiers:
+              - start: 272000
+                price: 11
+          cache_write_mtok:
+            base: 6.875
+            tiers:
+              - start: 272000
+                price: 13.75
+          cache_read_mtok:
+            base: 0.55
+            tiers:
+              - start: 272000
+                price: 1.1
+          output_mtok:
+            base: 33
+            tiers:
+              - start: 272000
+                price: 49.5
 
   - id: regional.openai.gpt-5.6-terra
     name: GPT-5.6 Terra (regional)
