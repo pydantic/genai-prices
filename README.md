@@ -71,7 +71,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 118 models
 - [OpenAI](prices/providers/openai.yml) - 126 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 977 models
+- [OpenRouter](prices/providers/openrouter.yml) - 978 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 90 models

@@ -273,6 +273,7 @@ models:
 
   - id: "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
     name: deepseek-v4.1-flash-1017
+    collapse: false
     match:
       equals: "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
     prices:
@@ -282,9 +283,14 @@ models:
     prices_checked: 2026-12-14
 
   - id: "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
-    name: deepseek-v4.1-flash-1214
+    name: DeepSeek V4.1 Flash 1214
+    collapse: false
     match:
       equals: "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+    context_window: 1048576
+    price_comments: >-
+      Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output).
+      Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/
     prices:
       input_mtok: 0.3
       cache_read_mtok: 0.006

@@ -2227,6 +2227,26 @@ models:
       output_mtok: 0.2
     prices_checked: 2026-11-09
 
+  - id: deepseek/deepseek-v4.1-flash-1214
+    name: DeepSeek V4.1 Flash 1214
+    collapse: false
+    match:
+      or:
+        - equals: deepseek/deepseek-v4.1-flash-1214
+        - equals: deepseek/deepseek-v4.1-flash-20261214
+        - regex: ^deepseek/deepseek-v4\.1-flash-1214-\d{8}$
+        - regex: ^deepseek/deepseek-v4\.1-flash-1214-\d{4}-\d{2}-\d{2}$
+    context_window: 1048576
+    price_comments: >-
+      OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output;
+      Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214,
+      https://openrouter.ai/api/v1/models
+    prices:
+      input_mtok: 0.15
+      cache_read_mtok: 0.003
+      output_mtok: 0.6
+    prices_checked: 2026-12-14
+
   - id: deepseek/deepseek-v4.1-flash:batch
     name: DeepSeek V4.1 Flash (batch)
     match:
