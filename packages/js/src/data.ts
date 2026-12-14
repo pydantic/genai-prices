@@ -11675,11 +11675,11 @@ export const data: Provider[] = [
           equals: 'gemini-4-carbon',
         },
         price_comments:
-          "Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. That rate isn't scheduled here because the importer compares the page with the last price entry, so a future-dated entry would be overridden; the importer will date it when the page changes. Copilot does not charge for cache writes on the Gemini models.",
+          "Corrected in place on 2026-12-14: the $2.00 input, $0.10 cached input and $10.00 output recorded on 2026-11-12 are Gemini 4 Argon's promotional rates, not Carbon's, and were wrong when written. The page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens for Gemini 4 Carbon. https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing lists no promotional end date and no cache-write column; Copilot does not charge for cache writes on the Gemini models.",
         prices: {
-          input_mtok: 2,
-          cache_read_mtok: 0.1,
-          output_mtok: 10,
+          input_mtok: 4,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
         },
       },
       {
@@ -12133,6 +12133,9 @@ export const data: Provider[] = [
             {
               regex: '^gpt-6-astra-\\d{4}-\\d{2}-\\d{2}$',
             },
+            {
+              regex: '^gpt-6\\.2-astra-law-\\d{4}-\\d{2}-\\d{2}$',
+            },
           ],
         },
         price_comments: 'Prompts over 272,000 tokens are billed at the long-context rates.',
@@ -12399,6 +12402,9 @@ export const data: Provider[] = [
             {
               regex: '^gpt-6\\.2-astra-\\d{4}-\\d{2}-\\d{2}$',
             },
+            {
+              regex: '^gpt-6\\.2-astra-healthcare-\\d{4}-\\d{2}-\\d{2}$',
+            },
           ],
         },
         price_comments: 'Prompts over 272,000 tokens are billed at the long-context rates.',
@@ -12489,6 +12495,60 @@ export const data: Provider[] = [
               {
                 start: 272000,
                 price: 15,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          or: [
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        price_comments:
+          'Prompts over 272,000 tokens are billed at the long-context rates. The official page lists the same rates as GPT-6.2 Astra, but a dated id does not always resolve to its base model, so the dated ids match here. https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing',
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
               },
             ],
           },

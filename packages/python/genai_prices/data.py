@@ -6864,8 +6864,8 @@ providers: list[Provider] = [
                 id='gemini-4-carbon',
                 match=ClauseEquals(equals='gemini-4-carbon'),
                 name='Gemini 4 Carbon',
-                price_comments="Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. That rate isn't scheduled here because the importer compares the page with the last price entry, so a future-dated entry would be overridden; the importer will date it when the page changes. Copilot does not charge for cache writes on the Gemini models.",
-                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')),
+                price_comments="Corrected in place on 2026-12-14: the $2.00 input, $0.10 cached input and $10.00 output recorded on 2026-11-12 are Gemini 4 Argon's promotional rates, not Carbon's, and were wrong when written. The page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens for Gemini 4 Carbon. https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing lists no promotional end date and no cache-write column; Copilot does not charge for cache writes on the Gemini models.",
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
             ModelInfo(
                 id='gemini-4-hydrogen',
@@ -7063,7 +7063,11 @@ providers: list[Provider] = [
             ModelInfo(
                 id='gpt-6-astra',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='gpt-6-astra'), ClauseRegex(regex='^gpt-6-astra-\\d{4}-\\d{2}-\\d{2}$')]
+                    or_=[
+                        ClauseEquals(equals='gpt-6-astra'),
+                        ClauseRegex(regex='^gpt-6-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                        ClauseRegex(regex='^gpt-6\\.2-astra-law-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
                 ),
                 name='GPT-6 Astra',
                 price_comments='Prompts over 272,000 tokens are billed at the long-context rates.',
@@ -7150,6 +7154,7 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='gpt-6.2-astra'),
                         ClauseRegex(regex='^gpt-6\\.2-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                        ClauseRegex(regex='^gpt-6\\.2-astra-healthcare-\\d{4}-\\d{2}-\\d{2}$'),
                     ]
                 ),
                 name='GPT-6.2 Astra',
@@ -7173,6 +7178,23 @@ providers: list[Provider] = [
                     cache_write_mtok=TieredPrices(base=Decimal('2.5'), tiers=[Tier(start=272000, price=Decimal('5'))]),
                     cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=272000, price=Decimal('0.2'))]),
                     output_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('15'))]),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gpt-6.3-astra'),
+                        ClauseRegex(regex='^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='GPT-6.3 Astra',
+                price_comments='Prompts over 272,000 tokens are billed at the long-context rates. The official page lists the same rates as GPT-6.2 Astra, but a dated id does not always resolve to its base model, so the dated ids match here. https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('8'), tiers=[Tier(start=272000, price=Decimal('16'))]),
+                    cache_write_mtok=TieredPrices(base=Decimal('10'), tiers=[Tier(start=272000, price=Decimal('20'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.4'), tiers=[Tier(start=272000, price=Decimal('0.8'))]),
+                    output_mtok=TieredPrices(base=Decimal('40'), tiers=[Tier(start=272000, price=Decimal('60'))]),
                 ),
             ),
             ModelInfo(
