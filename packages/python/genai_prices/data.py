@@ -4422,6 +4422,16 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+                match=ClauseEquals(equals='@cf/deepseek-ai/deepseek-v4.1-flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048576,
+                price_comments='Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output). Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='@cf/google/embeddinggemma-2',
                 match=ClauseEquals(equals='@cf/google/embeddinggemma-2'),
                 name='embeddinggemma-2',
@@ -21347,6 +21357,23 @@ providers: list[Provider] = [
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.011'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.2')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1214',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1214'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-20261214'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1214-\\d{8}$'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1214-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048576,
+                price_comments='OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output; Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214, https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(
