@@ -5817,6 +5817,14 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='Qwen/Qwen4-35B-A3B-FP8',
+                match=ClauseEquals(equals='Qwen/Qwen4-35B-A3B-FP8'),
+                name='Qwen4 35B A3B',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.06'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.36')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/DeepSeek-V4-Flash',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4-Flash'),
                 name='DeepSeek V4 Flash',

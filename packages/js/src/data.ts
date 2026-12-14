@@ -10064,6 +10064,18 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'Qwen/Qwen4-35B-A3B-FP8',
+        name: 'Qwen4 35B A3B',
+        match: {
+          equals: 'Qwen/Qwen4-35B-A3B-FP8',
+        },
+        prices: {
+          input_mtok: 0.06,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.36,
+        },
+      },
+      {
         id: 'deepseek-ai/DeepSeek-V4-Flash',
         name: 'DeepSeek V4 Flash',
         match: {
