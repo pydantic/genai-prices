@@ -6124,22 +6124,60 @@ providers: list[Provider] = [
                 id='deepseek-v4p1-flash',
                 match=ClauseEquals(equals='accounts/fireworks/models/deepseek-v4p1-flash'),
                 name='DeepSeek V4.1 Flash',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='deepseek-v4p1-flash-1017',
                 match=ClauseEquals(equals='accounts/fireworks/models/deepseek-v4p1-flash-1017'),
                 name='DeepSeek V4.1 Flash 1017',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='deepseek-v4p1-flash-1017-flex',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex'),
                 name='DeepSeek V4.1 Flash 1017 Flex',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4p1-flash-1017-flex-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot'),
+                name='DeepSeek V4.1 Flash 1017 Flex Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0015'), output_mtok=Decimal('0.3')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4p1-flash-1017-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot'),
+                name='DeepSeek V4.1 Flash 1017 Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
                 ),
@@ -6171,6 +6209,24 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-v4p1-flash-1017-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot'),
+                name='DeepSeek V4.1 Flash 1017 US Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.0045'), output_mtok=Decimal('0.9')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4p1-flash-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-spot'),
+                name='DeepSeek V4.1 Flash Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-v4p1-flash-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-us'),
                 name='DeepSeek V4.1 Flash US',
@@ -6179,10 +6235,38 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-v4p1-flash-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-us-spot'),
+                name='DeepSeek V4.1 Flash US Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.0045'), output_mtok=Decimal('0.9')
+                ),
+            ),
+            ModelInfo(
                 id='ember-1',
                 match=ClauseEquals(equals='accounts/fireworks/models/ember-1'),
                 name='Ember-1',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='ember-1-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/ember-1-spot'),
+                name='Ember-1 Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
+                ),
             ),
             ModelInfo(
                 id='gemma-3-27b-it',
@@ -6246,9 +6330,19 @@ providers: list[Provider] = [
                 id='glm-5p3',
                 match=ClauseEquals(equals='accounts/fireworks/models/glm-5p3'),
                 name='GLM 5.3',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='glm-5p3-fast',
@@ -6262,8 +6356,36 @@ providers: list[Provider] = [
                 id='glm-5p3-flash',
                 match=ClauseEquals(equals='accounts/fireworks/models/glm-5p3-flash'),
                 name='GLM 5.3 Flash',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.25')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='glm-5p3-flash-flex-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-flex-spot'),
+                name='GLM 5.3 Flash Flex Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.0375'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('0.125')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5p3-flash-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-spot'),
+                name='GLM 5.3 Flash Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.25')
                 ),
             ),
             ModelInfo(
@@ -6275,11 +6397,47 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='glm-5p3-flash-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-us-spot'),
+                name='GLM 5.3 Flash US Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1125'), cache_read_mtok=Decimal('0.0225'), output_mtok=Decimal('0.375')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5p3-flex-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flex-spot'),
+                name='GLM 5.3 Flex Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.065'), output_mtok=Decimal('1.1')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5p3-spot',
+                match=ClauseEquals(equals='accounts/fireworks/models/glm-5p3-spot'),
+                name='GLM 5.3 Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('2.2')
+                ),
+            ),
+            ModelInfo(
                 id='glm-5p3-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-us'),
                 name='GLM 5.3 US',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.1'), cache_read_mtok=Decimal('0.39'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5p3-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-us-spot'),
+                name='GLM 5.3 US Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.05'), cache_read_mtok=Decimal('0.195'), output_mtok=Decimal('3.3')
                 ),
             ),
             ModelInfo(
@@ -6318,8 +6476,29 @@ providers: list[Provider] = [
                 id='hy4-flash',
                 match=ClauseEquals(equals='accounts/fireworks/models/hy4-flash'),
                 name='HY4 Flash',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.281')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.035'),
+                            cache_read_mtok=Decimal('0.0015'),
+                            output_mtok=Decimal('0.1405'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='hy4-flash-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/hy4-flash-spot'),
+                name='HY4 Flash Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.035'), cache_read_mtok=Decimal('0.0015'), output_mtok=Decimal('0.1405')
                 ),
             ),
             ModelInfo(
@@ -6350,8 +6529,25 @@ providers: list[Provider] = [
                             cache_read_mtok=Decimal('0.01875'),
                             output_mtok=Decimal('0.625'),
                         ),
-                    )
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('0.25')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    ),
                 ],
+            ),
+            ModelInfo(
+                id='inkling-2-mini-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/inkling-2-mini-spot'),
+                name='Inkling 2 Mini Spot',
+                context_window=1040000,
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('0.25')
+                ),
             ),
             ModelInfo(
                 id='inkling-2-small',
@@ -6409,6 +6605,15 @@ providers: list[Provider] = [
                 context_window=1040000,
                 price_comments='Standard serverless pricing. See https://fireworks.ai/models/fireworks/kimi-k3. Fast and US router variants have separate model IDs.',
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
             ),
             ModelInfo(
                 id='kimi-k3-fast',
@@ -6418,6 +6623,16 @@ providers: list[Provider] = [
                 price_comments='Fast serverless pricing. See https://docs.fireworks.ai/serverless/pricing.',
                 prices=ModelPrice(
                     input_mtok=Decimal('4.5'), cache_read_mtok=Decimal('0.45'), output_mtok=Decimal('22.5')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3-spot'),
+                name='Kimi K3 Spot',
+                context_window=1040000,
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
                 ),
             ),
             ModelInfo(
@@ -6441,10 +6656,37 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='kimi-k3-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3-us-spot'),
+                name='Kimi K3 US Spot',
+                context_window=1040000,
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.25'), cache_read_mtok=Decimal('0.225'), output_mtok=Decimal('11.25')
+                ),
+            ),
+            ModelInfo(
                 id='kimi-k3p1-pro',
                 match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3p1-pro'),
                 name='Kimi K3.1 Pro',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='kimi-k3p1-pro-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-spot'),
+                name='Kimi K3.1 Pro Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')),
             ),
             ModelInfo(
                 id='kimi-k3p1-pro-us',
@@ -6452,6 +6694,15 @@ providers: list[Provider] = [
                 name='Kimi K3.1 Pro US',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('12.5')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3p1-pro-us-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-us-spot'),
+                name='Kimi K3.1 Pro US Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.125'), output_mtok=Decimal('6.25')
                 ),
             ),
             ModelInfo(
@@ -6501,8 +6752,27 @@ providers: list[Provider] = [
                 id='muse-spark-open',
                 match=ClauseEquals(equals='accounts/fireworks/models/muse-spark-open'),
                 name='Muse Spark Open',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.625'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('2.125')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='muse-spark-open-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/muse-spark-open-spot'),
+                name='Muse Spark Open Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.625'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('2.125')
                 ),
             ),
             ModelInfo(
@@ -6511,16 +6781,55 @@ providers: list[Provider] = [
                 name='NVIDIA Nemotron 3 Ultra NVFP4',
                 description='Frontier-scale LLM from NVIDIA using a hybrid Latent Mixture-of-Experts (LatentMoE) architecture with interleaved Mamba-2 and MoE layers plus select Attention layers. Features 55B active parameters out of 550B total and Multi-Token Prediction layers for faster generation, optimized for complex multi-step agents, long-context analysis, and high-accuracy reasoning over code, math, and science.',
                 context_window=262000,
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('1.2')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='nemotron-3-ultra-nvfp4-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot'),
+                name='NVIDIA Nemotron 3 Ultra NVFP4 Spot',
+                context_window=262000,
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('1.2')
                 ),
             ),
             ModelInfo(
                 id='nemotron-lightning-3p5-30b-a3b',
                 match=ClauseEquals(equals='accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b'),
                 name='NVIDIA Nemotron 3.5 Lightning 30B A3B',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.2')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.025'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.1')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='nemotron-lightning-3p5-30b-a3b-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot'),
+                name='NVIDIA Nemotron 3.5 Lightning 30B A3B Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.025'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.1')
                 ),
             ),
             ModelInfo(
@@ -6566,8 +6875,27 @@ providers: list[Provider] = [
                 id='qwen4-max',
                 match=ClauseEquals(equals='accounts/fireworks/models/qwen4-max'),
                 name='Qwen 4 Max',
+                price_comments='Spot serverless pricing from https://docs.fireworks.ai/serverless/pricing.md.',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'service_tier': 'spot'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('2.25')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='qwen4-max-spot',
+                match=ClauseEquals(equals='accounts/fireworks/routers/qwen4-max-spot'),
+                name='Qwen 4 Max Spot',
+                price_comments='Spot serverless pricing: https://docs.fireworks.ai/serverless/pricing.md. Request ID: https://docs.fireworks.ai/guides/spot-serverless.md.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('2.25')
                 ),
             ),
             ModelInfo(
