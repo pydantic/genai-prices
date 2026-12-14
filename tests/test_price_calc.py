@@ -4908,3 +4908,42 @@ def test_fireworks_spot_pricing(model_ref: str, price_context: dict[str, str] | 
     )
 
     assert price.total_price == expected_total
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'price_context'),
+    [
+        ('models/deepseek-v4p1-flash', {'service_tier': 'spot'}),
+        ('routers/deepseek-v4p1-flash-spot', None),
+    ],
+)
+def test_fireworks_spot_cached_input(model_ref: str, price_context: dict[str, str] | None) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=500_000, output_tokens=1_000_000),
+        model_ref=f'accounts/fireworks/{model_ref}',
+        provider_id='fireworks',
+        genai_request_timestamp=datetime(2026, 12, 14, tzinfo=UTC),
+        price_context=price_context,
+    )
+
+    assert price.input_price == Decimal('0.0765')
+    assert price.total_price == Decimal('0.6765')
+
+
+@pytest.mark.parametrize(
+    ('timestamp', 'expected_total'),
+    [
+        (datetime(2026, 12, 13, 23, 59, 59, tzinfo=UTC), Decimal('1.5')),
+        (datetime(2026, 12, 14, tzinfo=UTC), Decimal('0.75')),
+    ],
+)
+def test_fireworks_spot_uses_verified_rates_from_boundary(timestamp: datetime, expected_total: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='accounts/fireworks/models/deepseek-v4p1-flash',
+        provider_id='fireworks',
+        genai_request_timestamp=timestamp,
+        price_context={'service_tier': 'spot'},
+    )
+
+    assert price.total_price == expected_total
