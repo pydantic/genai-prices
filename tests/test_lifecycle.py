@@ -242,8 +242,9 @@ def test_v3_combines_matching_v2_providers_and_bundled_runtime_units(stem: str) 
     assert 'enum' not in schema['$defs']['UsageExtractorMapping']['properties']['dest']
 
 
-def test_v3_schema_limits_unit_fields_but_allows_new_names_and_dimensions() -> None:
-    schema = json.loads((_V3_DIR / 'data.schema.json').read_bytes())
+@pytest.mark.parametrize('stem', ['data', 'data_slim'])
+def test_v3_schema_limits_unit_fields_but_allows_new_names_and_dimensions(stem: str) -> None:
+    schema = json.loads((_V3_DIR / f'{stem}.schema.json').read_bytes())
     validator = validator_for(schema, default=jsonschema.Draft202012Validator)(schema)
     unit = {'per': 1000, 'dimensions': {'family': 'events', 'event_type': 'search'}}
     data: dict[str, Any] = {'units': {'new_events': unit}, 'providers': []}
