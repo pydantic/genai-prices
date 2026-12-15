@@ -194,7 +194,7 @@ def test_v1_remote_payloads_are_provider_arrays():
         assert all(isinstance(provider, dict) for provider in payload)
 
 
-def test_v2_remote_payloads_are_provider_arrays_with_static_unit_vocabulary():
+def test_v2_remote_payloads_are_provider_arrays_with_dynamic_unit_names():
     """V2 publishes current providers without embedding mutable unit registry state."""
     from prices.utils import package_dir
 
@@ -209,9 +209,14 @@ def test_v2_remote_payloads_are_provider_arrays_with_static_unit_vocabulary():
         assert schema['type'] == 'array'
 
         model_price_schema = schema['$defs']['ModelPrice']
-        assert 'cache_image_write_mtok' in model_price_schema['properties']
-        extractor_destinations = schema['$defs']['UsageExtractorMapping']['properties']['dest']['enum']
-        assert 'input_image_tokens' in extractor_destinations
+        assert 'cache_image_write_mtok' not in model_price_schema['properties']
+        assert (
+            model_price_schema['additionalProperties']['anyOf']
+            == model_price_schema['properties']['input_mtok']['anyOf']
+        )
+        dest = schema['$defs']['UsageExtractorMapping']['properties']['dest']
+        assert dest['type'] == 'string'
+        assert 'enum' not in dest
 
         google = next(provider for provider in payload if provider['id'] == 'google')
         destinations = {mapping['dest'] for extractor in google['extractors'] for mapping in extractor['mappings']}
