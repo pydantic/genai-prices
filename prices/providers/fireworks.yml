@@ -157,6 +157,36 @@ models:
       output_mtok: 1.8
     prices_checked: 2026-12-15
 
+  - id: deepseek-v4p1-flash-1214
+    name: DeepSeek V4.1 Flash 1214
+    match:
+      equals: accounts/fireworks/models/deepseek-v4p1-flash-1214
+    prices:
+      input_mtok: 0.15
+      cache_read_mtok: 0.003
+      output_mtok: 0.6
+    prices_checked: 2026-12-15
+
+  - id: deepseek-v4p1-flash-1214-ultrafast
+    name: DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)
+    match:
+      equals: accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast
+    prices:
+      input_mtok: 0.375
+      cache_read_mtok: 0.0075
+      output_mtok: 1.5
+    prices_checked: 2026-12-15
+
+  - id: deepseek-v4p1-flash-1214-us
+    name: DeepSeek V4.1 Flash 1214 US
+    match:
+      equals: accounts/fireworks/routers/deepseek-v4p1-flash-1214-us
+    prices:
+      input_mtok: 0.1875
+      cache_read_mtok: 0.00375
+      output_mtok: 0.75
+    prices_checked: 2026-12-15
+
   - id: deepseek-v4p1-flash-us
     name: DeepSeek V4.1 Flash US
     match:

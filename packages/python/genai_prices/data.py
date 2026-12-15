@@ -6281,6 +6281,30 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-v4p1-flash-1214',
+                match=ClauseEquals(equals='accounts/fireworks/models/deepseek-v4p1-flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4p1-flash-1214-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast'),
+                name='DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.375'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('1.5')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-v4p1-flash-1214-us',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1214-us'),
+                name='DeepSeek V4.1 Flash 1214 US',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1875'), cache_read_mtok=Decimal('0.00375'), output_mtok=Decimal('0.75')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-v4p1-flash-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-us'),
                 name='DeepSeek V4.1 Flash US',
