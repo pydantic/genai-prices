@@ -11,7 +11,7 @@ from typing import Annotated, Any, NotRequired, cast
 
 import pydantic_core
 import ruamel.yaml
-from pydantic import Field, PositiveInt, TypeAdapter, ValidationError
+from pydantic import ConfigDict, Field, PositiveInt, TypeAdapter, ValidationError, with_config
 from pydantic.main import IncEx
 from typing_extensions import TypedDict
 
@@ -37,12 +37,14 @@ def load_units() -> dict[str, Any]:
     return units
 
 
+@with_config(ConfigDict(extra='forbid'))
 class RuntimeUnit(TypedDict):
     per: PositiveInt
     price_key: NotRequired[str]
     dimensions: Annotated[dict[str, str], Field(json_schema_extra={'required': ['family']})]
 
 
+@with_config(ConfigDict(extra='forbid'))
 class V3Data(TypedDict):
     units: dict[str, RuntimeUnit]
     providers: list[Provider]

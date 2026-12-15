@@ -237,6 +237,17 @@ def test_v3_combines_full_v2_providers_and_bundled_runtime_units() -> None:
     assert 'enum' not in schema['$defs']['UsageExtractorMapping']['properties']['dest']
 
 
+def test_v3_schema_limits_unit_fields_but_allows_new_names_and_dimensions() -> None:
+    schema = json.loads((_V3_DIR / 'data.schema.json').read_bytes())
+    validator = validator_for(schema, default=jsonschema.Draft202012Validator)(schema)
+    unit = {'per': 1000, 'dimensions': {'family': 'events', 'event_type': 'search'}}
+    data: dict[str, Any] = {'units': {'new_events': unit}, 'providers': []}
+    assert not list(validator.iter_errors(data))
+    assert list(validator.iter_errors({**data, 'authoring_metadata': {}}))
+    unit['dimension_requirements'] = {}
+    assert list(validator.iter_errors(data))
+
+
 def test_v2_slim_payload_is_exact_projection_of_full_payload() -> None:
     from prices.utils import package_dir
 

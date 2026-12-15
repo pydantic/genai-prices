@@ -595,6 +595,7 @@
       "type": "object"
     },
     "RuntimeUnit": {
+      "additionalProperties": false,
       "properties": {
         "per": {
           "exclusiveMinimum": 0,
@@ -828,6 +829,7 @@
       "type": "object"
     }
   },
+  "additionalProperties": false,
   "properties": {
     "units": {
       "additionalProperties": {
