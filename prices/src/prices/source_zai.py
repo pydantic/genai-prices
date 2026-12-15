@@ -35,7 +35,9 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
                     cache_read_mtok=_price(cache_read_cell, name),
                     output_mtok=_price(output_cell, name),
                 )
-                if prices.input_mtok is None and prices.output_mtok is None:
+                # An explicitly Free model must be emitted with an empty price set so upsert_models clears an older
+                # curated rate. Rows that are merely unpriced (all '-' or '\\') remain out of scope.
+                if prices.is_free() and 'Free' not in (input_cell, cache_read_cell, output_cell):
                     continue
                 models.append(
                     ModelInfo(

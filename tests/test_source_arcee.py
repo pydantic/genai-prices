@@ -41,6 +41,12 @@ def test_parse_pricing_markdown_extracts_arcee_models() -> None:
     assert all(model.prices_checked == date.today() for model in models)
 
 
+def test_parse_pricing_markdown_reads_a_table_row_with_attributes() -> None:
+    models = source_arcee.parse_pricing_markdown(PRICING_MARKDOWN.replace('<tr><td>', '<tr class="rate"><td>', 1))
+
+    assert models[0].id == 'deepseek/deepseek-v4-flash-latest'
+
+
 def test_parse_pricing_markdown_returns_empty_without_text_models() -> None:
     assert source_arcee.parse_pricing_markdown('# Pricing\n') == []
 

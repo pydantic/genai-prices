@@ -50,10 +50,16 @@ Prices | are per 1M tokens
 """
 
 
-def test_zai_parses_token_tables_and_skips_free_and_non_token_models() -> None:
+def test_zai_parses_token_tables_and_preserves_explicitly_free_models() -> None:
     models = source_zai.parse_pricing_markdown(PRICING_MARKDOWN)
 
-    assert [model.id for model in models] == ['GLM-5.3-Flash', 'GLM-4-32B-0414-128K', 'GLM-4.5', 'GLM-OCR']
+    assert [model.id for model in models] == [
+        'GLM-5.3-Flash',
+        'GLM-4-32B-0414-128K',
+        'GLM-4.5',
+        'GLM-OCR',
+        'GLM-4.6V-Flash',
+    ]
     assert models[0].name == 'GLM-5.3-Flash'
     assert models[0].match == ClauseOr.model_validate(
         {'or': [ClauseEquals(equals='GLM-5.3-Flash'), ClauseEquals(equals='glm-5.3-flash')]}
@@ -68,11 +74,22 @@ def test_zai_parses_token_tables_and_skips_free_and_non_token_models() -> None:
     assert markdown_tables(PRICING_MARKDOWN)[1][1] == [['GLM-4.5', '\\$0.6', '\\$0.11', 'Free | for now', '\\$2.2']]
     assert models[3].prices == ModelPrice(input_mtok=Decimal('0.03'), output_mtok=Decimal('0.03'))
     assert models[3].prices_checked == date.today()
+    assert models[4].prices == ModelPrice()
 
 
 def test_zai_rejects_unexpected_token_pricing_columns() -> None:
     with pytest.raises(RuntimeError, match='Unexpected Z.ai token pricing columns'):
         source_zai.parse_pricing_markdown('| Model | Input | Output |\n| :- | :- | :- |\n')
+
+
+def test_zai_skips_a_model_with_no_published_rates() -> None:
+    models = source_zai.parse_pricing_markdown(
+        HEADER + '| GLM-unpriced | - | - | - | - |\n| GLM-priced | \\$1 | \\$0.2 | - | \\$3 |\n'
+    )
+
+    assert [(model.id, model.prices) for model in models] == [
+        ('GLM-priced', ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('3')))
+    ]
 
 
 def test_zai_reports_an_unreadable_price_and_reads_the_other_rows(capsys: pytest.CaptureFixture[str]) -> None:
@@ -106,4 +123,4 @@ def test_zai_main_fetches_recorded_pricing_page(
 
     source_zai.main(provider_path)
 
-    assert capsys.readouterr().out == 'Z.ai prices updated: 0 added, 18 updated\n'
+    assert capsys.readouterr().out == 'Z.ai prices updated: 3 added, 18 updated\n'

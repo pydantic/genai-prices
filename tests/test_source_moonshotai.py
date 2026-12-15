@@ -66,6 +66,14 @@ def test_moonshot_maps_columns_by_title_and_reads_each_sections_context_window()
     assert models[1].prices_checked == date.today()
 
 
+def test_moonshot_reads_a_doctable_with_properties_after_rows() -> None:
+    [model] = source_moonshotai.parse_pricing_page(
+        section('262,144', K2_COLUMNS, K2_ROW).replace(']]}', ']],options:{striped:true}}')
+    )
+
+    assert model.id == 'kimi-k2.6'
+
+
 @pytest.mark.parametrize(
     ('page', 'error'),
     [

@@ -95,6 +95,28 @@ def test_openai_rejects_a_page_without_a_standard_text_pricing_table() -> None:
         source_openai.parse_pricing_markdown('# Pricing\n')
 
 
+def test_openai_reports_a_text_pricing_table_with_a_new_column(capsys: pytest.CaptureFixture[str]) -> None:
+    markdown = PRICING_MARKDOWN.replace(
+        """| Model | Input | Output | Cached input |
+| --- | --- | --- | --- |
+| gpt-7-pro | $30.00 | $180.00 | - |
+| gpt-bio | $5.00 | $25.00 | $0.50 |""",
+        """| Model | Input | Output | Cached input | Request fee |
+| --- | --- | --- | --- | --- |
+| gpt-7-pro | $30.00 | $180.00 | - | - |
+| gpt-bio | $5.00 | $25.00 | $0.50 | - |""",
+        1,
+    )
+
+    models = source_openai.parse_pricing_markdown(markdown)
+
+    assert 'gpt-bio' not in [model.id for model in models]
+    assert capsys.readouterr().out == (
+        "OpenAI: skipped a pricing table with unexpected columns ['Model', 'Input', 'Output', 'Cached input', "
+        "'Request fee']; update it by hand\n"
+    )
+
+
 @pytest.mark.parametrize(
     ('markdown', 'error', 'model_id'),
     [

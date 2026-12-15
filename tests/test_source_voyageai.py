@@ -49,6 +49,12 @@ def test_voyageai_parses_text_embedding_rows_and_skips_rerankers_and_multimodal(
     assert models[0].prices_checked == date.today()
 
 
+def test_voyageai_parses_an_unquoted_model_id() -> None:
+    models = source_voyageai.parse_pricing_markdown(PRICING_MARKDOWN.replace('`voyage-4`', 'voyage-4', 1))
+
+    assert models[0].id == 'voyage-4'
+
+
 def test_voyageai_rejects_a_missing_section() -> None:
     with pytest.raises(RuntimeError, match='Voyage pricing page has no "Older models" table'):
         source_voyageai.parse_pricing_markdown(PRICING_MARKDOWN.replace('Older models', 'Legacy models'))
