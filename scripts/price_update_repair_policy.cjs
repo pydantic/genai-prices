@@ -146,6 +146,7 @@ function allowedPath(filePath) {
       'prices/new_data/v2/data.json',
       'prices/new_data/v2/data_slim.json',
       'prices/new_data/v3/data.json',
+      'prices/new_data/v3/data_slim.json',
       'packages/python/genai_prices/data.py',
       'packages/js/src/data.ts',
       'packages/go/internal/data/prices.json',

@@ -299,7 +299,9 @@ test('rejects symlinked patch and report artifacts', (t) => {
 
 test('repairs may update the v3 feed without changing its schema or unit source', () => {
   assert.equal(allowedPath('prices/new_data/v3/data.json'), true)
+  assert.equal(allowedPath('prices/new_data/v3/data_slim.json'), true)
   assert.equal(allowedPath('prices/new_data/v3/data.schema.json'), false)
+  assert.equal(allowedPath('prices/new_data/v3/data_slim.schema.json'), false)
   assert.equal(allowedPath('prices/units.yml'), false)
 })
 
