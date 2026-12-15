@@ -1,0 +1,29 @@
+packages/python/genai_prices/update_prices.py
+  s_e625c4f6be313f::t_9174d0bec42282 11,138,143,166
+  s_e625c4f6be313f::t_8e3335bb8231d8 156-160,165
+  s_e625c4f6be313f::t_b3bdafcb5e9500 155,161-163
+  s_e625c4f6be313f::t_ecc872ac3bd7ce 139,164
+packages/python/genai_prices/units.py
+  s_e625c4f6be313f::t_9174d0bec42282 140-144
+tests/test_update_prices.py
+  s_e625c4f6be313f::t_b3bdafcb5e9500 111-113,174,180
+  s_e625c4f6be313f::t_d1b11ab753ebfb 5,25,45-63,155-173,175-179,181-196
+packages/python/genai_prices/data_snapshot.py
+  s_e625c4f6be313f::t_9174d0bec42282 11,20-21,36,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6d5705dc38e8c8df8fcc5b906c99281c86e9686e",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
