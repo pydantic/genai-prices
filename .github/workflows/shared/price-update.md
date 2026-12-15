@@ -89,13 +89,13 @@ npm run ci &&
 make test-go
 ```
 
-Never hand-edit generated artifacts. `make build` regenerates the v2 feed, all three packages' bundled data, and the provider
+Never hand-edit generated artifacts. `make build` regenerates the v2 and v3 feeds, bundled data, and the provider
 inventory. If a test expectation changes, update the focused Python, JavaScript, and Go assertions together. Do not weaken
 or delete assertions. Never hand-edit `tests/dataset/usages.json`; regenerate it with
 `uv run python tests/dataset/extract_usages.py` if needed. Do not modify schemas to introduce new units.
 
 Do not create a PR if a build or test fails. Call `safeoutputs noop` with the failing command and reason instead. Review
-`git diff` for unrelated changes and confirm that frozen v1 data, the registry, and published v2 schemas are unchanged.
+`git diff` for unrelated changes and confirm that frozen v1 data, the registry, and published v2 and v3 schemas are unchanged.
 Commit the verified provider changes, generated artifacts, and any updated regression assertions on a new branch. Do not
 push, force-push, amend, or merge. PR creation goes through `safeoutputs` after the agent finishes.
 
