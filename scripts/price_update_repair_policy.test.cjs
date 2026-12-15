@@ -297,6 +297,12 @@ test('rejects symlinked patch and report artifacts', (t) => {
   assert.throws(() => applyPatch(value), /assessment report must be a regular non-symlink file/)
 })
 
+test('repairs may update the v3 feed without changing its schema or unit source', () => {
+  assert.equal(allowedPath('prices/new_data/v3/data.json'), true)
+  assert.equal(allowedPath('prices/new_data/v3/data.schema.json'), false)
+  assert.equal(allowedPath('prices/units.yml'), false)
+})
+
 test('repairs may change the bundled price data of every package', () => {
   // `make build` rewrites each package's price data, so a repair that misses one is rejected after the agent's work.
   const generated = fs
