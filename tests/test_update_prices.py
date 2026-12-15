@@ -195,6 +195,17 @@ def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.M
     assert data_snapshot.get_snapshot() is original
 
 
+@pytest.mark.parametrize('legacy_state', [{}, {'_registry': None}], ids=['missing', 'none'])
+def test_legacy_snapshot_pickle_uses_bundled_units(legacy_state: dict[str, None]) -> None:
+    bundled = _get_registry()
+    snapshot = data_snapshot.DataSnapshot(providers=[], from_auto_update=False)
+    # Older snapshots either predate the registry field or stored None for bundled units.
+    vars(snapshot).pop('_registry')
+    vars(snapshot).update(legacy_state)
+    data_snapshot.set_custom_snapshot(pickle.loads(pickle.dumps(snapshot)))
+    assert _get_registry() is bundled
+
+
 def test_custom_snapshot_captures_units_at_construction(monkeypatch: pytest.MonkeyPatch) -> None:
     _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
     fetched = UpdatePrices().fetch()
