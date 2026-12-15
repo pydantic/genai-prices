@@ -6717,6 +6717,9 @@ export const data: Provider[] = [
             {
               equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
             },
+            {
+              equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+            },
           ],
         },
         context_window: 1048000,

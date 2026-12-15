@@ -3851,6 +3851,7 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
                         ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
+                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
                     ]
                 ),
                 name='DeepSeek V4.1 Flash',
