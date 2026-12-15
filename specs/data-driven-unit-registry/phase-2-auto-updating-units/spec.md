@@ -6,10 +6,10 @@ A provider can start reporting a quantity that the package did not ship with. Af
 **Keep model and price updates flowing to clients that read v2.**
 This supersedes the earlier plan to freeze v2 when v3 launches. Freezing it would cut off even ordinary price corrections. The [Phase 1](../phase-1-static-unit-registry-release/spec.md) restriction on adding new unit names to v2 ends when we publish the definitions in v3.
 
-**Publish one full v3 file containing both unit definitions and providers.** _(from "Changes: an installed client can learn a new billable unit")_
-Write `prices/new_data/v3/data.json` as an object with required `units` and `providers` members. One download gives the client everything it needs to interpret the prices and extractor destinations in that revision.
+**Publish full and slim v3 files containing both unit definitions and providers.** _(from "Changes: an installed client can learn a new billable unit")_
+Write `data.json` and `data_slim.json` under `prices/new_data/v3/`. Each object has required `units` and `providers` members. Both files carry the complete runtime registry. One download gives the client everything it needs to interpret the prices and extractor destinations in that revision.
 
-**Use the runtime projection of `prices/units.yml` for `units`.** _(from "Publish one full v3 file")_
+**Use the runtime projection of `prices/units.yml` for `units`.** _(from "Publish full and slim v3 files")_
 Key the object by usage name. Each value gives the positive integer divisor `per`, a string-to-string `dimensions` map including `family`, and an optional `price_key` that defaults to the usage name. Omit authoring metadata such as `dimension_requirements`. For example, a unit priced per thousand events could appear as follows.
 
 ```json
@@ -25,8 +25,8 @@ Key the object by usage name. Each value gives the positive integer divisor `per
 **Maintainers check that new units preserve the meaning of existing units.** _(from "Changes: an installed client can learn a new billable unit", "Use the runtime projection")_
 Add units without removing or repurposing published names. Preserve existing usage keys, price keys, divisors and dimensions. Check whether a new unit would change how existing prices work. For example, adding an ancestor can invalidate a custom price table that now lacks a required rate. This is a review convention. It requires no automated comparison with past revisions.
 
-**Generate both feeds from the same provider array in the same build.** _(from "Keep model and price updates flowing", "Publish one full v3 file")_
-Full `prices/new_data/v2/data.json` equals `v3.providers`. Produce slim v2 from that array with the Phase 1 projection. Include new price keys and extractor destinations wherever they occur, even when older clients lack the corresponding definitions. Filtering them would require a second representation and could hide missing charges by suppressing warnings. Only v3 carries the definitions.
+**Generate both feeds from the same provider array in the same build.** _(from "Keep model and price updates flowing", "Publish full and slim v3 files")_
+For each of `data.json` and `data_slim.json`, the v2 array equals the corresponding v3 `providers` array. Apply the Phase 1 slim projection to providers in both versions. Include new price keys and extractor destinations wherever they occur, even when older clients lack the corresponding definitions. Filtering them would require a second representation and could hide missing charges by suppressing warnings. Only v3 carries the definitions.
 
 **Document when older clients may warn and misestimate cost.** _(from "Generate both feeds from the same provider array")_
 Explain that a definition alone is invisible to v2 readers. An unrecognized rate can trigger a warning when its price table is selected, even if the request reports zero usage for that unit. An unrecognized extractor destination can warn on every refresh in Python and JavaScript, even for an unrelated provider. Go and Rust report it when the affected extractor runs. Skipping a charge can make the estimate too low. Missing a discounted breakdown can leave usage at the higher aggregate rate. Already installed clients may only name the unsupported key, so document how to upgrade and load v3.
@@ -37,12 +37,12 @@ For unknown usage keys, price keys and extractor destinations, name the keys, sa
 For example, "Ignoring unknown price key `remote_events_kcount`. The estimated cost may be incomplete. Check the key or refresh the v3 pricing data. If the unit is still unsupported, try upgrading the package."
 
 **Describe unit names as strings in the published JSON schemas.** _(from "Generate both feeds from the same provider array", "Use the runtime projection")_
-Generate `v3/data.schema.json` alongside both v2 schemas. Describe the v3 unit map and its value shape. In all three schemas, allow dynamic price keys with the supported rate shapes and string extractor destinations. A new usage name should require no schema edit. Adapt the v2 schema compatibility check narrowly for this change. Verify the generated full and slim payloads against their respective schemas.
+Generate `v3/data.schema.json` and `v3/data_slim.schema.json` alongside both v2 schemas. Describe the v3 unit map and its value shape. In all four schemas, allow dynamic price keys with the supported rate shapes and string extractor destinations. A new usage name should require no schema edit. Adapt the v2 schema compatibility check narrowly for this change. Verify the generated full and slim payloads against their respective schemas.
 
-**Read the payload shape independently of its URL.** _(from "Publish one full v3 file", "Keep model and price updates flowing")_
+**Read the payload shape independently of its URL.** _(from "Publish full and slim v3 files", "Keep model and price updates flowing")_
 Accept a provider array directly or take the providers from a v3 object. Arrays from legacy URLs and saved files contain no unit definitions. A client that reads only arrays uses its bundled units.
 
-**Use the providers and registry from a successful v3 update together.** _(from "Publish one full v3 file", "Read the payload shape independently")_
+**Use the providers and registry from a successful v3 update together.** _(from "Publish full and slim v3 files", "Read the payload shape independently")_
 Prepare both before replacing working data. Recognize the downloaded names in usage, extraction and pricing, including when checking extractor destinations. If decoding or registry construction fails, leave the last usable data in place.
 
 **Clients may trust published unit definitions.** _(from "Use the runtime projection", "Use the providers and registry")_

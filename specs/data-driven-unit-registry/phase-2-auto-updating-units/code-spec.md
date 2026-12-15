@@ -6,7 +6,7 @@ The [previous architecture](https://github.com/pydantic/genai-prices/blob/8f39cc
 **Extend the existing data paths.** _(implements "Generate both feeds from the same provider array", "Use the providers and registry", "Preserve existing validation")_
 The following are starting points for the changes described in the prose spec.
 
-- [Publication](../../../prices/src/prices/build.py) builds the authoring schema and writes full and slim v2. Separate the dynamic wire schemas from the authoring vocabulary here. The [v2 schema check](../../../prices/src/prices/schema_compatibility.py) guards unrelated contract changes.
+- [Publication](../../../prices/src/prices/build.py) builds the authoring schema and writes full and slim v2 and v3 using a shared provider projection for each size. The [v2 schema check](../../../prices/src/prices/schema_compatibility.py) guards unrelated contract changes.
 - [Python fetch](../../../packages/python/genai_prices/update_prices.py) decodes the response into a snapshot. [Snapshot installation](../../../packages/python/genai_prices/data_snapshot.py) is where fetched data becomes active.
 - [JavaScript updates](../../../packages/js/src/api.ts) route the storage factory's data through `setProviderData` and `activateProviderData`.
 - [Go](../../../packages/go/calculator.go) and [Rust](../../../packages/rust/src/calculator.rs) construct calculators from caller-supplied JSON. Each calculator owns the registry it uses.

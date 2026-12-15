@@ -18,7 +18,7 @@ from genai_prices.types import (
 )
 from genai_prices.units import UnitDef, UnitRegistry, _get_registry
 from prices import package_data, prices_types as build_types
-from prices.build import load_units
+from prices.build import load_units, runtime_unit_data
 from prices.export_validation import validate_units
 
 TOKEN_USAGE_KEYS = {
@@ -343,9 +343,9 @@ def test_generated_unit_modules_are_separate_from_provider_data() -> None:
 
     assert 'unit_data' not in python_provider_data
     assert 'unitData' not in typescript_provider_data
-    assert ast.literal_eval(
-        python_unit_data.split('unit_data: dict[str, Any] = ', 1)[1]
-    ) == package_data._runtime_unit_data(load_units())
+    assert ast.literal_eval(python_unit_data.split('unit_data: dict[str, Any] = ', 1)[1]) == runtime_unit_data(
+        load_units()
+    )
     assert all(usage_key in typescript_unit_data for usage_key in load_units())
 
 
