@@ -1,0 +1,25 @@
+prices/src/prices/build.py
+  s_e625c4f6be313f::t_f858aebabc302c 7,39-49
+  s_e625c4f6be313f::t_c98d6e85f7448c 50-51
+tests/test_units.py
+  s_e625c4f6be313f::t_2f54e2b9783bce 346-348
+  s_e625c4f6be313f::t_f858aebabc302c 21
+prices/src/prices/package_data.py
+  s_e625c4f6be313f::t_f858aebabc302c 11,54,232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8c2bb37151f58f54dd10ce4ba32185d286f4f4b",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
