@@ -97,6 +97,7 @@ safe-outputs:
       - prices/providers/typesafe.yml
       - prices/providers/voyageai.yml
       - prices/providers/x_ai.yml
+      - prices/providers/yoob.yml
       - prices/providers/zai.yml
       - prices/providers/zhipuai.yml
       - prices/new_data/v2/data.json

@@ -1,7 +1,7 @@
 ---
 emoji: '🏷️'
 name: 'Price Check'
-description: 'Check twenty-six provider records against official pricing sources, propose verified price updates in a PR, and notify Slack.'
+description: 'Check twenty-seven provider records against official pricing sources, propose verified price updates in a PR, and notify Slack.'
 on:
   workflow_dispatch:
   schedule:
@@ -115,6 +115,7 @@ safe-outputs:
       - prices/providers/typesafe.yml
       - prices/providers/voyageai.yml
       - prices/providers/x_ai.yml
+      - prices/providers/yoob.yml
       - prices/providers/zai.yml
       - prices/providers/zhipuai.yml
       - prices/new_data/v2/data.json
