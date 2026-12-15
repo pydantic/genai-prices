@@ -9,12 +9,15 @@ version-suffixed files to the flat `prices/` directory.
 These files are downloaded by packages to auto-update prices, so their URLs must not change.
 
 **v1 is frozen.** `prices/data.json` and `prices/data_slim.json` are compatibility snapshots for clients released
-before v2. No build step writes them, and they receive no provider, model or price updates. `prices/new_data/v2/`
-is the live feed.
+before v2. No build step writes them, and they receive no provider, model or price updates.
 
-The v2 schema compatibility check permits the optional model `price_variants` field because older clients ignore it.
-Every existing schema member, including the billable-unit vocabulary, remains protected. This exception does not allow
-new units or changes to existing fields.
+**v2 and v3 are both live.** The [v3 feed](new_data/v3/data.json) contains the runtime definitions from
+[`units.yml`](units.yml) and the full [v2 provider array](new_data/v2/data.json). Slim v2 excludes free
+models and long metadata. See [Download data](../README.md#download-data) for the impact on older clients.
+
+The published schemas accept new price keys and extractor destinations without a schema change. The
+authoring schema lists the current vocabulary and the build validates references against it. The v2
+compatibility check still protects the provider structure and rate types.
 
 ## Contributing
 
@@ -32,14 +35,14 @@ When you edit the prices of a model, remember to:
 - if relevant, add or update `price_comments` on the provider or model explaining the change and providing a link as a reference,
   if those fields don't make sense, you can also add a comment next to your change
 - have `pre-commit` installed (generally you'll just need to run `make install` from the root directory),
-  which will update the v2 and package data when prices change. You can also run `make build` to update these files manually.
+  which will update both feeds and package data when prices change. You can also run `make build` to update these files manually.
 
 Please do not:
 
 - edit generated JSON files directly — edit the provider YAML and use `make build` instead
 - modify the frozen v1 compatibility artifacts at all
-- add a unit to `units.yml` to make a model fit — that widens the published v2 schema and is a v3 change,
-  see the header comment in that file
+- add a unit to `units.yml` as part of a routine price edit. Propose new units separately so maintainers can review
+  the impact on existing prices
 - add verbose descriptions to providers or models, we only need enough detail to give the end user a rough idea of the model's capabilities
 - try to change the schema of providers or models without creating an issue to discuss the changes first
 - add new providers without creating an issue to discuss the changes first, adding models is fine

@@ -1,12 +1,9 @@
 # The unit registry: the single source of truth for every billable unit.
 #
-# ADDING A UNIT HERE IS A v3 CHANGE, NOT A v2 PRICE UPDATE.
-# `make build` regenerates prices/new_data/v2/data.schema.json from this file — it adds a property per
-# price_key and rebuilds the extractor `dest` enum. So editing this file silently widens the *published*
-# v2 contract. Clients that haven't upgraded warn-and-drop an unknown key rather than failing, which
-# means silently under-priced usage in production. Nothing enforces this; it is a maintainer
-# responsibility. Read specs/data-driven-unit-registry/phase-1-static-unit-registry-release/code-spec.md
-# before touching this file.
+# `make build` publishes unit definitions in v3. Both v2 and v3 carry all rates and mappings,
+# so older clients may warn and skip charges or discounts. Preserve published keys, divisors
+# and dimensions. Check whether a new ancestor would invalidate existing prices.
+# See specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md.
 #
 # Each entry maps a usage key (what a provider reports) to how it is priced:
 #   per        - how many usage counts one price unit covers (1_000_000 tokens, 1_000 searches, 3_600
