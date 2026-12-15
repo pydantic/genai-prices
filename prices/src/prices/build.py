@@ -7,7 +7,8 @@ import io
 from collections.abc import Mapping
 from decimal import Decimal
 from operator import attrgetter
-from typing import Annotated, Any, NotRequired, cast
+from pathlib import Path
+from typing import Annotated, Any, NotRequired, TypeVar, cast
 
 import pydantic_core
 import ruamel.yaml
@@ -173,33 +174,12 @@ def _unit_price_schema(unit: UnitDef, additional_price_schema: dict[str, Any]) -
     return schema
 
 
+_Payload = TypeVar('_Payload')
+
+
 def write_prices(data: V3Data, *, slim: bool = False) -> None:
-    print('')
     filename = 'data_slim.json' if slim else 'data.json'
-    prices_json_path = package_dir / 'new_data' / 'v2' / filename
-    v3_path = package_dir / 'new_data' / 'v3' / filename
-    prices_json_path.parent.mkdir(parents=True, exist_ok=True)
-    v3_path.parent.mkdir(parents=True, exist_ok=True)
-
-    data_json_schema = simplify_json_schema(providers_schema.json_schema(mode='serialization'))
-    v3_adapter = TypeAdapter(V3Data)
-    v3_schema = simplify_json_schema(v3_adapter.json_schema(mode='serialization'))
-
-    if slim:
-        for schema in (data_json_schema, v3_schema):
-            provider_properties = cast(dict[str, Any], schema['$defs']['Provider']['properties'])
-            provider_properties.pop('pricing_urls')
-            provider_properties.pop('description')
-            provider_properties.pop('price_comments')
-            model_properties = cast(dict[str, Any], schema['$defs']['ModelInfo']['properties'])
-            model_properties.pop('name')
-            model_properties.pop('description')
-            model_properties.pop('price_comments')
-
-    prices_json_schema_path = prices_json_path.with_suffix('.schema.json')
-    prices_json_schema_path.write_bytes(pydantic_core.to_json(data_json_schema, indent=2) + b'\n')
-    print(f'Prices data JSON schema written to {prices_json_schema_path.relative_to(root_dir)}')
-
+    directory = package_dir / 'new_data'
     exclude: IncEx | None = None
     if slim:
         exclude = {
@@ -211,19 +191,35 @@ def write_prices(data: V3Data, *, slim: bool = False) -> None:
             }
         }
 
-    v3_path.with_suffix('.schema.json').write_bytes(pydantic_core.to_json(v3_schema, indent=2) + b'\n')
-    v3_json = v3_adapter.dump_json(
-        data, by_alias=True, exclude_none=True, exclude={'providers': exclude} if exclude else None
-    )
-    v3_path.write_bytes(v3_json + b'\n')
+    _write_feed(directory / 'v2' / filename, providers_schema, data['providers'], exclude)
+    _write_feed(directory / 'v3' / filename, TypeAdapter(V3Data), data, {'providers': exclude} if exclude else None)
 
-    json_data = providers_schema.dump_json(data['providers'], by_alias=True, exclude_none=True, exclude=exclude) + b'\n'
-    current_data = prices_json_path.read_bytes() if prices_json_path.exists() else None
+
+def _write_feed(path: Path, adapter: TypeAdapter[_Payload], data: _Payload, exclude: IncEx | None) -> None:
+    print('')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    schema = simplify_json_schema(adapter.json_schema(mode='serialization'))
+    if exclude:
+        provider_properties = cast(dict[str, Any], schema['$defs']['Provider']['properties'])
+        provider_properties.pop('pricing_urls')
+        provider_properties.pop('description')
+        provider_properties.pop('price_comments')
+        model_properties = cast(dict[str, Any], schema['$defs']['ModelInfo']['properties'])
+        model_properties.pop('name')
+        model_properties.pop('description')
+        model_properties.pop('price_comments')
+
+    schema_path = path.with_suffix('.schema.json')
+    schema_path.write_bytes(pydantic_core.to_json(schema, indent=2) + b'\n')
+    print(f'Prices data JSON schema written to {schema_path.relative_to(root_dir)}')
+
+    json_data = adapter.dump_json(data, by_alias=True, exclude_none=True, exclude=exclude) + b'\n'
+    current_data = path.read_bytes() if path.exists() else None
     if json_data != current_data:
         if current_data is not None:
             diff = difflib.unified_diff(
-                pretty_providers_json(current_data),
-                pretty_providers_json(json_data),
+                pretty_prices_json(current_data),
+                pretty_prices_json(json_data),
                 fromfile='current_prices',
                 tofile='new_prices',
             )
@@ -236,7 +232,7 @@ def write_prices(data: V3Data, *, slim: bool = False) -> None:
             else:
                 print('Prices have whitespace/dict ordering changes')
 
-        prices_json_path.write_bytes(json_data)
+        path.write_bytes(json_data)
         action = 'updated'
     else:
         action = 'unchanged'
@@ -246,12 +242,12 @@ def write_prices(data: V3Data, *, slim: bool = False) -> None:
         f.write(json_data)
     gz_len = len(buffer.getvalue())
     print(
-        f'Prices data file {prices_json_path.relative_to(root_dir)} {action} '
+        f'Prices data file {path.relative_to(root_dir)} {action} '
         f'({pretty_size(len(json_data))}, {pretty_size(gz_len)} gzipped)'
     )
 
 
-def pretty_providers_json(compact_json: bytes) -> list[str]:
+def pretty_prices_json(compact_json: bytes) -> list[str]:
     return pydantic_core.to_json(pydantic_core.from_json(compact_json), indent=2).decode().splitlines(keepends=True)
 
 
