@@ -150,6 +150,8 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'prices/new_data/v2/data_slim.json' in pr['allowed-files']
     assert 'prices/new_data/v2/*.json' not in pr['allowed-files']
     assert 'packages/go/internal/data/prices.json' in pr['allowed-files']
+    assert 'packages/rust/data/prices.json' in pr['allowed-files']
+    assert 'packages/rust/src/data_units.rs' in pr['allowed-files']
     assert {path for path in pr['allowed-files'] if path.startswith('tests/')} == {
         'tests/test_price_calc.py',
         'tests/test_price_regressions.py',
@@ -242,6 +244,8 @@ def test_targeted_request_uses_all_provider_files_and_the_trusted_host_set() -> 
     source = read_workflow('agentic-model-price-check.md')
     allowed = source['safe-outputs']['create-pull-request']['allowed-files']
     provider_files = {provider.file for provider in load_provider_sources(ROOT)}
+    assert 'packages/rust/data/prices.json' in allowed
+    assert 'packages/rust/src/data_units.rs' in allowed
     assert {
         path for path in allowed if path.startswith('prices/providers/') and path.endswith('.yml')
     } == provider_files
