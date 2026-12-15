@@ -5,7 +5,7 @@ import re
 import warnings
 from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
-from dataclasses import InitVar, dataclass, field
+from dataclasses import InitVar, dataclass
 from datetime import UTC, date, datetime, time
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DefaultContext, localcontext
 from numbers import Integral
@@ -502,13 +502,11 @@ class UsageExtractor:
     model_path: ExtractPath = 'model'
     """Path to the model name in the response."""
     _registry: InitVar[UnitRegistry | None] = None
-    _reported_usage_keys: frozenset[str] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self, _registry: UnitRegistry | None) -> None:
         reported_usage_keys = (
             _registry._reported_usage_keys if _registry is not None else _reported_usage_keys()  # pyright: ignore[reportPrivateUsage]
         )
-        object.__setattr__(self, '_reported_usage_keys', reported_usage_keys)
 
         invalid_destinations = {mapping.dest for mapping in self.mappings} - reported_usage_keys
         if invalid_destinations:
@@ -543,9 +541,10 @@ class UsageExtractor:
 
         values: dict[str, UsageValue] = {}
         values_set = False
+        reported_usage_keys = _reported_usage_keys()
         supported_mappings = 0
         for mapping in self.mappings:
-            if mapping.dest not in self._reported_usage_keys:
+            if mapping.dest not in reported_usage_keys:
                 continue
             supported_mappings += 1
             value = _extract_path(mapping.path, usage_obj, (Integral, float, Decimal), mapping.required, root)
