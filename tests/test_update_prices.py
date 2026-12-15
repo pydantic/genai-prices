@@ -3,8 +3,11 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import json
+import pickle
 import threading
 import traceback
+from copy import deepcopy
+from dataclasses import asdict
 from decimal import Decimal
 
 import httpx2
@@ -150,6 +153,27 @@ def test_update_prices_fetch_parses_providers_without_registry_change(
     assert provider.id == 'openai'
     assert model.id == 'gpt-4o'
     assert _get_registry() is bundled
+
+
+@pytest.mark.parametrize('payload', [PROVIDER_ARRAY_PAYLOAD, V3_PAYLOAD], ids=['v2', 'v3'])
+def test_copy_fetched_snapshot(monkeypatch: pytest.MonkeyPatch, payload: bytes) -> None:
+    _mock_update_prices_get(monkeypatch, payload)
+    original = UpdatePrices().fetch()
+    assert original is not None
+    assert asdict(original)['providers'][0]['id'] == original.providers[0].id
+
+    for restored in (deepcopy(original), pickle.loads(pickle.dumps(original))):
+        assert isinstance(restored, data_snapshot.DataSnapshot)
+        assert restored.providers == original.providers
+        assert restored.providers[0] is not original.providers[0]
+        data_snapshot.set_custom_snapshot(restored)
+        if payload == V3_PAYLOAD:
+            extracted = genai_prices.extract_usage({'model': 'test', 'usage': {'events': 500}}, provider_id='remote')
+            assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('1')
+        else:
+            assert calc_price(
+                Usage(input_tokens=1000), 'gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+            ).total_price == Decimal('0.0025')
 
 
 def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
