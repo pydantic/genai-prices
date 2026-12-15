@@ -207,6 +207,11 @@ class ExtractedUsage:
 
 AbstractUsage = object
 
+_UNIT_ADVICE = (
+    'Check the spelling of custom keys or refresh from a v3 pricing feed. '
+    'If the unit is still unsupported, upgrade genai-prices.'
+)
+
 
 class Usage:
     """Simple token usage container."""
@@ -217,7 +222,9 @@ class Usage:
         if unknown_keys:
             bad_keys = ', '.join(sorted(unknown_keys))
             warnings.warn(
-                f'Unsupported usage key for standard pricing: {bad_keys}',
+                f'Unsupported usage key for standard pricing: {bad_keys}. '
+                'Pricing ignores this usage, so the estimated cost may be inaccurate. '
+                f'{_UNIT_ADVICE}',
                 UserWarning,
                 stacklevel=2,
             )
@@ -507,7 +514,9 @@ class UsageExtractor:
         if invalid_destinations:
             bad_keys = ', '.join(sorted(invalid_destinations))
             warnings.warn(
-                f'Unsupported extractor destination for standard extraction: {bad_keys}',
+                f'Unsupported extractor destination for standard extraction: {bad_keys}. '
+                'The extractor skips these mappings. Only estimates that rely on them may be inaccurate. '
+                f'{_UNIT_ADVICE}',
                 UserWarning,
                 stacklevel=2,
             )
@@ -938,7 +947,9 @@ def _collect_resolved_model_prices(
     if unknown_price_keys:
         bad_keys = ', '.join(sorted(unknown_price_keys))
         warnings.warn(
-            f'Unsupported price key for standard pricing: {bad_keys}',
+            f'Unsupported price key for standard pricing: {bad_keys}. '
+            'Pricing skips these rates, so the estimated cost may be inaccurate. '
+            f'{_UNIT_ADVICE}',
             UserWarning,
             stacklevel=3,
         )

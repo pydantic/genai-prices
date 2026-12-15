@@ -1807,7 +1807,10 @@ def test_google_anthropic():
 
 @pytest.mark.parametrize('dest', ['imaginary_tokens', 'input_mtok', 'requests'])
 def test_extractor_warns_and_skips_invalid_destination_string(dest: str) -> None:
-    with pytest.warns(UserWarning, match=f'Unsupported extractor destination for standard extraction: {dest}'):
+    with pytest.warns(
+        UserWarning,
+        match=f'Unsupported extractor destination for standard extraction: {dest}.*Only estimates that rely on them.*v3.*upgrade genai-prices',
+    ):
         extractor = UsageExtractor(
             root='usage',
             mappings=[UsageExtractorMapping(path='missing_tokens', dest=dest)],

@@ -2656,7 +2656,10 @@ def test_model_price_str_preserves_tiered_unregistered_price_fallback() -> None:
 def test_calc_price_warns_and_ignores_unregistered_dynamic_extra() -> None:
     price = ModelPrice(hovercraft_mtok=Decimal('NaN'))
 
-    with pytest.warns(UserWarning, match='Unsupported price key for standard pricing: hovercraft_mtok'):
+    with pytest.warns(
+        UserWarning,
+        match='Unsupported price key for standard pricing: hovercraft_mtok.*skips these rates.*v3.*upgrade genai-prices',
+    ):
         result = price.calc_price(Usage(input_tokens=1))
 
     assert result == {
