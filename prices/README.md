@@ -1,5 +1,30 @@
 # Pricing data for `genai-prices`
 
+## Download data
+
+Use **v2** if your client expects a provider array. The current packages read v2. Choose **v3** to
+download an object with both `providers` and `units`. Each v3 provider array matches its v2 counterpart.
+Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
+
+| Version     | Full                                                                   | Slim                                                                             |
+| ----------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| v3          | [Data](new_data/v3/data.json) · [Schema](new_data/v3/data.schema.json) | [Data](new_data/v3/data_slim.json) · [Schema](new_data/v3/data_slim.schema.json) |
+| v2          | [Data](new_data/v2/data.json) · [Schema](new_data/v2/data.schema.json) | [Data](new_data/v2/data_slim.json) · [Schema](new_data/v2/data_slim.schema.json) |
+| v1 (frozen) | [Data](data.json) · [Schema](data.schema.json)                         | [Data](data_slim.json) · [Schema](data_slim.schema.json)                         |
+
+Each entry in `units` is keyed by the usage name. Its `price_key` defaults to that name. The `per` field
+gives the number of usage units covered by one price, and `dimensions` describes how units overlap.
+The published schemas allow new unit names. The build checks price keys and extractor destinations
+against [the registry](units.yml).
+
+**Unknown units can affect estimates.** Both feeds include new rates and extractor mappings. Clients
+using bundled definitions can skip unfamiliar keys. A missed charge can make the total too low, while
+a missed discount can make it too high. An unknown rate can warn when its price table is selected,
+even with zero usage for that unit. Python and JavaScript can warn about an unfamiliar extractor
+destination on each refresh, even for providers you never use. Go and Rust report it when the
+affected extractor runs. Check custom keys for typos. For a newly published unit, upgrade to a
+package that includes it or, once your client supports v3, refresh from v3.
+
 ## DO NOT MOVE PUBLISHED DATA ARTIFACTS!
 
 The legacy v1 artifacts remain directly under `prices/`. New contracts live under versioned directories such as
@@ -11,14 +36,8 @@ These files are downloaded by packages to auto-update prices, so their URLs must
 **v1 is frozen.** `prices/data.json` and `prices/data_slim.json` are compatibility snapshots for clients released
 before v2. No build step writes them, and they receive no provider, model or price updates.
 
-**v2 and v3 are both live.** [Full v3](new_data/v3/data.json) and [slim v3](new_data/v3/data_slim.json) both
-include all runtime definitions from [`units.yml`](units.yml). Their provider arrays match
-[full v2](new_data/v2/data.json) and [slim v2](new_data/v2/data_slim.json) respectively. Both slim files
-exclude free models and long metadata. See [Download data](../README.md#download-data) for the impact on older clients.
-
-The published schemas accept new price keys and extractor destinations without a schema change. The
-authoring schema lists the current vocabulary and the build validates references against it. The v2
-compatibility check still protects the provider structure and rate types.
+Every build publishes v2 and v3 together. The authoring schema lists the current vocabulary.
+The v2 compatibility check protects the provider structure and rate types.
 
 ## Contributing
 
