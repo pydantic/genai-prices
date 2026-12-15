@@ -103,7 +103,11 @@ def test_usage_direct_construction_normalizes_integral_implementations() -> None
 def test_usage_direct_construction_warns_for_unknown_keywords() -> None:
     with pytest.warns(
         UserWarning,
-        match='Unsupported usage key for standard pricing: imaginary_tokens.*ignores this usage.*v3.*upgrade genai-prices',
+        match=(
+            'Unsupported usage key for standard pricing: imaginary_tokens.*'
+            'ignores this usage, so the estimated cost may be inaccurate.*'
+            'Check the spelling of custom keys or refresh from a v3 pricing feed.*upgrade genai-prices'
+        ),
     ):
         usage = Usage(imaginary_tokens=1)
 

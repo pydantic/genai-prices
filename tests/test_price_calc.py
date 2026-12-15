@@ -2658,7 +2658,11 @@ def test_calc_price_warns_and_ignores_unregistered_dynamic_extra() -> None:
 
     with pytest.warns(
         UserWarning,
-        match='Unsupported price key for standard pricing: hovercraft_mtok.*skips these rates.*v3.*upgrade genai-prices',
+        match=(
+            'Unsupported price key for standard pricing: hovercraft_mtok.*'
+            'skips these rates, so the estimated cost may be inaccurate.*'
+            'Check the spelling of custom keys or refresh from a v3 pricing feed.*upgrade genai-prices'
+        ),
     ):
         result = price.calc_price(Usage(input_tokens=1))
 
