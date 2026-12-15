@@ -8,6 +8,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from . import types
+from .units import UnitRegistry
 
 __all__ = 'DataSnapshot', 'set_custom_snapshot'
 
@@ -16,8 +17,8 @@ _custom_snapshot: DataSnapshot | None = None
 
 
 def get_snapshot() -> DataSnapshot:
-    if _custom_snapshot is not None:
-        return _custom_snapshot
+    if (snapshot := _custom_snapshot) is not None:
+        return snapshot
     return _bundled_snapshot()
 
 
@@ -32,6 +33,7 @@ def _bundled_snapshot() -> DataSnapshot:
 
 
 def set_custom_snapshot(snapshot: DataSnapshot | None):
+    """Install providers and their unit registry together, or restore the bundled data with None."""
     global _custom_snapshot
     _custom_snapshot = snapshot
 
@@ -40,6 +42,7 @@ def set_custom_snapshot(snapshot: DataSnapshot | None):
 class DataSnapshot:
     providers: list[types.Provider]
     from_auto_update: bool
+    _registry: UnitRegistry | None = field(default=None, kw_only=True, repr=False)
     _lookup_cache: dict[tuple[str | None, str | None, str], tuple[types.Provider, types.ModelInfo]] = field(
         default_factory=lambda: {}
     )

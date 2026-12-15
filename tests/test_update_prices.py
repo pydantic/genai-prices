@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import concurrent.futures
+import json
 import threading
 import traceback
 from decimal import Decimal
@@ -21,6 +22,7 @@ from genai_prices import (
     wait_prices_updated_async,
     wait_prices_updated_sync,
 )
+from genai_prices.data_units import unit_data
 from genai_prices.units import _get_registry
 from genai_prices.update_prices import DEFAULT_UPDATE_URL
 
@@ -38,6 +40,25 @@ PROVIDER_ARRAY_PAYLOAD = (
     b'"models":[{"id":"gpt-4o","match":{"equals":"gpt-4o"},'
     b'"prices":{"input_mtok":2.5,"output_mtok":10}}]}]'
 )
+
+
+V3_PAYLOAD = json.dumps(
+    {
+        'units': {
+            **unit_data,
+            'remote_events': {'per': 1000, 'price_key': 'remote_events_kcount', 'dimensions': {'family': 'events'}},
+        },
+        'providers': [
+            {
+                'id': 'remote',
+                'name': 'Remote',
+                'api_pattern': 'remote',
+                'extractors': [{'root': 'usage', 'mappings': [{'path': 'events', 'dest': 'remote_events'}]}],
+                'models': [{'id': 'test', 'match': {'equals': 'test'}, 'prices': {'remote_events_kcount': 2}}],
+            },
+        ],
+    }
+).encode()
 
 
 class NullUpdatePrices(UpdatePrices):
@@ -87,7 +108,9 @@ def test_update_prices_fetch_preserves_registry_when_provider_parsing_fails(monk
     assert _get_registry() is previous
 
 
-@pytest.mark.parametrize('payload', [b'{"providers":[]}', b'{"units":{},"providers":{}}', b'null'])
+@pytest.mark.parametrize(
+    'payload', [b'{"providers":[]}', b'{"units":null,"providers":[]}', b'{"units":{},"providers":{}}', b'null']
+)
 def test_update_prices_fetch_rejects_invalid_payload_without_registry_change(
     monkeypatch: pytest.MonkeyPatch,
     payload: bytes,
@@ -127,6 +150,48 @@ def test_update_prices_fetch_parses_providers_without_registry_change(
     assert provider.id == 'openai'
     assert model.id == 'gpt-4o'
     assert _get_registry() is bundled
+
+
+def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    bundled = _get_registry()
+    original = data_snapshot.get_snapshot()
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    fetched = UpdatePrices().fetch()
+    assert fetched is not None
+    assert _get_registry() is bundled
+    assert data_snapshot.get_snapshot() is original
+
+    data_snapshot.set_custom_snapshot(fetched)
+    assert calc_price(
+        Usage(remote_events=500), model_ref='test', provider_id='remote', genai_request_timestamp=PRICES_AS_OF
+    ).total_price == Decimal('1')
+
+    data_snapshot.set_custom_snapshot(None)
+    assert _get_registry() is bundled
+    assert data_snapshot.get_snapshot() is original
+
+
+@pytest.mark.parametrize(
+    ('invalid', 'error'),
+    [
+        (b'{"units":{"broken":{}},"providers":[]}', KeyError),
+        (b'{"units":{},"providers":[{}]}', ValidationError),
+    ],
+)
+def test_failed_update_keeps_v3_extraction_and_pricing(
+    monkeypatch: pytest.MonkeyPatch, invalid: bytes, error: type[Exception]
+) -> None:
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    with UpdatePrices() as updater:
+        assert updater.wait(timeout=5)
+        active = data_snapshot.get_snapshot()
+        _mock_update_prices_get(monkeypatch, invalid)
+        with pytest.raises(error):
+            updater.fetch()
+        assert data_snapshot.get_snapshot() is active
+        extracted = genai_prices.extract_usage({'model': 'test', 'usage': {'events': 500}}, provider_id='remote')
+        assert extracted.usage.remote_events == 500
+        assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('1')
 
 
 def test_update_prices_fetch_identifies_client_and_keeps_snapshot_when_not_modified(
