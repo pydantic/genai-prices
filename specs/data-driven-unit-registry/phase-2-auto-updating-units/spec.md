@@ -49,10 +49,7 @@ Prepare both before replacing working data. Recognize the downloaded names in us
 Use the existing failure path for errors that surface while decoding the payload or building the registry. Clients need no additional runtime checks or assertions to repeat the publisher's validation.
 
 **Python and JavaScript activate the pair through their existing update paths.** _(from "Use the providers and registry")_
-In Python, carry the registry with the fetched snapshot until the updater or caller installs it. Clearing the custom snapshot restores bundled providers and units. In JavaScript, accept the pair through the storage factory's `setProviderData`.
-
-**Python callers can customize a fetched snapshot before installing it.** _(from "Python and JavaScript activate the pair")_
-Calling `UpdatePrices.fetch()` alone must not change the active units. A price or extractor added to the returned snapshot can refer to a downloaded unit and must work after `set_custom_snapshot(snapshot)`. Checking only the previously active registry during construction would lose that mapping.
+In Python, `UpdatePrices.fetch()` carries the registry with the snapshot. The downloaded units become active when the updater or caller installs it with `set_custom_snapshot(snapshot)`. Clearing the custom snapshot restores bundled providers and units. In JavaScript, accept the pair through the storage factory's `setProviderData`.
 
 **Go and Rust bind the pair to the calculator constructed from the supplied JSON.** _(from "Use the providers and registry")_
 Callers pass either shape to `NewCalculatorFromJSON` or `Calculator::from_json` and choose when to replace their calculator.
@@ -76,6 +73,9 @@ Context: `https://genai-prices.pydantic.dev/v1/prices` serves v2 arrays. The rou
 **Scope exclusions: limit the change to distributing and using unit definitions.**
 Defer new provider syntax, general handling of unknown fields, extra provider validation and new warning triggers. Building a usable registry needs no comparison with previous downloads or historical Git revisions. This work adds no updater lifecycle, locking, persistent customization or caching features.
 
+**Leave Python's handling of newly downloaded units before activation unspecified.** _(from "Python and JavaScript activate the pair", "Scope exclusions: limit the change")_
+This covers calculations on an uninstalled snapshot and whether a custom price or extractor created before installation can later use a unit known only to that snapshot. Avoid public API commitments or tests that would prevent changing these cases later.
+
 **Leave registry selection unspecified when loading an array after v3.** _(from "Scope exclusions: limit the change", "Read the payload shape independently", "Use the providers and registry")_
 The array must load, but the client may use bundled or previously downloaded units, whichever is simpler. This discretion applies only to arrays. Every successful v3 activation installs its own pair.
 
@@ -89,5 +89,8 @@ The authoring schema still lists the actual choices from the registry. The build
 
 **Preserve existing validation, warning and update behavior outside the unit change.**
 Keep existing runtime checks intact, including those in the registry and pricing code. Reuse each package's provider decoder, error handling and update lifecycle.
+
+**Keep existing Python snapshot customization working.**
+Callers can still modify a fetched snapshot using bundled units before installing it. Fetching alone leaves the active data untouched.
 
 **Keep v1 frozen at its existing URLs.**
