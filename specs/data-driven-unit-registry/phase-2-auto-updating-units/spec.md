@@ -73,8 +73,11 @@ Context: `https://genai-prices.pydantic.dev/v1/prices` serves v2 arrays. The rou
 **Scope exclusions: limit the change to distributing and using unit definitions.**
 Defer new provider syntax, general handling of unknown fields, extra provider validation and new warning triggers. Building a usable registry needs no comparison with previous downloads or historical Git revisions. This work adds no updater lifecycle, locking, persistent customization or caching features.
 
-**Leave Python's handling of newly downloaded units before activation unspecified.** _(from "Python and JavaScript activate the pair", "Scope exclusions: limit the change")_
-This covers calculations on an uninstalled snapshot and whether a custom price or extractor created before installation can later use a unit known only to that snapshot. Avoid public API commitments or tests that would prevent changing these cases later.
+**Python extractors check the active registry each time they extract usage.** _(from "Use the providers and registry")_
+Keep construction-time warnings based on the supplied registry or, if absent, the active one. An extractor customized before installation can use a newly recognized destination once the snapshot is installed. Skip destinations the active registry does not support before reading their paths, even for required mappings.
+
+**Leave calculations on uninstalled Python snapshots unspecified.** _(from "Scope exclusions: limit the change")_
+This includes whether a custom price created before installation can later use a unit known only to that snapshot.
 
 **Leave registry selection unspecified when loading an array after v3.** _(from "Scope exclusions: limit the change", "Read the payload shape independently", "Use the providers and registry")_
 The array must load, but the client may use bundled or previously downloaded units, whichever is simpler. This discretion applies only to arrays. Every successful v3 activation installs its own pair.
