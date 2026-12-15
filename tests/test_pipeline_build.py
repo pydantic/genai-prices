@@ -47,6 +47,42 @@ def prepare_build(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, units: str
     return providers_dir
 
 
+def test_new_unit_updates_both_feeds_without_changing_wire_schemas(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    providers_dir = prepare_build(monkeypatch, tmp_path)
+    provider = providers_dir / 'testing.yml'
+    provider.write_text(PROVIDER_YAML)
+    build.build()
+    data_dir = providers_dir.parent / 'new_data'
+    schemas = [data_dir / path for path in ('v2/data.schema.json', 'v2/data_slim.schema.json', 'v3/data.schema.json')]
+    before = [path.read_bytes() for path in schemas]
+
+    (providers_dir.parent / 'units.yml').write_text(
+        UNITS_YAML + 'remote_events: {per: 1000, dimensions: {family: events}}\n'
+    )
+    provider.write_text(
+        PROVIDER_YAML.replace('input_mtok: 1.25', 'remote_events: 2')
+        + """
+extractors:
+  - root: usage
+    mappings: [{path: events, dest: remote_events}]
+"""
+    )
+    build.build()
+
+    assert [path.read_bytes() for path in schemas] == before
+    v3 = json.loads((data_dir / 'v3/data.json').read_bytes())
+    assert v3['units']['remote_events'] == {'per': 1000, 'dimensions': {'family': 'events'}}
+    assert v3['providers'] == json.loads((data_dir / 'v2/data.json').read_bytes())
+    for payload in (v3['providers'], json.loads((data_dir / 'v2/data_slim.json').read_bytes())):
+        assert payload[0]['models'][0]['prices'] == {'remote_events': 2}
+        assert payload[0]['extractors'][0]['mappings'][0]['dest'] == 'remote_events'
+    authoring = json.loads((providers_dir / '.schema.json').read_bytes())['$defs']
+    assert 'remote_events' in authoring['ModelPrice']['properties']
+    assert 'remote_events' in authoring['UsageExtractorMapping']['properties']['dest']['enum']
+
+
 def test_build_writes_and_updates_published_data(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

@@ -7,12 +7,13 @@ import io
 from collections.abc import Mapping
 from decimal import Decimal
 from operator import attrgetter
-from typing import Any, cast
+from typing import Annotated, Any, NotRequired, cast
 
 import pydantic_core
 import ruamel.yaml
-from pydantic import ValidationError
+from pydantic import Field, PositiveInt, TypeAdapter, ValidationError
 from pydantic.main import IncEx
+from typing_extensions import TypedDict
 
 from genai_prices.units import UnitDef
 from prices.export_validation import validate_export_payload, validate_units
@@ -36,21 +37,34 @@ def load_units() -> dict[str, Any]:
     return units
 
 
-def runtime_unit_data(units: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
-    runtime_units: dict[str, dict[str, Any]] = {}
+class RuntimeUnit(TypedDict):
+    per: PositiveInt
+    price_key: NotRequired[str]
+    dimensions: Annotated[dict[str, str], Field(json_schema_extra={'required': ['family']})]
+
+
+class V3Data(TypedDict):
+    units: dict[str, RuntimeUnit]
+    providers: list[Provider]
+
+
+def runtime_unit_data(units: Mapping[str, Mapping[str, Any]]) -> dict[str, RuntimeUnit]:
+    runtime_units: dict[str, RuntimeUnit] = {}
     for usage_key, unit in units.items():
-        runtime_unit = {'per': unit['per']}
-        price_key = cast(str, unit.get('price_key', usage_key))
-        if price_key != usage_key:
-            runtime_unit['price_key'] = price_key
-        runtime_unit['dimensions'] = dict(cast(Mapping[str, str], unit['dimensions']))
+        runtime_unit = RuntimeUnit(
+            per=unit['per'],
+            price_key=unit.get('price_key', usage_key),
+            dimensions=dict(cast(Mapping[str, str], unit['dimensions'])),
+        )
+        if runtime_unit.get('price_key') == usage_key:
+            del runtime_unit['price_key']
         runtime_units[usage_key] = runtime_unit
 
     return runtime_units
 
 
 def build():
-    """Validate the publication inputs and build the provider schema and v2 data."""
+    """Validate the publication inputs and build the authoring schema and both live feeds."""
     units = load_units()
     providers: list[Provider] = []
 
@@ -77,9 +91,20 @@ def build():
     schema_json_path.write_bytes(pydantic_core.to_json(_provider_yaml_schema(units), indent=2) + b'\n')
     print('Providers JSON schema written to', schema_json_path.relative_to(root_dir))
     write_prices(providers, 'new_data/v2/data.json')
+    write_v3(V3Data(units=runtime_unit_data(units), providers=providers))
     for provider in providers:
         provider.exclude_free()
     write_prices(providers, 'new_data/v2/data_slim.json', slim=True)
+
+
+def write_v3(data: V3Data) -> None:
+    """Publish the same full providers as v2 before the slim projection removes free models."""
+    directory = package_dir / 'new_data' / 'v3'
+    directory.mkdir(parents=True, exist_ok=True)
+    adapter = TypeAdapter(V3Data)
+    schema = simplify_json_schema(adapter.json_schema(mode='serialization'))
+    (directory / 'data.schema.json').write_bytes(pydantic_core.to_json(schema, indent=2) + b'\n')
+    (directory / 'data.json').write_bytes(adapter.dump_json(data, by_alias=True, exclude_none=True) + b'\n')
 
 
 def prepare_providers_for_export(providers: list[Provider]) -> None:

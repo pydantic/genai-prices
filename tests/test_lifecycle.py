@@ -18,6 +18,7 @@ from prices.prices_types import providers_schema
 from prices.utils import package_dir
 
 _V2_DIR = package_dir / 'new_data' / 'v2'
+_V3_DIR = package_dir / 'new_data' / 'v3'
 
 
 class _RawConditionalPrice(TypedDict):
@@ -162,6 +163,7 @@ _PUBLISHED_ARTIFACTS = [
         _V2_DIR / 'data_slim.json',
         id='v2-slim',
     ),
+    pytest.param(_V3_DIR / 'data.json', id='v3-full'),
 ]
 
 
@@ -221,6 +223,18 @@ def test_v2_remote_payloads_are_provider_arrays_with_dynamic_unit_names():
         google = next(provider for provider in payload if provider['id'] == 'google')
         destinations = {mapping['dest'] for extractor in google['extractors'] for mapping in extractor['mappings']}
         assert 'input_image_tokens' in destinations
+
+
+def test_v3_combines_full_v2_providers_and_bundled_runtime_units() -> None:
+    data = json.loads((_V3_DIR / 'data.json').read_bytes())
+    assert data == {
+        'units': genai_data_units.unit_data,
+        'providers': json.loads((_V2_DIR / 'data.json').read_bytes()),
+    }
+    schema = json.loads((_V3_DIR / 'data.schema.json').read_bytes())
+    assert set(schema['required']) == {'units', 'providers'}
+    assert schema['$defs']['RuntimeUnit']['properties']['dimensions']['required'] == ['family']
+    assert 'enum' not in schema['$defs']['UsageExtractorMapping']['properties']['dest']
 
 
 def test_v2_slim_payload_is_exact_projection_of_full_payload() -> None:
