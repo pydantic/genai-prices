@@ -89,6 +89,14 @@ def test_meta_parses_long_context_tiers() -> None:
     )
 
 
+def test_meta_parses_an_unquoted_model_id() -> None:
+    models = source_meta.parse_pricing_markdown(
+        page(f'### Muse Spark\n\nModel: muse-spark-1.3, in Standard mode only.\n\n{TABLE}')
+    )
+
+    assert [model.id for model in models] == ['muse-spark-1.3']
+
+
 def test_meta_rejects_a_page_without_model_pricing() -> None:
     with pytest.raises(RuntimeError, match='no longer has a model pricing section with a web search rate'):
         source_meta.parse_pricing_markdown('## Model pricing\n\n## Rate limits\n')

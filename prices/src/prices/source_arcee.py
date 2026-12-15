@@ -33,7 +33,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     seen_ids: set[str] = set()
     duplicates: set[str] = set()
     unreadable: set[str] = set()
-    for row in re.findall(r'<tr>(.*?)</tr>', section_match.group(1), flags=re.DOTALL):
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', section_match.group(1), flags=re.DOTALL):
         with skipping_unreadable_row('Arcee', unreadable) as source_row:
             cells = [
                 html.unescape(re.sub(r'<[^>]+>', '', cell)).strip() for cell in re.findall(r'<td[^>]*>(.*?)</td>', row)

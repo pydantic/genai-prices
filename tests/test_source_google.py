@@ -180,8 +180,39 @@ def test_google_parses_standard_rates_by_modality_and_prompt_size(capsys: pytest
         'Google: skipped Argon, a rate starts on 2026-12-01, which a dated entry must record; update it by hand\n'
         'Google: skipped a row it cannot read for gemini-old-image-x; update it by hand. '
         "unreadable price '$0.039 per image{% sup %}*{% /sup %}'\n"
-        'Google: skipped Output only, it has no paid input price\n'
-        'Google: skipped Veo, its prices are not per 1M tokens\n'
+        'Google: skipped Output only, it has no paid input price; update it by hand\n'
+        'Google: skipped Veo, its prices are not per 1M tokens; update it by hand\n'
+        'Google: skipped [Gemma 4](https://x), its model ids cannot be read; update it by hand\n'
+    )
+
+
+def test_google_keeps_a_rate_until_its_through_date() -> None:
+    assert source_google._cell_rates('input', '$0.10 through March 1, 2027. $0.30', TODAY) == {
+        'input_mtok': Decimal('0.10')
+    }
+
+
+def test_google_reports_a_scheduled_rate_after_equivalence_prose() -> None:
+    with pytest.raises(source_google.ScheduledRateError, match='a rate starts on 2027-03-01'):
+        source_google._cell_rates(
+            'output',
+            '$30.00 (images), equivalent to $0.039 per image. This is an image-generation estimate. '
+            '$45.00 (images) starting March 1, 2027.',
+            TODAY,
+        )
+
+
+def test_google_reports_an_unknown_price_row_for_manual_review(capsys: pytest.CaptureFixture[str]) -> None:
+    markdown = section(
+        'Unknown row',
+        '[`gemini-unknown-row-x`](https://x)',
+        '| Input price | Free | $1.00 |\n| Cached input price | Free | $0.10 |',
+    )
+
+    assert source_google.parse_pricing_markdown(markdown, today=TODAY) == []
+    assert capsys.readouterr().out == (
+        'Google: skipped a row it cannot read for gemini-unknown-row-x; update it by hand. '
+        "unknown Google pricing row 'Cached input price'\n"
     )
 
 

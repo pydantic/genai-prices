@@ -12,6 +12,7 @@ from prices.utils import get_markdown, package_dir
 PRICING_URL = 'https://docs.voyageai.com/docs/pricing.md'
 MIN_MODEL_COUNT = 10
 SECTIONS = ('Text Embeddings', 'Older models')
+MODEL_IDS = re.compile(r'`([^`]+)`|(?<![\w.-])([\w.]+-[\w.-]+)(?![\w.-])')
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
@@ -26,7 +27,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
         price_column = rows[0].index('Price per million tokens')
         for cells in rows[2:]:
             with skipping_unreadable_row('Voyage AI', unreadable) as row:
-                model_ids = re.findall(r'`([^`]+)`', cells[0])
+                model_ids = [match[1] or match[2] for match in MODEL_IDS.finditer(cells[0])]
                 row.model_ids.update(model_ids)
                 price_cell = cells[price_column] if len(cells) > price_column else ''
                 price = re.fullmatch(r'\$([0-9]+(?:\.[0-9]+)?)', price_cell)

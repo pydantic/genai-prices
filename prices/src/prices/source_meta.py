@@ -17,6 +17,7 @@ CONTRIBUTOR = 'Contributor mode (per 1M tokens)'
 LONG_CONTEXT_HEADER = ['Usage', 'Up to 200K input tokens (per 1M tokens)', 'Over 200K input tokens (per 1M tokens)']
 LONG_CONTEXT_START = 200_000
 ROWS = {'Cached input': 'cache_read_mtok', 'Input': 'input_mtok', 'Output': 'output_mtok'}
+MODEL_IDS = re.compile(r'`([^`]+)`|(?<![\w.-])([\w.]+-[\w.-]+)(?![\w.-])')
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
@@ -39,7 +40,9 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
             if model_line is None and not tables:
                 continue
             family_name = family.split('\n', 1)[0]
-            model_ids: list[str] = re.findall(r'`([^`]+)`', model_line.group(1)) if model_line else []
+            model_ids = (
+                [match[1] or match[2] for match in MODEL_IDS.finditer(model_line.group(1))] if model_line else []
+            )
             family_row.model_ids.update(model_ids)
             if model_line is None or len(tables) != 1 or sorted(row[0] for row in tables[0][1]) != sorted(ROWS):
                 raise UnreadableRowError(f'Unexpected Meta pricing layout for {family_name}')

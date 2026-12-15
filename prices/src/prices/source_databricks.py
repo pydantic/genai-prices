@@ -60,12 +60,12 @@ def parse_page_data(page_data: dict[str, Any]) -> list[ModelInfo]:
             tables.append(text)
     if len(tables) != 1:
         raise RuntimeError(f'Expected one Databricks AWS pay-per-token table, found {len(tables)}')
-    table = re.search(r'<tbody>(.*?)</tbody>', tables[0], flags=re.S)
+    table = re.search(r'<tbody>(.*?)</tbody>', tables[0], flags=re.DOTALL)
     if table is None:
         raise RuntimeError('Databricks pay-per-token table has no body')
 
     models: list[ModelInfo] = []
-    for row in re.findall(r'<tr>(.*?)</tr>', table[1], flags=re.S):
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table[1], flags=re.DOTALL):
         with skipping_unreadable_row('Databricks'):
             cells = [
                 html.unescape(re.sub(r'<[^>]+>', '', cell)).strip() for cell in re.findall(r'<td[^>]*>(.*?)</td>', row)
