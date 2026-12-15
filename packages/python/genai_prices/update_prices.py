@@ -22,7 +22,7 @@ __all__ = (
 )
 
 logger = logging.getLogger('genai-prices')
-DEFAULT_UPDATE_URL = 'https://genai-prices.pydantic.dev/v1/prices'
+DEFAULT_UPDATE_URL = 'https://genai-prices.pydantic.dev/v2/prices'
 _USER_AGENT = f'genai-prices-python/{_metadata_version("genai_prices")}'
 
 

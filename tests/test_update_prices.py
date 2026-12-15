@@ -155,7 +155,7 @@ def test_update_prices_fetch_parses_providers_without_registry_change(
 def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
     bundled = _get_registry()
     original = data_snapshot.get_snapshot()
-    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD, expected_url='https://genai-prices.pydantic.dev/v2/prices')
     fetched = UpdatePrices().fetch()
     assert fetched is not None
     assert _get_registry() is bundled
