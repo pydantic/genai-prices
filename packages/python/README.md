@@ -227,8 +227,10 @@ Please note:
   downloads per client
 - to download straight from GitHub instead, pass
   `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v2/data.json'`
-- a custom URL can serve a v2 provider array or a v3 object. With v3, `UpdatePrices` reads `providers`
-  and ignores `units`. Both formats use the unit definitions bundled with the installed package.
+- to update unit definitions along with prices, pass
+  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`.
+  A v3 feed lets Python recognize new usage keys, extractor destinations and rates without a package upgrade.
+  A v2 provider array contains no unit definitions.
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
   `304 Not Modified` and the prices already in use stay in place
 - a failed download keeps the prices already in use; there is no fallback URL
@@ -270,8 +272,11 @@ other libraries start theirs.
 Fetch failures are logged. If the latest fetch failed, `wait()` raises its error while its instance is started. The
 global wait functions raise it while any instance is started.
 `stop()` does not wait for the task or raise fetch failures. The task exits when no instances are started and any
-current fetch is finished. Any prices returned by that fetch are used. Fetched prices stay in use; they never revert
-to the data bundled with the package.
+current fetch is finished. The last successful update stays in use after the task stops.
+
+The background task installs v3 providers and unit definitions together. If you call `fetch()` yourself, it returns
+a snapshot without changing active prices or units. Use `set_custom_snapshot(snapshot)` from
+`genai_prices.data_snapshot` to install it. Call `set_custom_snapshot(None)` to restore bundled prices and units.
 
 If you'd like to wait for prices to be updated without access to the `UpdatePrices` instance, you can use the `wait_prices_updated_sync` function:
 
