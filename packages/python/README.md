@@ -230,7 +230,8 @@ Please note:
 - to update unit definitions along with prices, pass
   `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`.
   A v3 feed lets Python recognize new usage keys, extractor destinations and rates without a package upgrade.
-  A v2 provider array contains no unit definitions.
+  A v2 provider array contains no unit definitions. Use a trusted source for v3 because Python relies on the
+  publisher to validate unit definitions.
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
   `304 Not Modified` and the prices already in use stay in place
 - a failed download keeps the prices already in use; there is no fallback URL
@@ -272,11 +273,15 @@ other libraries start theirs.
 Fetch failures are logged. If the latest fetch failed, `wait()` raises its error while its instance is started. The
 global wait functions raise it while any instance is started.
 `stop()` does not wait for the task or raise fetch failures. The task exits when no instances are started and any
-current fetch is finished. The last successful update stays in use after the task stops.
+current fetch is finished. Stopping leaves the active snapshot in place. If a custom `fetch()` returns `None`,
+the background task restores bundled prices and units.
 
 The background task installs v3 providers and unit definitions together. If you call `fetch()` yourself, it returns
 a snapshot without changing active prices or units. Use `set_custom_snapshot(snapshot)` from
-`genai_prices.data_snapshot` to install it. Call `set_custom_snapshot(None)` to restore bundled prices and units.
+`genai_prices.data_snapshot` to install it before calculating with downloaded units.
+
+To restore bundled prices and units, call `set_custom_snapshot(None)`. A later background update can replace
+them again, so stop all updater instances and let any in-flight fetch finish before resetting.
 
 If you'd like to wait for prices to be updated without access to the `UpdatePrices` instance, you can use the `wait_prices_updated_sync` function:
 
