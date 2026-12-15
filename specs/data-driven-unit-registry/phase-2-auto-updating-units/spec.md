@@ -25,8 +25,13 @@ Key the object by usage name. Each value gives the positive integer divisor `per
 **Generate both feeds from the same provider array in the same build.** _(from "Keep model and price updates flowing", "Publish one full v3 file")_
 Full `prices/new_data/v2/data.json` equals `v3.providers`. Produce slim v2 from that array with the Phase 1 projection. Include new price keys and extractor destinations wherever they occur, even when older clients lack the corresponding definitions. Filtering them would require a second representation and could hide missing charges by suppressing warnings. Only v3 carries the definitions.
 
-**Document when older clients may warn and underestimate cost.** _(from "Generate both feeds from the same provider array")_
-Explain that a definition alone is invisible to v2 readers. An unrecognized rate can trigger a warning when its price table is selected, even if the request reports zero usage for that unit. An unrecognized extractor destination can warn on every refresh in Python and JavaScript, even for an unrelated provider. Go and Rust report it when the affected extractor runs. Unsupported charges can be missing from the total. Direct users to a v3-capable package and feed for complete pricing of those units.
+**Document when older clients may warn and misestimate cost.** _(from "Generate both feeds from the same provider array")_
+Explain that a definition alone is invisible to v2 readers. An unrecognized rate can trigger a warning when its price table is selected, even if the request reports zero usage for that unit. An unrecognized extractor destination can warn on every refresh in Python and JavaScript, even for an unrelated provider. Go and Rust report it when the affected extractor runs. Skipping a charge can make the estimate too low. Missing a discounted breakdown can leave usage at the higher aggregate rate. Already installed clients may only name the unsupported key, so document how to upgrade and load v3.
+
+**Make existing unknown-unit warnings actionable in each package as it adopts v3.** _(from "Generate both feeds from the same provider array")_
+For unknown usage keys, price keys and extractor destinations, name the keys, say what the client skips and explain that affected cost estimates may be incomplete or inaccurate. Suggest checking the spelling for custom data, refreshing from a v3 feed for newer units and upgrading the package if needed. An extractor warning during refresh should make clear that only calculations relying on that mapping are at risk.
+
+For example, "Ignoring unknown price key `remote_events_kcount`. The estimated cost may be incomplete. Check the key or refresh the v3 pricing data. If the unit is still unsupported, try upgrading the package."
 
 **Describe unit names as strings in the published JSON schemas.** _(from "Generate both feeds from the same provider array", "Use the runtime projection")_
 Generate `v3/data.schema.json` alongside both v2 schemas. Describe the v3 unit map and its value shape. In all three schemas, allow dynamic price keys with the supported rate shapes and string extractor destinations. A new usage name should require no schema edit. Adapt the v2 schema compatibility check narrowly for this change. Verify the generated full and slim payloads against their respective schemas.
@@ -63,7 +68,7 @@ Context: `https://genai-prices.pydantic.dev/v1/prices` serves v2 arrays. The rou
 ---
 
 **Scope exclusions: limit the change to distributing and using unit definitions.**
-Defer new provider syntax, general handling of unknown fields, extra provider validation and new warnings. Building a usable registry needs no comparison with previous downloads or historical Git revisions. This work adds no updater lifecycle, locking, persistent customization or caching features.
+Defer new provider syntax, general handling of unknown fields, extra provider validation and new warning triggers. Building a usable registry needs no comparison with previous downloads or historical Git revisions. This work adds no updater lifecycle, locking, persistent customization or caching features.
 
 **Leave registry selection unspecified when loading an array after v3.** _(from "Scope exclusions: limit the change", "Read the payload shape independently", "Use the providers and registry")_
 The array must load, but the client may use bundled or previously downloaded units, whichever is simpler. This discretion applies only to arrays. Every successful v3 activation installs its own pair.
