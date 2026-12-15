@@ -10230,6 +10230,18 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
+      },
+      {
         id: 'google/gemma-4-31B-it',
         name: 'Gemma 4 31B IT',
         match: {

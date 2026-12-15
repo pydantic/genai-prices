@@ -5919,6 +5919,14 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
                 id='google/gemma-4-31B-it',
                 match=ClauseEquals(equals='google/gemma-4-31B-it'),
                 name='Gemma 4 31B IT',
