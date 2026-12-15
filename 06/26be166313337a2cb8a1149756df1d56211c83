@@ -1,0 +1,25 @@
+Makefile
+  s_e625c4f6be313f::t_2096a6fd193b3e 32,40
+prices/units.yml
+  s_e625c4f6be313f::t_1568884b5ab07c 3-6
+AGENTS.md
+  s_e625c4f6be313f::t_1568884b5ab07c 37-38,83,127-128,134,195-198,206-207
+prices/README.md
+  s_e625c4f6be313f::t_88cf12f724d096 12,14-20,38,44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0626be166313337a2cb8a1149756df1d56211c83",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
