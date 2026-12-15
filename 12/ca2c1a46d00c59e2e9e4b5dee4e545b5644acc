@@ -1,0 +1,19 @@
+specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md
+  s_30554a62e0cc9a::t_2ef6810154bb1d 95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "12ca2c1a46d00c59e2e9e4b5dee4e545b5644acc",
+  "prompts": {},
+  "sessions": {
+    "s_30554a62e0cc9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a76-1338-7ec1-bd51-3ac05315d258",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
