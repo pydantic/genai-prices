@@ -41,7 +41,7 @@ The following providers are currently supported:
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
 - [Baseten](prices/providers/baseten.yml) - 24 models
 - [Cerebras](prices/providers/cerebras.yml) - 8 models
-- [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 58 models
+- [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
 - [Databricks](prices/providers/databricks.yml) - 21 models
@@ -63,7 +63,7 @@ The following providers are currently supported:
 - [HuggingFace (publicai)](prices/providers/huggingface_publicai.yml) - 13 models
 - [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 8 models
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
-- [Inference.net](prices/providers/inference_net.yml) - 69 models
+- [Inference.net](prices/providers/inference_net.yml) - 72 models
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
 - [Mistral](prices/providers/mistral.yml) - 53 models
@@ -72,7 +72,7 @@ The following providers are currently supported:
 - [Novita](prices/providers/novita.yml) - 117 models
 - [OpenAI](prices/providers/openai.yml) - 123 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 977 models
+- [OpenRouter](prices/providers/openrouter.yml) - 978 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 27 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
