@@ -1,0 +1,31 @@
+.gitattributes
+  s_e625c4f6be313f::t_07e7e20f27e39c 17,19
+prices/src/prices/build.py
+  s_e625c4f6be313f::t_3f156876d9a21d 95-96,99,176,178-180,182,185-186,189-197,214-220
+pyproject.toml
+  s_e625c4f6be313f::t_1d5e1a6fc1ef99 133
+tests/test_lifecycle.py
+  s_e625c4f6be313f::t_db0b897a748665 167,229-231,234,236-239
+tests/test_pipeline_build.py
+  s_e625c4f6be313f::t_91fc69da3fecb8 58-59,76-80
+prices/new_data/v3/data_slim.json
+  s_e625c4f6be313f::t_e61eee13b045f4 1
+prices/new_data/v3/data_slim.schema.json
+  s_e625c4f6be313f::t_261f7ddb4f0074 1-814
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c556ab791ce362317026a43d8ba54ba84f5c9f5d",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
