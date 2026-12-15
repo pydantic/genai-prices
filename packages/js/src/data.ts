@@ -7645,6 +7645,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output). Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/',
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: '@cf/google/embeddinggemma-2',
         name: 'embeddinggemma-2',
         match: {
@@ -39041,6 +39056,34 @@ export const data: Provider[] = [
           input_mtok: 0.011,
           cache_read_mtok: 0.002,
           output_mtok: 0.2,
+        },
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1214',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261214',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output; Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
         },
       },
       {
