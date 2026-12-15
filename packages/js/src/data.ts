@@ -11916,26 +11916,11 @@ export const data: Provider[] = [
         },
         price_comments:
           'Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026; the page does not publish the post-promotion Copilot rates, so none are scheduled here. Copilot does not charge for cache writes on the Gemini models.',
-        prices: [
-          {
-            prices: {
-              input_mtok: 2,
-              cache_read_mtok: 0.1,
-              output_mtok: 10,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 4,
-              cache_read_mtok: 0.2,
-              output_mtok: 20,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+        },
       },
       {
         id: 'gemini-4-carbon',

@@ -71,7 +71,7 @@ models:
     match:
       equals: claude-fable-5
     context_window: 264000
-    prices_checked: 2026-12-15
+    prices_checked: 2026-10-27
     prices:
       input_mtok: 10
       cache_read_mtok: 1
@@ -294,7 +294,7 @@ models:
     match:
       equals: gemini-3.8-flash
     context_window: 265536
-    prices_checked: 2026-12-15
+    prices_checked: 2026-10-27
     price_comments: Copilot does not charge for cache writes on the Gemini models.
     prices:
       input_mtok: 0.75
@@ -305,22 +305,15 @@ models:
     name: Gemini 4 Argon
     match:
       equals: gemini-4-argon
-    prices_checked: 2026-12-15
+    prices_checked: 2026-10-27
     price_comments: >-
       Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing,
       stated to run until December 1, 2026; the page does not publish the post-promotion Copilot rates, so none are
       scheduled here. Copilot does not charge for cache writes on the Gemini models.
     prices:
-      - prices:
-          input_mtok: 2
-          cache_read_mtok: 0.1
-          output_mtok: 10
-      - constraint:
-          start_date: 2026-12-07
-        prices:
-          input_mtok: 4
-          cache_read_mtok: 0.2
-          output_mtok: 20
+      input_mtok: 2
+      cache_read_mtok: 0.1
+      output_mtok: 10
 
   - id: gemini-4-carbon
     name: Gemini 4 Carbon
@@ -866,7 +859,7 @@ models:
     match:
       equals: grok-4.6
     context_window: 328000
-    prices_checked: 2026-12-15
+    prices_checked: 2026-10-27
     price_comments: Prompts over 200,000 tokens are billed at the long-context rates.
     prices:
       input_mtok:
