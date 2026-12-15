@@ -11,9 +11,10 @@ These files are downloaded by packages to auto-update prices, so their URLs must
 **v1 is frozen.** `prices/data.json` and `prices/data_slim.json` are compatibility snapshots for clients released
 before v2. No build step writes them, and they receive no provider, model or price updates.
 
-**v2 and v3 are both live.** The [v3 feed](new_data/v3/data.json) contains the runtime definitions from
-[`units.yml`](units.yml) and the full [v2 provider array](new_data/v2/data.json). Slim v2 excludes free
-models and long metadata. See [Download data](../README.md#download-data) for the impact on older clients.
+**v2 and v3 are both live.** [Full v3](new_data/v3/data.json) and [slim v3](new_data/v3/data_slim.json) both
+include all runtime definitions from [`units.yml`](units.yml). Their provider arrays match
+[full v2](new_data/v2/data.json) and [slim v2](new_data/v2/data_slim.json) respectively. Both slim files
+exclude free models and long metadata. See [Download data](../README.md#download-data) for the impact on older clients.
 
 The published schemas accept new price keys and extractor destinations without a schema change. The
 authoring schema lists the current vocabulary and the build validates references against it. The v2

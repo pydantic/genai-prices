@@ -228,6 +228,7 @@ git add prices/providers/<provider>.yml \
         prices/new_data/v2/data.json prices/new_data/v2/data.schema.json \
         prices/new_data/v2/data_slim.json prices/new_data/v2/data_slim.schema.json \
         prices/new_data/v3/data.json prices/new_data/v3/data.schema.json \
+        prices/new_data/v3/data_slim.json prices/new_data/v3/data_slim.schema.json \
         packages/python/genai_prices/data.py packages/python/genai_prices/data_units.py \
         packages/js/src/data.ts packages/js/src/dataUnits.ts \
         packages/go/internal/data/prices.json packages/go/data_units.go \

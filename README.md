@@ -109,6 +109,8 @@ packages still read v2. Consumers that support v3 can get prices and their unit 
 
 - [`prices/new_data/v3/data.json`](prices/new_data/v3/data.json) - an object with `units` and `providers`. The `providers` array is identical to full v2.
 - [`prices/new_data/v3/data.schema.json`](prices/new_data/v3/data.schema.json) - JSON Schema for the full v3 data
+- [`prices/new_data/v3/data_slim.json`](prices/new_data/v3/data_slim.json) - the complete `units` registry with the slim v2 `providers` array
+- [`prices/new_data/v3/data_slim.schema.json`](prices/new_data/v3/data_slim.schema.json) - JSON Schema for the slim v3 data
 - [`prices/new_data/v2/data.json`](prices/new_data/v2/data.json) - current generated pricing data for packages that bundle the static unit registry
 - [`prices/new_data/v2/data.schema.json`](prices/new_data/v2/data.schema.json) - JSON Schema for the full v2 data
 - [`prices/new_data/v2/data_slim.json`](prices/new_data/v2/data_slim.json) - compact v2 pricing data with free models and long metadata removed

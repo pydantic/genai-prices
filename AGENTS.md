@@ -35,7 +35,7 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
   - `units.yml`: the unit registry (see "Adding a unit" below before editing)
   - `src/prices/`: Python package for data processing
   - `new_data/v2/`: live full and slim provider arrays and their schemas (generated)
-  - `new_data/v3/`: live unit definitions and full providers in `data.json` with `data.schema.json` (generated)
+  - `new_data/v3/`: full and slim feeds with the complete unit registry and their schemas (generated)
   - `data.json`, `data_slim.json` + schemas: **frozen v1** compatibility snapshots (see "Pricing Data")
 - `packages/python/`, `packages/js/`, `packages/go/`, `packages/rust/`: the packages. Their provider data
   (`data.py`, `data.ts`, `internal/data/prices.json`, `data/prices.json`) and unit data (`data_units.py`,
@@ -124,7 +124,7 @@ When you fix a failing importer:
 
 ### Pricing Data
 
-- **v2 and v3 are live.** Full v2 is the provider array in v3. The current packages still consume v2.
+- **v2 and v3 are live.** Each v3 provider array matches its full or slim v2 counterpart. Packages still consume v2.
   Both feeds go live on merge to `main`, independently of package releases.
 - **v1 is frozen.** `prices/data.json`, `prices/data_slim.json` and their two schemas are compatibility
   snapshots for pre-0.1.0 clients. No build step writes them any more, and they receive no provider,
@@ -203,8 +203,8 @@ includes definitions. Clients with older bundled units may skip charges or disco
   and `cargo` for `packages/rust/`
 - `make build` needs a Go toolchain on `PATH`: `package-data` runs `gofmt` on the generated `data_units.go`. It does
   not need a Rust toolchain: the generated `data_units.rs` is excluded from rustfmt
-- The pre-commit `build` hook fires on any change under `prices/` and rewrites **sixteen** paths:
-  `prices/providers/.schema.json`, four v2 files, two v3 files, `data.py`, `data_units.py`,
+- The pre-commit `build` hook fires on any change under `prices/` and rewrites **eighteen** paths:
+  `prices/providers/.schema.json`, four v2 files, four v3 files, `data.py`, `data_units.py`,
   `data.ts`, `dataUnits.ts`, `packages/go/internal/data/prices.json`, `packages/go/data_units.go`,
   `packages/rust/data/prices.json`, `packages/rust/src/data_units.rs`, plus `README.md` (provider list). Your first
   `git commit` will abort after it rewrites them — re-stage the regenerated files and commit again. Never reach
