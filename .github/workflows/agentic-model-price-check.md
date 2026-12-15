@@ -101,6 +101,7 @@ safe-outputs:
       - prices/providers/zhipuai.yml
       - prices/new_data/v2/data.json
       - prices/new_data/v2/data_slim.json
+      - prices/new_data/v3/data.json
       - packages/python/genai_prices/data.py
       - packages/python/genai_prices/data_units.py
       - packages/js/src/data.ts

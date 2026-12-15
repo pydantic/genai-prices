@@ -148,6 +148,8 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'prices/data.json' not in pr['allowed-files']
     assert 'prices/new_data/v2/data.json' in pr['allowed-files']
     assert 'prices/new_data/v2/data_slim.json' in pr['allowed-files']
+    assert 'prices/new_data/v3/data.json' in pr['allowed-files']
+    assert 'prices/new_data/v3/data.schema.json' not in pr['allowed-files']
     assert 'prices/new_data/v2/*.json' not in pr['allowed-files']
     assert 'packages/go/internal/data/prices.json' in pr['allowed-files']
     assert {path for path in pr['allowed-files'] if path.startswith('tests/')} == {
@@ -311,6 +313,8 @@ def test_weekly_publication_scope_gate_runs_before_safe_outputs() -> None:
     assert not any(step.get('name') == gate_name for step in targeted_compiled['jobs']['safe_outputs']['steps'])
     provider_files = {provider.file for provider in load_provider_sources(ROOT)}
     targeted_allowed = targeted_source['safe-outputs']['create-pull-request']['allowed-files']
+    assert 'prices/new_data/v3/data.json' in targeted_allowed
+    assert 'prices/new_data/v3/data.schema.json' not in targeted_allowed
     assert {
         path for path in targeted_allowed if path.startswith('prices/providers/') and path.endswith('.yml')
     } == provider_files

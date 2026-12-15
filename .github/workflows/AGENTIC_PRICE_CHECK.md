@@ -150,10 +150,10 @@ The workflow prompt and shared instructions in `.github/workflows/shared/price-u
 - Edit only the workflow's provider YAML. Regenerate artifacts with `make build`, never by hand.
 - Run `make lint`, `make typecheck`, `make lint-go`, `make test`, `npm run ci`, and `make test-go` before proposing a PR.
   Update affected regression expectations in all three languages without weakening assertions.
-- Leave frozen v1 data, the unit registry, and published v2 schemas unchanged.
+- Leave frozen v1 data, the unit registry, and published v2 and v3 schemas unchanged.
 - Include official source URLs, unit conversions, validation results, unchecked findings, and the AI disclaimer in the PR body.
 
-The safe-output file allowlist permits only the covered providers, generated v2 and bundled data, the provider inventory, and
+The safe-output file allowlist permits only the covered providers, generated v2, v3 and bundled data, the provider inventory, and
 price regression assertions. It blocks code, dependencies, workflows, agent instructions, and registry changes. There is no
 fallback issue when PR creation fails. Its existing 10 MiB patch limit accommodates the generated full-data snapshot.
 Failures remain visible in Actions; Slack is reserved for created PRs.
