@@ -19,6 +19,27 @@ BASELINE: dict[str, Any] = {
 }
 
 
+def test_dynamic_unit_names_preserve_rate_and_destination_types() -> None:
+    baseline = deepcopy(BASELINE)
+    baseline['$defs']['UsageExtractorMapping'] = {'properties': {'dest': {'type': 'string', 'enum': ['input']}}}
+    prices = baseline['$defs']['ModelPrice']
+    prices['additionalProperties'] = {'type': 'number'}
+    prices['properties']['input_mtok']['title'] = 'Input'
+    prices['properties']['special'] = {'type': 'integer'}
+    candidate = deepcopy(baseline)
+    dest = candidate['$defs']['UsageExtractorMapping']['properties']['dest']
+    del dest['enum']
+    current = candidate['$defs']['ModelPrice']['properties']
+    del current['input_mtok']
+    assert is_v2_schema_compatible(baseline, candidate)
+    assert 'input_mtok' not in current
+    dest['type'] = 'integer'
+    assert not is_v2_schema_compatible(baseline, candidate)
+    dest['type'] = 'string'
+    del current['special']
+    assert not is_v2_schema_compatible(baseline, candidate)
+
+
 def test_optional_price_variants_preserve_the_legacy_schema() -> None:
     candidate = deepcopy(BASELINE)
     candidate['$defs']['ModelInfo']['properties']['price_variants'] = {'type': 'array'}
