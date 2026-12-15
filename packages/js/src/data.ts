@@ -25647,6 +25647,30 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        },
+        prices: {
+          input_mtok: 0.25,
+          cache_read_mtok: 0.005,
+          output_mtok: 1,
+        },
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
+        name: 'DeepSeek V4.1 Flash 1214 Fast',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
+        },
+        prices: {
+          input_mtok: 0.5,
+          cache_read_mtok: 0.01,
+          output_mtok: 2,
+        },
+      },
+      {
         id: 'meta-models/Muse-Spark-Open-816B-A42B',
         name: 'Muse Spark Open',
         match: {
@@ -57977,26 +58001,11 @@ export const data: Provider[] = [
           equals: 'Qwen/Qwen4-Max',
         },
         context_window: 1000000,
-        prices: [
-          {
-            prices: {
-              input_mtok: 1.425,
-              cache_read_mtok: 0.07125,
-              output_mtok: 4.275,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-11-26',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 1.5,
-              cache_read_mtok: 0.075,
-              output_mtok: 4.5,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 1.425,
+          cache_read_mtok: 0.07125,
+          output_mtok: 4.275,
+        },
       },
       {
         id: 'Undi95/ReMM-SLERP-L2-13B',

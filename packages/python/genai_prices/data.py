@@ -14724,6 +14724,20 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('2')),
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('1')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast'),
+                name='DeepSeek V4.1 Flash 1214 Fast',
+                prices=ModelPrice(input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('2')),
+            ),
+            ModelInfo(
                 id='meta-models/Muse-Spark-Open-816B-A42B',
                 match=ClauseEquals(equals='meta-models/Muse-Spark-Open-816B-A42B'),
                 name='Muse Spark Open',
@@ -32512,21 +32526,9 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='Qwen/Qwen4-Max'),
                 name='Qwen4 Max',
                 context_window=1000000,
-                prices=[
-                    ConditionalPrice(
-                        prices=ModelPrice(
-                            input_mtok=Decimal('1.425'),
-                            cache_read_mtok=Decimal('0.07125'),
-                            output_mtok=Decimal('4.275'),
-                        )
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 26)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.425'), cache_read_mtok=Decimal('0.07125'), output_mtok=Decimal('4.275')
+                ),
             ),
             ModelInfo(
                 id='Undi95/ReMM-SLERP-L2-13B',

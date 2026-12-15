@@ -66,7 +66,7 @@ The following providers are currently supported:
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 12 models
 - [Mistral](prices/providers/mistral.yml) - 53 models
-- [Modal](prices/providers/modal.yml) - 16 models
+- [Modal](prices/providers/modal.yml) - 18 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
 - [Novita](prices/providers/novita.yml) - 118 models
 - [OpenAI](prices/providers/openai.yml) - 126 models
