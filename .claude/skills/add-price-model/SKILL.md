@@ -11,7 +11,7 @@ description: >-
 # Add a model to genai-prices
 
 Never hand-edit generated data. Edit the provider YAML in `prices/providers/<provider>.yml`, then
-`make build`. The live published payload is `prices/new_data/v2/data.json`; `prices/data.json` and
+`make build`. Both `prices/new_data/v2/` and `prices/new_data/v3/` are live. `prices/data.json` and
 `prices/data_slim.json` are **frozen v1** snapshots that no build step writes any more — leave them alone.
 
 ## 0. Scope: every provider that hosts this model, not just the one you were named
@@ -108,8 +108,8 @@ writes, web searches, requests). **Not every key is per-Mtok:** `_kcount` is per
 `_kcount` key is valid YAML and wrong by 1000×. Prices must also cover their ancestors — a model with
 `cache_write_1h_mtok` needs `cache_write_mtok` too; `make build` will tell you which key is missing.
 
-Do **not** add a new unit to `prices/units.yml` to make a model fit. That widens the published v2
-schema and is a v3 change — see `AGENTS.md` § "Adding a unit". Open an issue instead.
+Do **not** add a new unit to `prices/units.yml` to make a model fit. Open an issue for separate
+review of the unit as described in `AGENTS.md` under "Adding a unit".
 
 **Migrate family-level `-latest` aliases when the new model is the current flagship.** Two kinds of
 `-latest` alias coexist, and they behave differently:
@@ -190,7 +190,7 @@ history, which is why #531 went green.
 Use `make build`, not just `make build-prices`. The installed `genai_prices` package (and the JS and Go
 packages) read their **bundled** data (`packages/python/genai_prices/data.py`, `packages/js/src/data.ts`,
 `packages/go/internal/data/prices.json`).
-`make build-prices` writes only `prices/new_data/v2/*` and `prices/providers/.schema.json` — it does not
+`make build-prices` writes the v2 and v3 feeds, their schemas and `prices/providers/.schema.json`. It does not
 touch the bundled data, so a `calc_price` check run after it verifies **stale** package data and can
 silently show the wrong result. `make build` runs `build-prices` + `package-data` + `inject-providers`.
 
@@ -217,7 +217,7 @@ for m in ['<id>', '<id>-<YYYYMMDD>', '<provider>/<id>-<YYYYMMDD>', '<provider>-l
 In a GitHub agentic workflow, follow its commit and safe-output procedure instead of the local commands below.
 Include this skill's price evidence, provider coverage, alias verification, and rollout findings in the PR body.
 
-The pre-commit `build` hook regenerates twelve paths, so the first `git commit` will abort after it
+The pre-commit `build` hook regenerates the following files, so the first `git commit` will abort after it
 rewrites them; re-stage and commit again. Stage files explicitly — **never `git add -A`** (it leaks
 local/scratch files) — and never `--no-verify`, since that hook is what keeps the published data in
 sync with the YAML:
@@ -227,9 +227,12 @@ git add prices/providers/<provider>.yml \
         prices/providers/.schema.json \
         prices/new_data/v2/data.json prices/new_data/v2/data.schema.json \
         prices/new_data/v2/data_slim.json prices/new_data/v2/data_slim.schema.json \
+        prices/new_data/v3/data.json prices/new_data/v3/data.schema.json \
+        prices/new_data/v3/data_slim.json prices/new_data/v3/data_slim.schema.json \
         packages/python/genai_prices/data.py packages/python/genai_prices/data_units.py \
         packages/js/src/data.ts packages/js/src/dataUnits.ts \
         packages/go/internal/data/prices.json packages/go/data_units.go \
+        packages/rust/data/prices.json packages/rust/src/data_units.rs \
         README.md
 git commit -m "Add <Provider> <Model> pricing"   # re-run once if hooks rewrite files
 git push -u origin <slug>
@@ -237,8 +240,7 @@ gh pr create --base main --title "Add <Provider> <Model> pricing" --body "..."
 ```
 
 A plain price addition usually only dirties a subset of these — `git status` after the aborted commit
-tells you which. The schema and `*_units` files change only when `prices/units.yml` does, which a price
-addition should not do.
+tells you which. A routine price addition should leave schemas and unit definitions unchanged.
 
 Never force-push. PR body: pricing table, sources (provider docs + OpenRouter for cache rate), and
 scope notes (e.g. single variant / no cache-write / any `-latest` alias you moved, each with its

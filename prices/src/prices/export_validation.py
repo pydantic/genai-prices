@@ -107,10 +107,14 @@ def validate_units(raw_units: Mapping[str, Mapping[str, Any]]) -> UnitRegistry:
             raise ValueError(f'Invalid per for unit {usage_key}: expected a positive integer, got {per!r}')
 
         dimensions: dict[str, str] = {}
-        for dimension_key, dimension_value in cast(Mapping[object, str], raw_unit.get('dimensions', {})).items():
+        for dimension_key, dimension_value in cast(Mapping[object, object], raw_unit.get('dimensions', {})).items():
             if not isinstance(dimension_key, str):
                 raise ValueError(f'Invalid unit dimension key: {dimension_key!r} is not a public identifier')
             _validate_public_key('dimension', dimension_key)
+            if not isinstance(dimension_value, str):
+                raise ValueError(
+                    f'Invalid dimension {dimension_key} for unit {usage_key}: expected a string, got {dimension_value!r}'
+                )
             dimensions[dimension_key] = dimension_value
         family_value = dimensions.get('family')
         if family_value is None:
