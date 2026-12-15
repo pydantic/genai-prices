@@ -168,6 +168,7 @@ models:
 
   - id: "@cf/cloudflare/clef"
     name: Clef
+    collapse: false
     match:
       or:
         - equals: "@cf/cloudflare/clef"
@@ -176,6 +177,21 @@ models:
     prices_checked: 2026-11-24
     price_comments: >-
       Input only, $0.24 per million tokens. https://developers.cloudflare.com/workers-ai/models/clef/
+    prices:
+      input_mtok: 0.24
+
+  - id: "@cf/cloudflare/clef-2"
+    name: Clef 2
+    collapse: false
+    match:
+      or:
+        - equals: "@cf/cloudflare/clef-2"
+        - equals: clef-2
+    context_window: 65536
+    prices_checked: 2026-12-11
+    price_comments: >-
+      Input only, $0.24 per million tokens; decision model output is free.
+      https://developers.cloudflare.com/workers-ai/models/clef-2/
     prices:
       input_mtok: 0.24
 
@@ -255,6 +271,7 @@ models:
 
   - id: "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
     name: deepseek-v4.1-flash-1017
+    collapse: false
     match:
       equals: "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
     prices:
@@ -262,6 +279,21 @@ models:
       cache_read_mtok: 0.006
       output_mtok: 1.2
     prices_checked: 2026-11-24
+
+  - id: "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+    name: DeepSeek V4.1 Flash 1214
+    collapse: false
+    match:
+      equals: "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+    context_window: 1048576
+    price_comments: >-
+      Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output).
+      Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/
+    prices:
+      input_mtok: 0.3
+      cache_read_mtok: 0.006
+      output_mtok: 1.2
+    prices_checked: 2026-12-14
 
   - id: "@cf/google/embeddinggemma-2"
     name: embeddinggemma-2
