@@ -1,0 +1,1724 @@
+version: 1
+interactions:
+- request:
+    method: GET
+    uri: https://api.inference.net/v1/models
+    headers:
+      accept:
+      - "*/*"
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - api.inference.net
+      user-agent:
+      - python-httpx2/2.16.2
+    body:
+      type: none
+  response:
+    status: 200
+    headers:
+      access-control-allow-origin:
+      - "*"
+      access-control-expose-headers:
+      - X-Trace-Id
+      cf-ray:
+      - a65835d95e04eb21-SJC
+      connection:
+      - keep-alive
+      content-security-policy:
+      - frame-ancestors 'none'
+      content-type:
+      - application/json
+      date:
+      - Sun, 06 Dec 2026 03:30:09 GMT
+      referrer-policy:
+      - strict-origin-when-cross-origin
+      server:
+      - cloudflare
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      transfer-encoding:
+      - chunked
+      x-content-type-options:
+      - nosniff
+      x-frame-options:
+      - DENY
+      x-request-id:
+      - 9bcd6449-31dd-4f8b-937d-492d3ee8d39e
+      x-trace-id:
+      - 2f99d7507c1c55f473e39abaf2d993b7
+    body:
+      type: json
+      content:
+        object: list
+        data:
+        - id: ergo-1.0
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 131072
+          max_output_tokens: 131072
+          supports_tools: true
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000900000"
+            completion: "0.000002700000"
+            input_cache_read: "0.000000027000"
+        - id: claude-fable-5
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000010000000"
+            completion: "0.000050000000"
+            input_cache_read: "0.000001000000"
+        - id: claude-haiku-4-5
+          object: model
+          owned_by: system
+          context_length: 200000
+          max_completion_tokens: 64000
+          max_output_tokens: 64000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001000000"
+            completion: "0.000005000000"
+            input_cache_read: "0.000000100000"
+        - id: claude-opus-4-6
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000025000000"
+            input_cache_read: "0.000000500000"
+        - id: claude-opus-4-7
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000025000000"
+            input_cache_read: "0.000000500000"
+        - id: claude-opus-4-8
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000025000000"
+            input_cache_read: "0.000000500000"
+        - id: claude-opus-5
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000025000000"
+            input_cache_read: "0.000000500000"
+        - id: claude-opus-5-5
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000004000000"
+            completion: "0.000020000000"
+            input_cache_read: "0.000000200000"
+        - id: claude-sonnet-4-6
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000003000000"
+            completion: "0.000015000000"
+            input_cache_read: "0.000000300000"
+        - id: deepseek-v3.2
+          object: model
+          owned_by: system
+          context_length: 163840
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000700000"
+            completion: "0.000002000000"
+            input_cache_read: "0.000000350000"
+        - id: deepseek-v4-flash
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 384000
+          max_output_tokens: 384000
+          supports_tools: true
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000230000"
+            completion: "0.000000620000"
+            input_cache_read: "0.000000002800"
+        - id: deepseek-v4-flash-0731
+          object: model
+          owned_by: system
+          context_length: 1048575
+          max_completion_tokens: 1048575
+          max_output_tokens: 1048575
+          supports_tools: true
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000530000"
+            completion: "0.000001580000"
+            input_cache_read: "0.000000017000"
+        - id: deepseek-v4-pro
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 384000
+          max_output_tokens: 384000
+          supports_tools: true
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002100000"
+            completion: "0.000004200000"
+            input_cache_read: "0.000000003625"
+        - id: deepseek-v4-pro-0813
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 131072
+          max_output_tokens: 131072
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001320000"
+            completion: "0.000003960000"
+            input_cache_read: "0.000000044000"
+        - id: deepseek-v4.1-flash
+          object: model
+          owned_by: system
+          context_length: 1040000
+          max_completion_tokens: 393216
+          max_output_tokens: 393216
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000103000"
+            completion: "0.000000600000"
+            input_cache_read: "0.000000007000"
+        - id: deepseek-v4.1-flash-1017
+          object: model
+          owned_by: system
+          context_length: 1040000
+          max_completion_tokens: 393216
+          max_output_tokens: 393216
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000080000"
+            completion: "0.000000635000"
+            input_cache_read: "0.000000007000"
+        - id: deepseek-v4.1-flash-1017-cyber
+          object: model
+          owned_by: system
+          context_length: 1040000
+          max_completion_tokens: 393216
+          max_output_tokens: 393216
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000300000"
+            completion: "0.000001000000"
+            input_cache_read: "0.000000007000"
+        - id: deepseek-v4.1-flash-with-ads
+          object: model
+          owned_by: system
+          context_length: 1040000
+          max_completion_tokens: 393216
+          max_output_tokens: 393216
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000097850"
+            completion: "0.000000570000"
+            input_cache_read: "0.000000006650"
+        - id: gemini-2.5-flash
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000300000"
+            completion: "0.000002500000"
+            input_cache_read: "0.000000030000"
+        - id: gemini-2.5-flash-lite
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000100000"
+            completion: "0.000000400000"
+            input_cache_read: "0.000000010000"
+        - id: gemini-2.5-pro
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - minimal
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001250000"
+            completion: "0.000010000000"
+            input_cache_read: "0.000000125000"
+        - id: gemini-3-flash-preview
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000500000"
+            completion: "0.000003000000"
+            input_cache_read: "0.000000050000"
+        - id: gemini-3.1-flash-lite
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000250000"
+            completion: "0.000001500000"
+            input_cache_read: "0.000000025000"
+        - id: gemini-3.1-pro-preview
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000012000000"
+            input_cache_read: "0.000000200000"
+        - id: gemini-3.5-flash
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001500000"
+            completion: "0.000009000000"
+            input_cache_read: "0.000000150000"
+        - id: gemini-3.5-flash-lite
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000300000"
+            completion: "0.000002500000"
+            input_cache_read: "0.000000030000"
+        - id: gemini-3.6-flash
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001500000"
+            completion: "0.000007500000"
+            input_cache_read: "0.000000150000"
+        - id: gemini-3.7-flash
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 65536
+          max_output_tokens: 65536
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          - audio
+          - video
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001500000"
+            completion: "0.000007500000"
+            input_cache_read: "0.000000150000"
+        - id: gemma-3-27b-it
+          object: model
+          owned_by: system
+          context_length: 131072
+          max_completion_tokens: 8192
+          max_output_tokens: 8192
+          supports_tools: false
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000090000"
+            completion: "0.000000250000"
+        - id: gemma-3-4b-it
+          object: model
+          owned_by: system
+          context_length: 131072
+          max_completion_tokens: 8192
+          max_output_tokens: 8192
+          supports_tools: false
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000050000"
+            completion: "0.000000100000"
+        - id: glm-5
+          object: model
+          owned_by: system
+          context_length: 204800
+          max_completion_tokens: 131072
+          max_output_tokens: 131072
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000950000"
+            completion: "0.000002550000"
+            input_cache_read: "0.000000200000"
+        - id: glm-5.2
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 943718
+          max_output_tokens: 943718
+          supports_tools: true
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001300000"
+            completion: "0.000004400000"
+            input_cache_read: "0.000000200000"
+        - id: glm-5.2-fast
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - high
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002600000"
+            completion: "0.000008800000"
+            input_cache_read: "0.000000400000"
+        - id: glm-5.3
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 943718
+          max_output_tokens: 943718
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000084000"
+            completion: "0.000003000000"
+            input_cache_read: "0.000000079000"
+        - id: glm-5.3-flash
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 262144
+          max_output_tokens: 262144
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          - video
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000100000"
+            completion: "0.000000350000"
+            input_cache_read: "0.000000030000"
+        - id: glm-5.3-with-ads
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 943718
+          max_output_tokens: 943718
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000079800"
+            completion: "0.000002850000"
+            input_cache_read: "0.000000075050"
+        - id: gpt-4.1
+          object: model
+          owned_by: system
+          context_length: 1047576
+          max_completion_tokens: 32768
+          max_output_tokens: 32768
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000008000000"
+            input_cache_read: "0.000000500000"
+        - id: gpt-4.1-mini
+          object: model
+          owned_by: system
+          context_length: 1047576
+          max_completion_tokens: 32768
+          max_output_tokens: 32768
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000400000"
+            completion: "0.000001600000"
+            input_cache_read: "0.000000100000"
+        - id: gpt-4.1-nano
+          object: model
+          owned_by: system
+          context_length: 1047576
+          max_completion_tokens: 32768
+          max_output_tokens: 32768
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000100000"
+            completion: "0.000000400000"
+            input_cache_read: "0.000000025000"
+        - id: gpt-4o
+          object: model
+          owned_by: system
+          context_length: 128000
+          max_completion_tokens: 16384
+          max_output_tokens: 16384
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002500000"
+            completion: "0.000010000000"
+            input_cache_read: "0.000001250000"
+        - id: gpt-4o-mini
+          object: model
+          owned_by: system
+          context_length: 128000
+          max_completion_tokens: 16384
+          max_output_tokens: 16384
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000150000"
+            completion: "0.000000600000"
+            input_cache_read: "0.000000075000"
+        - id: gpt-5-mini
+          object: model
+          owned_by: system
+          context_length: 400000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - minimal
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000250000"
+            completion: "0.000002000000"
+            input_cache_read: "0.000000025000"
+        - id: gpt-5-nano
+          object: model
+          owned_by: system
+          context_length: 400000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - minimal
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000050000"
+            completion: "0.000000400000"
+            input_cache_read: "0.000000005000"
+        - id: gpt-5.4
+          object: model
+          owned_by: system
+          context_length: 1050000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - minimal
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002500000"
+            completion: "0.000015000000"
+            input_cache_read: "0.000000250000"
+        - id: gpt-5.5
+          object: model
+          owned_by: system
+          context_length: 1050000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000030000000"
+            input_cache_read: "0.000000500000"
+        - id: gpt-5.6-luna
+          object: model
+          owned_by: system
+          context_length: 1050000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000200000"
+            completion: "0.000001200000"
+            input_cache_read: "0.000000020000"
+        - id: gpt-5.6-sol
+          object: model
+          owned_by: system
+          context_length: 1050000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000005000000"
+            completion: "0.000030000000"
+            input_cache_read: "0.000000500000"
+        - id: gpt-5.6-terra
+          object: model
+          owned_by: system
+          context_length: 1050000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000012000000"
+            input_cache_read: "0.000000200000"
+        - id: gpt-6-astra
+          object: model
+          owned_by: system
+          context_length: 922000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000010000000"
+            completion: "0.000050000000"
+            input_cache_read: "0.000001000000"
+        - id: gpt-6-luna
+          object: model
+          owned_by: system
+          context_length: 922000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000100000"
+            completion: "0.000000500000"
+            input_cache_read: "0.000000010000"
+        - id: gpt-6-sol
+          object: model
+          owned_by: system
+          context_length: 922000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000010000000"
+            input_cache_read: "0.000000200000"
+        - id: gpt-6.1-sol
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - medium
+          - high
+          - xhigh
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000010000000"
+            input_cache_read: "0.000000100000"
+        - id: grok-4.5
+          object: model
+          owned_by: system
+          context_length: 500000
+          max_completion_tokens: 500000
+          max_output_tokens: 500000
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000006000000"
+            input_cache_read: "0.000000300000"
+        - id: grok-4.6
+          object: model
+          owned_by: system
+          context_length: 500000
+          max_completion_tokens: 500000
+          max_output_tokens: 500000
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002000000"
+            completion: "0.000006000000"
+            input_cache_read: "0.000000500000"
+        - id: kimi-k2.5
+          object: model
+          owned_by: system
+          context_length: 262144
+          max_completion_tokens: 262144
+          max_output_tokens: 262144
+          supports_tools: false
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000800000"
+            completion: "0.000003950000"
+            input_cache_read: "0.000000130000"
+        - id: kimi-k2.6
+          object: model
+          owned_by: system
+          context_length: 262144
+          max_completion_tokens: 262144
+          max_output_tokens: 262144
+          supports_tools: true
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001250000"
+            completion: "0.000005300000"
+            input_cache_read: "0.000000210000"
+        - id: moonshotai/kimi-k3
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000245000"
+            completion: "0.000015000000"
+            input_cache_read: "0.000000224000"
+        - id: moonshotai/kimi-k3-fast
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000450000"
+            completion: "0.000018000000"
+            input_cache_read: "0.000000400000"
+        - id: kimi-k3-fast
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000004500000"
+            completion: "0.000022500000"
+            input_cache_read: "0.000000450000"
+        - id: moonshotai/kimi-k3.1-pro
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001800000"
+            completion: "0.000009000000"
+            input_cache_read: "0.000000198000"
+        - id: moonshotai/kimi-k3.1-pro-fast
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000002700000"
+            completion: "0.000013500000"
+            input_cache_read: "0.000000270000"
+        - id: moonshotai/kimi-k3.1-pro-with-ads
+          object: model
+          owned_by: system
+          context_length: 1048576
+          max_completion_tokens: 1048576
+          max_output_tokens: 1048576
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - low
+          - high
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000001440000"
+            completion: "0.000007200000"
+            input_cache_read: "0.000000158400"
+        - id: llama-3.2-1b-instruct
+          object: model
+          owned_by: system
+          context_length: 60000
+          max_completion_tokens: 60000
+          max_output_tokens: 60000
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000027000"
+            completion: "0.000000201000"
+        - id: llama-3.2-3b-instruct
+          object: model
+          owned_by: system
+          context_length: 131072
+          max_completion_tokens: 131072
+          max_output_tokens: 131072
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000050000"
+            completion: "0.000000330000"
+        - id: llama-3.3-70b-instruct
+          object: model
+          owned_by: system
+          context_length: 131072
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000130000"
+            completion: "0.000000400000"
+        - id: minimax-m3.1-flash
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 524288
+          max_output_tokens: 524288
+          supports_tools: true
+          reasoning_efforts:
+          - low
+          - medium
+          - high
+          - xhigh
+          - max
+          input_modalities:
+          - text
+          - image
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000100000"
+            completion: "0.000000500000"
+            input_cache_read: "0.000000005000"
+        - id: nemotron-3-super
+          object: model
+          owned_by: system
+          context_length: 262144
+          max_completion_tokens: 262144
+          max_output_tokens: 262144
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - high
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000102000"
+            completion: "0.000000480000"
+        - id: qwen3-14b
+          object: model
+          owned_by: system
+          context_length: 131072
+          max_completion_tokens: 8192
+          max_output_tokens: 8192
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000227500"
+            completion: "0.000000910000"
+        - id: qwen3-30b-a3b
+          object: model
+          owned_by: system
+          context_length: 40960
+          max_completion_tokens: 16384
+          max_output_tokens: 16384
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000120000"
+            completion: "0.000000500000"
+        - id: qwen3.7-plus
+          object: model
+          owned_by: system
+          context_length: 1000000
+          max_completion_tokens: 128000
+          max_output_tokens: 128000
+          supports_tools: true
+          reasoning_efforts:
+          - none
+          - high
+          input_modalities:
+          - text
+          - image
+          - video
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000400000"
+            completion: "0.000001600000"
+            input_cache_read: "0.000000080000"
+        - id: inference-net/schematron-v2-small
+          object: model
+          owned_by: system
+          context_length: 128000
+          max_completion_tokens: 4096
+          max_output_tokens: 4096
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000050000"
+            completion: "0.000000230000"
+            input_cache_read: "0.000000050000"
+        - id: inference-net/schematron-v2-turbo
+          object: model
+          owned_by: system
+          context_length: 128000
+          max_completion_tokens: 8192
+          max_output_tokens: 8192
+          supports_tools: false
+          input_modalities:
+          - text
+          output_modalities:
+          - text
+          supported_endpoints:
+          - chat
+          - responses
+          - messages
+          pricing:
+            prompt: "0.000000030000"
+            completion: "0.000000150000"
+            input_cache_read: "0.000000030000"
+  recorded_at: 2026-11-25T12:00:00+00:00
