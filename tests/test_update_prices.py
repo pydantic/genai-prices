@@ -195,6 +195,20 @@ def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.M
     assert data_snapshot.get_snapshot() is original
 
 
+def test_custom_snapshot_captures_units_at_construction(monkeypatch: pytest.MonkeyPatch) -> None:
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    fetched = UpdatePrices().fetch()
+    assert fetched is not None
+    data_snapshot.set_custom_snapshot(fetched)
+    custom = data_snapshot.DataSnapshot(providers=fetched.providers.copy(), from_auto_update=False)
+
+    data_snapshot.set_custom_snapshot(None)
+    data_snapshot.set_custom_snapshot(custom)
+    assert calc_price(
+        Usage(remote_events=500), model_ref='test', provider_id='remote', genai_request_timestamp=PRICES_AS_OF
+    ).total_price == Decimal('1')
+
+
 @pytest.mark.parametrize(
     ('invalid', 'error'),
     [

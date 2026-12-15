@@ -147,7 +147,7 @@ _bundled_registry: UnitRegistry | None = None
 def _get_registry() -> UnitRegistry:  # pyright: ignore[reportUnusedFunction]
     from .data_snapshot import _custom_snapshot  # pyright: ignore[reportPrivateUsage]
 
-    if _custom_snapshot is not None and _custom_snapshot._registry is not None:  # pyright: ignore[reportPrivateUsage]
+    if _custom_snapshot is not None:
         return _custom_snapshot._registry  # pyright: ignore[reportPrivateUsage]
 
     global _bundled_registry
