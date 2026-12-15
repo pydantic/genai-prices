@@ -55,7 +55,8 @@ def test_new_unit_updates_both_feeds_without_changing_wire_schemas(
     provider.write_text(PROVIDER_YAML)
     build.build()
     data_dir = providers_dir.parent / 'new_data'
-    schemas = [data_dir / path for path in ('v2/data.schema.json', 'v2/data_slim.schema.json', 'v3/data.schema.json')]
+    stems = ('data', 'data_slim')
+    schemas = [data_dir / version / f'{stem}.schema.json' for version in ('v2', 'v3') for stem in stems]
     before = [path.read_bytes() for path in schemas]
 
     (providers_dir.parent / 'units.yml').write_text(
@@ -72,10 +73,11 @@ extractors:
     build.build()
 
     assert [path.read_bytes() for path in schemas] == before
-    v3 = json.loads((data_dir / 'v3/data.json').read_bytes())
-    assert v3['units']['remote_events'] == {'per': 1000, 'dimensions': {'family': 'events'}}
-    assert v3['providers'] == json.loads((data_dir / 'v2/data.json').read_bytes())
-    for payload in (v3['providers'], json.loads((data_dir / 'v2/data_slim.json').read_bytes())):
+    for stem in stems:
+        v3 = json.loads((data_dir / 'v3' / f'{stem}.json').read_bytes())
+        assert v3['units']['remote_events'] == {'per': 1000, 'dimensions': {'family': 'events'}}
+        payload = json.loads((data_dir / 'v2' / f'{stem}.json').read_bytes())
+        assert v3['providers'] == payload
         assert payload[0]['models'][0]['prices'] == {'remote_events': 2}
         assert payload[0]['extractors'][0]['mappings'][0]['dest'] == 'remote_events'
     authoring = json.loads((providers_dir / '.schema.json').read_bytes())['$defs']

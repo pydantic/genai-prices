@@ -92,21 +92,11 @@ def build():
     schema_json_path = package_dir / 'providers' / '.schema.json'
     schema_json_path.write_bytes(pydantic_core.to_json(_provider_yaml_schema(units), indent=2) + b'\n')
     print('Providers JSON schema written to', schema_json_path.relative_to(root_dir))
-    write_prices(providers, 'new_data/v2/data.json')
-    write_v3(V3Data(units=runtime_unit_data(units), providers=providers))
+    data = V3Data(units=runtime_unit_data(units), providers=providers)
+    write_prices(data)
     for provider in providers:
         provider.exclude_free()
-    write_prices(providers, 'new_data/v2/data_slim.json', slim=True)
-
-
-def write_v3(data: V3Data) -> None:
-    """Publish the same full providers as v2 before the slim projection removes free models."""
-    directory = package_dir / 'new_data' / 'v3'
-    directory.mkdir(parents=True, exist_ok=True)
-    adapter = TypeAdapter(V3Data)
-    schema = simplify_json_schema(adapter.json_schema(mode='serialization'))
-    (directory / 'data.schema.json').write_bytes(pydantic_core.to_json(schema, indent=2) + b'\n')
-    (directory / 'data.json').write_bytes(adapter.dump_json(data, by_alias=True, exclude_none=True) + b'\n')
+    write_prices(data, slim=True)
 
 
 def prepare_providers_for_export(providers: list[Provider]) -> None:
@@ -183,27 +173,28 @@ def _unit_price_schema(unit: UnitDef, additional_price_schema: dict[str, Any]) -
     return schema
 
 
-def write_prices(
-    providers: list[Provider],
-    prices_file: str,
-    *,
-    slim: bool = False,
-) -> None:
+def write_prices(data: V3Data, *, slim: bool = False) -> None:
     print('')
-    prices_json_path = package_dir / prices_file
+    filename = 'data_slim.json' if slim else 'data.json'
+    prices_json_path = package_dir / 'new_data' / 'v2' / filename
+    v3_path = package_dir / 'new_data' / 'v3' / filename
     prices_json_path.parent.mkdir(parents=True, exist_ok=True)
+    v3_path.parent.mkdir(parents=True, exist_ok=True)
 
     data_json_schema = simplify_json_schema(providers_schema.json_schema(mode='serialization'))
+    v3_adapter = TypeAdapter(V3Data)
+    v3_schema = simplify_json_schema(v3_adapter.json_schema(mode='serialization'))
 
     if slim:
-        provider_properties = cast(dict[str, Any], data_json_schema['$defs']['Provider']['properties'])
-        provider_properties.pop('pricing_urls')
-        provider_properties.pop('description')
-        provider_properties.pop('price_comments')
-        model_properties = cast(dict[str, Any], data_json_schema['$defs']['ModelInfo']['properties'])
-        model_properties.pop('name')
-        model_properties.pop('description')
-        model_properties.pop('price_comments')
+        for schema in (data_json_schema, v3_schema):
+            provider_properties = cast(dict[str, Any], schema['$defs']['Provider']['properties'])
+            provider_properties.pop('pricing_urls')
+            provider_properties.pop('description')
+            provider_properties.pop('price_comments')
+            model_properties = cast(dict[str, Any], schema['$defs']['ModelInfo']['properties'])
+            model_properties.pop('name')
+            model_properties.pop('description')
+            model_properties.pop('price_comments')
 
     prices_json_schema_path = prices_json_path.with_suffix('.schema.json')
     prices_json_schema_path.write_bytes(pydantic_core.to_json(data_json_schema, indent=2) + b'\n')
@@ -220,7 +211,13 @@ def write_prices(
             }
         }
 
-    json_data = providers_schema.dump_json(providers, by_alias=True, exclude_none=True, exclude=exclude) + b'\n'
+    v3_path.with_suffix('.schema.json').write_bytes(pydantic_core.to_json(v3_schema, indent=2) + b'\n')
+    v3_json = v3_adapter.dump_json(
+        data, by_alias=True, exclude_none=True, exclude={'providers': exclude} if exclude else None
+    )
+    v3_path.write_bytes(v3_json + b'\n')
+
+    json_data = providers_schema.dump_json(data['providers'], by_alias=True, exclude_none=True, exclude=exclude) + b'\n'
     current_data = prices_json_path.read_bytes() if prices_json_path.exists() else None
     if json_data != current_data:
         if current_data is not None:

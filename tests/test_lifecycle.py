@@ -164,6 +164,7 @@ _PUBLISHED_ARTIFACTS = [
         id='v2-slim',
     ),
     pytest.param(_V3_DIR / 'data.json', id='v3-full'),
+    pytest.param(_V3_DIR / 'data_slim.json', id='v3-slim'),
 ]
 
 
@@ -225,13 +226,17 @@ def test_v2_remote_payloads_are_provider_arrays_with_dynamic_unit_names():
         assert 'input_image_tokens' in destinations
 
 
-def test_v3_combines_full_v2_providers_and_bundled_runtime_units() -> None:
-    data = json.loads((_V3_DIR / 'data.json').read_bytes())
+@pytest.mark.parametrize('stem', ['data', 'data_slim'])
+def test_v3_combines_matching_v2_providers_and_bundled_runtime_units(stem: str) -> None:
+    data = json.loads((_V3_DIR / f'{stem}.json').read_bytes())
     assert data == {
         'units': genai_data_units.unit_data,
-        'providers': json.loads((_V2_DIR / 'data.json').read_bytes()),
+        'providers': json.loads((_V2_DIR / f'{stem}.json').read_bytes()),
     }
-    schema = json.loads((_V3_DIR / 'data.schema.json').read_bytes())
+    schema = json.loads((_V3_DIR / f'{stem}.schema.json').read_bytes())
+    v2_schema = json.loads((_V2_DIR / f'{stem}.schema.json').read_bytes())
+    for name in ('Provider', 'ModelInfo'):
+        assert schema['$defs'][name] == v2_schema['$defs'][name]
     assert set(schema['required']) == {'units', 'providers'}
     assert schema['$defs']['RuntimeUnit']['properties']['dimensions']['required'] == ['family']
     assert 'enum' not in schema['$defs']['UsageExtractorMapping']['properties']['dest']
