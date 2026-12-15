@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 from genai_prices import types as runtime_types
@@ -77,6 +78,8 @@ extractors:
         v3 = json.loads((data_dir / 'v3' / f'{stem}.json').read_bytes())
         assert v3['units']['remote_events'] == {'per': 1000, 'dimensions': {'family': 'events'}}
         payload = json.loads((data_dir / 'v2' / f'{stem}.json').read_bytes())
+        for version, data in (('v2', payload), ('v3', v3)):
+            jsonschema.validate(data, json.loads((data_dir / version / f'{stem}.schema.json').read_bytes()))
         assert v3['providers'] == payload
         assert payload[0]['models'][0]['prices'] == {'remote_events': 2}
         assert payload[0]['extractors'][0]['mappings'][0]['dest'] == 'remote_events'
