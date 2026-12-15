@@ -95,6 +95,7 @@ safe-outputs:
       - prices/providers/quicksilverpro.yml
       - prices/providers/together.yml
       - prices/providers/typesafe.yml
+      - prices/providers/uncensoredlabs.yml
       - prices/providers/voyageai.yml
       - prices/providers/x_ai.yml
       - prices/providers/zai.yml
