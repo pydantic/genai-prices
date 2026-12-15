@@ -87,21 +87,37 @@ def test_update_prices_fetch_preserves_registry_when_provider_parsing_fails(monk
     assert _get_registry() is previous
 
 
-def test_update_prices_fetch_rejects_non_array_payload_without_registry_change(
+@pytest.mark.parametrize('payload', [b'{"providers":[]}', b'{"units":{},"providers":{}}', b'null'])
+def test_update_prices_fetch_rejects_invalid_payload_without_registry_change(
     monkeypatch: pytest.MonkeyPatch,
+    payload: bytes,
 ) -> None:
     previous = _get_registry()
-    _mock_update_prices_get(monkeypatch, b'{"providers":[]}', expected_url='https://example.test/prices.json')
+    _mock_update_prices_get(monkeypatch, payload, expected_url='https://example.test/prices.json')
 
-    with pytest.raises(ValueError, match='Expected fetched prices payload to be a provider array'):
+    with pytest.raises(ValueError, match='Expected a provider array or a v3 object'):
         UpdatePrices(url='https://example.test/prices.json').fetch()
 
     assert _get_registry() is previous
 
 
-def test_update_prices_fetch_parses_provider_array_without_registry_change(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    'payload',
+    [
+        pytest.param(PROVIDER_ARRAY_PAYLOAD, id='v2'),
+        pytest.param(
+            b'{"units":{"events":{"per":1000,"dimensions":{"family":"events"}}},"providers":'
+            + PROVIDER_ARRAY_PAYLOAD
+            + b'}',
+            id='v3',
+        ),
+    ],
+)
+def test_update_prices_fetch_parses_providers_without_registry_change(
+    monkeypatch: pytest.MonkeyPatch, payload: bytes
+) -> None:
     bundled = _get_registry()
-    _mock_update_prices_get(monkeypatch, expected_url='https://example.test/prices.json')
+    _mock_update_prices_get(monkeypatch, payload, expected_url='https://example.test/prices.json')
 
     prices = UpdatePrices(url='https://example.test/prices.json').fetch()
 

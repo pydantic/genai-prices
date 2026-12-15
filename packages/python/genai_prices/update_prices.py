@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from importlib.metadata import version as _metadata_version
 from time import time
 from types import TracebackType
+from typing import cast
 
 import httpx2
 
@@ -134,6 +135,7 @@ class UpdatePrices:
     def fetch(self) -> data_snapshot.DataSnapshot | None:
         """Fetches the latest provider data from the configured URL.
 
+        Accepts a v2 provider array or a v3 object. Both use the bundled unit definitions.
         Returns the previously fetched snapshot when the server answers `304 Not Modified`.
         """
         from .types import _providers_from_raw  # pyright: ignore[reportPrivateUsage]
@@ -148,8 +150,10 @@ class UpdatePrices:
             return last_fetch[2]
         r.raise_for_status()
         raw_payload = json.loads(r.content)
+        if isinstance(raw_payload, dict) and 'units' in raw_payload:
+            raw_payload = cast(dict[str, object], raw_payload).get('providers')
         if not isinstance(raw_payload, list):
-            raise ValueError('Expected fetched prices payload to be a provider array')
+            raise ValueError('Expected a provider array or a v3 object with units and a providers array')
 
         providers = _providers_from_raw(raw_payload)
         snapshot = data_snapshot.DataSnapshot(providers, from_auto_update=True)
