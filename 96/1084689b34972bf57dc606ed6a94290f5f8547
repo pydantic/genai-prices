@@ -1,0 +1,23 @@
+tests/test_update_prices.py
+  s_30554a62e0cc9a::t_c5399ad1135dfb 198-211
+packages/python/genai_prices/data_snapshot.py
+  s_30554a62e0cc9a::t_25c777c6022f2a 11,45
+packages/python/genai_prices/units.py
+  s_30554a62e0cc9a::t_edb769b8e3e113 150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "961084689b34972bf57dc606ed6a94290f5f8547",
+  "prompts": {},
+  "sessions": {
+    "s_30554a62e0cc9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a76-1338-7ec1-bd51-3ac05315d258",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
