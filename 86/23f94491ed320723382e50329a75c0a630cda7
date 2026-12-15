@@ -1,0 +1,25 @@
+.claude/skills/add-price-model/SKILL.md
+  s_e625c4f6be313f::t_4a5bb79010fc61 231
+README.md
+  s_e625c4f6be313f::t_e4591a27ef1250 112-113
+AGENTS.md
+  s_e625c4f6be313f::t_4992d93f33afd3 38,127,206-207
+prices/README.md
+  s_e625c4f6be313f::t_c4695c1738263e 14-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8623f94491ed320723382e50329a75c0a630cda7",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
