@@ -342,7 +342,9 @@ test('mergeBaseResolvingGenerated auto-resolves conflicts in pure generated file
     'prices/providers/b.yml': 'b: 1\n',
     'prices/new_data/v2/data.json': '{"a":1,"b":1}\n',
     'prices/new_data/v3/data.json': '{"units":{},"providers":[1,1]}\n',
+    'prices/new_data/v3/data_slim.json': '{"units":{},"providers":[1,1]}\n',
     'prices/new_data/v3/data.schema.json': '{"version":1}\n',
+    'prices/new_data/v3/data_slim.schema.json': '{"version":1}\n',
     'packages/go/internal/data/prices.json': '{"a":1,"b":1}\n',
   })
 
@@ -351,7 +353,9 @@ test('mergeBaseResolvingGenerated auto-resolves conflicts in pure generated file
     'prices/providers/b.yml': 'b: 2\n',
     'prices/new_data/v2/data.json': '{"a":1,"b":2}\n',
     'prices/new_data/v3/data.json': '{"units":{},"providers":[1,2]}\n',
+    'prices/new_data/v3/data_slim.json': '{"units":{},"providers":[1,2]}\n',
     'prices/new_data/v3/data.schema.json': '{"version":2}\n',
+    'prices/new_data/v3/data_slim.schema.json': '{"version":2}\n',
     'packages/go/internal/data/prices.json': '{"a":1,"b":2}\n',
   })
   git(dir, ['add', '.'])
@@ -362,7 +366,9 @@ test('mergeBaseResolvingGenerated auto-resolves conflicts in pure generated file
     'prices/providers/a.yml': 'a: 2\n',
     'prices/new_data/v2/data.json': '{"a":2,"b":1}\n',
     'prices/new_data/v3/data.json': '{"units":{},"providers":[2,1]}\n',
+    'prices/new_data/v3/data_slim.json': '{"units":{},"providers":[2,1]}\n',
     'prices/new_data/v3/data.schema.json': '{"version":3}\n',
+    'prices/new_data/v3/data_slim.schema.json': '{"version":3}\n',
     'packages/go/internal/data/prices.json': '{"a":2,"b":1}\n',
   })
   git(dir, ['add', '.'])
