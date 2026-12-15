@@ -63,6 +63,26 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
     )
 
 
+def test_databricks_maps_deepseek_v4_1_flash_1017_rows_to_their_endpoints() -> None:
+    table = (
+        '<h3>Pay Per Token</h3><table><thead><tr><th>Pay Per Token (DBU Per 1M Tokens)</th></tr></thead><tbody>'
+        '<tr><td>DeepSeek V4.1 Flash (1017)</td><td>4.286</td><td>17.143</td><td>0.100</td></tr>'
+        '<tr><td>DeepSeek V4.1 Flash (1017) Fast</td><td>8.571</td><td>34.286</td><td>0.200</td></tr>'
+        '</tbody></table>'
+    )
+
+    models = source_databricks.parse_page_data(page_data(table))
+
+    assert {model.id: model.prices for model in models} == {
+        'databricks-deepseek-v4-1-flash-1017': ModelPrice(
+            input_mtok=Decimal('0.300'), output_mtok=Decimal('1.200'), cache_read_mtok=Decimal('0.007')
+        ),
+        'databricks-deepseek-v4-1-flash-1017-fast': ModelPrice(
+            input_mtok=Decimal('0.600'), output_mtok=Decimal('2.400'), cache_read_mtok=Decimal('0.014')
+        ),
+    }
+
+
 @pytest.mark.parametrize(
     ('data', 'error'),
     [
