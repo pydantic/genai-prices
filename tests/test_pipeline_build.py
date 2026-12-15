@@ -305,6 +305,10 @@ models:
         ),
         ('constructor:\n  per: 1\n  dimensions: {family: tokens}\n', 'is reserved'),
         ('tokens:\n  per: 1\n  dimensions: {family: tokens, Å: ring}\n', 'Invalid unit dimension key'),
+        (
+            'tokens:\n  per: 1\n  dimensions: {family: tokens, tier: 3}\n',
+            'Invalid dimension tier for unit tokens: expected a string, got 3',
+        ),
     ],
 )
 def test_build_reports_invalid_units(
