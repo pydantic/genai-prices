@@ -22,6 +22,9 @@ Key the object by usage name. Each value gives the positive integer divisor `per
 }
 ```
 
+**Maintainers check that new units preserve the meaning of existing units.** _(from "Changes: an installed client can learn a new billable unit", "Use the runtime projection")_
+Add units without removing or repurposing published names. Preserve existing usage keys, price keys, divisors and dimensions. Check whether a new unit would change how existing prices work. For example, adding an ancestor can invalidate a custom price table that now lacks a required rate. This is a review convention. It requires no automated comparison with past revisions.
+
 **Generate both feeds from the same provider array in the same build.** _(from "Keep model and price updates flowing", "Publish one full v3 file")_
 Full `prices/new_data/v2/data.json` equals `v3.providers`. Produce slim v2 from that array with the Phase 1 projection. Include new price keys and extractor destinations wherever they occur, even when older clients lack the corresponding definitions. Filtering them would require a second representation and could hide missing charges by suppressing warnings. Only v3 carries the definitions.
 
@@ -40,7 +43,10 @@ Generate `v3/data.schema.json` alongside both v2 schemas. Describe the v3 unit m
 Accept a provider array directly or take the providers from a v3 object. Arrays from legacy URLs and saved files contain no unit definitions. A client that reads only arrays uses its bundled units.
 
 **Use the providers and registry from a successful v3 update together.** _(from "Publish one full v3 file", "Read the payload shape independently")_
-Prepare both before replacing working data. Recognize the downloaded names in usage, extraction and pricing, including when checking extractor destinations. If decoding or registry construction fails, leave the last usable data in place. For example, a zero divisor must not displace a working registry.
+Prepare both before replacing working data. Recognize the downloaded names in usage, extraction and pricing, including when checking extractor destinations. If decoding or registry construction fails, leave the last usable data in place.
+
+**Clients may trust published unit definitions.** _(from "Use the runtime projection", "Use the providers and registry")_
+Use the existing failure path for errors that surface while decoding the payload or building the registry. Clients need no additional runtime checks or assertions to repeat the publisher's validation.
 
 **Python and JavaScript activate the pair through their existing update paths.** _(from "Use the providers and registry")_
 In Python, carry the registry with the fetched snapshot until the updater or caller installs it. Clearing the custom snapshot restores bundled providers and units. In JavaScript, accept the pair through the storage factory's `setProviderData`.
@@ -82,6 +88,6 @@ Check the bundled data against equivalent v2 and v3 inputs. Bundled calculation 
 The authoring schema still lists the actual choices from the registry. The build still rejects unknown price keys and extractor destinations even though the wire schemas accept strings.
 
 **Preserve existing validation, warning and update behavior outside the unit change.**
-Reuse each package's provider decoder, error handling and update lifecycle. No cleanup of existing code is required.
+Keep existing runtime checks intact, including those in the registry and pricing code. Reuse each package's provider decoder, error handling and update lifecycle.
 
 **Keep v1 frozen at its existing URLs.**
