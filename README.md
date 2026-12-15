@@ -104,15 +104,31 @@ See the [Rust README](packages/rust/README.md) for instructions on how to instal
 
 ### Download data
 
-Price data is available in the following files:
+Every build publishes v2 and v3 together. **Use v2 for clients that expect an array.** The current
+packages still read v2. Consumers that support v3 can get prices and their unit definitions in one download.
 
+- [`prices/new_data/v3/data.json`](prices/new_data/v3/data.json) - an object with `units` and `providers`. The `providers` array is identical to full v2.
+- [`prices/new_data/v3/data.schema.json`](prices/new_data/v3/data.schema.json) - JSON Schema for the full v3 data
 - [`prices/new_data/v2/data.json`](prices/new_data/v2/data.json) - current generated pricing data for packages that bundle the static unit registry
 - [`prices/new_data/v2/data.schema.json`](prices/new_data/v2/data.schema.json) - JSON Schema for the full v2 data
 - [`prices/new_data/v2/data_slim.json`](prices/new_data/v2/data_slim.json) - compact v2 pricing data with free models and long metadata removed
 - [`prices/new_data/v2/data_slim.schema.json`](prices/new_data/v2/data_slim.schema.json) - JSON Schema for the slim v2 data
 
-The v1 files below are **frozen**: they remain available so released clients keep working, but they no
-longer receive provider, model or price updates. Use the v2 files above for anything new.
+Each entry in `units` is keyed by the usage name. Its `price_key` defaults to that name. The `per` field
+gives the number of usage units covered by one price, and `dimensions` describes how units overlap.
+The published schemas allow new unit names. The build checks price keys and extractor destinations
+against [the registry](prices/units.yml).
+
+**Unknown units can affect estimates.** Both feeds include new rates and extractor mappings. Clients
+using bundled definitions can skip unfamiliar keys. A missed charge can make the total too low, while
+a missed discount can make it too high. An unknown rate can warn when its price table is selected,
+even with zero usage for that unit. Python and JavaScript can warn about an unfamiliar extractor
+destination on each refresh, even for providers you never use. Go and Rust report it when the
+affected extractor runs. Check custom keys for typos. For a newly published unit, upgrade to a
+package that includes it or, once your client supports v3, refresh from v3.
+
+The v1 files below are **frozen**. They remain available so released clients keep working, but they no
+longer receive provider, model or price updates.
 
 - [`prices/data.json`](prices/data.json) - frozen v1-compatible provider and model pricing data
 - [`prices/data.schema.json`](prices/data.schema.json) - JSON Schema published alongside frozen v1 `data.json`
