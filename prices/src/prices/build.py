@@ -4,6 +4,7 @@ import copy
 import difflib
 import gzip
 import io
+from collections.abc import Mapping
 from decimal import Decimal
 from operator import attrgetter
 from typing import Any, cast
@@ -33,6 +34,19 @@ def load_units() -> dict[str, Any]:
         units = cast(dict[str, Any], yaml.load(f))  # pyright: ignore[reportUnknownMemberType]
 
     return units
+
+
+def runtime_unit_data(units: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    runtime_units: dict[str, dict[str, Any]] = {}
+    for usage_key, unit in units.items():
+        runtime_unit = {'per': unit['per']}
+        price_key = cast(str, unit.get('price_key', usage_key))
+        if price_key != usage_key:
+            runtime_unit['price_key'] = price_key
+        runtime_unit['dimensions'] = dict(cast(Mapping[str, str], unit['dimensions']))
+        runtime_units[usage_key] = runtime_unit
+
+    return runtime_units
 
 
 def build():
