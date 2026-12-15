@@ -2,7 +2,7 @@
 
 ## Download data
 
-Use **v2** if your client expects a provider array. The current packages read v2. Choose **v3** to
+Use **v2** if your client expects a provider array. The Python updater defaults to **v3** to
 download an object with both `providers` and `units`. Each v3 provider array matches its v2 counterpart.
 Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
 

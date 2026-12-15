@@ -215,29 +215,20 @@ print(price.total_price)
 
 ### `UpdatePrices`
 
-`UpdatePrices` can be used to periodically update the price data by downloading it from
-`https://genai-prices.pydantic.dev/v1/prices`.
+When you opt in, `UpdatePrices` downloads prices and unit definitions together from
+`https://genai-prices.pydantic.dev/v2/prices`. This endpoint serves the live v3 file
+`prices/new_data/v3/data.json`. Python can then recognize new usage keys, extractor destinations and rates
+without a package upgrade.
 
-Please note:
-
-- this functionality is explicitly opt-in
-- the URL serves the live v2 `prices/new_data/v2/data.json` published in this repository, through a service run by
-  Pydantic
 - each request sends `User-Agent: genai-prices-python/<version>`, and we log that client name and version to count
   downloads per client
 - to download straight from GitHub instead, pass
-  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v2/data.json'`
-- to update unit definitions along with prices, pass
-  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`.
-  A v3 feed lets Python recognize new usage keys, extractor destinations and rates without a package upgrade.
-  A v2 provider array contains no unit definitions. Use a trusted source for v3 because Python relies on the
-  publisher to validate unit definitions.
+  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`
+- custom URLs can still serve v2 provider arrays, which contain no unit definitions. Use a trusted source for
+  v3 because Python relies on the publisher to validate unit definitions.
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
   `304 Not Modified` and the prices already in use stay in place
 - a failed download keeps the prices already in use; there is no fallback URL
-
-At the time of writing, the v2 `data.json` file downloaded by `UpdatePrices` is around 51KB when compressed, so is
-generally very quick to download.
 
 By default `UpdatePrices` downloads price data immediately after it's started in the background, then every hour after that.
 
