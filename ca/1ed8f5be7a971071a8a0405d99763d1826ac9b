@@ -1,0 +1,19 @@
+packages/python/README.md
+  s_40b4c32fbaf297::t_3c4619e7148562 230-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca1ed8f5be7a971071a8a0405d99763d1826ac9b",
+  "prompts": {},
+  "sessions": {
+    "s_40b4c32fbaf297": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279d7-9fb5-78f0-83d5-c3165106142c",
+        "model": "unknown"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
