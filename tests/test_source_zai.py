@@ -82,6 +82,16 @@ def test_zai_rejects_unexpected_token_pricing_columns() -> None:
         source_zai.parse_pricing_markdown('| Model | Input | Output |\n| :- | :- | :- |\n')
 
 
+def test_zai_skips_a_model_with_no_published_rates() -> None:
+    models = source_zai.parse_pricing_markdown(
+        HEADER + '| GLM-unpriced | - | - | - | - |\n| GLM-priced | \\$1 | \\$0.2 | - | \\$3 |\n'
+    )
+
+    assert [(model.id, model.prices) for model in models] == [
+        ('GLM-priced', ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('3')))
+    ]
+
+
 def test_zai_reports_an_unreadable_price_and_reads_the_other_rows(capsys: pytest.CaptureFixture[str]) -> None:
     models = source_zai.parse_pricing_markdown(
         HEADER + '| GLM-5 | $1 | \\$0.2 | Free | \\$3.2 |\n| GLM-5.1 | \\$1 | \\$0.2 | Free | \\$3.2 |\n'

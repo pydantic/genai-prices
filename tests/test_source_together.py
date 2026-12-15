@@ -48,6 +48,25 @@ def test_together_parses_chat_models_and_preserves_explicitly_free_models() -> N
     assert models[0].prices_checked == date.today()
 
 
+def test_together_skips_a_model_with_no_published_rates() -> None:
+    markdown = MODELS_MARKDOWN.replace(
+        '\n\n**Chat model examples**',
+        '\n| Example AI | Unpriced | example/unpriced | 8192 | - | - | - | - | - | - |\n\n**Chat model examples**',
+    )
+
+    models = source_together.parse_models_markdown(markdown)
+
+    assert [(model.id, model.prices) for model in models] == [
+        (
+            'deepseek-ai/DeepSeek-V4.1-Flash',
+            ModelPrice(input_mtok=Decimal('0.30'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.20')),
+        ),
+        ('Qwen/Qwen3.7-Max', ModelPrice(input_mtok=Decimal('2.50'), output_mtok=Decimal('7.50'))),
+        ('together/Tev1-4B', ModelPrice(input_mtok=Decimal('0.042'))),
+        ('Prism-ML/Bonsai-27B', ModelPrice()),
+    ]
+
+
 @pytest.mark.parametrize(
     ('markdown', 'error'),
     [
