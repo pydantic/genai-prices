@@ -42,8 +42,6 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
   `dataUnits.ts`, `data_units.go`, `src/data_units.rs`) are generated — never hand-edit them
 - `tests/`: Python test suite; JS tests live in `packages/js/src/__tests__/`, Go tests in `packages/go/*_test.go`,
   Rust tests in `packages/rust/tests/`
-- `specs/data-driven-unit-registry/`: authoritative design docs for the unit registry and the v1/v2/v3
-  contract rules. Read these before changing anything about units or published artifacts
 - `scratch/`: Development/testing files IGNORE THESE FILES
 
 ## Development Commands
@@ -192,10 +190,10 @@ When you fix a failing importer:
 
 ### Adding a unit
 
-Read `specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md` and the closure rules in
-`prices/units.yml`. Preserve existing keys, divisors and dimensions. Check that new ancestors do not
-invalidate existing price tables. Both feeds carry new prices and extractor mappings, but only v3
-includes definitions. Clients with older bundled units may skip charges or discounts.
+Follow the closure rules in `prices/units.yml`. Preserve existing usage keys, price keys, divisors
+and dimensions. Check that new ancestors do not invalidate existing price tables. Both feeds carry
+new prices and extractor mappings, but only v3 includes definitions. Clients with older bundled units
+may skip charges or discounts.
 
 ### Development Workflow
 
