@@ -3,8 +3,11 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import json
+import pickle
 import threading
 import traceback
+from copy import deepcopy
+from dataclasses import asdict
 from decimal import Decimal
 
 import httpx2
@@ -152,6 +155,27 @@ def test_update_prices_fetch_parses_providers_without_registry_change(
     assert _get_registry() is bundled
 
 
+@pytest.mark.parametrize('payload', [PROVIDER_ARRAY_PAYLOAD, V3_PAYLOAD], ids=['v2', 'v3'])
+def test_copy_fetched_snapshot(monkeypatch: pytest.MonkeyPatch, payload: bytes) -> None:
+    _mock_update_prices_get(monkeypatch, payload)
+    original = UpdatePrices().fetch()
+    assert original is not None
+    assert asdict(original)['providers'][0]['id'] == original.providers[0].id
+
+    for restored in (deepcopy(original), pickle.loads(pickle.dumps(original))):
+        assert isinstance(restored, data_snapshot.DataSnapshot)
+        assert restored.providers == original.providers
+        assert restored.providers[0] is not original.providers[0]
+        data_snapshot.set_custom_snapshot(restored)
+        if payload == V3_PAYLOAD:
+            extracted = genai_prices.extract_usage({'model': 'test', 'usage': {'events': 500}}, provider_id='remote')
+            assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('1')
+        else:
+            assert calc_price(
+                Usage(input_tokens=1000), 'gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+            ).total_price == Decimal('0.0025')
+
+
 def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
     bundled = _get_registry()
     original = data_snapshot.get_snapshot()
@@ -169,6 +193,31 @@ def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.M
     data_snapshot.set_custom_snapshot(None)
     assert _get_registry() is bundled
     assert data_snapshot.get_snapshot() is original
+
+
+@pytest.mark.parametrize('legacy_state', [{}, {'_registry': None}], ids=['missing', 'none'])
+def test_legacy_snapshot_pickle_uses_bundled_units(legacy_state: dict[str, None]) -> None:
+    bundled = _get_registry()
+    snapshot = data_snapshot.DataSnapshot(providers=[], from_auto_update=False)
+    # Older snapshots either predate the registry field or stored None for bundled units.
+    vars(snapshot).pop('_registry')
+    vars(snapshot).update(legacy_state)
+    data_snapshot.set_custom_snapshot(pickle.loads(pickle.dumps(snapshot)))
+    assert _get_registry() is bundled
+
+
+def test_custom_snapshot_captures_units_at_construction(monkeypatch: pytest.MonkeyPatch) -> None:
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    fetched = UpdatePrices().fetch()
+    assert fetched is not None
+    data_snapshot.set_custom_snapshot(fetched)
+    custom = data_snapshot.DataSnapshot(providers=fetched.providers.copy(), from_auto_update=False)
+
+    data_snapshot.set_custom_snapshot(None)
+    data_snapshot.set_custom_snapshot(custom)
+    assert calc_price(
+        Usage(remote_events=500), model_ref='test', provider_id='remote', genai_request_timestamp=PRICES_AS_OF
+    ).total_price == Decimal('1')
 
 
 @pytest.mark.parametrize(

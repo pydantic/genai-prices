@@ -66,6 +66,14 @@ class UnitRegistry:
         self._reported_usage_keys_in_order = tuple(usage_key for usage_key in units if usage_key != 'requests')
         self._reported_usage_keys = frozenset(self._reported_usage_keys_in_order)
 
+    def __reduce__(self) -> tuple[type[UnitRegistry], tuple[Mapping[str, Mapping[str, object]]]]:
+        """Let pickle and deepcopy reconstruct the read-only mappings and indexes from plain definitions."""
+        definitions = {
+            key: {'per': unit.per, 'price_key': unit.price_key, 'dimensions': dict(unit.dimensions)}
+            for key, unit in self.units.items()
+        }
+        return type(self), (definitions,)
+
     def unit_for_price_key(self, price_key: str) -> UnitDef:
         """Return the registered unit priced by price_key."""
         return self._units_by_price_key[price_key]
@@ -139,8 +147,10 @@ _bundled_registry: UnitRegistry | None = None
 def _get_registry() -> UnitRegistry:  # pyright: ignore[reportUnusedFunction]
     from .data_snapshot import _custom_snapshot  # pyright: ignore[reportPrivateUsage]
 
-    if _custom_snapshot is not None and _custom_snapshot._registry is not None:  # pyright: ignore[reportPrivateUsage]
-        return _custom_snapshot._registry  # pyright: ignore[reportPrivateUsage]
+    # Unpickling bypasses the default factory. Older snapshots may lack a registry or store None.
+    registry: UnitRegistry | None = getattr(_custom_snapshot, '_registry', None)
+    if registry is not None:
+        return registry
 
     global _bundled_registry
 
