@@ -1,0 +1,33 @@
+packages/python/README.md
+  s_8bb9ae209bf15b::t_e8c59f68674c3b 230-231
+packages/python/genai_prices/units.py
+  s_8bb9ae209bf15b::t_68180ecf863b87 69-73
+tests/test_units.py
+  s_38065a80bfa397::t_d253f1f0dfeb3f 357-363
+tests/test_update_prices.py
+  s_8bb9ae209bf15b::t_9b368d46162209 167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a336a912259d687ab06af2fa669373ce2fdc19e",
+  "prompts": {},
+  "sessions": {
+    "s_38065a80bfa397": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27e8d-c481-7e43-9299-74b7f166cfc9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    },
+    "s_8bb9ae209bf15b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27e84-fb4f-78d1-b26a-360048e8d7d3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
