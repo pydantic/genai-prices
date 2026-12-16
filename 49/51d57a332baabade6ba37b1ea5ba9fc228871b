@@ -1,0 +1,23 @@
+packages/go/v3_test.go
+  s_ccbdf5043d38dc::t_8248dc18c376a1 75,79,82-92
+packages/go/extract.go
+  s_ccbdf5043d38dc::t_8248dc18c376a1 159-160
+packages/go/types.go
+  s_ccbdf5043d38dc::t_8248dc18c376a1 408-410,427-428,432-433
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4951d57a332baabade6ba37b1ea5ba9fc228871b",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
