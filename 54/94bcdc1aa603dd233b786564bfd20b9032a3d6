@@ -1,0 +1,19 @@
+packages/js/README.md
+  s_bc4dcd1a545730::t_df8d11cc8912e2 187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5494bcdc1aa603dd233b786564bfd20b9032a3d6",
+  "prompts": {},
+  "sessions": {
+    "s_bc4dcd1a545730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27ec2-febd-7311-a7bb-7a947a357141",
+        "model": "unknown"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
