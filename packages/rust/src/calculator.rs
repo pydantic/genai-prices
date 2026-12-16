@@ -2,15 +2,13 @@ use std::borrow::Cow;
 use std::fmt;
 use std::sync::Arc;
 
-use crate::decode::decode_providers;
+use crate::decode::decode_data;
 use crate::error::{Error, ErrorKind, Result, validate_number};
 use crate::matching::{ModelMatch, find_model, find_provider, find_provider_by_id, fold_case};
 use crate::model::{Constraint, Model, Provider};
 use crate::request::{PriceCalculation, PriceRequest, ResolvedModel};
 use crate::time::Timestamp;
-use crate::units::{
-    BUNDLED_REGISTRY, PriceSet, Registry, calculate_model_price, calculation_warnings, validate_price_set,
-};
+use crate::units::{PriceSet, Registry, calculate_model_price, calculation_warnings, validate_price_set};
 use crate::usage::{Usage, UsageKey};
 
 #[cfg(feature = "bundled")]
@@ -53,14 +51,16 @@ impl Calculator {
         &BUNDLED_CALCULATOR
     }
 
-    /// Creates a calculator from a v2 provider-data payload.
+    /// Creates a calculator from a v2 provider array or a v3 object containing `units` and `providers`.
+    ///
+    /// Arrays use the units shipped with this crate. A v3 calculator uses the supplied registry.
+    /// Use a trusted feed, since the publisher checks the relationships between units.
     ///
     /// # Errors
     ///
     /// Returns an [`ErrorKind::InvalidData`] error if the payload is not valid JSON or fails validation.
     pub fn from_json(data: impl AsRef<[u8]>) -> Result<Self> {
-        let registry = Arc::clone(&BUNDLED_REGISTRY);
-        let providers = decode_providers(data.as_ref(), &registry)?;
+        let (providers, registry) = decode_data(data.as_ref())?;
         Ok(Self { providers, registry })
     }
 
