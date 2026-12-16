@@ -95,5 +95,6 @@ Keep existing runtime checks intact, including those in the registry and pricing
 
 **Keep existing Python snapshot customization working.**
 Callers can still modify a fetched snapshot using bundled units before installing it. Fetching alone leaves the active data untouched.
+A manually constructed Python snapshot captures the units active when it is created. Installing it later restores those units even if another update has run in the meantime.
 
 **Keep v1 frozen at its existing URLs.**
