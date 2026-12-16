@@ -13,7 +13,7 @@ import type {
 import { data as embeddedData } from './data'
 import { calcPrice as calcPriceInternal, getActiveModelPrice, matchModelWithFallback, matchProvider } from './engine'
 import { utcTimeOfDaySeconds } from './timeOfDay'
-import { bundledRegistry, setActiveRegistry, UnitRegistry } from './units'
+import { getActiveRegistry, setActiveRegistry, UnitRegistry } from './units'
 import { validateUsageValue } from './usage'
 import { warnUnsupportedExtractorDestinations } from './validation'
 
@@ -63,7 +63,7 @@ function activateProviderData(data: NonNullable<ProviderDataValue>): Provider[] 
     throw new Error('Expected a provider array or a v3 object with units and providers')
   }
 
-  const registry = legacy ? bundledRegistry : new UnitRegistry(data.units)
+  const registry = legacy ? getActiveRegistry() : new UnitRegistry(data.units)
   const normalizedData = (legacy ? data : data.providers).map(normalizeProvider)
   warnUnsupportedExtractorDestinations(normalizedData, registry)
   setActiveRegistry(registry)

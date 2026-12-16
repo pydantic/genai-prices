@@ -11,7 +11,7 @@ import { PRICES_AS_OF } from './pricesAsOf'
 
 afterEach(() => {
   updatePrices(({ setProviderData }) => {
-    setProviderData(data)
+    setProviderData({ providers: data, units: unitData })
   })
   vi.restoreAllMocks()
 })
@@ -19,14 +19,11 @@ afterEach(() => {
 describe('provider activation', () => {
   it.each(['direct', 'promised'])('extracts and prices downloaded units from a %s update', async (mode) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const provider = providerFixture('remote', 'remote_events')
-    provider.models.push({ id: 'test', match: { equals: 'test' }, prices: { remote_events_kcount: 2 } })
-    const units = { ...unitData, remote_events: { dimensions: { family: 'events' }, per: 1000, price_key: 'remote_events_kcount' } }
-    const feed = { providers: [provider], units }
+    const feed = remoteFeed()
     updatePrices(({ setProviderData }) => {
       setProviderData(mode === 'direct' ? feed : Promise.resolve(feed))
     })
-    await expect(waitForUpdate()).resolves.toEqual([provider])
+    await expect(waitForUpdate()).resolves.toEqual(feed.providers)
 
     function checkPrice() {
       const active = findProvider({ providerId: 'remote' })
@@ -38,7 +35,7 @@ describe('provider activation', () => {
 
     checkPrice()
     expect(warn).not.toHaveBeenCalled()
-    const invalid = { providers: [{ ...provider, models: null }], units: unitData } as unknown as ProviderDataValue
+    const invalid = { providers: [{ ...providerFixture('invalid'), models: null }], units: unitData } as unknown as ProviderDataValue
     expect(() => {
       updatePrices(({ setProviderData }) => {
         setProviderData(invalid)
@@ -51,6 +48,23 @@ describe('provider activation', () => {
     })
     await expect(waitForUpdate()).rejects.toThrow()
     checkPrice()
+  })
+
+  it('keeps downloaded units when extending the provider array from waitForUpdate', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    updatePrices(({ setProviderData }) => {
+      setProviderData(remoteFeed())
+    })
+    const providers = await waitForUpdate()
+    if (!providers) throw new Error('Missing active providers')
+
+    updatePrices(({ setProviderData }) => {
+      setProviderData([...providers, providerFixture('custom')])
+    })
+
+    expect(findProvider({ providerId: 'custom' })?.id).toBe('custom')
+    expect(calcPrice({ remote_events: 500 }, 'test', { providerId: 'remote', timestamp: PRICES_AS_OF })?.total_price).toBe(1)
+    expect(warn).not.toHaveBeenCalled()
   })
 
   it('warns for unsupported synchronous extractor destinations and preserves the registry', async () => {
@@ -233,6 +247,13 @@ describe('provider activation', () => {
     expect(findProvider({ providerId: 'stale-provider' })).toBeUndefined()
   })
 })
+
+function remoteFeed() {
+  const provider = providerFixture('remote', 'remote_events')
+  provider.models.push({ id: 'test', match: { equals: 'test' }, prices: { remote_events_kcount: 2 } })
+  const units = { ...unitData, remote_events: { dimensions: { family: 'events' }, per: 1000, price_key: 'remote_events_kcount' } }
+  return { providers: [provider], units }
+}
 
 function providerFixture(providerId: string, dest = 'input_tokens'): Provider {
   return {

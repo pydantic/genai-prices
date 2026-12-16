@@ -92,8 +92,7 @@ export class UnitRegistry {
   }
 }
 
-export const bundledRegistry = new UnitRegistry(unitData)
-let activeRegistry = bundledRegistry
+let activeRegistry = new UnitRegistry(unitData)
 
 export function setActiveRegistry(registry: UnitRegistry): void {
   activeRegistry = registry
