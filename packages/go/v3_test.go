@@ -156,3 +156,27 @@ func TestPublishedV3Feeds(t *testing.T) {
 		}
 	}
 }
+
+func TestEmptyDimensionValueIsDistinctFromMissingDimension(t *testing.T) {
+	// Only the child has a speed dimension, so the parent can be priced on its own.
+	calculator, err := genai_prices.NewCalculatorFromJSON([]byte(`{
+		"units": {
+			"events": {"per":1000,"dimensions":{"family":"events"}},
+			"unlabelled_events": {"per":1000,"dimensions":{"family":"events","speed":""}}
+		},
+		"providers": [{
+			"id":"test","name":"Test","api_pattern":"test",
+			"models":[{"id":"m","match":{"equals":"m"},"prices":{"events":2}}]
+		}]
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	price, err := calculator.Calculate(genai_prices.PriceRequest{
+		ProviderID: "test", Model: "m", Timestamp: pricesAsOf,
+		Usage: genai_prices.Usage{"events": 500},
+	})
+	if err != nil || price.TotalPrice != 1 || len(price.Warnings) != 0 {
+		t.Fatalf("price = %+v, err = %v", price, err)
+	}
+}
