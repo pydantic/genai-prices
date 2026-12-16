@@ -66,13 +66,16 @@ An array always uses the package's bundled units. A v3 object supplies the entir
 Use the calculator's registry for price validation, including standard prices at load time and effective prices after applying variants. Both `extract_usage` and `extract_provider_usage` recognize downloaded destinations. The same names work through `Usage::insert` with string keys. Document how to use the same calculator for extraction and pricing, including `ExtractedUsage::price_request()`.
 
 **Go must recognize downloaded units throughout extraction and pricing.** _(from "Each Go or Rust calculator", "Use the runtime projection")_
-Use the calculator's registry to validate direct and conditional prices at load time and effective prices after applying variants. A downloaded name works both as an extractor destination and as a `UsageKey` supplied directly in `Usage`. Show how to pass the usage, model and provider from `calculator.ExtractUsage` to `calculator.Calculate` on the same calculator.
+Use the calculator's registry to validate direct and conditional prices at load time and effective prices after applying variants. A downloaded reportable unit works both as an extractor destination and as a `UsageKey` supplied directly in `Usage`. Pricing supplies `requests` itself. Show how to pass the usage, model and provider from `calculator.ExtractUsage` to `calculator.Calculate` on the same calculator.
 
 **Prove each package can extract and price a unit absent from its bundle.** _(from "Use the providers and registry", "Use the runtime projection")_
 Use a synthetic v3 fixture with the unit above, a mapping to `remote_events` and a rate of $2 per thousand. Through the package's normal loading and calculation APIs, 500 events must cost $1 without an unknown-unit warning. After a failed replacement, the same calculation must still work. This needs no new production unit.
 
 **Test Go and Rust with a registry larger than the bundle.** _(from "Go must recognize downloaded units", "Rust must handle more units", "Prove each package")_
 Extend the published unit map with `remote_events` for the $1 example. Also check a matching variant at $3 per thousand ($1.50 for 500) and a manually supplied count. Load the same providers as a v2 array alongside it. That calculator must still warn and skip the unknown mapping and rate. Recheck the v3 price after loading the array and after a malformed v3 load fails with `ErrInvalidData` in Go or `ErrorKind::InvalidData` in Rust.
+
+**Verify Go checks price coverage against downloaded units.** _(from "Go must recognize downloaded units", "Use the runtime projection")_
+Use a downloaded parent and child with omitted `price_key` fields so their usage names serve as price keys. A rate for the child alone must fail with `ErrInvalidData` at construction for both direct and conditional price tables. If a variant introduces that child rate into an otherwise valid table without the parent, loading succeeds and selecting the variant fails with `ErrInvalidData`.
 
 **Ship publication and client support in independently reviewable PRs.**
 Publish the feeds, schemas and user guidance first, so the data can be checked before any package depends on it. Start client support with Python, then bring JavaScript, Rust and Go to parity one package at a time.
