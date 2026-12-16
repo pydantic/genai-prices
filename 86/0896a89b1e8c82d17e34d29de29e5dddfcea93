@@ -1,0 +1,25 @@
+packages/rust/Cargo.lock
+  s_ccbdf5043d38dc::t_d380935771948f 63,165-170
+packages/rust/Cargo.toml
+  s_ccbdf5043d38dc::t_8be6c99d1992e6 30
+packages/rust/src/calculator.rs
+  s_ccbdf5043d38dc::t_98b4651ca44ff2 180
+packages/rust/src/units.rs
+  s_ccbdf5043d38dc::t_2407eb230be0c9 9,15-16,53-54,58,64,66,68,70,82,87,92-103,106,108,127-130,175,209,248,258,289,292
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "860896a89b1e8c82d17e34d29de29e5dddfcea93",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
