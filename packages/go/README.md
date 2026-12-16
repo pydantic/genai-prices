@@ -299,11 +299,12 @@ in the download example above. Use a trusted source because the publisher checks
 
 Pass the whole response to `NewCalculatorFromJSON`. If you add custom providers, append them to the object's
 `providers` array and serialize the whole object to keep its `units`. Use the same calculator for extraction and
-pricing. The package-level functions always use bundled data.
+pricing. The package-level functions always use bundled data. Replace the price calculation in the download
+example with the following code.
 
 ```go
 extracted, err := calculator.ExtractUsage(genai_prices.ExtractRequest{
-	ResponseJSON: responseJSON,
+	ResponseJSON: []byte(`{"model":"gpt-5","usage":{"input_tokens":1000,"output_tokens":100}}`),
 	ProviderID:   "openai",
 	APIFlavor:    "responses",
 })
@@ -321,6 +322,7 @@ if err != nil {
 for _, warning := range append(extracted.Warnings, price.Warnings...) {
 	log.Print(warning)
 }
+fmt.Printf("$%.6f\n", price.TotalPrice)
 ```
 
 For manual usage, supply a downloaded name directly, for example `genai_prices.Usage{"remote_events": 500}`
