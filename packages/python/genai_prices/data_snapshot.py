@@ -8,7 +8,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from . import types
-from .units import UnitRegistry
+from .units import UnitRegistry, _get_registry  # pyright: ignore[reportPrivateUsage]
 
 __all__ = 'DataSnapshot', 'set_custom_snapshot'
 
@@ -42,7 +42,7 @@ def set_custom_snapshot(snapshot: DataSnapshot | None):
 class DataSnapshot:
     providers: list[types.Provider]
     from_auto_update: bool
-    _registry: UnitRegistry | None = field(default=None, kw_only=True, repr=False)
+    _registry: UnitRegistry = field(default_factory=_get_registry, kw_only=True, repr=False)
     _lookup_cache: dict[tuple[str | None, str | None, str], tuple[types.Provider, types.ModelInfo]] = field(
         default_factory=lambda: {}
     )
