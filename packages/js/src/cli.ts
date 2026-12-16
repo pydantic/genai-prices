@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 import { parseArgs } from 'node:util'
 
-import type { Provider } from './types'
+import type { Provider, ProviderDataValue } from './types'
 
 import { version } from '../package.json'
 import { data as embeddedData } from './data'
@@ -71,6 +71,13 @@ function isProviderArray(value: unknown): value is Provider[] {
   )
 }
 
+function isProviderData(value: unknown): value is NonNullable<ProviderDataValue> {
+  return (
+    isProviderArray(value) ||
+    (typeof value === 'object' && value !== null && 'units' in value && 'providers' in value && isProviderArray(value.providers))
+  )
+}
+
 async function refreshProviderData(): Promise<Provider[]> {
   updatePrices(({ remoteDataUrl, setProviderData }) => {
     setProviderData(
@@ -83,8 +90,8 @@ async function refreshProviderData(): Promise<Provider[]> {
           throw new Error(`genai-prices data download failed: ${String(response.status)}`)
         }
         const payload: unknown = await response.json()
-        if (!isProviderArray(payload)) {
-          throw new Error('Expected Provider[] in downloaded genai-prices data')
+        if (!isProviderData(payload)) {
+          throw new Error('Expected a provider array or a v3 object in downloaded genai-prices data')
         }
         return payload
       })
