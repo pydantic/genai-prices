@@ -63,7 +63,9 @@ describe('provider activation', () => {
     })
 
     await expect(waitForUpdate()).resolves.toEqual([provider])
-    expect(warn).toHaveBeenCalledWith('Unsupported extractor destination for standard extraction: future_tokens')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/Unsupported extractor destination for standard extraction: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
     expect(findProvider({ providerId: 'future-provider' })?.id).toBe('future-provider')
     expect(getActiveRegistry()).toBe(registry)
   })
@@ -78,7 +80,9 @@ describe('provider activation', () => {
     })
 
     await expect(waitForUpdate()).resolves.toEqual([provider])
-    expect(warn).toHaveBeenCalledWith('Unsupported extractor destination for standard extraction: future_tokens')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/Unsupported extractor destination for standard extraction: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
     expect(findProvider({ providerId: 'future-async-provider' })?.id).toBe('future-async-provider')
     expect(getActiveRegistry()).toBe(registry)
   })

@@ -2,6 +2,9 @@ import type { RawUnitsDict, UnitDef } from './types'
 
 import { unitData } from './dataUnits'
 
+export const UNIT_ADVICE =
+  'Check the spelling of custom keys or refresh from a v3 pricing feed. If the unit is still unsupported, upgrade @pydantic/genai-prices.'
+
 export class UnitRegistry {
   readonly #allPriceKeys: Set<string>
   readonly #allUsageKeys: Set<string>
