@@ -137,7 +137,10 @@ class UpdatePrices:
 
         A v3 snapshot carries its unit definitions. They take effect when the snapshot is installed.
         Provider arrays from v2 are also supported.
-        Returns the previously fetched snapshot when the server answers `304 Not Modified`.
+
+        On `304 Not Modified`, this returns the same snapshot object as the previous download.
+        It may already be active. If you override `fetch()`, use `copy.deepcopy()` before making
+        changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
         """
         from .types import _providers_from_raw  # pyright: ignore[reportPrivateUsage]
         from .units import UnitRegistry, _get_registry  # pyright: ignore[reportPrivateUsage]

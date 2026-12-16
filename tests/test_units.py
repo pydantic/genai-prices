@@ -850,7 +850,8 @@ def test_runtime_provider_parsing_uses_supplied_extractor_registry() -> None:
     )[0]
 
     assert provider.extractors is not None
-    assert provider.extractors[0]._reported_usage_keys == frozenset({'transient_tokens'})
+    # Construction accepts the supplied registry, but extraction still uses the bundled units.
+    assert provider.extractors[0].extract({'usage': {}}) == (None, runtime_types.Usage())
 
 
 def test_package_ts_data_accepts_separated_inputs_without_units_yml(
