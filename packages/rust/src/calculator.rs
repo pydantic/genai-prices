@@ -1,7 +1,6 @@
 use std::borrow::Cow;
 use std::fmt;
 
-use crate::data_units::UNIT_COUNT;
 use crate::decode::decode_providers;
 use crate::error::{Error, ErrorKind, Result, validate_number};
 use crate::matching::{ModelMatch, find_model, find_provider, find_provider_by_id, fold_case};
@@ -178,7 +177,7 @@ impl Calculator {
         if request.price_context.is_empty() || matched.provider != selected {
             return (prices, unknown);
         }
-        let mut overridden = [false; UNIT_COUNT];
+        let mut overridden = self.registry.unit_map(false);
         for variant in &model.price_variants {
             if !Constraint::is_active(variant.constraint.as_ref(), timestamp) {
                 continue;

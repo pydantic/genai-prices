@@ -6,11 +6,13 @@
 //! values: what remains of a unit's usage after subtracting its more specific priced descendants.
 //!
 //! Everything a calculation needs about units is precomputed here, and per-unit state during a calculation
-//! lives in [`UnitMap`]s on the stack, so pricing a request does not allocate.
+//! fits on the stack for the bundled registry. Larger registries can spill to the heap.
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
 use std::sync::LazyLock;
+
+use smallvec::SmallVec;
 
 use crate::data_units::{BUNDLED_UNITS, UNIT_COUNT};
 use crate::error::{Error, ErrorKind, Result, validate_number};
@@ -48,24 +50,24 @@ impl UnitDef {
 /// An index into the registered units.
 pub(crate) type UnitId = usize;
 
-/// A value for each registered unit, stored inline.
-pub(crate) type UnitMap<T> = [T; UNIT_COUNT];
+/// Temporary per-request storage, inline up to the bundled unit count.
+type UnitMap<T> = SmallVec<[T; UNIT_COUNT]>;
 
 #[derive(Debug)]
 pub(crate) struct Registry {
-    units: &'static UnitMap<UnitDef>,
+    units: &'static [UnitDef],
     by_usage_key: HashMap<&'static str, UnitId>,
     by_price_key: HashMap<&'static str, UnitId>,
     requests: Option<UnitId>,
     input_tokens: Option<UnitId>,
     /// `ancestors[unit][candidate]` is true when `candidate` is a strict ancestor of `unit`.
-    ancestors: Vec<UnitMap<bool>>,
+    ancestors: Vec<Vec<bool>>,
     /// `joins[left][right]` is the registered join of two compatible units.
-    joins: Vec<UnitMap<Option<UnitId>>>,
+    joins: Vec<Vec<Option<UnitId>>>,
     /// Units ordered by price key, the order prices are summed in (as in the other engines).
-    price_order: UnitMap<UnitId>,
+    price_order: Vec<UnitId>,
     /// Units ordered most specific first, then by usage key: the order usage is decomposed in.
-    decomposition_order: UnitMap<UnitId>,
+    decomposition_order: Vec<UnitId>,
 }
 
 pub(crate) static BUNDLED_REGISTRY: LazyLock<Registry> = LazyLock::new(|| Registry::new(&BUNDLED_UNITS));
@@ -77,31 +79,33 @@ pub(crate) fn registered_usage_key(key: &str) -> Option<&'static str> {
 }
 
 impl Registry {
-    fn new(units: &'static UnitMap<UnitDef>) -> Self {
+    fn new(units: &'static [UnitDef]) -> Self {
         let by_dimensions: HashMap<_, _> = units.iter().enumerate().map(|(id, unit)| (unit.dimensions, id)).collect();
         let ancestors = units
             .iter()
             .enumerate()
-            .map(|(unit_id, unit)| std::array::from_fn(|id| id != unit_id && units[id].is_subset_of(unit)))
+            .map(|(unit_id, unit)| (0..units.len()).map(|id| id != unit_id && units[id].is_subset_of(unit)).collect())
             .collect();
         let joins = units
             .iter()
             .map(|left| {
-                std::array::from_fn(|id| {
-                    let right = &units[id];
-                    if !left.is_compatible(right) {
-                        return None;
-                    }
-                    let mut dimensions = left.dimensions.to_vec();
-                    dimensions.extend(right.dimensions.iter().filter(|(key, _)| left.dimension(key).is_none()));
-                    dimensions.sort_unstable();
-                    by_dimensions.get(dimensions.as_slice()).copied()
-                })
+                units
+                    .iter()
+                    .map(|right| {
+                        if !left.is_compatible(right) {
+                            return None;
+                        }
+                        let mut dimensions = left.dimensions.to_vec();
+                        dimensions.extend(right.dimensions.iter().filter(|(key, _)| left.dimension(key).is_none()));
+                        dimensions.sort_unstable();
+                        by_dimensions.get(dimensions.as_slice()).copied()
+                    })
+                    .collect()
             })
             .collect();
-        let mut price_order: UnitMap<UnitId> = std::array::from_fn(|id| id);
+        let mut price_order: Vec<UnitId> = (0..units.len()).collect();
         price_order.sort_by_key(|&id| units[id].price_key);
-        let mut decomposition_order: UnitMap<UnitId> = std::array::from_fn(|id| id);
+        let mut decomposition_order: Vec<UnitId> = (0..units.len()).collect();
         decomposition_order.sort_by(|&left, &right| {
             let (left, right) = (&units[left], &units[right]);
             right.dimensions.len().cmp(&left.dimensions.len()).then_with(|| left.usage_key.cmp(right.usage_key))
@@ -118,6 +122,10 @@ impl Registry {
             price_order,
             decomposition_order,
         }
+    }
+
+    pub(crate) fn unit_map<T: Clone>(&self, value: T) -> UnitMap<T> {
+        SmallVec::from_elem(value, self.units.len())
     }
 
     pub(crate) fn unit(&self, id: UnitId) -> &'static UnitDef {
@@ -157,7 +165,6 @@ impl Registry {
 }
 
 /// The registered prices that apply to one calculation, borrowed from the provider data.
-#[derive(Clone, Copy)]
 pub(crate) struct PriceSet<'a> {
     prices: UnitMap<Option<&'a PriceValue>>,
 }
@@ -165,7 +172,7 @@ pub(crate) struct PriceSet<'a> {
 impl<'a> PriceSet<'a> {
     /// The registered prices in `prices`; keys this release does not know are left out.
     pub(crate) fn new(prices: &'a ModelPrice, registry: &Registry) -> Self {
-        let mut set = Self { prices: [None; UNIT_COUNT] };
+        let mut set = Self { prices: registry.unit_map(None) };
         for (key, price) in prices {
             if let Some(unit) = registry.by_price_key(key) {
                 set.prices[unit] = Some(price);
@@ -199,7 +206,7 @@ pub(crate) fn validate_price_set(prices: &PriceSet<'_>, registry: &Registry) -> 
         price.validate(registry.unit(unit).price_key)?;
     }
     for (unit, _) in prices.iter(registry) {
-        for ancestor in (0..UNIT_COUNT).filter(|&candidate| registry.is_ancestor(candidate, unit)) {
+        for ancestor in (0..registry.units.len()).filter(|&candidate| registry.is_ancestor(candidate, unit)) {
             if !prices.contains(ancestor) {
                 return Err(format!(
                     "missing ancestor price key {} for {}",
@@ -238,8 +245,7 @@ pub(crate) fn usage_value(usage: &Usage, unit: UnitId, registry: &Registry) -> R
         return Ok(value);
     }
 
-    let mut positive: UnitMap<UnitId> = [0; UNIT_COUNT];
-    let mut positive_count = 0;
+    let mut positive = UnitMap::<UnitId>::new();
     for (reported_key, value) in usage {
         let reported_key = reported_key.as_str();
         let Some(reported) = registry.by_usage_key(reported_key).filter(|_| registry.is_reported(reported_key)) else {
@@ -249,9 +255,7 @@ pub(crate) fn usage_value(usage: &Usage, unit: UnitId, registry: &Registry) -> R
         if value <= 0.0 {
             continue;
         }
-        // Usage keys are unique, so there are at most `UNIT_COUNT` registered ones.
-        positive[positive_count] = reported;
-        positive_count += 1;
+        positive.push(reported);
         if registry.is_ancestor(unit, reported) {
             return Err(Error::new(
                 ErrorKind::InvalidUsage,
@@ -259,7 +263,6 @@ pub(crate) fn usage_value(usage: &Usage, unit: UnitId, registry: &Registry) -> R
             ));
         }
     }
-    let positive = &positive[..positive_count];
     for (index, &left) in positive.iter().enumerate() {
         for &right in &positive[index + 1..] {
             if !registry.compatible(left, right) || registry.comparable(left, right) {
@@ -283,10 +286,10 @@ pub(crate) fn usage_value(usage: &Usage, unit: UnitId, registry: &Registry) -> R
 /// Decomposes usage into leaf values for the priced units (other than `requests`), most specific first.
 fn leaf_values(prices: &PriceSet<'_>, usage: &Usage, registry: &Registry) -> Result<UnitMap<f64>> {
     let priced = |unit: UnitId| prices.contains(unit) && Some(unit) != registry.requests;
-    let priced_count = (0..UNIT_COUNT).filter(|&unit| priced(unit)).count();
+    let priced_count = (0..registry.units.len()).filter(|&unit| priced(unit)).count();
     let ordered = || registry.decomposition_order.iter().copied().filter(|&unit| priced(unit));
 
-    let mut leaves = [0.0; UNIT_COUNT];
+    let mut leaves = registry.unit_map(0.0);
     for unit in ordered() {
         let value = usage_value(usage, unit, registry)?;
         // Descendants have strictly more dimensions, so they were computed earlier in this loop.
