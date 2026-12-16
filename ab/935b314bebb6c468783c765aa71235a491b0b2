@@ -1,0 +1,25 @@
+packages/rust/tests/api.rs
+  s_ccbdf5043d38dc::t_9ee09b5a5a23c6 109-112
+packages/rust/src/extract.rs
+  s_ccbdf5043d38dc::t_9ee09b5a5a23c6 11,177-180
+packages/rust/tests/parity.rs
+  s_ccbdf5043d38dc::t_9ee09b5a5a23c6 244-245,286-289
+packages/rust/src/units.rs
+  s_ccbdf5043d38dc::t_9ee09b5a5a23c6 186,412-415,426-429,434-437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab935b314bebb6c468783c765aa71235a491b0b2",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
