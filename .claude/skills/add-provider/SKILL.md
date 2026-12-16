@@ -12,7 +12,7 @@ Add the provider as a complete, maintainable integration. Read `AGENTS.md` befor
 Use the provider's official pricing page and model catalog. Record the exact source URLs.
 
 Read `prices/units.yml` before mapping prices. Include only billing units represented by the current published contract. Do not
-add a unit to make a provider fit because that is a v3 contract change. Explain excluded model categories in the provider's
+add a unit to make a provider fit. Propose new units separately. Explain excluded model categories in the provider's
 `price_comments`.
 
 Decide whether the official source is a complete catalog or only a pricing page. This determines whether missing models can be
@@ -135,7 +135,7 @@ Add focused Python, JavaScript and Go tests for:
 Put the Go tests in `packages/go/api_test.go`, which runs against the bundled provider data. Test updater parsing,
 metadata preservation, write guards, and cassette replay in Python only: the updater lives in `prices/src/prices/`.
 
-Run `make build` after every provider-data edit. This regenerates the v2 feed, package data, schemas, and provider inventory.
+Run `make build` after every provider-data edit. This regenerates the v2 and v3 feeds, package data, schemas, and provider inventory.
 Never hand-edit those outputs or `tests/dataset/usages.json`.
 
 Before handoff, run:

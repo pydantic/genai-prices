@@ -227,6 +227,8 @@ Please note:
   downloads per client
 - to download straight from GitHub instead, pass
   `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v2/data.json'`
+- a custom URL can serve a v2 provider array or a v3 object. With v3, `UpdatePrices` reads `providers`
+  and ignores `units`. Both formats use the unit definitions bundled with the installed package.
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
   `304 Not Modified` and the prices already in use stay in place
 - a failed download keeps the prices already in use; there is no fallback URL

@@ -34,15 +34,14 @@ This is the GenAI Prices project - a database and tools for calculating LLM infe
   - `providers/`: YAML files with provider-specific pricing
   - `units.yml`: the unit registry (see "Adding a unit" below before editing)
   - `src/prices/`: Python package for data processing
-  - `new_data/v2/`: the **live** published data — `data.json`, `data_slim.json` and their schemas (generated)
+  - `new_data/v2/`: live full and slim provider arrays and their schemas (generated)
+  - `new_data/v3/`: full and slim feeds with the complete unit registry and their schemas (generated)
   - `data.json`, `data_slim.json` + schemas: **frozen v1** compatibility snapshots (see "Pricing Data")
 - `packages/python/`, `packages/js/`, `packages/go/`, `packages/rust/`: the packages. Their provider data
   (`data.py`, `data.ts`, `internal/data/prices.json`, `data/prices.json`) and unit data (`data_units.py`,
   `dataUnits.ts`, `data_units.go`, `src/data_units.rs`) are generated — never hand-edit them
 - `tests/`: Python test suite; JS tests live in `packages/js/src/__tests__/`, Go tests in `packages/go/*_test.go`,
   Rust tests in `packages/rust/tests/`
-- `specs/data-driven-unit-registry/`: authoritative design docs for the unit registry and the v1/v2/v3
-  contract rules. Read these before changing anything about units or published artifacts
 - `scratch/`: Development/testing files IGNORE THESE FILES
 
 ## Development Commands
@@ -79,7 +78,7 @@ to verify only Go, and `make test-rust` to verify only Rust.
 
 ```bash
 make build        # build-prices + package-data + inject-providers — use this one
-make build-prices # Validate providers and write prices/new_data/v2/* + prices/providers/.schema.json
+make build-prices # Validate providers and write v2, v3 and prices/providers/.schema.json
 make package-data # Regenerate the bundled data in packages/python/, packages/js/, packages/go/ and packages/rust/
 ```
 
@@ -123,14 +122,14 @@ When you fix a failing importer:
 
 ### Pricing Data
 
-- **v2 is the live feed.** `prices/new_data/v2/data.json` is what the published packages auto-update
-  from, and it goes live on merge to `main` — independent of any package release.
+- **v2 and v3 are live.** Each v3 provider array matches its full or slim v2 counterpart. Packages still consume v2.
+  Both feeds go live on merge to `main`, independently of package releases.
 - **v1 is frozen.** `prices/data.json`, `prices/data_slim.json` and their two schemas are compatibility
   snapshots for pre-0.1.0 clients. No build step writes them any more, and they receive no provider,
   model or price updates. Don't regenerate them, don't hand-edit them, and don't treat their stale
   `prices_checked` dates as a bug. `tests/test_frozen_v1_data.py` pins their sha256 digests, so an edit
   fails the test suite — because no build step rewrites them, that test is the only thing that catches it.
-- **NEVER** hand-edit any generated file: the v2 payloads and schemas, `prices/providers/.schema.json`,
+- **NEVER** hand-edit any generated file: the v2 and v3 payloads and schemas, `prices/providers/.schema.json`,
   or the bundled `data.py` / `data.ts` / `prices.json` / `data_units.py` / `dataUnits.ts` / `data_units.go`.
   Edit the provider YAML or `prices/units.yml` and run `make build`. The pre-commit `build` hook regenerates
   all of these and fails when the result differs, so CI catches an edit to any of them.
@@ -191,13 +190,10 @@ When you fix a failing importer:
 
 ### Adding a unit
 
-**Adding a unit to `prices/units.yml` is a v3 change, not a v2 price update.** `make build` regenerates
-`prices/new_data/v2/data.schema.json` from the registry, so adding a unit silently widens the published
-v2 contract — and clients that haven't upgraded warn-and-drop the unknown key rather than failing, which
-means silently under-priced usage in production. Nothing currently blocks this; the constraint is stated
-in `specs/data-driven-unit-registry/phase-1-static-unit-registry-release/code-spec.md` and is a
-maintainer responsibility. Read that spec first, and see the header comment in `units.yml` for the
-closure rules.
+Follow the closure rules in `prices/units.yml`. Preserve existing usage keys, price keys, divisors
+and dimensions. Check that new ancestors do not invalidate existing price tables. Both feeds carry
+new prices and extractor mappings, but only v3 includes definitions. Clients with older bundled units
+may skip charges or discounts.
 
 ### Development Workflow
 
@@ -205,8 +201,8 @@ closure rules.
   and `cargo` for `packages/rust/`
 - `make build` needs a Go toolchain on `PATH`: `package-data` runs `gofmt` on the generated `data_units.go`. It does
   not need a Rust toolchain: the generated `data_units.rs` is excluded from rustfmt
-- The pre-commit `build` hook fires on any change under `prices/` and rewrites **fourteen** paths:
-  `prices/providers/.schema.json`, the four `prices/new_data/v2/*` files, `data.py`, `data_units.py`,
+- The pre-commit `build` hook fires on any change under `prices/` and rewrites **eighteen** paths:
+  `prices/providers/.schema.json`, four v2 files, four v3 files, `data.py`, `data_units.py`,
   `data.ts`, `dataUnits.ts`, `packages/go/internal/data/prices.json`, `packages/go/data_units.go`,
   `packages/rust/data/prices.json`, `packages/rust/src/data_units.rs`, plus `README.md` (provider list). Your first
   `git commit` will abort after it rewrites them — re-stage the regenerated files and commit again. Never reach
