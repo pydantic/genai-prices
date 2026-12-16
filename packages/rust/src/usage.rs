@@ -6,10 +6,9 @@ use crate::units::registered_usage_key;
 
 /// Identifies a value reported by a provider, such as `input_tokens`.
 ///
-/// Every registered unit has an associated constant, e.g. [`UsageKey::INPUT_TOKENS`]. Keys built with
-/// [`From`] reuse the constant's static string when the key is registered, so they do not allocate. Keys
-/// that are not registered are reported in [`PriceCalculation::warnings`](crate::PriceCalculation::warnings)
-/// instead of being priced.
+/// Each bundled unit has a constant, e.g. [`UsageKey::INPUT_TOKENS`]. Keys built with [`From`] reuse
+/// the static string for bundled units. You can also pass the name of a unit from a v3 feed as a
+/// string. The calculator reports unsupported keys in [`PriceCalculation::warnings`](crate::PriceCalculation::warnings).
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct UsageKey(Cow<'static, str>);
 
