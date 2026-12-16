@@ -30968,6 +30968,13 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='perplexity/hydra-1-flash',
+                match=ClauseEquals(equals='perplexity/hydra-1-flash'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
                 id='perplexity/kimi-k3',
                 match=ClauseEquals(equals='perplexity/kimi-k3'),
                 prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('15')),

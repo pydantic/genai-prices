@@ -467,7 +467,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: global.anthropic.claude-sonnet-4-5-20250929-v1:0
     canonical_model: anthropic/claude-sonnet-4-5
@@ -1506,7 +1506,7 @@ models:
       cache_write_mtok: 1
       cache_read_mtok: 0.08
       output_mtok: 4
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-5-sonnet-20240620-v1:0
     canonical_model: anthropic/claude-3-5-sonnet
@@ -1517,7 +1517,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-5-sonnet-20241022-v2:0
     canonical_model: anthropic/claude-3-5-sonnet
@@ -1528,7 +1528,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-7-sonnet-20250219-v1:0
     canonical_model: anthropic/claude-3-7-sonnet-latest
@@ -1539,7 +1539,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-haiku-20240307-v1:0
     canonical_model: anthropic/claude-3-haiku
@@ -1548,7 +1548,7 @@ models:
     prices:
       input_mtok: 0.25
       output_mtok: 1.25
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-opus-20240229-v1:0
     canonical_model: anthropic/claude-3-opus-latest
@@ -1557,7 +1557,7 @@ models:
     prices:
       input_mtok: 15
       output_mtok: 75
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-3-sonnet-20240229-v1:0
     canonical_model: anthropic/claude-3-sonnet
@@ -1568,7 +1568,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-fable-5-1-v1:0
     canonical_model: anthropic/claude-fable-5-1
@@ -1787,7 +1787,7 @@ models:
       cache_write_mtok: 18.75
       cache_read_mtok: 1.5
       output_mtok: 75
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-opus-4-5-v1:0
     canonical_model: anthropic/claude-opus-4-5
@@ -1952,7 +1952,7 @@ models:
       cache_write_mtok: 3.75
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-16
+    prices_checked: 2026-10-19
 
   - id: regional.anthropic.claude-sonnet-4-5-20250929-v1:0
     canonical_model: anthropic/claude-sonnet-4-5

@@ -55375,6 +55375,17 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'perplexity/hydra-1-flash',
+        match: {
+          equals: 'perplexity/hydra-1-flash',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.03,
+          output_mtok: 0.5,
+        },
+      },
+      {
         id: 'perplexity/kimi-k3',
         match: {
           equals: 'perplexity/kimi-k3',
