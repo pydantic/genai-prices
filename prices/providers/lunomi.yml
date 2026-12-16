@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=.schema.json
+name: Lunomi
+id: lunomi
+pricing_urls:
+  - https://lunomi.io/pricing
+  - https://lunomi.io/docs
+api_pattern: 'https://api\.lunomi\.io(?:/|$)'
+price_comments: >-
+  Standard Lunomi pricing verified against https://lunomi.io/pricing on 2026-12-11.
+  Prompt caching is automatic with no cache write charge.
+extractors:
+  - api_flavor: chat
+    root: usage
+    mappings:
+      - path: prompt_tokens
+        dest: input_tokens
+      - path: [prompt_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [completion_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: completion_tokens
+        dest: output_tokens
+
+  - api_flavor: responses
+    root: usage
+    mappings:
+      - path: input_tokens
+        dest: input_tokens
+      - path: [input_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: [output_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: output_tokens
+        dest: output_tokens
+
+models:
+  - id: deepseek-v4.1-flash-uncensored
+    name: DeepSeek V4.1 Flash Uncensored
+    description: >-
+      Uncensored DeepSeek V4.1 Flash with 1M-token context and automatic prompt caching.
+    match:
+      or:
+        - equals: deepseek-v4.1-flash-uncensored
+        - equals: deepseek-v4.1-flash-uncensored-nothink
+    context_window: 1048576
+    prices_checked: 2026-12-11
+    prices:
+      input_mtok: 0.18
+      cache_read_mtok: 0.035
+      output_mtok: 0.75
+
+  - id: qwen4-35b-a3b-uncensored
+    name: Qwen4 35B A3B Uncensored
+    description: >-
+      Uncensored Qwen4 35B A3B (EVM security specialist) with 1M-token context and automatic
+      prompt caching.
+    match:
+      or:
+        - equals: qwen4-35b-a3b-uncensored
+        - equals: qwen4-35b-a3b-uncensored-nothink
+        - equals: web3-skeptic
+        - equals: web3-skeptic-nothink
+        - equals: web3-poc
+        - equals: web3-poc-nothink
+    context_window: 1048576
+    prices_checked: 2026-12-11
+    prices:
+      input_mtok: 0.09
+      cache_read_mtok: 0.019
+      output_mtok: 0.40
