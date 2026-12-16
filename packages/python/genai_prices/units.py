@@ -66,6 +66,11 @@ class UnitRegistry:
         self._reported_usage_keys_in_order = tuple(usage_key for usage_key in units if usage_key != 'requests')
         self._reported_usage_keys = frozenset(self._reported_usage_keys_in_order)
 
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, UnitRegistry):
+            return NotImplemented
+        return self.units == other.units
+
     def __reduce__(self) -> tuple[type[UnitRegistry], tuple[Mapping[str, Mapping[str, object]]]]:
         """Let pickle and deepcopy reconstruct the read-only mappings and indexes from plain definitions."""
         definitions = {

@@ -164,7 +164,7 @@ def test_copy_fetched_snapshot(monkeypatch: pytest.MonkeyPatch, payload: bytes) 
 
     for restored in (deepcopy(original), pickle.loads(pickle.dumps(original))):
         assert isinstance(restored, data_snapshot.DataSnapshot)
-        assert restored.providers == original.providers
+        assert restored == original
         assert restored.providers[0] is not original.providers[0]
         data_snapshot.set_custom_snapshot(restored)
         if payload == V3_PAYLOAD:

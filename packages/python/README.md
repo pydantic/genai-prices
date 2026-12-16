@@ -227,7 +227,8 @@ without a package upgrade.
 - custom URLs can still serve v2 provider arrays, which contain no unit definitions. Use a trusted source for
   v3 because Python relies on the publisher to validate unit definitions.
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
-  `304 Not Modified` and the prices already in use stay in place
+  `304 Not Modified` and the prices already in use stay in place. If you override `fetch()`, use `copy.deepcopy()` before making
+  changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
 - a failed download keeps the prices already in use; there is no fallback URL
 
 By default `UpdatePrices` downloads price data immediately after it's started in the background, then every hour after that.
