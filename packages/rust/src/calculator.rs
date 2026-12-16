@@ -159,7 +159,7 @@ impl Calculator {
     }
 
     /// The prices for `timestamp` with any matching request-specific variants applied, plus the price keys this
-    /// release cannot price.
+    /// calculator cannot price.
     ///
     /// Variants belong to the provider that defines them, so a model found through a fallback provider is
     /// priced at its standard rates. Each price key takes the value from the first active matching variant.
