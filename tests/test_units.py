@@ -354,6 +354,13 @@ def test_generated_unit_modules_contain_only_raw_data_types() -> None:
     assert 'UnitRegistry' not in Path('packages/js/src/dataUnits.ts').read_text()
 
 
+def test_unit_registry_equality_uses_definitions_regardless_of_order() -> None:
+    registry = UnitRegistry(unit_data)
+    assert registry == UnitRegistry(dict(reversed(unit_data.items())))
+    assert registry != UnitRegistry({**unit_data, 'requests': {**unit_data['requests'], 'per': 1}})
+    assert registry != registry.units
+
+
 def test_unit_registry_indexes_bundled_units() -> None:
     registry = UnitRegistry(unit_data)
 
