@@ -1,0 +1,25 @@
+packages/js/src/api.ts
+  s_ccbdf5043d38dc::t_8c4d2c01fc3210 16,66
+packages/js/src/__tests__/providerActivation.test.ts
+  s_ccbdf5043d38dc::t_f81ae70b24ef63 14,22,53-69,251-254,256
+  s_ccbdf5043d38dc::t_8c4d2c01fc3210 26,38,255
+  s_ccbdf5043d38dc::t_f17f9a6ef656ae 257
+packages/js/src/units.ts
+  s_ccbdf5043d38dc::t_8c4d2c01fc3210 95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f2ec73ccf05caa47073b4e634db4addad0f2691",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
