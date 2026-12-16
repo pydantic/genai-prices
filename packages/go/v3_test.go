@@ -72,13 +72,24 @@ func TestDownloadedUnitsAreLocalToCalculator(t *testing.T) {
 		t.Fatal(err)
 	}
 	skipped, err := legacy.ExtractUsage(request)
-	if err != nil || len(skipped.Usage) != 0 || len(skipped.Warnings) != 1 || !strings.Contains(skipped.Warnings[0], "remote_events") {
+	if err != nil || len(skipped.Usage) != 0 || len(skipped.Warnings) != 1 {
 		t.Fatalf("v2 extraction = %+v, err = %v", skipped, err)
 	}
 	price, err := legacy.Calculate(fast)
-	if err != nil || price.TotalPrice != 0 || len(price.Warnings) != 2 || !strings.Contains(price.Warnings[0], "remote_events") || !strings.Contains(price.Warnings[1], "remote_events_kcount") {
+	if err != nil || price.TotalPrice != 0 || len(price.Warnings) != 2 {
 		t.Fatalf("v2 price = %+v, err = %v", price, err)
 	}
+	checkWarning := func(warning, key string) {
+		t.Helper()
+		for _, term := range []string{key, "v3", "upgrade", "inaccurate"} {
+			if !strings.Contains(warning, term) {
+				t.Errorf("warning %q missing %q", warning, term)
+			}
+		}
+	}
+	checkWarning(skipped.Warnings[0], "remote_events")
+	checkWarning(price.Warnings[0], "remote_events")
+	checkWarning(price.Warnings[1], "remote_events_kcount")
 	checkPrice()
 	invalid, err := genai_prices.NewCalculatorFromJSON([]byte(`{"providers":[],"units":{"broken":{"per":0,"dimensions":{"family":"broken"}}}}`))
 	if invalid != nil || !errors.Is(err, genai_prices.ErrInvalidData) {
