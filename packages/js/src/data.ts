@@ -7168,6 +7168,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'inkling-2-small',
+        name: 'Inkling 2 Small',
+        match: {
+          equals: 'inkling-2-small',
+        },
+        context_window: 262144,
+        prices: {
+          input_mtok: 0.19,
+          output_mtok: 1.5,
+        },
+      },
+      {
         id: 'llama-3.3-70b',
         name: 'Llama 3.3 70B',
         description:

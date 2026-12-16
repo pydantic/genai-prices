@@ -4149,6 +4149,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.35'), output_mtok=Decimal('0.75')),
             ),
             ModelInfo(
+                id='inkling-2-small',
+                match=ClauseEquals(equals='inkling-2-small'),
+                name='Inkling 2 Small',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.19'), output_mtok=Decimal('1.5')),
+            ),
+            ModelInfo(
                 id='llama-3.3-70b',
                 match=ClauseOr(
                     or_=[
