@@ -1,0 +1,21 @@
+packages/rust/src/units.rs
+  s_ccbdf5043d38dc::t_2d1f25abd070f4 11,13,34-41,43-45,48-49,61-63,76-87,89,91,95-96,111-113,119,123,125-126,131-132,144,219,237,242,252,335,340,392
+packages/rust/src/calculator.rs
+  s_ccbdf5043d38dc::t_2d1f25abd070f4 3,28,62-63,85,94,101,175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54d12ed93f5c8503fcec56d7c9cf642e53761791",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
