@@ -1,0 +1,28 @@
+packages/python/genai_prices/units.py
+  s_dca356d4ccfe15::t_1dba53fa90c42b 150-153
+packages/python/genai_prices/update_prices.py
+  s_dca356d4ccfe15::t_1dba53fa90c42b 140-143
+tests/test_update_prices.py
+  s_dca356d4ccfe15::t_1dba53fa90c42b 218-240
+  s_dca356d4ccfe15::t_d0c6503ed52e76 241-242
+specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md
+  s_dca356d4ccfe15::t_1dba53fa90c42b 98
+packages/python/genai_prices/data_snapshot.py
+  s_dca356d4ccfe15::t_1dba53fa90c42b 11,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8280fa6ecc24d6c9046936bd1bed6b259d63272",
+  "prompts": {},
+  "sessions": {
+    "s_dca356d4ccfe15": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a34-d5ef-7302-a859-357a9dcdc740",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
