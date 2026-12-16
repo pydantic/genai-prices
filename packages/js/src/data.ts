@@ -55307,6 +55307,15 @@ export const data: Provider[] = [
     ],
     models: [
       {
+        id: 'guardian-1-decider',
+        match: {
+          equals: 'guardian-1-decider',
+        },
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
+      {
         id: 'llama-3.1-sonar-large-128k-online',
         name: 'Llama 3.1 Sonar 70B Online',
         description:
