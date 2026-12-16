@@ -55049,6 +55049,42 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'Qwen3Guard-Gen-0.6B',
+        name: 'Qwen3Guard-Gen-0.6B',
+        match: {
+          or: [
+            {
+              equals: 'Qwen3Guard-Gen-0.6B',
+            },
+            {
+              equals: 'qwen3guard-gen-0.6b',
+            },
+          ],
+        },
+        context_window: 32768,
+        prices: {
+          input_mtok: 0.01,
+        },
+      },
+      {
+        id: 'Qwen3Guard-Gen-8B',
+        name: 'Qwen3Guard-Gen-8B',
+        match: {
+          or: [
+            {
+              equals: 'Qwen3Guard-Gen-8B',
+            },
+            {
+              equals: 'qwen3guard-gen-8b',
+            },
+          ],
+        },
+        context_window: 32768,
+        prices: {
+          input_mtok: 0.12,
+        },
+      },
+      {
         id: 'bge-base-en-v1.5',
         name: 'bge-base-en-v1.5',
         match: {

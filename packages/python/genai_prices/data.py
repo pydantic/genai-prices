@@ -30778,6 +30778,24 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.47'), output_mtok=Decimal('3.19')),
             ),
             ModelInfo(
+                id='Qwen3Guard-Gen-0.6B',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='Qwen3Guard-Gen-0.6B'), ClauseEquals(equals='qwen3guard-gen-0.6b')]
+                ),
+                name='Qwen3Guard-Gen-0.6B',
+                context_window=32768,
+                prices=ModelPrice(input_mtok=Decimal('0.01')),
+            ),
+            ModelInfo(
+                id='Qwen3Guard-Gen-8B',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='Qwen3Guard-Gen-8B'), ClauseEquals(equals='qwen3guard-gen-8b')]
+                ),
+                name='Qwen3Guard-Gen-8B',
+                context_window=32768,
+                prices=ModelPrice(input_mtok=Decimal('0.12')),
+            ),
+            ModelInfo(
                 id='bge-base-en-v1.5',
                 match=ClauseEquals(equals='bge-base-en-v1.5'),
                 name='bge-base-en-v1.5',
