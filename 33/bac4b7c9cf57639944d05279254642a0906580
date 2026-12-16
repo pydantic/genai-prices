@@ -1,0 +1,22 @@
+packages/js/src/__tests__/cli.test.ts
+  s_e625c4f6be313f::t_13f35161ebed1f 175
+  s_e625c4f6be313f::t_164ae9819a001d 1,173-174,176-190,216-218
+packages/js/src/cli.ts
+  s_e625c4f6be313f::t_164ae9819a001d 4,74-80,93-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "33bac4b7c9cf57639944d05279254642a0906580",
+  "prompts": {},
+  "sessions": {
+    "s_e625c4f6be313f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b96-a08f-7253-aeb4-70b33ae34cc4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
