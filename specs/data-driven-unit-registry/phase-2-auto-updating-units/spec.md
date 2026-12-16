@@ -52,7 +52,7 @@ Use the existing failure path for errors that surface while decoding the payload
 In Python, `UpdatePrices.fetch()` carries the registry with the snapshot. The downloaded units become active when the updater or caller installs it with `set_custom_snapshot(snapshot)`. Clearing the custom snapshot restores bundled providers and units. In JavaScript, the storage factory's `setProviderData` accepts either shape directly or through a promise. Existing update ordering applies to the whole pair. A superseded download cannot replace either part. `waitForUpdate()` continues to return the active providers on success.
 
 **Preserve the whole download when caching or customizing JavaScript prices.** _(from "Python and JavaScript activate the pair")_
-Show how to modify the provider list inside a v3 object while keeping its units. The Node and browser examples cache the original download. The CLI accepts both shapes for `list` and `calc` with `--auto-update`. Ship this support with the existing v2 URL before changing the factory's default. Document the shape change for callers that inspect the response themselves.
+Show how to modify the provider list inside a v3 object while keeping its units. The Node and browser examples cache the original download. The CLI accepts both shapes for `list` and `calc` with `--auto-update`. Ship this support with the existing `/v1/prices` URL (v2 array format) before changing the factory's default. Document the shape change for callers that inspect the response themselves.
 
 **Go and Rust bind the pair to the calculator constructed from the supplied JSON.** _(from "Use the providers and registry")_
 Callers pass either shape to `NewCalculatorFromJSON` or `Calculator::from_json` and choose when to replace their calculator.
