@@ -183,7 +183,7 @@ pub(crate) struct PriceSet<'a> {
 }
 
 impl<'a> PriceSet<'a> {
-    /// The registered prices in `prices`; keys this release does not know are left out.
+    /// The registered prices in `prices`; keys the registry does not know are left out.
     pub(crate) fn new(prices: &'a ModelPrice, registry: &Registry) -> Self {
         let mut set = Self { prices: registry.unit_map(None) };
         for (key, price) in prices {
@@ -409,7 +409,10 @@ pub(crate) fn calculate_model_price(usage: &Usage, prices: &PriceSet<'_>, regist
     Ok(result)
 }
 
-/// Warnings for usage and price keys that this release does not know how to price. `unknown_price_keys` may
+pub(crate) const UNIT_ADVICE: &str = "Affected estimates may be inaccurate. Check custom keys for typos or load a v3 pricing feed. \
+    If the unit is still unsupported, upgrade genai-prices.";
+
+/// Warnings for usage and price keys that this calculator does not know how to price. `unknown_price_keys` may
 /// repeat keys and be unordered. Nothing is allocated when there is nothing to report.
 pub(crate) fn calculation_warnings(
     usage: &Usage,
@@ -420,12 +423,18 @@ pub(crate) fn calculation_warnings(
     let mut usage_keys = usage.keys().map(UsageKey::as_str).filter(|key| !registry.is_reported(key)).peekable();
     if usage_keys.peek().is_some() {
         let usage_keys: Vec<&str> = usage_keys.collect();
-        warnings.push(format!("Unsupported usage key for standard pricing: {}", usage_keys.join(", ")));
+        warnings.push(format!(
+            "Unsupported usage key for standard pricing: {}. Pricing ignores this usage. {UNIT_ADVICE}",
+            usage_keys.join(", ")
+        ));
     }
     if !unknown_price_keys.is_empty() {
         unknown_price_keys.sort_unstable();
         unknown_price_keys.dedup();
-        warnings.push(format!("Unsupported price key for standard pricing: {}", unknown_price_keys.join(", ")));
+        warnings.push(format!(
+            "Unsupported price key for standard pricing: {}. Pricing skips these rates. {UNIT_ADVICE}",
+            unknown_price_keys.join(", ")
+        ));
     }
     warnings
 }
