@@ -8,9 +8,9 @@
 //! Everything a calculation needs about units is precomputed here, and per-unit state during a calculation
 //! fits on the stack for the bundled registry. Larger registries can spill to the heap.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 
 use smallvec::SmallVec;
 
@@ -31,19 +31,22 @@ pub(crate) struct UnitDef {
     pub(crate) dimensions: &'static [(&'static str, &'static str)],
 }
 
-impl UnitDef {
-    pub(crate) fn dimension(&self, name: &str) -> Option<&'static str> {
-        self.dimensions.iter().find(|(key, _)| *key == name).map(|(_, value)| *value)
+/// A registry owns its definitions, including names absent from the generated constants.
+#[derive(Debug)]
+pub(crate) struct Unit {
+    pub(crate) usage_key: String,
+    pub(crate) price_key: String,
+    pub(crate) per: f64,
+    pub(crate) dimensions: BTreeMap<String, String>,
+}
+
+impl Unit {
+    fn is_subset_of(&self, descendant: &Self) -> bool {
+        self.dimensions.iter().all(|(key, value)| descendant.dimensions.get(key) == Some(value))
     }
 
-    /// Whether every dimension of `self` is also a dimension of `descendant`.
-    fn is_subset_of(&self, descendant: &UnitDef) -> bool {
-        self.dimensions.iter().all(|(key, value)| descendant.dimension(key) == Some(value))
-    }
-
-    /// Whether no dimension is set to different values by `self` and `other`.
-    fn is_compatible(&self, other: &UnitDef) -> bool {
-        self.dimensions.iter().all(|(key, value)| other.dimension(key).is_none_or(|other| other == *value))
+    fn is_compatible(&self, other: &Self) -> bool {
+        self.dimensions.iter().all(|(key, value)| other.dimensions.get(key).is_none_or(|other| other == value))
     }
 }
 
@@ -55,9 +58,9 @@ type UnitMap<T> = SmallVec<[T; UNIT_COUNT]>;
 
 #[derive(Debug)]
 pub(crate) struct Registry {
-    units: &'static [UnitDef],
-    by_usage_key: HashMap<&'static str, UnitId>,
-    by_price_key: HashMap<&'static str, UnitId>,
+    units: Vec<Unit>,
+    by_usage_key: HashMap<String, UnitId>,
+    by_price_key: HashMap<String, UnitId>,
     requests: Option<UnitId>,
     input_tokens: Option<UnitId>,
     /// `ancestors[unit][candidate]` is true when `candidate` is a strict ancestor of `unit`.
@@ -70,17 +73,27 @@ pub(crate) struct Registry {
     decomposition_order: Vec<UnitId>,
 }
 
-pub(crate) static BUNDLED_REGISTRY: LazyLock<Registry> = LazyLock::new(|| Registry::new(&BUNDLED_UNITS));
+pub(crate) static BUNDLED_REGISTRY: LazyLock<Arc<Registry>> = LazyLock::new(|| {
+    let units = BUNDLED_UNITS
+        .iter()
+        .map(|unit| Unit {
+            usage_key: unit.usage_key.to_owned(),
+            price_key: unit.price_key.to_owned(),
+            per: unit.per,
+            dimensions: unit.dimensions.iter().map(|&(key, value)| (key.to_owned(), value.to_owned())).collect(),
+        })
+        .collect();
+    Arc::new(Registry::new(units))
+});
 
-/// The static string of a registered usage key, so keys built from strings need not allocate.
+/// Reuse static strings for bundled names. Other names are owned by the usage value.
 pub(crate) fn registered_usage_key(key: &str) -> Option<&'static str> {
-    let registry = &*BUNDLED_REGISTRY;
-    registry.by_usage_key(key).map(|id| registry.unit(id).usage_key)
+    BUNDLED_REGISTRY.by_usage_key(key).map(|id| BUNDLED_UNITS[id].usage_key)
 }
 
 impl Registry {
-    fn new(units: &'static [UnitDef]) -> Self {
-        let by_dimensions: HashMap<_, _> = units.iter().enumerate().map(|(id, unit)| (unit.dimensions, id)).collect();
+    pub(crate) fn new(units: Vec<Unit>) -> Self {
+        let by_dimensions: HashMap<_, _> = units.iter().enumerate().map(|(id, unit)| (&unit.dimensions, id)).collect();
         let ancestors = units
             .iter()
             .enumerate()
@@ -95,28 +108,28 @@ impl Registry {
                         if !left.is_compatible(right) {
                             return None;
                         }
-                        let mut dimensions = left.dimensions.to_vec();
-                        dimensions.extend(right.dimensions.iter().filter(|(key, _)| left.dimension(key).is_none()));
-                        dimensions.sort_unstable();
-                        by_dimensions.get(dimensions.as_slice()).copied()
+                        let mut dimensions = left.dimensions.clone();
+                        dimensions.extend(right.dimensions.clone());
+                        by_dimensions.get(&dimensions).copied()
                     })
                     .collect()
             })
             .collect();
         let mut price_order: Vec<UnitId> = (0..units.len()).collect();
-        price_order.sort_by_key(|&id| units[id].price_key);
+        price_order.sort_by(|&a, &b| units[a].price_key.cmp(&units[b].price_key));
         let mut decomposition_order: Vec<UnitId> = (0..units.len()).collect();
         decomposition_order.sort_by(|&left, &right| {
             let (left, right) = (&units[left], &units[right]);
-            right.dimensions.len().cmp(&left.dimensions.len()).then_with(|| left.usage_key.cmp(right.usage_key))
+            right.dimensions.len().cmp(&left.dimensions.len()).then_with(|| left.usage_key.cmp(&right.usage_key))
         });
-        let by_usage_key: HashMap<_, _> = units.iter().enumerate().map(|(id, unit)| (unit.usage_key, id)).collect();
+        let by_usage_key: HashMap<_, _> =
+            units.iter().enumerate().map(|(id, unit)| (unit.usage_key.clone(), id)).collect();
         Self {
-            units,
             requests: by_usage_key.get(REQUESTS).copied(),
             input_tokens: by_usage_key.get(UsageKey::INPUT_TOKENS.as_str()).copied(),
             by_usage_key,
-            by_price_key: units.iter().enumerate().map(|(id, unit)| (unit.price_key, id)).collect(),
+            by_price_key: units.iter().enumerate().map(|(id, unit)| (unit.price_key.clone(), id)).collect(),
+            units,
             ancestors,
             joins,
             price_order,
@@ -128,7 +141,7 @@ impl Registry {
         SmallVec::from_elem(value, self.units.len())
     }
 
-    pub(crate) fn unit(&self, id: UnitId) -> &'static UnitDef {
+    pub(crate) fn unit(&self, id: UnitId) -> &Unit {
         &self.units[id]
     }
 
@@ -203,7 +216,7 @@ pub(crate) fn validate_model_price(prices: &ModelPrice, registry: &Registry) -> 
 /// Checks that a set of prices covers the ancestors and joins of every priced unit.
 pub(crate) fn validate_price_set(prices: &PriceSet<'_>, registry: &Registry) -> Result<(), String> {
     for (unit, price) in prices.iter(registry) {
-        price.validate(registry.unit(unit).price_key)?;
+        price.validate(&registry.unit(unit).price_key)?;
     }
     for (unit, _) in prices.iter(registry) {
         for ancestor in (0..registry.units.len()).filter(|&candidate| registry.is_ancestor(candidate, unit)) {
@@ -221,12 +234,12 @@ pub(crate) fn validate_price_set(prices: &PriceSet<'_>, registry: &Registry) -> 
             if !registry.compatible(left, right) {
                 continue;
             }
-            let (left_key, right_key) = (registry.unit(left).price_key, registry.unit(right).price_key);
+            let (left_key, right_key) = (&registry.unit(left).price_key, &registry.unit(right).price_key);
             let Some(join) = registry.join(left, right) else {
                 return Err(format!("missing registered join unit for {left_key} and {right_key}"));
             };
             if !prices.contains(join) {
-                let join_key = registry.unit(join).price_key;
+                let join_key = &registry.unit(join).price_key;
                 return Err(format!("missing join price key {join_key} for {left_key} and {right_key}"));
             }
         }
@@ -236,7 +249,7 @@ pub(crate) fn validate_price_set(prices: &PriceSet<'_>, registry: &Registry) -> 
 
 /// Returns the usage value for `unit`, inferring zero only when no reported usage implies otherwise.
 pub(crate) fn usage_value(usage: &Usage, unit: UnitId, registry: &Registry) -> Result<f64> {
-    let key = registry.unit(unit).usage_key;
+    let key = registry.unit(unit).usage_key.as_str();
     if !registry.is_reported(key) {
         return Err(Error::new(ErrorKind::InvalidUsage, format!("unsupported usage key for standard pricing: {key}")));
     }
@@ -319,12 +332,12 @@ fn negative_leaf_error(
     leaf_value: f64,
     registry: &Registry,
 ) -> Error {
-    let unit_key = registry.unit(unit).usage_key;
+    let unit_key = registry.unit(unit).usage_key.as_str();
     let descendants: Vec<(&str, f64)> = priced
         .filter(|&descendant| descendant != unit && registry.unit(unit).is_subset_of(registry.unit(descendant)))
         .filter_map(|descendant| {
             let value = usage_value(usage, descendant, registry).ok().filter(|&value| value > 0.0)?;
-            Some((registry.unit(descendant).usage_key, value))
+            Some((registry.unit(descendant).usage_key.as_str(), value))
         })
         .collect();
     if let Some((key, value)) = descendants.iter().find(|(_, value)| *value > unit_value) {
@@ -376,7 +389,7 @@ pub(crate) fn calculate_model_price(usage: &Usage, prices: &PriceSet<'_>, regist
         let definition = registry.unit(unit);
         let unit_price = rate * count / definition.per;
         validate_number("calculated unit price", unit_price)?;
-        match definition.dimension("direction") {
+        match definition.dimensions.get("direction").map(String::as_str) {
             Some("input") => {
                 result.input += unit_price;
                 validate_number("calculated input price", result.input)?;

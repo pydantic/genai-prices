@@ -1,5 +1,6 @@
 use std::borrow::Cow;
 use std::fmt;
+use std::sync::Arc;
 
 use crate::decode::decode_providers;
 use crate::error::{Error, ErrorKind, Result, validate_number};
@@ -24,7 +25,7 @@ static BUNDLED_CALCULATOR: std::sync::LazyLock<Calculator> = std::sync::LazyLock
 /// across threads behind an [`Arc`](std::sync::Arc).
 pub struct Calculator {
     pub(crate) providers: Vec<Provider>,
-    pub(crate) registry: &'static Registry,
+    pub(crate) registry: Arc<Registry>,
 }
 
 impl fmt::Debug for Calculator {
@@ -58,8 +59,8 @@ impl Calculator {
     ///
     /// Returns an [`ErrorKind::InvalidData`] error if the payload is not valid JSON or fails validation.
     pub fn from_json(data: impl AsRef<[u8]>) -> Result<Self> {
-        let registry = &*BUNDLED_REGISTRY;
-        let providers = decode_providers(data.as_ref(), registry)?;
+        let registry = Arc::clone(&BUNDLED_REGISTRY);
+        let providers = decode_providers(data.as_ref(), &registry)?;
         Ok(Self { providers, registry })
     }
 
@@ -81,7 +82,7 @@ impl Calculator {
         let timestamp = request.timestamp.map_or_else(Timestamp::now, Timestamp::from);
         let (prices, unknown_price_keys) = self.resolve_prices(&matched, selected, timestamp, request);
         if !request.price_context.is_empty() {
-            validate_price_set(&prices, self.registry)
+            validate_price_set(&prices, &self.registry)
                 .map_err(|message| Error::new(ErrorKind::InvalidData, message))?;
         }
         for (key, value) in request.usage {
@@ -90,14 +91,14 @@ impl Calculator {
             }
         }
         let usage = apply_provider_billing(provider, matched.model, request.usage);
-        let calculated = calculate_model_price(&usage, &prices, self.registry)?;
+        let calculated = calculate_model_price(&usage, &prices, &self.registry)?;
         Ok(PriceCalculation {
             input_price: calculated.input,
             output_price: calculated.output,
             total_price: calculated.total,
             provider_id: provider.id.clone(),
             model_id: matched.model.id.clone(),
-            warnings: calculation_warnings(request.usage, unknown_price_keys, self.registry),
+            warnings: calculation_warnings(request.usage, unknown_price_keys, &self.registry),
         })
     }
 
@@ -171,7 +172,7 @@ impl Calculator {
     ) -> (PriceSet<'a>, Vec<&'a str>) {
         let model: &'a Model = matched.model;
         let standard = model.active_price(timestamp);
-        let mut prices = PriceSet::new(standard, self.registry);
+        let mut prices = PriceSet::new(standard, &self.registry);
         let mut unknown: Vec<&str> =
             standard.keys().map(String::as_str).filter(|key| self.registry.by_price_key(key).is_none()).collect();
         if request.price_context.is_empty() || matched.provider != selected {
