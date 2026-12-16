@@ -106,7 +106,10 @@ fn reports_unsupported_usage() {
         &PriceRequest::new("gpt-5", &usage).with_provider_id("openai").with_timestamp(prices_as_of()),
     )
     .unwrap();
-    assert_eq!(calculation.warnings, ["Unsupported usage key for standard pricing: unknown_tokens"]);
+    let [warning] = calculation.warnings.as_slice() else { panic!("expected one warning") };
+    assert!(warning.starts_with("Unsupported usage key for standard pricing: unknown_tokens"));
+    assert!(warning.contains("ignores this usage"));
+    assert!(warning.contains("inaccurate") && warning.contains("v3") && warning.contains("upgrade"));
 }
 
 #[test]

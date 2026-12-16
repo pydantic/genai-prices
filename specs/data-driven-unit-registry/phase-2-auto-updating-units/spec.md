@@ -1,5 +1,7 @@
 # Phase 2: Auto-Updating Units
 
+**Code-level architecture is in [code-spec](code-spec.md).**
+
 **Changes: an installed client can learn a new billable unit from a data update.**
 A provider can start reporting a quantity that the package did not ship with. After a refresh, the client can extract that quantity and calculate its cost without a package upgrade. The unit must be expressible with the [existing registry and pricing rules](../spec.md).
 
@@ -57,17 +59,23 @@ Show how to modify the provider list inside a v3 object while keeping its units.
 **Go and Rust bind the pair to the calculator constructed from the supplied JSON.** _(from "Use the providers and registry")_
 Callers pass either shape to `NewCalculatorFromJSON` or `Calculator::from_json` and choose when to replace their calculator.
 
-**Each Rust calculator interprets its input independently.** _(from "Go and Rust bind the pair", "Read the payload shape independently")_
-An array always uses the crate's bundled units. A v3 object supplies the entire registry for that calculator. Constructing or dropping a calculator must leave every other calculator usable with its own definitions. The caller can discard the JSON bytes after construction. Dropping the last owner frees the downloaded registry.
+**Each Go or Rust calculator interprets its input independently.** _(from "Go and Rust bind the pair", "Read the payload shape independently")_
+An array always uses the package's bundled units. A v3 object supplies the entire registry for that calculator. Constructing or dropping a calculator must leave every other calculator usable with its own definitions. The caller can discard the JSON bytes after construction. In Rust, dropping the last owner frees the downloaded registry.
 
-**Rust must handle more units than the crate shipped.** _(from "Changes: an installed client can learn", "Each Rust calculator")_
+**Rust must handle more units than the crate shipped.** _(from "Changes: an installed client can learn", "Each Go or Rust calculator")_
 Use the calculator's registry for price validation, including standard prices at load time and effective prices after applying variants. Both `extract_usage` and `extract_provider_usage` recognize downloaded destinations. The same names work through `Usage::insert` with string keys. Document how to use the same calculator for extraction and pricing, including `ExtractedUsage::price_request()`.
+
+**Go must recognize downloaded units throughout extraction and pricing.** _(from "Each Go or Rust calculator", "Use the runtime projection")_
+Use the calculator's registry to validate direct and conditional prices at load time and effective prices after applying variants. A downloaded reportable unit works both as an extractor destination and as a `UsageKey` supplied directly in `Usage`. Pricing supplies `requests` itself. Show how to pass the usage, model and provider from `calculator.ExtractUsage` to `calculator.Calculate` on the same calculator.
 
 **Prove each package can extract and price a unit absent from its bundle.** _(from "Use the providers and registry", "Use the runtime projection")_
 Use a synthetic v3 fixture with the unit above, a mapping to `remote_events` and a rate of $2 per thousand. Through the package's normal loading and calculation APIs, 500 events must cost $1 without an unknown-unit warning. After a failed replacement, the same calculation must still work. This needs no new production unit.
 
-**Test Rust with a registry larger than the bundle.** _(from "Rust must handle more units", "Prove each package")_
-Extend the published unit map with `remote_events` for the $1 example. Also check a matching variant at $3 per thousand ($1.50 for 500) and a manually supplied count. Load the same providers as a v2 array alongside it. That calculator must still warn and skip the unknown mapping and rate. Recheck the v3 price after loading the array and after a malformed v3 load returns `ErrorKind::InvalidData`.
+**Test Go and Rust with a registry larger than the bundle.** _(from "Go must recognize downloaded units", "Rust must handle more units", "Prove each package")_
+Extend the published unit map with `remote_events` for the $1 example. Also check a matching variant at $3 per thousand ($1.50 for 500) and a manually supplied count. Load the same providers as a v2 array alongside it. That calculator must still warn and skip the unknown mapping and rate. Recheck the v3 price after loading the array and after a malformed v3 load fails with `ErrInvalidData` in Go or `ErrorKind::InvalidData` in Rust.
+
+**Verify Go checks price coverage against downloaded units.** _(from "Go must recognize downloaded units", "Use the runtime projection")_
+Use a downloaded parent and child with omitted `price_key` fields so their usage names serve as price keys. A rate for the child alone must fail with `ErrInvalidData` at construction for both direct and conditional price tables. If a variant introduces that child rate into an otherwise valid table without the parent, loading succeeds and selecting the variant fails with `ErrInvalidData`.
 
 **Ship publication and client support in independently reviewable PRs.**
 Publish the feeds, schemas and user guidance first, so the data can be checked before any package depends on it. Start client support with Python, then bring JavaScript, Rust and Go to parity one package at a time.
@@ -75,8 +83,8 @@ Publish the feeds, schemas and user guidance first, so the data can be checked b
 **Temporarily let Python opt into reading just the providers from v3.** _(from "Ship publication and client support", "Use the providers and registry")_
 This exception to paired activation isolates the small format change for review. In the first Python PR, accept an array directly or unwrap `providers` and ignore `units` when given an explicit v3 URL. The next Python PR ends the exception by activating downloaded definitions.
 
-**Ship Rust decoding before changing `REMOTE_DATA_URL`.** _(from "Ship publication and client support", "Read the payload shape independently")_
-The crate supplies a URL and callers download the bytes. Keep `/v1/prices` (v2 array) in the PR that adds v3 support. Document opting into a trusted full or slim v3 file, including how to append providers while retaining `units`. Switch the constant separately once the hosted v3 route is live and call out the shape change for callers that inspect the JSON.
+**Ship Go and Rust decoding before changing their URL constants.** _(from "Ship publication and client support", "Read the payload shape independently")_
+Callers download the bytes. Keep Go's `RemoteDataURL` and Rust's `REMOTE_DATA_URL` pointing to `/v1/prices` (v2 array) while adding v3 support. Document opting into a trusted full or slim v3 file, including how to append providers while retaining `units`. Switch each constant separately once the hosted v3 route is live and call out the shape change for callers that inspect the JSON.
 
 **Switch each automatic updater to v3 only once it can activate units and a v3 URL is available.** _(from "Ship publication and client support", "Use the providers and registry", "Keep model and price updates flowing")_
 Give the wrapper its own URL so installed clients that expect an array keep receiving one.
@@ -111,6 +119,9 @@ Keep existing runtime checks intact, including those in the registry and pricing
 **Keep existing Python snapshot customization working.**
 Callers can still modify a fetched snapshot using bundled units before installing it. Fetching alone leaves the active data untouched.
 A manually constructed Python snapshot captures the units active when it is created. Installing it later restores those units even if another update has run in the meantime.
+
+**Preserve the Go API and immutable calculators.**
+`NewCalculator` and the package functions `ExtractUsage` and `Calculate` continue to use bundled data. Keep the generated usage constants and string-based `UsageKey` type. A failed `NewCalculatorFromJSON` returns a nil calculator and an error matching `errors.Is(err, ErrInvalidData)`.
 
 **Preserve the Rust API and the allocation budget for bundled pricing.**
 Keep calculators immutable and `Send + Sync`. Both payload shapes must work with and without the `bundled` feature, which controls embedded providers and convenience functions. The free functions continue to use bundled data. Keep the generated `UsageKey` constants, string serialization and existing allocation counts in [the bundled pricing tests](../../../packages/rust/tests/allocations.rs). Larger registries may require additional storage.

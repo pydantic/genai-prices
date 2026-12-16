@@ -13500,31 +13500,12 @@ providers: list[Provider] = [
                 name='Muse Ember 1.1',
                 context_window=1048576,
                 price_comments='Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
-                prices=[
-                    ConditionalPrice(
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.07'),
-                            cache_read_mtok=Decimal('0.002'),
-                            output_mtok=Decimal('0.35'),
-                            web_searches_kcount=Decimal('2.5'),
-                        )
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 11)),
-                        prices=ModelPrice(
-                            input_mtok=TieredPrices(
-                                base=Decimal('0.1'), tiers=[Tier(start=200000, price=Decimal('0.3'))]
-                            ),
-                            cache_read_mtok=TieredPrices(
-                                base=Decimal('0.004'), tiers=[Tier(start=200000, price=Decimal('0.012'))]
-                            ),
-                            output_mtok=TieredPrices(
-                                base=Decimal('0.5'), tiers=[Tier(start=200000, price=Decimal('1.5'))]
-                            ),
-                            web_searches_kcount=Decimal('2.5'),
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.35'),
+                    web_searches_kcount=Decimal('2.5'),
+                ),
             ),
             ModelInfo(
                 id='muse-spark-1.1',

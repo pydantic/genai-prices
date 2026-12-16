@@ -23501,52 +23501,12 @@ export const data: Provider[] = [
         context_window: 1048576,
         price_comments:
           'Standard mode pricing: $0.07 input, $0.002 cached input, $0.35 output per million tokens, plus $2.50 per 1,000 web search queries. No long-context premium (same rate across the full 1M context window). Free promotional period on Model API runs 2026-12-08 through 2026-12-15 23:59 PT; standard rates apply thereafter and are listed here. https://dev.meta.ai/docs/pricing-rate-limits',
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.07,
-              cache_read_mtok: 0.002,
-              output_mtok: 0.35,
-              web_searches_kcount: 2.5,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-11',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: {
-                base: 0.1,
-                tiers: [
-                  {
-                    start: 200000,
-                    price: 0.3,
-                  },
-                ],
-              },
-              cache_read_mtok: {
-                base: 0.004,
-                tiers: [
-                  {
-                    start: 200000,
-                    price: 0.012,
-                  },
-                ],
-              },
-              output_mtok: {
-                base: 0.5,
-                tiers: [
-                  {
-                    start: 200000,
-                    price: 1.5,
-                  },
-                ],
-              },
-              web_searches_kcount: 2.5,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.07,
+          cache_read_mtok: 0.002,
+          output_mtok: 0.35,
+          web_searches_kcount: 2.5,
+        },
       },
       {
         id: 'muse-spark-1.1',
