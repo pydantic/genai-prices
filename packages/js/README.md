@@ -184,7 +184,7 @@ instead of the default URL. Use a trusted source because the package relies on t
 
 Pass the whole download to `setProviderData`, directly or as a promise. It accepts a v2 provider array or a v3
 object containing `providers` and `units`. If you customize prices or append providers, keep the units with them.
-For example, given a custom `Provider` named `customProvider` in a browser:
+This browser example uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
 
 ```ts
 import { updatePrices, waitForUpdate, type WrappedProviderData } from '@pydantic/genai-prices'
