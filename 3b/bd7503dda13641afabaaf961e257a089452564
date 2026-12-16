@@ -1,0 +1,19 @@
+specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md
+  s_285c1702a61e4f::t_75039ca9af6cd0 69,77-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3bbd7503dda13641afabaaf961e257a089452564",
+  "prompts": {},
+  "sessions": {
+    "s_285c1702a61e4f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f7f-3a58-7671-b89f-ccdf31dd99bd",
+        "model": "unknown"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
