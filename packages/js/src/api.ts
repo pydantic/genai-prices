@@ -4,6 +4,7 @@ import type {
   PriceOptions,
   Provider,
   ProviderDataPayload,
+  ProviderDataValue,
   ProviderFindOptions,
   StorageFactoryParams,
   Usage,
@@ -12,6 +13,7 @@ import type {
 import { data as embeddedData } from './data'
 import { calcPrice as calcPriceInternal, getActiveModelPrice, matchModelWithFallback, matchProvider } from './engine'
 import { utcTimeOfDaySeconds } from './timeOfDay'
+import { bundledRegistry, setActiveRegistry, UnitRegistry } from './units'
 import { validateUsageValue } from './usage'
 import { warnUnsupportedExtractorDestinations } from './validation'
 
@@ -55,13 +57,16 @@ function setProviderData(data: ProviderDataPayload) {
   }
 }
 
-function activateProviderData(data: Provider[]): Provider[] {
-  if (!Array.isArray(data)) {
-    throw new Error('Expected null or Provider[]')
+function activateProviderData(data: NonNullable<ProviderDataValue>): Provider[] {
+  const legacy = Array.isArray(data)
+  if (!legacy && (!isRecord(data) || !Array.isArray(data.providers) || !isRecord(data.units))) {
+    throw new Error('Expected a provider array or a v3 object with units and providers')
   }
 
-  const normalizedData = data.map(normalizeProvider)
-  warnUnsupportedExtractorDestinations(normalizedData)
+  const registry = legacy ? bundledRegistry : new UnitRegistry(data.units)
+  const normalizedData = (legacy ? data : data.providers).map(normalizeProvider)
+  warnUnsupportedExtractorDestinations(normalizedData, registry)
+  setActiveRegistry(registry)
   providerData = normalizedData
   return normalizedData
 }
@@ -96,7 +101,7 @@ function normalizeProvider(provider: Provider): Provider {
  * Convert a wire-format conditional price into the internal discriminated
  * representation `engine.ts` relies on.
  *
- * The wire format (the published v2 feed) identifies a constraint structurally
+ * The wire format (the published v2 and v3 feeds) identifies a constraint structurally
  * (`start_date`, or `start_time`/`end_time`) rather than with the `type`
  * discriminator the internal `ConditionalPrice` uses, so the input's
  * constraint is typed as `unknown` here rather than as the internal union.

@@ -89,10 +89,15 @@ export class UnitRegistry {
   }
 }
 
-const generatedRegistry = new UnitRegistry(unitData)
+export const bundledRegistry = new UnitRegistry(unitData)
+let activeRegistry = bundledRegistry
+
+export function setActiveRegistry(registry: UnitRegistry): void {
+  activeRegistry = registry
+}
 
 export function getActiveRegistry(): UnitRegistry {
-  return generatedRegistry
+  return activeRegistry
 }
 
 function dimensionKey(dimensions: Readonly<Record<string, string>>): string {
