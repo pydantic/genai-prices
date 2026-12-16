@@ -7,7 +7,7 @@ import pickle
 import threading
 import traceback
 from copy import deepcopy
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from decimal import Decimal
 
 import httpx2
@@ -174,6 +174,26 @@ def test_copy_fetched_snapshot(monkeypatch: pytest.MonkeyPatch, payload: bytes) 
             assert calc_price(
                 Usage(input_tokens=1000), 'gpt-4o', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
             ).total_price == Decimal('0.0025')
+
+
+def test_customized_extractor_follows_active_units(monkeypatch: pytest.MonkeyPatch) -> None:
+    _mock_update_prices_get(monkeypatch, V3_PAYLOAD)
+    fetched = UpdatePrices().fetch()
+    assert fetched is not None
+    extractors = fetched.providers[0].extractors
+    assert extractors is not None
+    original = extractors[0]
+    with pytest.warns(UserWarning, match='Unsupported extractor destination for standard extraction: remote_events'):
+        extractors[0] = replace(original, root='custom_usage')
+
+    data_snapshot.set_custom_snapshot(fetched)
+    extracted = genai_prices.extract_usage({'model': 'test', 'custom_usage': {'events': 500}}, provider_id='remote')
+    assert extracted.usage.remote_events == 500
+    assert extracted.calc_price(genai_request_timestamp=PRICES_AS_OF).total_price == Decimal('1')
+
+    data_snapshot.set_custom_snapshot(None)
+    # Even the original extractor must now skip the required path for the downloaded unit.
+    assert original.extract({'usage': {}}) == (None, Usage())
 
 
 def test_v3_units_activate_with_snapshot_and_clear_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
