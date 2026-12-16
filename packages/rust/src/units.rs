@@ -307,7 +307,7 @@ fn leaf_values(prices: &PriceSet<'_>, usage: &Usage, registry: &Registry) -> Res
         let value = usage_value(usage, unit, registry)?;
         // Descendants have strictly more dimensions, so they were computed earlier in this loop.
         let descendant_total: f64 = ordered()
-            .filter(|&descendant| descendant != unit && registry.unit(unit).is_subset_of(registry.unit(descendant)))
+            .filter(|&descendant| registry.is_ancestor(unit, descendant))
             .map(|descendant| leaves[descendant])
             .sum();
         let mut leaf = value - descendant_total;
@@ -334,7 +334,7 @@ fn negative_leaf_error(
 ) -> Error {
     let unit_key = registry.unit(unit).usage_key.as_str();
     let descendants: Vec<(&str, f64)> = priced
-        .filter(|&descendant| descendant != unit && registry.unit(unit).is_subset_of(registry.unit(descendant)))
+        .filter(|&descendant| registry.is_ancestor(unit, descendant))
         .filter_map(|descendant| {
             let value = usage_value(usage, descendant, registry).ok().filter(|&value| value > 0.0)?;
             Some((registry.unit(descendant).usage_key.as_str(), value))
