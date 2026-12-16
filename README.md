@@ -68,7 +68,7 @@ The following providers are currently supported:
 - [Mistral](prices/providers/mistral.yml) - 53 models
 - [Modal](prices/providers/modal.yml) - 18 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
-- [Novita](prices/providers/novita.yml) - 118 models
+- [Novita](prices/providers/novita.yml) - 119 models
 - [OpenAI](prices/providers/openai.yml) - 126 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 978 models

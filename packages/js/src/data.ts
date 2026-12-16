@@ -27795,6 +27795,19 @@ export const data: Provider[] = [
           output_mtok: 1.25,
         },
       },
+      {
+        id: 'zai-org/glm-5.4',
+        name: 'GLM 5.4',
+        match: {
+          equals: 'zai-org/glm-5.4',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
+        },
+      },
     ],
   },
   {

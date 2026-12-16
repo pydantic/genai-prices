@@ -16026,6 +16026,15 @@ providers: list[Provider] = [
                     input_mtok=Decimal('0.37'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('1.25')
                 ),
             ),
+            ModelInfo(
+                id='zai-org/glm-5.4',
+                match=ClauseEquals(equals='zai-org/glm-5.4'),
+                name='GLM 5.4',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                ),
+            ),
         ],
     ),
     Provider(
