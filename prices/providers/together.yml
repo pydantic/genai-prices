@@ -43,7 +43,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.015
       output_mtok: 0.6
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: Nexusflow/NexusRaven-V2-13B
     match:
@@ -161,7 +161,7 @@ models:
     prices:
       input_mtok: 0.17
       output_mtok: 0.25
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: Qwen/Qwen3.6-Plus
     name: Qwen3.6 Plus
@@ -305,7 +305,7 @@ models:
       input_mtok: 0.3
       cache_read_mtok: 0.006
       output_mtok: 1.2
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast
     name: DeepSeek V4.1 Flash 1017 Fast
@@ -316,7 +316,7 @@ models:
       input_mtok: 0.6
       cache_read_mtok: 0.012
       output_mtok: 2.4
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash-1017-spot
     name: DeepSeek V4.1 Flash 1017 Spot
@@ -327,7 +327,18 @@ models:
       input_mtok: 0.2
       cache_read_mtok: 0.004
       output_mtok: 0.8
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
+
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1214
+    name: DeepSeek V4.1 Flash 1214
+    match:
+      equals: deepseek-ai/DeepSeek-V4.1-Flash-1214
+    context_window: 1000000
+    prices:
+      input_mtok: 0.24
+      cache_read_mtok: 0.0048
+      output_mtok: 0.96
+    prices_checked: 2026-12-16
 
   - id: deepseek-ai/deepseek-coder-33b-instruct
     match:
@@ -345,7 +356,7 @@ models:
       input_mtok: 0.6
       cache_read_mtok: 0.06
       output_mtok: 3
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: garage-bAInd/Platypus2-70B-instruct
     match:
@@ -518,7 +529,7 @@ models:
       input_mtok: 0.35
       cache_read_mtok: 0.04
       output_mtok: 1.5
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: meta-models/Muse-Spark-Open-816B-A42B
     name: Muse Spark Open 816B A42B
@@ -529,7 +540,7 @@ models:
       input_mtok: 1.25
       cache_read_mtok: 0.15
       output_mtok: 4.25
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: microsoft/WizardLM-2-8x22B
     match:
@@ -596,7 +607,7 @@ models:
       input_mtok: 3
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: moonshotai/Kimi-K3.1-Pro
     name: Kimi K3.1 Pro
@@ -607,7 +618,7 @@ models:
       input_mtok: 2
       cache_read_mtok: 0.2
       output_mtok: 10
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: nvidia/NVIDIA-Nemotron-3.5-Super-VL
     name: NVIDIA Nemotron 3.5 Super VL
@@ -618,7 +629,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.02
       output_mtok: 0.5
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: openai/gpt-oss-120b
     name: GPT-OSS 120B
@@ -663,7 +674,7 @@ models:
           input_mtok: 0.2
           cache_read_mtok: 0.02
           output_mtok: 0.6
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: snorkelai/Snorkel-Mistral-PairRM-DPO
     match:
@@ -677,7 +688,7 @@ models:
     match:
       equals: stepfun-ai/Step-5
     context_window: 1000000
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
     price_comments: >-
       Rates, API model string and 1M context window from https://www.together.ai/models/step-5 and
       https://www.together.ai/pricing. The serverless catalog (https://docs.together.ai/docs/serverless/models)
@@ -710,7 +721,7 @@ models:
       input_mtok: 0.834
       cache_read_mtok: 0.042
       output_mtok: 2.501
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: thinkingmachines/Inkling
     name: Inkling
@@ -732,7 +743,7 @@ models:
       input_mtok: 0.3
       cache_read_mtok: 0.03
       output_mtok: 1
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: together/Tev1-4B-experimental
     name: Tev1 4B Experimental
@@ -844,7 +855,7 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.26
       output_mtok: 4.4
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: zai-org/GLM-5.3
     name: GLM-5.3
@@ -862,7 +873,7 @@ models:
           input_mtok: 1.26
           cache_read_mtok: 0.234
           output_mtok: 3.96
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: zai-org/GLM-5.3-Flash
     name: GLM-5.3 Flash
@@ -873,7 +884,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
-    prices_checked: 2026-12-15
+    prices_checked: 2026-12-16
 
   - id: zero-one-ai/Yi-34B
     match:

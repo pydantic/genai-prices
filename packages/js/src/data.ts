@@ -58193,6 +58193,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.24,
+          cache_read_mtok: 0.0048,
+          output_mtok: 0.96,
+        },
+      },
+      {
         id: 'deepseek-ai/deepseek-coder-33b-instruct',
         match: {
           equals: 'deepseek-ai/deepseek-coder-33b-instruct',

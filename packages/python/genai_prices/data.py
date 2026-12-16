@@ -32639,6 +32639,15 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.24'), cache_read_mtok=Decimal('0.0048'), output_mtok=Decimal('0.96')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',
                 match=ClauseEquals(equals='deepseek-ai/deepseek-coder-33b-instruct'),
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('0.8')),
