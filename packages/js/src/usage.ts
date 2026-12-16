@@ -1,6 +1,6 @@
 import type { UnitDef, Usage } from './types'
 
-import { getActiveRegistry, isCompatible, UnitRegistry } from './units'
+import { getActiveRegistry, isCompatible, UNIT_ADVICE, UnitRegistry } from './units'
 
 export type NormalizedUsage = Usage
 
@@ -15,7 +15,9 @@ export function warnUnsupportedUsageKeys(usage: Usage, registry: UnitRegistry = 
     const warned = previouslyWarned ?? new Set<string>()
     for (const usageKey of unsupportedUsageKeys) warned.add(usageKey)
     warnedUsageKeys.set(usage, warned)
-    console.warn(`Unsupported usage key for standard pricing: ${unsupportedUsageKeys.join(', ')}`)
+    console.warn(
+      `Unsupported usage key for standard pricing: ${unsupportedUsageKeys.join(', ')}. Pricing ignores this usage, so the estimated cost may be inaccurate. ${UNIT_ADVICE}`
+    )
   }
 }
 
