@@ -11,6 +11,12 @@ import (
 	"github.com/pydantic/genai-prices/packages/go"
 )
 
+func TestRemoteDataURL(t *testing.T) {
+	if genai_prices.RemoteDataURL != "https://genai-prices.pydantic.dev/v2/prices" {
+		t.Fatalf("unexpected v3 feed URL: %s", genai_prices.RemoteDataURL)
+	}
+}
+
 func readFeed(t *testing.T, path string) []byte {
 	t.Helper()
 	data, err := os.ReadFile("../../prices/new_data/" + path)
