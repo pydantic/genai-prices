@@ -172,8 +172,8 @@ apply Groq's documented 10-second minimum. A missing or zero duration costs zero
 You can optionally use `updatePrices` to implement logic that can periodically update the data used by `calcPrice`.
 See the `src/examples/browser` directory for an example that implements a local storage-backed auto-update and `src/examples/node-script.ts` for an example of a file-based asynchronous auto-update implementation.
 
-The factory receives `remoteDataUrl`, `https://genai-prices.pydantic.dev/v2/prices`, a service run by Pydantic that
-serves the live `prices/new_data/v3/data.json` published in this repository. In Node, send
+The factory receives `https://genai-prices.pydantic.dev/v2/prices` as `remoteDataUrl`.
+Pydantic hosts the latest pricing data published in this repository. In Node, send
 `User-Agent: genai-prices-js/<version>` with the request so we can count downloads per client. Browsers can't set that
 header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
 none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.

@@ -12,7 +12,7 @@ import (
 	"github.com/dlclark/regexp2"
 )
 
-// RemoteDataURL is the full v3 feed of providers and unit definitions.
+// RemoteDataURL serves the latest pricing data for NewCalculatorFromJSON.
 const RemoteDataURL = "https://genai-prices.pydantic.dev/v2/prices"
 
 var (

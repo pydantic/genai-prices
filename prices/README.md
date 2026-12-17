@@ -2,16 +2,24 @@
 
 ## Download data
 
-The hosted API and the data format have separate version numbers.
+The version in the URL identifies the hosted API route. The version in the repository path
+identifies the file format. The first hosted route already served the second file format,
+so the numbers differ by one.
 
-- Python, JavaScript, Go and Rust point to [`/v2/prices`](https://genai-prices.pydantic.dev/v2/prices),
-  which serves the full **v3 object** with `providers` and `units`.
-- If your client expects a **v2 provider array**, use [`/v1/prices`](https://genai-prices.pydantic.dev/v1/prices).
+| Hosted API route                                                      | File format | JSON response                       |
+| --------------------------------------------------------------------- | ----------- | ----------------------------------- |
+| [`/v2/prices`](https://genai-prices.pydantic.dev/v2/prices) (default) | v3          | Object with `providers` and `units` |
+| [`/v1/prices`](https://genai-prices.pydantic.dev/v1/prices)           | v2          | Provider array only                 |
+
+Python, JavaScript, Go and Rust default to `/v2/prices` for downloads. If your code expects
+a top-level array, use `/v1/prices` or read the `providers` field from the new response.
+
+### Repository files
 
 Each v3 provider array matches its v2 counterpart.
 Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
 
-| Version     | Full                                                                   | Slim                                                                             |
+| File format | Full                                                                   | Slim                                                                             |
 | ----------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | v3          | [Data](new_data/v3/data.json) · [Schema](new_data/v3/data.schema.json) | [Data](new_data/v3/data_slim.json) · [Schema](new_data/v3/data_slim.schema.json) |
 | v2          | [Data](new_data/v2/data.json) · [Schema](new_data/v2/data.schema.json) | [Data](new_data/v2/data_slim.json) · [Schema](new_data/v2/data_slim.schema.json) |
@@ -28,7 +36,7 @@ a missed discount can make it too high. An unknown rate can warn when its price 
 even with zero usage for that unit. Python and JavaScript can warn about an unfamiliar extractor
 destination on each refresh, even for providers you never use. Go and Rust report it when the
 affected extractor runs. Check custom keys for typos. For a newly published unit, upgrade to a
-package that includes it or, once your client supports v3, refresh from v3.
+package that includes it or refresh from `/v2/prices` with a client that supports the v3 file format.
 
 ## DO NOT MOVE PUBLISHED DATA ARTIFACTS!
 
