@@ -1,0 +1,27 @@
+packages/go/README.md
+  s_ccbdf5043d38dc::t_a4302edf7f8779 296
+  s_ccbdf5043d38dc::t_54f7394b811b6b 293-295,298-303,328-330
+packages/js/README.md
+  s_ccbdf5043d38dc::t_a4302edf7f8779 184,215-220,223-224
+  s_ccbdf5043d38dc::t_54f7394b811b6b 172-183,185-190,193,199-200,207,209,211-212,214,221-222,226-230
+packages/rust/README.md
+  s_ccbdf5043d38dc::t_a4302edf7f8779 228
+  s_ccbdf5043d38dc::t_54f7394b811b6b 225-227,230-232,251-253
+  s_ccbdf5043d38dc::t_b52e832a5b3fb2 229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01d583832e0ecaf5e0ef1a6430fa94ae8b7a6c92",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
