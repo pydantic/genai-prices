@@ -156,7 +156,8 @@ func (calculator *Calculator) ExtractUsage(request ExtractRequest) (ExtractedUsa
 		}
 		sort.Strings(destinations)
 		warnings = []string{
-			"Unsupported extractor destination for standard extraction: " + strings.Join(destinations, ", "),
+			"Unsupported extractor destination for standard extraction: " + strings.Join(destinations, ", ") +
+				". Extraction skips these mappings. " + unitAdvice,
 		}
 	}
 	return ExtractedUsage{Usage: usage, Model: modelID, ProviderID: selected.ID, Warnings: warnings}, nil
