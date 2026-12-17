@@ -3851,7 +3851,6 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash'),
                         ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1017'),
-                        ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
                     ]
                 ),
                 name='DeepSeek V4.1 Flash',
@@ -3867,6 +3866,15 @@ providers: list[Provider] = [
                 context_window=1048000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.014'), output_mtok=Decimal('2.4')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('1')
                 ),
             ),
             ModelInfo(
@@ -4072,19 +4080,9 @@ providers: list[Provider] = [
                 name='GLM 5.4',
                 context_window=1048000,
                 price_comments='Rates from https://www.baseten.co/pricing/; context window from https://docs.baseten.co/inference/model-apis/overview.',
-                prices=[
-                    ConditionalPrice(
-                        prices=ModelPrice(
-                            input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
-                        )
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.18'), output_mtok=Decimal('4.4')
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
+                ),
             ),
         ],
     ),

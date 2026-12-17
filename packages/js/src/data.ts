@@ -6717,9 +6717,6 @@ export const data: Provider[] = [
             {
               equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
             },
-            {
-              equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
-            },
           ],
         },
         context_window: 1048000,
@@ -6740,6 +6737,19 @@ export const data: Provider[] = [
           input_mtok: 0.6,
           cache_read_mtok: 0.014,
           output_mtok: 2.4,
+        },
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        },
+        context_window: 1048000,
+        prices: {
+          input_mtok: 0.25,
+          cache_read_mtok: 0.005,
+          output_mtok: 1,
         },
       },
       {
@@ -7051,26 +7061,11 @@ export const data: Provider[] = [
         context_window: 1048000,
         price_comments:
           'Rates from https://www.baseten.co/pricing/; context window from https://docs.baseten.co/inference/model-apis/overview.',
-        prices: [
-          {
-            prices: {
-              input_mtok: 1.4,
-              cache_read_mtok: 0.14,
-              output_mtok: 4.4,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-07',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 1.4,
-              cache_read_mtok: 0.18,
-              output_mtok: 4.4,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.14,
+          output_mtok: 4.4,
+        },
       },
     ],
   },
