@@ -1,0 +1,31 @@
+packages/js/README.md
+  s_ccbdf5043d38dc::t_5e4733701e9ef7 175-180,185-186,195,197
+packages/js/src/__tests__/updatePricesUrl.test.ts
+  s_22be2b1fa79dda::t_d8aaa954174d8e 13
+packages/js/src/api.ts
+  s_22be2b1fa79dda::t_e4b722c9023bc2 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5b3efc27ce97bea77ea0a0d85985caa9ae766ea",
+  "prompts": {},
+  "sessions": {
+    "s_22be2b1fa79dda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2809c-15ea-7711-b557-a123c0753685",
+        "model": "unknown"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    },
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
