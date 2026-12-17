@@ -186,7 +186,7 @@ updatePrices(({ remoteDataUrl, setProviderData }) => {
 })
 await waitForUpdate()
 const result = calcPrice({ input_tokens: 1000 }, 'gpt-5', { providerId: 'openai' })
-console.log(result.total_price)
+console.log(result?.total_price ?? 'No price available')
 ```
 
 `calcPrice` uses the current prices while a download is in progress. If the download fails,
