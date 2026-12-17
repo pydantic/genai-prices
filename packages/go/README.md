@@ -290,12 +290,17 @@ func main() {
 `NewCalculatorFromJSON` creates an immutable snapshot. A failed download or invalid payload cannot replace a
 calculator that your application is already using.
 
-If you change the download URL, use a source you trust. For a smaller download, see the
-[slim pricing data](https://github.com/pydantic/genai-prices/tree/main/prices#download-data).
+`RemoteDataURL` points to `https://genai-prices.pydantic.dev/v2/prices`. To download straight from GitHub,
+use the [full file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
+Use a trusted source if you supply your own URL.
 
-Use the same calculator for extraction and
-pricing. The package-level functions always use bundled data. Replace the price calculation in the download
-example with the following code.
+**If you parse the download yourself**, the response is now an object instead of a provider array.
+Add custom providers to its `providers` array and pass the whole object as JSON to `NewCalculatorFromJSON`.
+Existing arrays still work. If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
+
+Use the same calculator for extraction and pricing. The package-level functions always use bundled data.
+Replace the price calculation in the download example with the following code.
 
 ```go
 extracted, err := calculator.ExtractUsage(genai_prices.ExtractRequest{
@@ -320,12 +325,6 @@ for _, warning := range append(extracted.Warnings, price.Warnings...) {
 fmt.Printf("$%.6f\n", price.TotalPrice)
 ```
 
-Check warnings from both extraction and calculation. A skipped charge or discount can make an estimate
-too low or too high. If a usage key is unfamiliar, check its spelling, refresh prices or upgrade the package.
-
-### If you parse the download yourself
-
-The response from `RemoteDataURL` is now an object instead of a provider array. If you customize
-prices or add providers, edit `providers` and pass the whole object as JSON to `NewCalculatorFromJSON`.
-Existing arrays still work. If your downloader requires an array, use
-`https://genai-prices.pydantic.dev/v1/prices`.
+For manual usage, supply a downloaded name directly, for example `genai_prices.Usage{"remote_events": 500}`
+when the feed defines `remote_events`. Check both warning lists. Skipping an unfamiliar charge can make the
+estimate too low, and missing a discount can make it too high.

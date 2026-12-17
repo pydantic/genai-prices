@@ -222,8 +222,14 @@ println!("${:.6}", price.total_price);
 calculator that your application is already using; share it across threads with an `Arc` and swap it (e.g. with
 `arc-swap`) once a new snapshot loads.
 
-If you change the download URL, use a source you trust. For a smaller download, see the
-[slim pricing data](https://github.com/pydantic/genai-prices/tree/main/prices#download-data).
+[`REMOTE_DATA_URL`] points to `https://genai-prices.pydantic.dev/v2/prices`. To download straight from GitHub,
+use the [full file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
+Use a trusted source if you supply your own URL.
+
+**If you parse the download yourself**, the response is now an object instead of a provider array.
+Add custom providers to its `providers` array and pass the whole object as JSON to `Calculator::from_json`.
+Existing arrays still work. If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
 
 Use the same calculator for extraction and pricing. The free functions always use bundled data.
 
@@ -242,8 +248,9 @@ if let Some(request) = extracted.price_request() {
 # }
 ```
 
-Check warnings from both extraction and calculation. A skipped charge or discount can make an estimate
-too low or too high. If a usage key is unfamiliar, check its spelling, refresh prices or upgrade the package.
+For manually supplied usage, pass a new unit's name as a string, e.g. `usage.insert("remote_events", 500.0)`
+for a feed that defines `remote_events`. Check the `warnings` on extraction and calculation results.
+Skipping an unfamiliar charge or discount can make estimates too low or too high.
 
 If you only ever load data this way, disable the default `bundled` feature to leave the embedded data out of your
 binary:
@@ -251,10 +258,3 @@ binary:
 ```toml
 genai-prices = { version = "...", default-features = false }
 ```
-
-### If you parse the download yourself
-
-The response from `REMOTE_DATA_URL` is now an object instead of a provider array. If you customize
-prices or add providers, edit `providers` and pass the whole object as JSON to `Calculator::from_json`.
-Existing arrays still work. If your downloader requires an array, use
-`https://genai-prices.pydantic.dev/v1/prices`.
