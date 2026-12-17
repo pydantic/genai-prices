@@ -2,9 +2,13 @@
 
 ## Download data
 
-The download URLs in Python, JavaScript, Go and Rust point to the [full v3 feed](https://genai-prices.pydantic.dev/v2/prices),
-an object with both `providers` and `units`. If your client expects a provider array, use the
-[v2 feed](https://genai-prices.pydantic.dev/v1/prices). Each v3 provider array matches its v2 counterpart.
+The hosted API and the data format have separate version numbers.
+
+- Python, JavaScript, Go and Rust point to [`/v2/prices`](https://genai-prices.pydantic.dev/v2/prices),
+  which serves the full **v3 object** with `providers` and `units`.
+- If your client expects a **v2 provider array**, use [`/v1/prices`](https://genai-prices.pydantic.dev/v1/prices).
+
+Each v3 provider array matches its v2 counterpart.
 Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
 
 | Version     | Full                                                                   | Slim                                                                             |
