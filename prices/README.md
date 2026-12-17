@@ -2,17 +2,17 @@
 
 ## Download data
 
-The version in the URL identifies the hosted API route. The version in the repository path
-identifies the file format. The first hosted route already served the second file format,
-so the numbers differ by one.
+The hosted API and the JSON file format are versioned separately. The first API route,
+`/v1/prices`, launched when the file format was already at v2.
 
 | Hosted API route                                                      | File format | JSON response                       |
 | --------------------------------------------------------------------- | ----------- | ----------------------------------- |
 | [`/v2/prices`](https://genai-prices.pydantic.dev/v2/prices) (default) | v3          | Object with `providers` and `units` |
 | [`/v1/prices`](https://genai-prices.pydantic.dev/v1/prices)           | v2          | Provider array only                 |
 
-Python, JavaScript, Go and Rust default to `/v2/prices` for downloads. If your code expects
-a top-level array, use `/v1/prices` or read the `providers` field from the new response.
+The Python and JavaScript updaters use `/v2/prices` by default. Go and Rust expose the same URL
+for use with your own HTTP client. If your code expects a top-level array, use `/v1/prices` or
+read the `providers` field from the new response.
 
 ### Repository files
 

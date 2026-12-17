@@ -187,7 +187,7 @@ Use a trusted source if you supply your own URL.
 Edit its `providers` array and keep the rest of the object intact. Existing cached arrays still work.
 If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
 
-This browser example uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
+Both examples below run in the browser. The first uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
 
 ```ts
 import { updatePrices, waitForUpdate, type WrappedProviderData } from '@pydantic/genai-prices'
