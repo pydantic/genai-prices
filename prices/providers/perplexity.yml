@@ -84,6 +84,7 @@ models:
     match:
       or:
         - equals: guardian-1-decider
+        - equals: perplexity/guardian-1-decider
         # Move these with each release: the pricing page names the model the aliases select.
         - equals: guardian-decider-latest
         - equals: perplexity/guardian-decider-latest

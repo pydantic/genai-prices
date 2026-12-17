@@ -64,9 +64,11 @@ models:
     price_comments: >-
       Released December 16, 2026. TypeSafe's introductory rate is $0.021 per million input tokens
       through December 31, 2026 (UTC); the standard rate of $0.042 starts January 1, 2027 at 00:00 UTC.
-      Output is free. `jev-preview` selects this model. The default context limit is 32k for state plus
-      one question, within the 64k per-request limit; the Danger Zone long-context header raises both
-      to 262k. Refs: https://docs.typesafe.ai/models
+      Output is free. `jev-preview` moved from `jev-1.14.0` to this model when 1.16 launched. Model matches
+      are not date-scoped, so a request naming `jev-preview` before 2026-12-16 also resolves here at the
+      introductory rate. The default context limit is 32k for state plus one question, within the 64k
+      per-request limit; the Danger Zone long-context header raises both to 262k.
+      Refs: https://docs.typesafe.ai/models
     prices:
       - prices:
           input_mtok: 0.021

@@ -110,6 +110,30 @@ func TestVerifiedPriceCheckAdditions(t *testing.T) {
 	}
 }
 
+func TestTypeSafeJev116IntroductoryPriceExpiry(t *testing.T) {
+	for _, tc := range []struct {
+		model, providerID, expectedID string
+		timestamp                     time.Time
+		expected                      float64
+	}{
+		{"jev-1.16.0", "typesafe", "jev-1.16.0", time.Date(2026, 12, 31, 23, 59, 0, 0, time.UTC), 0.021},
+		{"jev-preview", "typesafe", "jev-1.16.0", time.Date(2026, 12, 31, 23, 59, 0, 0, time.UTC), 0.021},
+		{"jev-1.16.0", "typesafe", "jev-1.16.0", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 0.042},
+		{"typesafe/jev-1.16", "openrouter", "typesafe/jev-1.16", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 0.042},
+	} {
+		price, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Model: tc.model, ProviderID: tc.providerID, Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000},
+			Timestamp: tc.timestamp,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if price.ModelID != tc.expectedID || math.Abs(price.TotalPrice-tc.expected) > 1e-9 {
+			t.Fatalf("%s: got %+v, want %s at %v", tc.model, price, tc.expectedID, tc.expected)
+		}
+	}
+}
+
 func TestTypeSafeJevServedIDs(t *testing.T) {
 	var extracted genai_prices.ExtractedUsage
 	for _, flavor := range []string{"systemone", ""} {

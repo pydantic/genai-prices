@@ -30733,6 +30733,7 @@ providers: list[Provider] = [
                 match=ClauseOr(
                     or_=[
                         ClauseEquals(equals='guardian-1-decider'),
+                        ClauseEquals(equals='perplexity/guardian-1-decider'),
                         ClauseEquals(equals='guardian-decider-latest'),
                         ClauseEquals(equals='perplexity/guardian-decider-latest'),
                     ]
@@ -32839,7 +32840,7 @@ providers: list[Provider] = [
                 ),
                 name='Jev 1.16.0',
                 context_window=32000,
-                price_comments="Released December 16, 2026. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC); the standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. `jev-preview` selects this model. The default context limit is 32k for state plus one question, within the 64k per-request limit; the Danger Zone long-context header raises both to 262k. Refs: https://docs.typesafe.ai/models",
+                price_comments="Released December 16, 2026. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC); the standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. `jev-preview` moved from `jev-1.14.0` to this model when 1.16 launched. Model matches are not date-scoped, so a request naming `jev-preview` before 2026-12-16 also resolves here at the introductory rate. The default context limit is 32k for state plus one question, within the 64k per-request limit; the Danger Zone long-context header raises both to 262k. Refs: https://docs.typesafe.ai/models",
                 prices=[
                     ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.021'))),
                     ConditionalPrice(

@@ -63,6 +63,20 @@ it.each([
   expect(price?.total_price).toBe(expectedTotal)
 })
 
+it.each([
+  { expected: 0.021, model: 'jev-1.16.0', providerId: 'typesafe', timestamp: '2026-12-31T23:59:00Z' },
+  { expected: 0.021, model: 'jev-preview', providerId: 'typesafe', timestamp: '2026-12-31T23:59:00Z' },
+  { expected: 0.042, model: 'jev-1.16.0', providerId: 'typesafe', timestamp: '2027-01-01T00:00:00Z' },
+  { expected: 0.042, model: 'typesafe/jev-1.16', providerId: 'openrouter', timestamp: '2027-01-01T00:00:00Z' },
+])('prices Jev 1.16 at $timestamp for $providerId', ({ expected, model, providerId, timestamp }) => {
+  const price = calcPrice({ input_tokens: 1_000_000, output_tokens: 70 }, model, {
+    providerId,
+    timestamp: new Date(timestamp),
+  })
+  expect(price?.model_price.input_mtok).toBe(expected)
+  expect(price?.output_price).toBe(0)
+})
+
 it('prices the dated Grok multi-agent id at its published long-context rate', () => {
   const options = { providerId: 'x-ai', timestamp: new Date('2026-10-17T00:00:00Z') }
   const usage = { input_tokens: 200_000, output_tokens: 1_000_000 }

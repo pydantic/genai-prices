@@ -4542,6 +4542,14 @@ def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
         ('perplexity', 'guardian-1-decider', 'guardian-1-decider', 'Guardian 1 Decider', 262_144, Decimal('0.02')),
         (
             'perplexity',
+            'perplexity/guardian-1-decider',
+            'guardian-1-decider',
+            'Guardian 1 Decider',
+            262_144,
+            Decimal('0.02'),
+        ),
+        (
+            'perplexity',
             'guardian-decider-latest',
             'guardian-1-decider',
             'Guardian 1 Decider',
