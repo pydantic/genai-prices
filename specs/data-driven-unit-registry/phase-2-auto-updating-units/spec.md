@@ -89,7 +89,7 @@ Callers download the bytes. Keep Go's `RemoteDataURL` and Rust's `REMOTE_DATA_UR
 **Switch each automatic updater to v3 only once it can activate units and a v3 URL is available.** _(from "Ship publication and client support", "Use the providers and registry", "Keep model and price updates flowing")_
 Give the wrapper its own URL so installed clients that expect an array keep receiving one.
 
-All four packages shipped support for both formats in 0.4.0. Point their download URLs at `https://genai-prices.pydantic.dev/v2/prices` for the full v3 object. Keep `https://genai-prices.pydantic.dev/v1/prices` serving v2 arrays for installed clients and callers that need the original shape. Downloads remain opt-in.
+All four packages shipped support for both formats in [0.4.0](https://github.com/pydantic/genai-prices/releases/tag/v0.4.0). Point their download URLs at `https://genai-prices.pydantic.dev/v2/prices` for the full v3 object. Keep `https://genai-prices.pydantic.dev/v1/prices` serving v2 arrays for installed clients and callers that need the original shape. Downloads remain opt-in.
 
 Before switching, check both hosted responses and confirm the new feed includes providers and unit definitions. Pin the expected URL in each package's tests without requiring network access in CI.
 
