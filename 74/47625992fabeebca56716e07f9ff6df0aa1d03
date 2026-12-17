@@ -1,0 +1,19 @@
+prices/README.md
+  s_017926808d015d::t_1587cbe33bfe57 5-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7447625992fabeebca56716e07f9ff6df0aa1d03",
+  "prompts": {},
+  "sessions": {
+    "s_017926808d015d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283b7-ff82-7331-8931-f43e50851bd3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
