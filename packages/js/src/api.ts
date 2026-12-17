@@ -17,7 +17,7 @@ import { getActiveRegistry, setActiveRegistry, UnitRegistry } from './units'
 import { validateUsageValue } from './usage'
 import { warnUnsupportedExtractorDestinations } from './validation'
 
-export const REMOTE_DATA_JSON_URL = 'https://genai-prices.pydantic.dev/v1/prices'
+export const REMOTE_DATA_JSON_URL = 'https://genai-prices.pydantic.dev/v2/prices'
 
 let providerData: Provider[] = embeddedData
 let providerDataPromise: Promise<null | Provider[]> = Promise.resolve(embeddedData)
