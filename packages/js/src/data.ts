@@ -24193,6 +24193,78 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'mistral-5-flash',
+        name: 'Mistral 5 Flash',
+        description:
+          'Mistral 5 Flash (NemoChonk Flash, 422B total / 24B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+        match: {
+          or: [
+            {
+              equals: 'mistral-5-flash',
+            },
+            {
+              equals: 'mistral-5-0-flash',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-flash. Batching is listed in the model catalog at the provider-wide 50% discount.',
+        prices: {
+          input_mtok: 0.21,
+          cache_read_mtok: 0.025,
+          output_mtok: 0.6,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.105,
+              cache_read_mtok: 0.0125,
+              output_mtok: 0.3,
+            },
+          },
+        ],
+      },
+      {
+        id: 'mistral-5-nano',
+        name: 'Mistral 5 Nano',
+        description:
+          'Mistral 5 Nano (NemoChonk Nano, 95B total / 6.7B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+        match: {
+          or: [
+            {
+              equals: 'mistral-5-nano',
+            },
+            {
+              equals: 'mistral-5-0-nano',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-nano. Batching is listed in the model catalog at the provider-wide 50% discount.',
+        prices: {
+          input_mtok: 0.105,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.3,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.0525,
+              cache_read_mtok: 0.00625,
+              output_mtok: 0.15,
+            },
+          },
+        ],
+      },
+      {
         id: 'mistral-7b',
         name: 'Mistral 7B',
         match: {
@@ -43118,6 +43190,50 @@ export const data: Provider[] = [
           input_mtok: 0.075,
           cache_read_mtok: 0.0075,
           output_mtok: 0.075,
+        },
+      },
+      {
+        id: 'mistralai/mistral-5-flash',
+        name: 'Mistral 5 Flash',
+        match: {
+          or: [
+            {
+              equals: 'mistralai/mistral-5-flash',
+            },
+            {
+              equals: 'mistralai/mistral-5-flash-20261217',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
+        prices: {
+          input_mtok: 0.105,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.3,
+        },
+      },
+      {
+        id: 'mistralai/mistral-5-nano',
+        name: 'Mistral 5 Nano',
+        match: {
+          or: [
+            {
+              equals: 'mistralai/mistral-5-nano',
+            },
+            {
+              equals: 'mistralai/mistral-5-nano-20261217',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
+        prices: {
+          input_mtok: 0.0525,
+          cache_read_mtok: 0.00625,
+          output_mtok: 0.15,
         },
       },
       {
