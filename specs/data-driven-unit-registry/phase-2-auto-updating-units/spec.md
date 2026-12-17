@@ -84,12 +84,14 @@ Publish the feeds, schemas and user guidance first, so the data can be checked b
 This exception to paired activation isolates the small format change for review. In the first Python PR, accept an array directly or unwrap `providers` and ignore `units` when given an explicit v3 URL. The next Python PR ends the exception by activating downloaded definitions.
 
 **Ship Go and Rust decoding before changing their URL constants.** _(from "Ship publication and client support", "Read the payload shape independently")_
-Callers download the bytes. Keep Go's `RemoteDataURL` and Rust's `REMOTE_DATA_URL` pointing to `/v1/prices` (v2 array) while adding v3 support. Document opting into a trusted full or slim v3 file, including how to append providers while retaining `units`. Switch each constant separately once the hosted v3 route is live and call out the shape change for callers that inspect the JSON.
+Callers download the bytes. Keep Go's `RemoteDataURL` and Rust's `REMOTE_DATA_URL` pointing to `/v1/prices` (v2 array) while adding v3 support. Document opting into a trusted full or slim v3 file, including how to append providers while retaining `units`. Switch both constants with the Python and JavaScript defaults once the hosted v3 route is live. Call out the shape change for callers that inspect the JSON.
 
 **Switch each automatic updater to v3 only once it can activate units and a v3 URL is available.** _(from "Ship publication and client support", "Use the providers and registry", "Keep model and price updates flowing")_
 Give the wrapper its own URL so installed clients that expect an array keep receiving one.
 
-Context: `https://genai-prices.pydantic.dev/v1/prices` serves v2 arrays. The route version and file format version are independent. Publishing the file alone does not create a hosted route.
+All four packages shipped support for both formats in 0.4.0. Point their download URLs at `https://genai-prices.pydantic.dev/v2/prices` for the full v3 object. Keep `https://genai-prices.pydantic.dev/v1/prices` serving v2 arrays for installed clients and callers that need the original shape. Downloads remain opt-in.
+
+Before switching, check both hosted responses and confirm the new feed includes providers and unit definitions. Pin the expected URL in each package's tests without requiring network access in CI.
 
 ---
 
