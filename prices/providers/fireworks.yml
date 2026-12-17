@@ -651,6 +651,16 @@ models:
       cache_read_mtok: 0.06
       output_mtok: 1.20
 
+  - id: minimax-m4
+    name: MiniMax M4
+    match:
+      equals: accounts/fireworks/models/minimax-m4
+    prices:
+      input_mtok: 0.8
+      cache_read_mtok: 0.05
+      output_mtok: 3.1
+    prices_checked: 2026-12-17
+
   - id: muse-spark-open
     name: Muse Spark Open
     match:

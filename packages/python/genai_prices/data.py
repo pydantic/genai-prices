@@ -4080,9 +4080,19 @@ providers: list[Provider] = [
                 name='GLM 5.4',
                 context_window=1048000,
                 price_comments='Rates from https://www.baseten.co/pricing/; context window from https://docs.baseten.co/inference/model-apis/overview.',
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('4.4')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 17)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.18'), output_mtok=Decimal('4.4')
+                        ),
+                    ),
+                ],
             ),
         ],
     ),
@@ -6657,6 +6667,14 @@ providers: list[Provider] = [
                 context_window=524288,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='minimax-m4',
+                match=ClauseEquals(equals='accounts/fireworks/models/minimax-m4'),
+                name='MiniMax M4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
                 ),
             ),
             ModelInfo(

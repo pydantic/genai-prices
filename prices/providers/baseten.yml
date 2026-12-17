@@ -388,6 +388,13 @@ models:
       Rates from https://www.baseten.co/pricing/; context window from
       https://docs.baseten.co/inference/model-apis/overview.
     prices:
-      input_mtok: 1.4
-      cache_read_mtok: 0.14
-      output_mtok: 4.4
+      - prices:
+          input_mtok: 1.4
+          cache_read_mtok: 0.14
+          output_mtok: 4.4
+      - constraint:
+          start_date: 2026-12-17
+        prices:
+          input_mtok: 1.4
+          cache_read_mtok: 0.18
+          output_mtok: 4.4
