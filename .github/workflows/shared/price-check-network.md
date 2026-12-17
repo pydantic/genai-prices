@@ -7,6 +7,7 @@ network:
     - api-docs.deepseek.com
     - api.arcee.ai
     - api.cerebras.ai
+    - api.iteracompute.com
     - avian.io
     - aws.amazon.com
     - azure.microsoft.com
@@ -38,6 +39,7 @@ network:
     - help.openai.com
     - huggingface.co
     - inference-docs.cerebras.ai
+    - iteracompute.com
     - learn.microsoft.com
     - mistral.ai
     - modal.com
