@@ -46,7 +46,7 @@ The following providers are currently supported:
 - [Cursor](prices/providers/cursor.yml) - 8 models
 - [Databricks](prices/providers/databricks.yml) - 23 models
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
-- [Doubleword](prices/providers/doubleword.yml) - 34 models
+- [Doubleword](prices/providers/doubleword.yml) - 31 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
 - [Fireworks](prices/providers/fireworks.yml) - 61 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
@@ -65,7 +65,7 @@ The following providers are currently supported:
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
-- [Mistral](prices/providers/mistral.yml) - 53 models
+- [Mistral](prices/providers/mistral.yml) - 55 models
 - [Modal](prices/providers/modal.yml) - 18 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
 - [Novita](prices/providers/novita.yml) - 119 models

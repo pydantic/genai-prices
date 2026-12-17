@@ -331,6 +331,26 @@ models:
           cache_read_mtok: 0.0075
           output_mtok: 0.075
 
+  - id: mistral-5-flash
+    name: Mistral 5 Flash
+    match:
+      equals: mistral-5-flash
+    prices:
+      input_mtok: 0.21
+      cache_read_mtok: 0.025
+      output_mtok: 0.6
+    prices_checked: 2026-12-17
+
+  - id: mistral-5-nano
+    name: Mistral 5 Nano
+    match:
+      equals: mistral-5-nano
+    prices:
+      input_mtok: 0.105
+      cache_read_mtok: 0.0125
+      output_mtok: 0.3
+    prices_checked: 2026-12-17
+
   - id: mistral-7b
     name: Mistral 7B
     match:
