@@ -215,23 +215,9 @@ print(price.total_price)
 
 ### `UpdatePrices`
 
-When you opt in, `UpdatePrices` downloads prices and unit definitions together from
-`https://genai-prices.pydantic.dev/v2/prices`. This endpoint serves the live v3 file
-`prices/new_data/v3/data.json`. Python can then recognize new usage keys, extractor destinations and rates
-without a package upgrade.
-
-- each request sends `User-Agent: genai-prices-python/<version>`, and we log that client name and version to count
-  downloads per client
-- to download straight from GitHub instead, pass
-  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`
-- custom URLs can still serve v2 provider arrays, which contain no unit definitions. Use a trusted source for
-  v3 because Python relies on the publisher to validate unit definitions.
-- after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
-  `304 Not Modified` and the prices already in use stay in place. If you override `fetch()`, use `copy.deepcopy()` before making
-  changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
-- a failed download keeps the prices already in use; there is no fallback URL
-
-By default `UpdatePrices` downloads price data immediately after it's started in the background, then every hour after that.
+Use `UpdatePrices` to keep prices current without upgrading the package. It downloads the latest data
+from Pydantic when you start it and then every hour by default. If a download fails, the previous
+prices stay in use.
 
 Usage with `UpdatePrices` as a context manager:
 
@@ -262,18 +248,24 @@ again while that instance remains started has no effect unless `wait` is set. Th
 Pydantic AI update prices without creating duplicate tasks. If you customize `fetch()`, start your instance after
 other libraries start theirs.
 
+Each request sends `User-Agent: genai-prices-python/<version>` so Pydantic can count downloads by client
+and version. To fetch directly from GitHub, pass
+`url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`.
+Use a source you trust if you supply your own URL.
+
 Fetch failures are logged. If the latest fetch failed, `wait()` raises its error while its instance is started. The
 global wait functions raise it while any instance is started.
 `stop()` does not wait for the task or raise fetch failures. The task exits when no instances are started and any
 current fetch is finished. Stopping leaves the active snapshot in place. If a custom `fetch()` returns `None`,
-the background task restores bundled prices and units.
+the background task restores bundled prices.
 
-The background task installs v3 providers and unit definitions together. If you call `fetch()` yourself, it returns
-a snapshot without changing active prices or units. Use `set_custom_snapshot(snapshot)` from
-`genai_prices.data_snapshot` to install it before calculating with downloaded units.
+Calling `fetch()` yourself returns a snapshot without changing active prices. To apply it, call
+`set_custom_snapshot(snapshot)` from `genai_prices.data_snapshot`. The updater sends the last `ETag` in
+`If-None-Match` and reuses the previous snapshot on `304 Not Modified`. If you override `fetch()`,
+use `copy.deepcopy()` before making changes that would accumulate on repeated calls, such as applying a discount.
 
-To restore bundled prices and units, call `set_custom_snapshot(None)`. A later background update can replace
-them again, so stop all updater instances and let any in-flight fetch finish before resetting.
+To restore bundled prices, call `set_custom_snapshot(None)`. Stop all updaters and let any in-flight
+fetch finish first so a later update doesn't replace them again.
 
 If you'd like to wait for prices to be updated without access to the `UpdatePrices` instance, you can use the `wait_prices_updated_sync` function:
 

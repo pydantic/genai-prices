@@ -290,19 +290,10 @@ func main() {
 `NewCalculatorFromJSON` creates an immutable snapshot. A failed download or invalid payload cannot replace a
 calculator that your application is already using.
 
-### Load new units from v3
+If you change the download URL, use a source you trust. For a smaller download, see the
+[slim pricing data](https://github.com/pydantic/genai-prices/tree/main/prices#download-data).
 
-`RemoteDataURL` now points to `https://genai-prices.pydantic.dev/v2/prices`. The full v3 response
-is an object with `providers` and `units`. Pass the entire response to `NewCalculatorFromJSON` to
-pick up new units. For a smaller download, use the [slim v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
-
-If your downloader expects a provider array, read the object's `providers` field or pin
-`https://genai-prices.pydantic.dev/v1/prices` for the v2 array. Arrays use the units shipped with the module.
-
-Use a trusted source because the publisher checks the relationships between units.
-
-If you add custom providers, append them to the object's
-`providers` array and serialize the whole object to keep its `units`. Use the same calculator for extraction and
+Use the same calculator for extraction and
 pricing. The package-level functions always use bundled data. Replace the price calculation in the download
 example with the following code.
 
@@ -329,6 +320,12 @@ for _, warning := range append(extracted.Warnings, price.Warnings...) {
 fmt.Printf("$%.6f\n", price.TotalPrice)
 ```
 
-For manual usage, supply a downloaded name directly, for example `genai_prices.Usage{"remote_events": 500}`
-when the feed defines `remote_events`. Check both warning lists. Skipping an unfamiliar charge can make the
-estimate too low, and missing a discount can make it too high.
+Check both warning lists. Skipping a charge can make the estimate too low, and missing a discount
+can make it too high.
+
+### If you parse the download yourself
+
+The response from `RemoteDataURL` is now an object instead of a provider array. If you customize
+prices or add providers, edit `providers` and pass the whole object as JSON to `NewCalculatorFromJSON`.
+Existing arrays still work. If your downloader requires an array, use
+`https://genai-prices.pydantic.dev/v1/prices`.
