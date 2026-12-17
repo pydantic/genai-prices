@@ -2,8 +2,9 @@
 
 ## Download data
 
-Use **v2** if your client expects a provider array. The Python updater defaults to **v3** to
-download an object with both `providers` and `units`. Each v3 provider array matches its v2 counterpart.
+The download URLs in Python, JavaScript, Go and Rust point to the [full v3 feed](https://genai-prices.pydantic.dev/v2/prices),
+an object with both `providers` and `units`. If your client expects a provider array, use the
+[v2 feed](https://genai-prices.pydantic.dev/v1/prices). Each v3 provider array matches its v2 counterpart.
 Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
 
 | Version     | Full                                                                   | Slim                                                                             |

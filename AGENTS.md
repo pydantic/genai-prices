@@ -123,7 +123,7 @@ When you fix a failing importer:
 ### Pricing Data
 
 - **v2 and v3 are live.** Each v3 provider array matches its full or slim v2 counterpart.
-  Python updates from v3 by default. JavaScript, Go and Rust still use v2.
+  All four packages point to the full v3 feed at `/v2/prices`. The legacy `/v1/prices` route serves v2 arrays.
   Both feeds go live on merge to `main`, independently of package releases.
 - **v1 is frozen.** `prices/data.json`, `prices/data_slim.json` and their two schemas are compatibility
   snapshots for pre-0.1.0 clients. No build step writes them any more, and they receive no provider,
