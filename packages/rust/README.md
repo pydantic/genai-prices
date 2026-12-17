@@ -242,8 +242,8 @@ if let Some(request) = extracted.price_request() {
 # }
 ```
 
-Check the `warnings` on extraction and calculation results.
-Skipping an unfamiliar charge or discount can make estimates too low or too high.
+Check warnings from both extraction and calculation. A skipped charge or discount can make an estimate
+too low or too high. If a usage key is unfamiliar, check its spelling, refresh prices or upgrade the package.
 
 If you only ever load data this way, disable the default `bundled` feature to leave the embedded data out of your
 binary:

@@ -320,8 +320,8 @@ for _, warning := range append(extracted.Warnings, price.Warnings...) {
 fmt.Printf("$%.6f\n", price.TotalPrice)
 ```
 
-Check both warning lists. Skipping a charge can make the estimate too low, and missing a discount
-can make it too high.
+Check warnings from both extraction and calculation. A skipped charge or discount can make an estimate
+too low or too high. If a usage key is unfamiliar, check its spelling, refresh prices or upgrade the package.
 
 ### If you parse the download yourself
 
