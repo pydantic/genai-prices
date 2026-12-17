@@ -23947,25 +23947,6 @@ export const data: Provider[] = [
         },
       },
       {
-        id: 'MiniMax-M4-Highspeed',
-        name: 'MiniMax-M4-Highspeed',
-        match: {
-          or: [
-            {
-              equals: 'MiniMax-M4-Highspeed',
-            },
-            {
-              equals: 'minimax-m4-highspeed',
-            },
-          ],
-        },
-        prices: {
-          input_mtok: 1.6,
-          cache_read_mtok: 0.1,
-          output_mtok: 6.2,
-        },
-      },
-      {
         id: 'minimax-01',
         name: 'MiniMax-01',
         description: 'MiniMax-01 combines MiniMax-Text-01 for text generation and MiniMax-VL-01 for image understanding.',
