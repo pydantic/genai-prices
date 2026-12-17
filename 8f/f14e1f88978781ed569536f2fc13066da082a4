@@ -1,0 +1,87 @@
+packages/js/src/__tests__/calcPrice.test.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 130-132,268-275,289-296,516-518,540-542,582-584
+packages/js/src/api.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 7,16,60-63,66-69,104
+packages/js/src/types.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 138-143
+packages/go/v3_test.go
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1-182
+packages/js/src/examples/browser/main.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1,22,48
+packages/rust/src/usage.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 9-11
+packages/go/calculator.go
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 4,31-46,49-69,80
+packages/rust/tests/api.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 109-112
+packages/rust/src/units.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 9,11,13-15,34-41,43-45,48-49,56-57,61-63,67,69,71,73,76-87,89,91,95-96,100,105-115,118-120,123,125-126,131-132,140-144,186,188,219,222,237,242,252,261,271,302,305,310,335,337,340,392,412-415,426-429,434-437
+packages/rust/src/extract.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 11,177-180
+specs/data-driven-unit-registry/phase-2-auto-updating-units/spec.md
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 3-4,54-57,62-70,74-79,81,86-88,105,123-127
+  s_ccbdf5043d38dc::t_855db2db2a7009 128
+packages/go/types.go
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 408-410,427-428,432-433
+packages/js/README.md
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 181-208
+packages/rust/README.md
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 225-253
+packages/go/units.go
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 87
+packages/rust/Cargo.toml
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 30
+packages/go/extract.go
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 159-160
+specs/data-driven-unit-registry/phase-2-auto-updating-units/code-spec.md
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 3,13-51
+packages/js/src/__tests__/extractUsage.test.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1056-1058
+packages/rust/src/calculator.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 3,5,11,26,54-57,63,85,94,101,162,175,181
+packages/js/src/cli.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 4,74-80,93-94
+packages/js/src/__tests__/cli.test.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1,173-194,220-222
+packages/js/src/engine.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 18,41-43
+packages/js/src/__tests__/providerActivation.test.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 5,7-8,10,14,20-69,80-82,97-99,114,128,241-242,245,251-256
+  s_ccbdf5043d38dc::t_1adddc5c11fe46 257
+packages/js/src/examples/node-script.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 5,21,41
+packages/rust/tests/parity.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 244-245,286-289
+packages/rust/tests/v3.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1-124
+packages/rust/src/decode.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 1,8,20,24,27-64
+packages/rust/src/request.rs
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 108,206,247
+packages/js/src/units.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 5-7,95-99,102
+packages/js/src/usage.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 3,18-20
+packages/js/src/validation.ts
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 3,99-101
+packages/go/README.md
+  s_ccbdf5043d38dc::t_5e887e1ae12d57 292-330
+packages/rust/Cargo.lock
+  s_ccbdf5043d38dc::t_f998a2a98d7227 63,165-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ff14e1f88978781ed569536f2fc13066da082a4",
+  "prompts": {},
+  "sessions": {
+    "s_ccbdf5043d38dc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f05-3f2d-7540-8009-4711156b731c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Alex Hall <alex.mojaki@gmail.com>"
+    }
+  }
+}
