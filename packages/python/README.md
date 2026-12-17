@@ -251,20 +251,20 @@ other libraries start theirs.
 Each request sends `User-Agent: genai-prices-python/<version>` so Pydantic can count downloads by client
 and version. To fetch directly from GitHub, pass
 `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`.
-Use a source you trust if you supply your own URL.
+If you supply your own URL, use a trusted source. See the [pricing data guide](https://github.com/pydantic/genai-prices/tree/main/prices#download-data) for supported formats.
 
 Fetch failures are logged. If the latest fetch failed, `wait()` raises its error while its instance is started. The
 global wait functions raise it while any instance is started.
 `stop()` does not wait for the task or raise fetch failures. The task exits when no instances are started and any
 current fetch is finished. Stopping leaves the active snapshot in place. If a custom `fetch()` returns `None`,
-the background task restores bundled prices.
+the background task restores the bundled pricing data.
 
 Calling `fetch()` yourself returns a snapshot without changing active prices. To apply it, call
 `set_custom_snapshot(snapshot)` from `genai_prices.data_snapshot`. The updater sends the last `ETag` in
 `If-None-Match` and reuses the previous snapshot on `304 Not Modified`. If you override `fetch()`,
 use `copy.deepcopy()` before making changes that would accumulate on repeated calls, such as applying a discount.
 
-To restore bundled prices, call `set_custom_snapshot(None)`. Stop all updaters and let any in-flight
+To restore the bundled pricing data, call `set_custom_snapshot(None)`. Stop all updaters and let any in-flight
 fetch finish first so a later update doesn't replace them again.
 
 If you'd like to wait for prices to be updated without access to the `UpdatePrices` instance, you can use the `wait_prices_updated_sync` function:
