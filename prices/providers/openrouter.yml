@@ -3193,6 +3193,24 @@ models:
       input_mtok: 0.1
     prices_checked: 2026-12-02
 
+  - id: google/gemini-decision-2
+    name: Gemini Decision 2
+    match:
+      or:
+        - equals: google/gemini-decision-2
+        - equals: google/gemini-decision-2-20261215
+        - regex: ^google/gemini-decision-2-\d{8}$
+        - equals: "~google/gemini-decision-latest"
+    context_window: 262144
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.10 per million tokens; decision model output is free), matching Google's Decisions API.
+      ~google/gemini-decision-latest redirects to this model. Refs:
+      https://openrouter.ai/api/v1/models/google/gemini-decision-2-20261215/endpoints,
+      https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2
+    prices:
+      input_mtok: 0.1
+
   - id: google/gemini-flash-1.5
     match:
       equals: google/gemini-flash-1.5
@@ -3941,12 +3959,39 @@ models:
       input_mtok: 1.48
       output_mtok: 1.48
 
+  - id: langchain/raven-1:free
+    name: raven-1 (free)
+    match:
+      or:
+        - equals: langchain/raven-1:free
+        - equals: langchain/raven-1-20261208:free
+        - regex: ^langchain/raven-1-\d{8}:free$
+    context_window: 5000000
+    prices_checked: 2026-12-17
+    prices: {}
+
   - id: latitudegames/wayfarer-large-70b-llama-3.3
     match:
       equals: latitudegames/wayfarer-large-70b-llama-3.3
     prices:
       input_mtok: 0.8
       output_mtok: 0.9
+
+  - id: levanto/sage2
+    name: Sage 2
+    match:
+      or:
+        - equals: levanto/sage2
+        - equals: levanto/sage2-20261209
+        - regex: ^levanto/sage2-\d{8}$
+    context_window: 32768
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input and output both billed, unlike most decision models; served by Near AI on OpenRouter.
+      https://openrouter.ai/api/v1/models/levanto/sage2-20261209/endpoints
+    prices:
+      input_mtok: 0.1
+      output_mtok: 1
 
   - id: lfm-3b
     name: LFM 3B
@@ -4004,6 +4049,21 @@ models:
     prices:
       input_mtok: 0.042
     prices_checked: 2026-12-02
+
+  - id: liquid/d1.3
+    name: d1.3
+    match:
+      or:
+        - equals: liquid/d1.3
+        - equals: liquid/d1.3-20261210
+        - regex: ^liquid/d1\.3-\d{8}$
+    context_window: 65536
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.02 per million tokens; decision model output is free), served by Liquid on OpenRouter.
+      https://openrouter.ai/api/v1/models/liquid/d1.3-20261210/endpoints
+    prices:
+      input_mtok: 0.02
 
   - id: liquid/d1.3-ultra
     name: d1.3-ultra
@@ -6003,6 +6063,23 @@ models:
       output_mtok: 0.95
     prices_checked: 2026-11-09
 
+  - id: morph/prism
+    name: Prism
+    # A different model from Reflex, at the same rate.
+    collapse: false
+    match:
+      or:
+        - equals: morph/prism
+        - equals: morph/prism-20261205
+        - regex: ^morph/prism-\d{8}$
+    context_window: 16384
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.042 per million tokens; decision model output is free), served by Morph on OpenRouter.
+      https://openrouter.ai/api/v1/models/morph/prism-20261205/endpoints
+    prices:
+      input_mtok: 0.042
+
   - id: morph/reflex
     name: Reflex
     match:
@@ -6046,6 +6123,23 @@ models:
     prices:
       input_mtok: 0.06
     prices_checked: 2026-12-02
+
+  - id: nace-ai/drex-max-v2
+    # A later model than Drex Max, at the same rate.
+    collapse: false
+    name: Drex Max v2
+    match:
+      or:
+        - equals: nace-ai/drex-max-v2
+        - equals: nace-ai/drex-max-v2-20261214
+        - regex: ^nace-ai/drex-max-v2-\d{8}$
+    context_window: 262144
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.06 per million tokens; decision model output is free), served by DeepInfra on OpenRouter.
+      https://openrouter.ai/api/v1/models/nace-ai/drex-max-v2-20261214/endpoints
+    prices:
+      input_mtok: 0.06
 
   - id: nace-ai/drex-v1.5
     name: Drex v1.5
@@ -6405,6 +6499,29 @@ models:
     prices: {}
     context_window: 128000
     prices_checked: 2026-11-03
+
+  - id: nvidia/nemotron-3.5-decision-8b
+    name: Nemotron 3.5 Decision 8B
+    match:
+      or:
+        - equals: nvidia/nemotron-3.5-decision-8b
+        - equals: nvidia/nemotron-3.5-decision-8b-20261208
+        - regex: ^nvidia/nemotron-3\.5-decision-8b-\d{8}$
+    context_window: 131072
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.042 per million tokens; decision model output is free), served by DeepInfra on OpenRouter.
+      https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-decision-8b-20261208/endpoints
+    prices:
+      input_mtok: 0.042
+
+  - id: nvidia/nemotron-3.5-decision-8b:free
+    name: Nemotron 3.5 Decision 8B (free)
+    match:
+      equals: nvidia/nemotron-3.5-decision-8b:free
+    context_window: 131072
+    prices_checked: 2026-12-17
+    prices: {}
 
   - id: nvidia/nemotron-3.5-lightning
     name: Nemotron 3.5 Lightning
@@ -8599,6 +8716,26 @@ models:
       input_mtok: 0.15
       output_mtok: 1.5
     prices_checked: 2026-11-09
+
+  - id: perplexity/guardian-1-decider
+    name: Guardian 1 Decider
+    # A different model from Decider V1.3, at the same rate.
+    collapse: false
+    match:
+      or:
+        - equals: perplexity/guardian-1-decider
+        - equals: perplexity/guardian-1-decider-20261216
+        - regex: ^perplexity/guardian-1-decider-\d{8}$
+        - equals: "~perplexity/guardian-decider-latest"
+    context_window: 262144
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only ($0.02 per million tokens; decision model output is free), matching Perplexity's Decisions API.
+      ~perplexity/guardian-decider-latest redirects to this model. Refs:
+      https://openrouter.ai/api/v1/models/perplexity/guardian-1-decider-20261216/endpoints,
+      https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing
+    prices:
+      input_mtok: 0.02
 
   - id: perplexity/llama-3.1-sonar-large-128k-online
     match:
@@ -10949,22 +11086,47 @@ models:
     match:
       or:
         - equals: typesafe/jev-1.14
-        - equals: "~typesafe/jev-latest"
         - regex: ^typesafe/jev-1\.14-\d{8}$
-        # TypeSafe's own names, which OpenRouter also accepts. Move jev-latest with jev-latest in typesafe.yml.
+        # TypeSafe's own names, which OpenRouter also accepts. jev-latest is TypeSafe's stable alias;
+        # OpenRouter's ~typesafe/jev-latest moved to Jev 1.16.
         - equals: jev-1.14
         - equals: jev-latest
         - equals: typesafe/jev-1.14-20261014
     context_window: 32000
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-17
     price_comments: >-
       Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a
-      dated id such as typesafe/jev-1.14-20261014. ~typesafe/jev-latest redirects to the latest Jev
-      release, Jev 1.14 since October 14, 2026, at the same rate as Jev 1.13. OpenRouter also accepts
-      TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest.
+      dated id such as typesafe/jev-1.14-20261014. OpenRouter also accepts TypeSafe's bare jev-1.14
+      and jev-latest, but rejects typesafe/jev-latest.
       https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints
     prices:
       input_mtok: 0.042
+
+  - id: typesafe/jev-1.16
+    name: Jev 1.16
+    match:
+      or:
+        - equals: typesafe/jev-1.16
+        - equals: "~typesafe/jev-latest"
+        - regex: ^typesafe/jev-1\.16-\d{8}$
+        # TypeSafe's own names, which OpenRouter also accepts. jev-preview is TypeSafe's preview alias.
+        - equals: jev-1.16
+        - equals: typesafe/jev-1.16-20261216
+    context_window: 32000
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Input only. TypeSafe's introductory rate is $0.021 per million input tokens through December 31,
+      2026 (UTC), and its standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free.
+      ~typesafe/jev-latest redirects to Jev 1.16, the latest release. Refs:
+      https://openrouter.ai/api/v1/models/typesafe/jev-1.16-20261216/endpoints,
+      https://docs.typesafe.ai/models
+    prices:
+      - prices:
+          input_mtok: 0.021
+      - constraint:
+          start_date: 2027-01-01
+        prices:
+          input_mtok: 0.042
 
   - id: unbiased/pareto-26.10
     name: Pareto 26.10
