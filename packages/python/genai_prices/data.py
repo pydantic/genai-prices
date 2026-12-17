@@ -5678,16 +5678,43 @@ providers: list[Provider] = [
                 name='Amazon Ergo',
                 context_window=1000000,
                 price_comments='Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
-                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('3')),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('3')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 17)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('3')
+                        ),
+                    ),
+                ],
                 price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('1.5')
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 17)),
+                    ),
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
                             input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('1.5')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 6)),
-                    )
+                    ),
                 ],
+            ),
+            ModelInfo(
+                id='MiniMaxAI/MiniMax-M3.1-Flash',
+                match=ClauseEquals(equals='MiniMaxAI/MiniMax-M3.1-Flash'),
+                name='MiniMax M3.1 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
             ),
             ModelInfo(
                 id='Qwen/Qwen3-14B-FP8',
@@ -5816,6 +5843,14 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='Qwen/Qwen4-35B-A3B-FP8',
+                match=ClauseEquals(equals='Qwen/Qwen4-35B-A3B-FP8'),
+                name='Qwen4 35B A3B',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.06'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.36')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/DeepSeek-V4-Flash',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4-Flash'),
                 name='DeepSeek V4 Flash',
@@ -5898,6 +5933,14 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 2)),
                     )
                 ],
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                ),
             ),
             ModelInfo(
                 id='google/gemma-4-31B-it',
@@ -6705,6 +6748,14 @@ providers: list[Provider] = [
                 name='Qwen 4 Max',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
+                ),
+            ),
+            ModelInfo(
+                id='ultramarine-1-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/ultramarine-1-flash'),
+                name='Ultramarine 1 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
                 ),
             ),
             ModelInfo(
@@ -32652,6 +32703,13 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.24'), cache_read_mtok=Decimal('0.0048'), output_mtok=Decimal('0.96')
                 ),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214-spot',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-spot'),
+                name='DeepSeek V4.1 Flash 1214 Spot',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24')),
             ),
             ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',

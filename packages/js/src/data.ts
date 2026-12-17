@@ -9820,12 +9820,41 @@ export const data: Provider[] = [
         context_window: 1000000,
         price_comments:
           'Realtime rates (input / cache read / output) from https://docs.doubleword.ai/inference-api/models/amazon-fmr-ergo. The page states a 1M-token context window and notes that Realtime availability is limited. The page does not date the Batch (24h) rates, so the batch variant starts on 2026-12-06, the date they were verified; earlier batch requests get the Realtime estimate.',
-        prices: {
-          input_mtok: 1,
-          cache_read_mtok: 0.3,
-          output_mtok: 3,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.3,
+              output_mtok: 3,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-17',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_read_mtok: 0.03,
+              output_mtok: 3,
+            },
+          },
+        ],
         price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.5,
+              cache_read_mtok: 0.015,
+              output_mtok: 1.5,
+            },
+            constraint: {
+              start_date: '2026-12-17',
+              type: 'start_date',
+            },
+          },
           {
             when: {
               processing: 'batch',
@@ -9841,6 +9870,18 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'MiniMaxAI/MiniMax-M3.1-Flash',
+        name: 'MiniMax M3.1 Flash',
+        match: {
+          equals: 'MiniMaxAI/MiniMax-M3.1-Flash',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
       },
       {
         id: 'Qwen/Qwen3-14B-FP8',
@@ -10063,6 +10104,18 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'Qwen/Qwen4-35B-A3B-FP8',
+        name: 'Qwen4 35B A3B',
+        match: {
+          equals: 'Qwen/Qwen4-35B-A3B-FP8',
+        },
+        prices: {
+          input_mtok: 0.06,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.36,
+        },
+      },
+      {
         id: 'deepseek-ai/DeepSeek-V4-Flash',
         name: 'DeepSeek V4 Flash',
         match: {
@@ -10200,6 +10253,18 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.01,
+          output_mtok: 0.6,
+        },
       },
       {
         id: 'google/gemma-4-31B-it',
@@ -11479,6 +11544,18 @@ export const data: Provider[] = [
           input_mtok: 1.5,
           cache_read_mtok: 0.075,
           output_mtok: 4.5,
+        },
+      },
+      {
+        id: 'ultramarine-1-flash',
+        name: 'Ultramarine 1 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/ultramarine-1-flash',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.03,
+          output_mtok: 0.5,
         },
       },
       {
@@ -58206,6 +58283,18 @@ export const data: Provider[] = [
           input_mtok: 0.24,
           cache_read_mtok: 0.0048,
           output_mtok: 0.96,
+        },
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-spot',
+        name: 'DeepSeek V4.1 Flash 1214 Spot',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-spot',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.06,
+          output_mtok: 0.24,
         },
       },
       {

@@ -340,6 +340,16 @@ models:
       output_mtok: 0.96
     prices_checked: 2026-12-17
 
+  - id: deepseek-ai/DeepSeek-V4.1-Flash-1214-spot
+    name: DeepSeek V4.1 Flash 1214 Spot
+    match:
+      equals: deepseek-ai/DeepSeek-V4.1-Flash-1214-spot
+    context_window: 1048576
+    prices:
+      input_mtok: 0.06
+      output_mtok: 0.24
+    prices_checked: 2026-12-17
+
   - id: deepseek-ai/deepseek-coder-33b-instruct
     match:
       equals: deepseek-ai/deepseek-coder-33b-instruct
