@@ -90,16 +90,22 @@ func TestVerifiedPriceCheckAdditions(t *testing.T) {
 			t.Fatalf("%s: got %+v, %v", alias, price, err)
 		}
 	}
-	for _, model := range []string{"jev-1.14.0", "jev-preview"} {
+	for model, expected := range map[string]struct {
+		modelID string
+		total   float64
+	}{
+		"jev-1.14.0":  {modelID: "jev-1.14.0", total: 0.042},
+		"jev-preview": {modelID: "jev-1.16.0", total: 0.021},
+	} {
 		price, err := genai_prices.Calculate(genai_prices.PriceRequest{
 			Model: model, ProviderID: "typesafe", Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 1_000_000},
-			Timestamp: time.Date(2026, 10, 18, 0, 0, 0, 0, time.UTC),
+			Timestamp: time.Date(2026, 12, 17, 0, 0, 0, 0, time.UTC),
 		})
 		if err != nil {
 			t.Fatal(err)
 		}
-		if price.ModelID != "jev-1.14.0" || price.TotalPrice != 0.042 {
-			t.Fatalf("%s: unexpected price or model: %+v", model, price)
+		if price.ModelID != expected.modelID || price.TotalPrice != expected.total {
+			t.Fatalf("%s: got %+v, want %s at %v", model, price, expected.modelID, expected.total)
 		}
 	}
 }
