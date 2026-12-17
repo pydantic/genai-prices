@@ -9,6 +9,11 @@ use serde_json::{Value, json};
 
 const FULL: &[u8] = include_bytes!("../../../prices/new_data/v3/data.json");
 
+#[test]
+fn remote_data_url_points_to_the_hosted_v3_feed() {
+    assert_eq!(genai_prices::REMOTE_DATA_URL, "https://genai-prices.pydantic.dev/v2/prices");
+}
+
 fn load(value: &Value) -> genai_prices::Result<Calculator> {
     Calculator::from_json(serde_json::to_vec(value).unwrap())
 }
