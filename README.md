@@ -75,7 +75,7 @@ The following providers are currently supported:
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
 - [Perplexity](prices/providers/perplexity.yml) - 29 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 91 models
-- [Together AI](prices/providers/together.yml) - 104 models
+- [Together AI](prices/providers/together.yml) - 105 models
 - [TypeSafe](prices/providers/typesafe.yml) - 3 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
 - [X AI](prices/providers/x_ai.yml) - 22 models

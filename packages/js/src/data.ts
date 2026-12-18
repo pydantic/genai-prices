@@ -58657,6 +58657,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-fast',
+        name: 'DeepSeek V4.1 Flash 1214 Fast',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-fast',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.48,
+          cache_read_mtok: 0.0096,
+          output_mtok: 1.92,
+        },
+      },
+      {
         id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-spot',
         name: 'DeepSeek V4.1 Flash 1214 Spot',
         match: {
