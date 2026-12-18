@@ -12,7 +12,7 @@ import httpx2
 
 from prices.prices_types import ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
-from prices.utils import package_dir
+from prices.utils import html_table_rows, package_dir
 
 # The page-data behind https://www.databricks.com/product/pricing/foundation-model-serving.
 PRICING_URL = (
@@ -65,7 +65,7 @@ def parse_page_data(page_data: dict[str, Any]) -> list[ModelInfo]:
         raise RuntimeError('Databricks pay-per-token table has no body')
 
     models: list[ModelInfo] = []
-    for row in re.findall(r'<tr>(.*?)</tr>', table[1], flags=re.S):
+    for row in html_table_rows(table[1]):
         with skipping_unreadable_row('Databricks'):
             cells = [
                 html.unescape(re.sub(r'<[^>]+>', '', cell)).strip() for cell in re.findall(r'<td[^>]*>(.*?)</td>', row)
