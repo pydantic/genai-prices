@@ -12,8 +12,8 @@ import (
 	"github.com/dlclark/regexp2"
 )
 
-// RemoteDataURL is the current v2 provider-data feed.
-const RemoteDataURL = "https://genai-prices.pydantic.dev/v1/prices"
+// RemoteDataURL serves the latest pricing data for NewCalculatorFromJSON.
+const RemoteDataURL = "https://genai-prices.pydantic.dev/v2/prices"
 
 var (
 	// ErrProviderNotFound means no provider matched the request.
