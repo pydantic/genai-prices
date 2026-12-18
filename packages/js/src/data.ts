@@ -6753,6 +6753,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
+        name: 'DeepSeek V4.1 Flash 1214 Fast',
+        match: {
+          equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
+        },
+        context_window: 1048000,
+        prices: {
+          input_mtok: 0.5,
+          cache_read_mtok: 0.01,
+          output_mtok: 2,
+        },
+      },
+      {
         id: 'deepseek-ai/DeepSeek-V4.1-Flash-Fast',
         name: 'DeepSeek V4.1 Flash Fast',
         description: "Faster speed tier of DeepSeek V4.1 Flash sharing its base model's weights.",

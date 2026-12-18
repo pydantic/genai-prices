@@ -39,7 +39,7 @@ The following providers are currently supported:
 - [Avian](prices/providers/avian.yml) - 24 models
 - [AWS Bedrock](prices/providers/aws.yml) - 135 models
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
-- [Baseten](prices/providers/baseten.yml) - 25 models
+- [Baseten](prices/providers/baseten.yml) - 26 models
 - [Cerebras](prices/providers/cerebras.yml) - 9 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models

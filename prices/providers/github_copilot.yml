@@ -917,7 +917,7 @@ models:
     match:
       equals: kimi-k3
     context_window: 1048576
-    prices_checked: 2026-12-18
+    prices_checked: 2026-10-27
     prices:
       input_mtok: 3
       cache_read_mtok: 0.30
@@ -940,7 +940,7 @@ models:
     match:
       equals: mai-code-1.1-flash
     context_window: 256000
-    prices_checked: 2026-12-18
+    prices_checked: 2026-10-27
     prices:
       input_mtok: 0.20
       cache_read_mtok: 0.02
