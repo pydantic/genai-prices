@@ -591,6 +591,94 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'claude-mythos-5',
+        name: 'Claude Mythos 5',
+        description: "Same model as Claude Fable 5, for organizations verified through Anthropic's verification programs",
+        match: {
+          or: [
+            {
+              equals: 'claude-mythos-5',
+            },
+            {
+              regex: '^claude-mythos-5-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Same model and pricing as Claude Fable 5, with limited availability. The Anthropic price importer skips limited-availability rows, so it does not update this entry. Flat pricing across full 1M context window (no tiered pricing). Batch rates are listed on the pricing page; the batch start date follows Claude Fable 5. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Model ref: https://platform.claude.com/docs/en/models/mythos-5/overview Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing',
+        prices: {
+          input_mtok: 10,
+          cache_write_mtok: 12.5,
+          cache_read_mtok: 1,
+          output_mtok: 50,
+          cache_write_1h_mtok: 20,
+          web_searches_kcount: 10,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 5,
+              cache_write_mtok: 6.25,
+              cache_read_mtok: 0.5,
+              output_mtok: 25,
+              cache_write_1h_mtok: 10,
+            },
+            constraint: {
+              start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'claude-mythos-5-1',
+        name: 'Claude Mythos 5.1',
+        description: "Same model as Claude Fable 5.1, for organizations verified through Anthropic's verification programs",
+        match: {
+          or: [
+            {
+              equals: 'claude-mythos-5-1',
+            },
+            {
+              regex: '^claude-mythos-5-1-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Same model and pricing as Claude Fable 5.1, with limited availability. The Anthropic price importer skips limited-availability rows, so it does not update this entry. Flat pricing across full 1M context window (no tiered pricing). Cache hits are 0.025x base input (not the usual 0.1x), as on Fable 5.2, Mythos 5.2 and Fable 5.1. Batch rates are listed on the pricing page; the batch start date follows Claude Fable 5.1. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Model ref: https://platform.claude.com/docs/en/models/mythos-5-1/overview Prompt caching ref: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing',
+        prices: {
+          input_mtok: 10,
+          cache_write_mtok: 12.5,
+          cache_read_mtok: 0.25,
+          output_mtok: 50,
+          cache_write_1h_mtok: 20,
+          web_searches_kcount: 10,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 5,
+              cache_write_mtok: 6.25,
+              cache_read_mtok: 0.125,
+              output_mtok: 25,
+              cache_write_1h_mtok: 10,
+            },
+            constraint: {
+              start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
         id: 'claude-mythos-5-2',
         name: 'Claude Mythos 5.2',
         description: "Same model as Claude Fable 5.2, for organizations verified through Anthropic's verification programs",
@@ -2607,6 +2695,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.anthropic.claude-mythos-5-1',
+        match: {
+          or: [
+            {
+              ends_with: 'global.anthropic.claude-mythos-5-1',
+            },
+            {
+              contains: 'global.anthropic.claude-mythos-5-1-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Global endpoint (no premium). Same pricing as Claude Fable 5.1, with limited availability. Cache hits are 0.025x base input (not the usual 0.1x), as on Fable 5.1. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Mythos 5.1 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/models/mythos-5-1/overview',
+        prices: {
+          input_mtok: 10,
+          cache_write_mtok: 12.5,
+          cache_read_mtok: 0.25,
+          output_mtok: 50,
+          cache_write_1h_mtok: 20,
+        },
+      },
+      {
         id: 'global.anthropic.claude-mythos-5-2',
         match: {
           or: [
@@ -4373,6 +4484,76 @@ export const data: Provider[] = [
               },
             ],
           },
+        },
+      },
+      {
+        id: 'regional.anthropic.claude-mythos-5',
+        match: {
+          or: [
+            {
+              equals: 'anthropic.claude-mythos-5',
+            },
+            {
+              equals: 'claude-mythos-5',
+            },
+            {
+              starts_with: 'anthropic.claude-mythos-5-v1',
+            },
+            {
+              starts_with: 'claude-mythos-5-v1',
+            },
+            {
+              equals: 'us.anthropic.claude-mythos-5',
+            },
+            {
+              contains: 'us.anthropic.claude-mythos-5-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Same pricing as Claude Fable 5\'s regional endpoint, with limited availability. The AWS price list has Claude Mythos 5 rates in us-east-1 only, and no global endpoint rate. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Mythos 5 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/models/mythos-5/overview',
+        prices: {
+          input_mtok: 11,
+          cache_write_mtok: 13.75,
+          cache_read_mtok: 1.1,
+          output_mtok: 55,
+          cache_write_1h_mtok: 22,
+        },
+      },
+      {
+        id: 'regional.anthropic.claude-mythos-5-1',
+        match: {
+          or: [
+            {
+              equals: 'anthropic.claude-mythos-5-1',
+            },
+            {
+              equals: 'claude-mythos-5-1',
+            },
+            {
+              starts_with: 'anthropic.claude-mythos-5-1-v1',
+            },
+            {
+              starts_with: 'claude-mythos-5-1-v1',
+            },
+            {
+              equals: 'us.anthropic.claude-mythos-5-1',
+            },
+            {
+              contains: 'us.anthropic.claude-mythos-5-1-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Regional endpoints and US inference profiles carry a 10% premium over the global endpoint. The AWS price list has regional rates in US and Canada regions only; EU, AU, JP and India list the global rate only. Same pricing as Claude Fable 5.1, with limited availability. Cache hits are 0.025x base input (not the usual 0.1x), as on Fable 5.1. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Mythos 5.1 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+        prices: {
+          input_mtok: 11,
+          cache_write_mtok: 13.75,
+          cache_read_mtok: 0.275,
+          output_mtok: 55,
+          cache_write_1h_mtok: 22,
         },
       },
       {
