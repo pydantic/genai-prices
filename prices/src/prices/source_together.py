@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from itertools import takewhile
 from pathlib import Path
 
-from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
-from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
+from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Provider, StartDateConstraint, TimeOfDateConstraint
+from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import get_markdown, package_dir
 
 MODELS_URL = 'https://docs.together.ai/docs/serverless/models.md'
@@ -19,13 +19,15 @@ TABLE_HEADER = (
 )
 
 
-def parse_models_markdown(markdown: str) -> list[ModelInfo]:
+def parse_models_markdown(markdown: str, *, provider: Provider | None = None) -> list[ModelInfo]:
     section = re.search(r'^## Chat models$(.*?)(?=^## |\Z)', markdown, flags=re.MULTILINE | re.DOTALL)
     lines = section[1].strip().splitlines() if section else []
     if not lines or lines[0] != TABLE_HEADER:
         raise RuntimeError('Together models page has no chat models table in the expected shape')
 
     models: list[ModelInfo] = []
+    now = datetime.now(UTC)
+    today = date.today()
     for line in takewhile(lambda line: line.startswith('|'), lines[2:]):
         with skipping_unreadable_row('Together'):
             cells = [cell.strip() for cell in line.strip('|').split('|')]
@@ -37,6 +39,8 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
                 cache_read_mtok=_price(cache_read_price, line),
                 output_mtok=_price(output_price, line),
             )
+            if provider is not None and 'Free' in (input_price, cache_read_price, output_price):
+                _report_free_rates(provider, model_id, (input_price, cache_read_price, output_price), now)
             if prices.is_free():
                 continue
             if not context.isdigit() and context != '-':
@@ -48,15 +52,53 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
                     match=ClauseEquals(equals=model_id),
                     context_window=int(context) if context.isdigit() else None,
                     prices=prices,
-                    prices_checked=date.today(),
+                    prices_checked=today,
                 )
             )
     return models
 
 
+def _is_current_rate(constraint: StartDateConstraint | TimeOfDateConstraint | None, now: datetime) -> bool:
+    if constraint is None:
+        return True
+    if isinstance(constraint, StartDateConstraint):
+        return constraint.start_date <= now.date()
+
+    def utc_time(value: time) -> time:
+        return datetime.combine(now.date(), value).astimezone(UTC).timetz()
+
+    start = utc_time(constraint.start_time)
+    end = utc_time(constraint.end_time)
+    current = now.timetz()
+    # A daily window can cross UTC midnight after applying its offset.
+    if end < start:
+        return current >= start or current < end
+    return start <= current < end
+
+
+def _report_free_rates(provider: Provider, model_id: str, cells: tuple[str, str, str], now: datetime) -> None:
+    if (model := provider.find_model(model_id)) is None:
+        return
+    current = model.prices
+    if isinstance(current, list):
+        active = [entry.prices for entry in current if _is_current_rate(entry.constraint, now)]
+        current = active[-1]
+    fields = [
+        label
+        for label, cell, rate in zip(
+            ('input', 'cached input', 'output'),
+            cells,
+            (current.input_mtok, current.cache_read_mtok, current.output_mtok),
+        )
+        if cell == 'Free' and rate is not None
+    ]
+    if fields:
+        report_manual_update(f'Together lists {", ".join(fields)} as Free for {model_id}; record the free rate by hand')
+
+
 def main(provider_path: Path | None = None) -> None:
-    models = parse_models_markdown(get_markdown(MODELS_URL))
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/together.yml')
+    models = parse_models_markdown(get_markdown(MODELS_URL), provider=provider_yaml.provider)
     added, updated = provider_yaml.upsert_models(models, source='Together', min_count=MIN_MODEL_COUNT)
     print(f'Together prices updated: {added} added, {updated} updated')
 
