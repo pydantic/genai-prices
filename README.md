@@ -65,13 +65,13 @@ The following providers are currently supported:
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
-- [Mistral](prices/providers/mistral.yml) - 53 models
+- [Mistral](prices/providers/mistral.yml) - 55 models
 - [Modal](prices/providers/modal.yml) - 12 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
 - [Novita](prices/providers/novita.yml) - 117 models
 - [OpenAI](prices/providers/openai.yml) - 123 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 988 models
+- [OpenRouter](prices/providers/openrouter.yml) - 990 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
 - [Perplexity](prices/providers/perplexity.yml) - 28 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
