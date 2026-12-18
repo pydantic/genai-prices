@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime, time
+from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from itertools import takewhile
 from pathlib import Path
@@ -27,6 +27,7 @@ def parse_models_markdown(markdown: str, *, provider: Provider | None = None) ->
 
     models: list[ModelInfo] = []
     now = datetime.now(UTC)
+    today = date.today()
     for line in takewhile(lambda line: line.startswith('|'), lines[2:]):
         with skipping_unreadable_row('Together'):
             cells = [cell.strip() for cell in line.strip('|').split('|')]
@@ -51,7 +52,7 @@ def parse_models_markdown(markdown: str, *, provider: Provider | None = None) ->
                     match=ClauseEquals(equals=model_id),
                     context_window=int(context) if context.isdigit() else None,
                     prices=prices,
-                    prices_checked=now.date(),
+                    prices_checked=today,
                 )
             )
     return models

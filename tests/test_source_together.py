@@ -1,8 +1,10 @@
 from __future__ import annotations
 
-from datetime import date, timedelta
+import time
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 import time_machine
@@ -46,6 +48,15 @@ def test_together_parses_chat_models_and_skips_free_ones() -> None:
         ModelPrice(input_mtok=Decimal('0.042')),
     ]
     assert models[0].prices_checked == date.today()
+
+
+@pytest.mark.skipif(not hasattr(time, 'tzset'), reason='changing the local timezone requires tzset')
+def test_together_prices_checked_uses_local_date() -> None:
+    local_midnight = datetime(2026, 12, 14, 0, 30, tzinfo=ZoneInfo('Asia/Kolkata'))
+    with time_machine.travel(local_midnight, tick=False):
+        models = source_together.parse_models_markdown(MODELS_MARKDOWN)
+
+    assert {model.prices_checked for model in models} == {local_midnight.date()}
 
 
 @pytest.mark.parametrize('input_cell', [r'\$0.042', 'Free'])
