@@ -5398,6 +5398,42 @@ models:
       output_mtok: 0.075
     prices_checked: 2026-10-20
 
+  - id: mistralai/mistral-5-flash
+    name: Mistral 5 Flash
+    match:
+      or:
+        - equals: mistralai/mistral-5-flash
+        - equals: mistralai/mistral-5-flash-20261217
+    context_window: 1048576
+    collapse: false
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR
+      OpenRouter endpoint (`mistral/zdr`).
+      https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints
+    prices:
+      input_mtok: 0.105
+      cache_read_mtok: 0.0125
+      output_mtok: 0.3
+
+  - id: mistralai/mistral-5-nano
+    name: Mistral 5 Nano
+    match:
+      or:
+        - equals: mistralai/mistral-5-nano
+        - equals: mistralai/mistral-5-nano-20261217
+    context_window: 1048576
+    collapse: false
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR
+      OpenRouter endpoint (`mistral/zdr`).
+      https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints
+    prices:
+      input_mtok: 0.0525
+      cache_read_mtok: 0.00625
+      output_mtok: 0.15
+
   - id: mistralai/mistral-7b-instruct
     match:
       or:
