@@ -56882,6 +56882,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gemini-helium',
+        name: 'Gemini Helium',
+        match: {
+          equals: 'gemini-helium',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+        },
+      },
+      {
         id: 'glm-5.2',
         name: 'GLM 5.2',
         match: {
