@@ -14819,6 +14819,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214-EU',
+                match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-EU'),
+                name='DeepSeek V4.1 Flash 1214 EU',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.375'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('1.5')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast'),
                 name='DeepSeek V4.1 Flash 1214 Fast',
