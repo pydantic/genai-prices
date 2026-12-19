@@ -25818,6 +25818,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'minimax/minimax-m4',
+        name: 'MiniMax M4',
+        match: {
+          equals: 'minimax/minimax-m4',
+        },
+        prices: {
+          input_mtok: 0.8,
+          cache_read_mtok: 0.05,
+          output_mtok: 3.1,
+        },
+      },
+      {
         id: 'moonshotai/Kimi-K3',
         name: 'Kimi K3',
         description: "Moonshot AI's 2.8-trillion-parameter multimodal reasoning model, served by Modal as a Shared Endpoint.",

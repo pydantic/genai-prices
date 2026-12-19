@@ -144,6 +144,16 @@ models:
       output_mtok: 4.25
     prices_checked: 2026-12-19
 
+  - id: minimax/minimax-m4
+    name: MiniMax M4
+    match:
+      equals: minimax/minimax-m4
+    prices:
+      input_mtok: 0.8
+      cache_read_mtok: 0.05
+      output_mtok: 3.1
+    prices_checked: 2026-12-19
+
   - id: moonshotai/Kimi-K3
     name: Kimi K3
     description: >-

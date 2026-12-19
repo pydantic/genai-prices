@@ -14833,6 +14833,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='minimax/minimax-m4',
+                match=ClauseEquals(equals='minimax/minimax-m4'),
+                name='MiniMax M4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
+                ),
+            ),
+            ModelInfo(
                 id='moonshotai/Kimi-K3',
                 match=ClauseEquals(equals='moonshotai/Kimi-K3'),
                 name='Kimi K3',
