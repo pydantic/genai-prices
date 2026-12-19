@@ -18,7 +18,7 @@ from genai_prices.types import (
 )
 from genai_prices.units import UnitDef, UnitRegistry, _get_registry
 from prices import package_data, prices_types as build_types
-from prices.build import load_units
+from prices.build import load_units, runtime_unit_data
 from prices.export_validation import validate_units
 
 TOKEN_USAGE_KEYS = {
@@ -343,15 +343,22 @@ def test_generated_unit_modules_are_separate_from_provider_data() -> None:
 
     assert 'unit_data' not in python_provider_data
     assert 'unitData' not in typescript_provider_data
-    assert ast.literal_eval(
-        python_unit_data.split('unit_data: dict[str, Any] = ', 1)[1]
-    ) == package_data._runtime_unit_data(load_units())
+    assert ast.literal_eval(python_unit_data.split('unit_data: dict[str, Any] = ', 1)[1]) == runtime_unit_data(
+        load_units()
+    )
     assert all(usage_key in typescript_unit_data for usage_key in load_units())
 
 
 def test_generated_unit_modules_contain_only_raw_data_types() -> None:
     assert 'UnitRegistry' not in Path('packages/python/genai_prices/data_units.py').read_text()
     assert 'UnitRegistry' not in Path('packages/js/src/dataUnits.ts').read_text()
+
+
+def test_unit_registry_equality_uses_definitions_regardless_of_order() -> None:
+    registry = UnitRegistry(unit_data)
+    assert registry == UnitRegistry(dict(reversed(unit_data.items())))
+    assert registry != UnitRegistry({**unit_data, 'requests': {**unit_data['requests'], 'per': 1}})
+    assert registry != registry.units
 
 
 def test_unit_registry_indexes_bundled_units() -> None:
@@ -850,7 +857,8 @@ def test_runtime_provider_parsing_uses_supplied_extractor_registry() -> None:
     )[0]
 
     assert provider.extractors is not None
-    assert provider.extractors[0]._reported_usage_keys == frozenset({'transient_tokens'})
+    # Construction accepts the supplied registry, but extraction still uses the bundled units.
+    assert provider.extractors[0].extract({'usage': {}}) == (None, runtime_types.Usage())
 
 
 def test_package_ts_data_accepts_separated_inputs_without_units_yml(

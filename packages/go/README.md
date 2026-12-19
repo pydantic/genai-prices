@@ -289,3 +289,42 @@ func main() {
 
 `NewCalculatorFromJSON` creates an immutable snapshot. A failed download or invalid payload cannot replace a
 calculator that your application is already using.
+
+### Load new units from v3
+
+`RemoteDataURL` still serves a v2 array. Arrays use the units shipped with the module. To pick up new units
+without upgrading, use the [full v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or [slim v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
+in the download example above. Use a trusted source because the publisher checks the relationships between units.
+
+Pass the whole response to `NewCalculatorFromJSON`. If you add custom providers, append them to the object's
+`providers` array and serialize the whole object to keep its `units`. Use the same calculator for extraction and
+pricing. The package-level functions always use bundled data. Replace the price calculation in the download
+example with the following code.
+
+```go
+extracted, err := calculator.ExtractUsage(genai_prices.ExtractRequest{
+	ResponseJSON: []byte(`{"model":"gpt-5","usage":{"input_tokens":1000,"output_tokens":100}}`),
+	ProviderID:   "openai",
+	APIFlavor:    "responses",
+})
+if err != nil {
+	log.Fatal(err)
+}
+price, err := calculator.Calculate(genai_prices.PriceRequest{
+	Usage:      extracted.Usage,
+	Model:      extracted.Model,
+	ProviderID: extracted.ProviderID,
+})
+if err != nil {
+	log.Fatal(err)
+}
+for _, warning := range append(extracted.Warnings, price.Warnings...) {
+	log.Print(warning)
+}
+fmt.Printf("$%.6f\n", price.TotalPrice)
+```
+
+For manual usage, supply a downloaded name directly, for example `genai_prices.Usage{"remote_events": 500}`
+when the feed defines `remote_events`. Check both warning lists. Skipping an unfamiliar charge can make the
+estimate too low, and missing a discount can make it too high.

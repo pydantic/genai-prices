@@ -18,6 +18,7 @@ from prices.prices_types import providers_schema
 from prices.utils import package_dir
 
 _V2_DIR = package_dir / 'new_data' / 'v2'
+_V3_DIR = package_dir / 'new_data' / 'v3'
 
 
 class _RawConditionalPrice(TypedDict):
@@ -162,6 +163,8 @@ _PUBLISHED_ARTIFACTS = [
         _V2_DIR / 'data_slim.json',
         id='v2-slim',
     ),
+    pytest.param(_V3_DIR / 'data.json', id='v3-full'),
+    pytest.param(_V3_DIR / 'data_slim.json', id='v3-slim'),
 ]
 
 
@@ -194,7 +197,7 @@ def test_v1_remote_payloads_are_provider_arrays():
         assert all(isinstance(provider, dict) for provider in payload)
 
 
-def test_v2_remote_payloads_are_provider_arrays_with_static_unit_vocabulary():
+def test_v2_remote_payloads_are_provider_arrays_with_dynamic_unit_names():
     """V2 publishes current providers without embedding mutable unit registry state."""
     from prices.utils import package_dir
 
@@ -209,13 +212,46 @@ def test_v2_remote_payloads_are_provider_arrays_with_static_unit_vocabulary():
         assert schema['type'] == 'array'
 
         model_price_schema = schema['$defs']['ModelPrice']
-        assert 'cache_image_write_mtok' in model_price_schema['properties']
-        extractor_destinations = schema['$defs']['UsageExtractorMapping']['properties']['dest']['enum']
-        assert 'input_image_tokens' in extractor_destinations
+        assert 'cache_image_write_mtok' not in model_price_schema['properties']
+        assert (
+            model_price_schema['additionalProperties']['anyOf']
+            == model_price_schema['properties']['input_mtok']['anyOf']
+        )
+        dest = schema['$defs']['UsageExtractorMapping']['properties']['dest']
+        assert dest['type'] == 'string'
+        assert 'enum' not in dest
 
         google = next(provider for provider in payload if provider['id'] == 'google')
         destinations = {mapping['dest'] for extractor in google['extractors'] for mapping in extractor['mappings']}
         assert 'input_image_tokens' in destinations
+
+
+@pytest.mark.parametrize('stem', ['data', 'data_slim'])
+def test_v3_combines_matching_v2_providers_and_bundled_runtime_units(stem: str) -> None:
+    data = json.loads((_V3_DIR / f'{stem}.json').read_bytes())
+    assert data == {
+        'units': genai_data_units.unit_data,
+        'providers': json.loads((_V2_DIR / f'{stem}.json').read_bytes()),
+    }
+    schema = json.loads((_V3_DIR / f'{stem}.schema.json').read_bytes())
+    v2_schema = json.loads((_V2_DIR / f'{stem}.schema.json').read_bytes())
+    for name in ('Provider', 'ModelInfo'):
+        assert schema['$defs'][name] == v2_schema['$defs'][name]
+    assert set(schema['required']) == {'units', 'providers'}
+    assert schema['$defs']['RuntimeUnit']['properties']['dimensions']['required'] == ['family']
+    assert 'enum' not in schema['$defs']['UsageExtractorMapping']['properties']['dest']
+
+
+@pytest.mark.parametrize('stem', ['data', 'data_slim'])
+def test_v3_schema_limits_unit_fields_but_allows_new_names_and_dimensions(stem: str) -> None:
+    schema = json.loads((_V3_DIR / f'{stem}.schema.json').read_bytes())
+    validator = validator_for(schema, default=jsonschema.Draft202012Validator)(schema)
+    unit = {'per': 1000, 'dimensions': {'family': 'events', 'event_type': 'search'}}
+    data: dict[str, Any] = {'units': {'new_events': unit}, 'providers': []}
+    assert not list(validator.iter_errors(data))
+    assert list(validator.iter_errors({**data, 'authoring_metadata': {}}))
+    unit['dimension_requirements'] = {}
+    assert list(validator.iter_errors(data))
 
 
 def test_v2_slim_payload_is_exact_projection_of_full_payload() -> None:

@@ -5,7 +5,7 @@ import re
 import warnings
 from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
-from dataclasses import InitVar, dataclass, field
+from dataclasses import InitVar, dataclass
 from datetime import UTC, date, datetime, time
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DefaultContext, localcontext
 from numbers import Integral
@@ -207,6 +207,11 @@ class ExtractedUsage:
 
 AbstractUsage = object
 
+_UNIT_ADVICE = (
+    'Check the spelling of custom keys or refresh from a v3 pricing feed. '
+    'If the unit is still unsupported, upgrade genai-prices.'
+)
+
 
 class Usage:
     """Simple token usage container."""
@@ -217,7 +222,9 @@ class Usage:
         if unknown_keys:
             bad_keys = ', '.join(sorted(unknown_keys))
             warnings.warn(
-                f'Unsupported usage key for standard pricing: {bad_keys}',
+                f'Unsupported usage key for standard pricing: {bad_keys}. '
+                'Pricing ignores this usage, so the estimated cost may be inaccurate. '
+                f'{_UNIT_ADVICE}',
                 UserWarning,
                 stacklevel=2,
             )
@@ -495,19 +502,19 @@ class UsageExtractor:
     model_path: ExtractPath = 'model'
     """Path to the model name in the response."""
     _registry: InitVar[UnitRegistry | None] = None
-    _reported_usage_keys: frozenset[str] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self, _registry: UnitRegistry | None) -> None:
         reported_usage_keys = (
             _registry._reported_usage_keys if _registry is not None else _reported_usage_keys()  # pyright: ignore[reportPrivateUsage]
         )
-        object.__setattr__(self, '_reported_usage_keys', reported_usage_keys)
 
         invalid_destinations = {mapping.dest for mapping in self.mappings} - reported_usage_keys
         if invalid_destinations:
             bad_keys = ', '.join(sorted(invalid_destinations))
             warnings.warn(
-                f'Unsupported extractor destination for standard extraction: {bad_keys}',
+                f'Unsupported extractor destination for standard extraction: {bad_keys}. '
+                'The extractor skips these mappings. Only estimates that rely on them may be inaccurate. '
+                f'{_UNIT_ADVICE}',
                 UserWarning,
                 stacklevel=2,
             )
@@ -534,9 +541,10 @@ class UsageExtractor:
 
         values: dict[str, UsageValue] = {}
         values_set = False
+        reported_usage_keys = _reported_usage_keys()
         supported_mappings = 0
         for mapping in self.mappings:
-            if mapping.dest not in self._reported_usage_keys:
+            if mapping.dest not in reported_usage_keys:
                 continue
             supported_mappings += 1
             value = _extract_path(mapping.path, usage_obj, (Integral, float, Decimal), mapping.required, root)
@@ -938,7 +946,9 @@ def _collect_resolved_model_prices(
     if unknown_price_keys:
         bad_keys = ', '.join(sorted(unknown_price_keys))
         warnings.warn(
-            f'Unsupported price key for standard pricing: {bad_keys}',
+            f'Unsupported price key for standard pricing: {bad_keys}. '
+            'Pricing skips these rates, so the estimated cost may be inaccurate. '
+            f'{_UNIT_ADVICE}',
             UserWarning,
             stacklevel=3,
         )

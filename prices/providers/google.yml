@@ -2151,6 +2151,23 @@ models:
     prices:
       input_mtok: 0.1
 
+  - id: gemini-decision-2
+    name: Gemini Decision 2
+    description: >-
+      Google's latest multimodal decision model. It answers typed questions about text, images, video, audio and PDFs
+      through the Decisions API, and generates no output tokens.
+    match:
+      equals: gemini-decision-2
+    context_window: 262144
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Released 2026-12-15 on the Gemini API. Input only: $0.10 per million tokens for text, images, video, audio
+      and PDFs, and output is zero tokens. Shared input is billed once per request. There is no context caching rate
+      and no Batch API. Refs: https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2,
+      https://ai.google.dev/gemini-api/docs/models/gemini-decision-2
+    prices:
+      input_mtok: 0.1
+
   - id: gemini-embedding-001
     match:
       equals: gemini-embedding-001

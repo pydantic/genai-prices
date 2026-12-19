@@ -1053,7 +1053,9 @@ describe('extractUsage', () => {
         model: 'test-model',
         usage: {},
       })
-      expect(warn).toHaveBeenCalledWith('Unsupported extractor destination for standard extraction: future_tokens')
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringMatching(/Unsupported extractor destination for standard extraction: future_tokens\. .*inaccurate.*v3.*upgrade/)
+      )
       expect(warn).toHaveBeenCalledTimes(1)
     })
 

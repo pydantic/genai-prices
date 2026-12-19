@@ -1,5 +1,30 @@
 # Pricing data for `genai-prices`
 
+## Download data
+
+Use **v2** if your client expects a provider array. The current packages read v2. Choose **v3** to
+download an object with both `providers` and `units`. Each v3 provider array matches its v2 counterpart.
+Slim files omit free models and long metadata. Both v3 files include the complete runtime unit registry.
+
+| Version     | Full                                                                   | Slim                                                                             |
+| ----------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| v3          | [Data](new_data/v3/data.json) · [Schema](new_data/v3/data.schema.json) | [Data](new_data/v3/data_slim.json) · [Schema](new_data/v3/data_slim.schema.json) |
+| v2          | [Data](new_data/v2/data.json) · [Schema](new_data/v2/data.schema.json) | [Data](new_data/v2/data_slim.json) · [Schema](new_data/v2/data_slim.schema.json) |
+| v1 (frozen) | [Data](data.json) · [Schema](data.schema.json)                         | [Data](data_slim.json) · [Schema](data_slim.schema.json)                         |
+
+Each entry in `units` is keyed by the usage name. Its `price_key` defaults to that name. The `per` field
+gives the number of usage units covered by one price, and `dimensions` describes how units overlap.
+The published schemas allow new unit names. The build checks price keys and extractor destinations
+against [the registry](units.yml).
+
+**Unknown units can affect estimates.** Both feeds include new rates and extractor mappings. Clients
+using bundled definitions can skip unfamiliar keys. A missed charge can make the total too low, while
+a missed discount can make it too high. An unknown rate can warn when its price table is selected,
+even with zero usage for that unit. Python and JavaScript can warn about an unfamiliar extractor
+destination on each refresh, even for providers you never use. Go and Rust report it when the
+affected extractor runs. Check custom keys for typos. For a newly published unit, upgrade to a
+package that includes it or, once your client supports v3, refresh from v3.
+
 ## DO NOT MOVE PUBLISHED DATA ARTIFACTS!
 
 The legacy v1 artifacts remain directly under `prices/`. New contracts live under versioned directories such as
@@ -9,12 +34,10 @@ version-suffixed files to the flat `prices/` directory.
 These files are downloaded by packages to auto-update prices, so their URLs must not change.
 
 **v1 is frozen.** `prices/data.json` and `prices/data_slim.json` are compatibility snapshots for clients released
-before v2. No build step writes them, and they receive no provider, model or price updates. `prices/new_data/v2/`
-is the live feed.
+before v2. No build step writes them, and they receive no provider, model or price updates.
 
-The v2 schema compatibility check permits the optional model `price_variants` field because older clients ignore it.
-Every existing schema member, including the billable-unit vocabulary, remains protected. This exception does not allow
-new units or changes to existing fields.
+Every build publishes v2 and v3 together. The authoring schema lists the current vocabulary.
+The v2 compatibility check protects the provider structure and rate types.
 
 ## Contributing
 
@@ -32,14 +55,14 @@ When you edit the prices of a model, remember to:
 - if relevant, add or update `price_comments` on the provider or model explaining the change and providing a link as a reference,
   if those fields don't make sense, you can also add a comment next to your change
 - have `pre-commit` installed (generally you'll just need to run `make install` from the root directory),
-  which will update the v2 and package data when prices change. You can also run `make build` to update these files manually.
+  which will update both feeds and package data when prices change. You can also run `make build` to update these files manually.
 
 Please do not:
 
 - edit generated JSON files directly — edit the provider YAML and use `make build` instead
 - modify the frozen v1 compatibility artifacts at all
-- add a unit to `units.yml` to make a model fit — that widens the published v2 schema and is a v3 change,
-  see the header comment in that file
+- add a unit to `units.yml` as part of a routine price edit. Propose new units separately so maintainers can review
+  the impact on existing prices
 - add verbose descriptions to providers or models, we only need enough detail to give the end user a rough idea of the model's capabilities
 - try to change the schema of providers or models without creating an issue to discuss the changes first
 - add new providers without creating an issue to discuss the changes first, adding models is fine

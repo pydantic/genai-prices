@@ -7645,6 +7645,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          equals: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+        },
+        context_window: 1048576,
+        price_comments:
+          'Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output). Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/',
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: '@cf/google/embeddinggemma-2',
         name: 'embeddinggemma-2',
         match: {
@@ -15929,6 +15944,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gemini-decision-2',
+        name: 'Gemini Decision 2',
+        description:
+          "Google's latest multimodal decision model. It answers typed questions about text, images, video, audio and PDFs through the Decisions API, and generates no output tokens.",
+        match: {
+          equals: 'gemini-decision-2',
+        },
+        context_window: 262144,
+        price_comments:
+          'Released 2026-12-15 on the Gemini API. Input only: $0.10 per million tokens for text, images, video, audio and PDFs, and output is zero tokens. Shared input is billed once per request. There is no context caching rate and no Batch API. Refs: https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2, https://ai.google.dev/gemini-api/docs/models/gemini-decision-2',
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'gemini-embedding-001',
         match: {
           equals: 'gemini-embedding-001',
@@ -24176,6 +24206,78 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'mistral-5-flash',
+        name: 'Mistral 5 Flash',
+        description:
+          'Mistral 5 Flash (NemoChonk Flash, 422B total / 24B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+        match: {
+          or: [
+            {
+              equals: 'mistral-5-flash',
+            },
+            {
+              equals: 'mistral-5-0-flash',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-flash. Batching is listed in the model catalog at the provider-wide 50% discount.',
+        prices: {
+          input_mtok: 0.21,
+          cache_read_mtok: 0.025,
+          output_mtok: 0.6,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.105,
+              cache_read_mtok: 0.0125,
+              output_mtok: 0.3,
+            },
+          },
+        ],
+      },
+      {
+        id: 'mistral-5-nano',
+        name: 'Mistral 5 Nano',
+        description:
+          'Mistral 5 Nano (NemoChonk Nano, 95B total / 6.7B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+        match: {
+          or: [
+            {
+              equals: 'mistral-5-nano',
+            },
+            {
+              equals: 'mistral-5-0-nano',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-nano. Batching is listed in the model catalog at the provider-wide 50% discount.',
+        prices: {
+          input_mtok: 0.105,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.3,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.0525,
+              cache_read_mtok: 0.00625,
+              output_mtok: 0.15,
             },
           },
         ],
@@ -38479,6 +38581,34 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash 1214',
+        match: {
+          or: [
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-1214',
+            },
+            {
+              equals: 'deepseek/deepseek-v4.1-flash-20261214',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{8}$',
+            },
+            {
+              regex: '^deepseek/deepseek-v4\\.1-flash-1214-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output; Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214, https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
+        },
+      },
+      {
         id: 'deepseek/deepseek-v4.1-flash:batch',
         name: 'DeepSeek V4.1 Flash (batch)',
         match: {
@@ -39831,6 +39961,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'google/gemini-decision-2',
+        name: 'Gemini Decision 2',
+        match: {
+          or: [
+            {
+              equals: 'google/gemini-decision-2',
+            },
+            {
+              equals: 'google/gemini-decision-2-20261215',
+            },
+            {
+              regex: '^google/gemini-decision-2-\\d{8}$',
+            },
+            {
+              equals: '~google/gemini-decision-latest',
+            },
+          ],
+        },
+        context_window: 262144,
+        price_comments:
+          "Input only ($0.10 per million tokens; decision model output is free), matching Google's Decisions API. ~google/gemini-decision-latest redirects to this model. Refs: https://openrouter.ai/api/v1/models/google/gemini-decision-2-20261215/endpoints, https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2",
+        prices: {
+          input_mtok: 0.1,
+        },
+      },
+      {
         id: 'google/gemini-flash-1.5',
         match: {
           equals: 'google/gemini-flash-1.5',
@@ -40969,6 +41125,25 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'langchain/raven-1:free',
+        name: 'raven-1 (free)',
+        match: {
+          or: [
+            {
+              equals: 'langchain/raven-1:free',
+            },
+            {
+              equals: 'langchain/raven-1-20261208:free',
+            },
+            {
+              regex: '^langchain/raven-1-\\d{8}:free$',
+            },
+          ],
+        },
+        context_window: 5000000,
+        prices: {},
+      },
+      {
         id: 'latitudegames/wayfarer-large-70b-llama-3.3',
         match: {
           equals: 'latitudegames/wayfarer-large-70b-llama-3.3',
@@ -40976,6 +41151,30 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.8,
           output_mtok: 0.9,
+        },
+      },
+      {
+        id: 'levanto/sage2',
+        name: 'Sage 2',
+        match: {
+          or: [
+            {
+              equals: 'levanto/sage2',
+            },
+            {
+              equals: 'levanto/sage2-20261209',
+            },
+            {
+              regex: '^levanto/sage2-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 32768,
+        price_comments:
+          'Input and output both billed, unlike most decision models; served by Near AI on OpenRouter. https://openrouter.ai/api/v1/models/levanto/sage2-20261209/endpoints',
+        prices: {
+          input_mtok: 0.1,
+          output_mtok: 1,
         },
       },
       {
@@ -41063,6 +41262,29 @@ export const data: Provider[] = [
         context_window: 65536,
         prices: {
           input_mtok: 0.042,
+        },
+      },
+      {
+        id: 'liquid/d1.3',
+        name: 'd1.3',
+        match: {
+          or: [
+            {
+              equals: 'liquid/d1.3',
+            },
+            {
+              equals: 'liquid/d1.3-20261210',
+            },
+            {
+              regex: '^liquid/d1\\.3-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 65536,
+        price_comments:
+          'Input only ($0.02 per million tokens; decision model output is free), served by Liquid on OpenRouter. https://openrouter.ai/api/v1/models/liquid/d1.3-20261210/endpoints',
+        prices: {
+          input_mtok: 0.02,
         },
       },
       {
@@ -42989,6 +43211,50 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'mistralai/mistral-5-flash',
+        name: 'Mistral 5 Flash',
+        match: {
+          or: [
+            {
+              equals: 'mistralai/mistral-5-flash',
+            },
+            {
+              equals: 'mistralai/mistral-5-flash-20261217',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
+        prices: {
+          input_mtok: 0.105,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.3,
+        },
+      },
+      {
+        id: 'mistralai/mistral-5-nano',
+        name: 'Mistral 5 Nano',
+        match: {
+          or: [
+            {
+              equals: 'mistralai/mistral-5-nano',
+            },
+            {
+              equals: 'mistralai/mistral-5-nano-20261217',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          "Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
+        prices: {
+          input_mtok: 0.0525,
+          cache_read_mtok: 0.00625,
+          output_mtok: 0.15,
+        },
+      },
+      {
         id: 'mistralai/mistral-7b-instruct',
         match: {
           or: [
@@ -44002,6 +44268,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'morph/prism',
+        name: 'Prism',
+        match: {
+          or: [
+            {
+              equals: 'morph/prism',
+            },
+            {
+              equals: 'morph/prism-20261205',
+            },
+            {
+              regex: '^morph/prism-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 16384,
+        price_comments:
+          'Input only ($0.042 per million tokens; decision model output is free), served by Morph on OpenRouter. https://openrouter.ai/api/v1/models/morph/prism-20261205/endpoints',
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
         id: 'morph/reflex',
         name: 'Reflex',
         match: {
@@ -44063,6 +44352,29 @@ export const data: Provider[] = [
           ],
         },
         context_window: 262144,
+        prices: {
+          input_mtok: 0.06,
+        },
+      },
+      {
+        id: 'nace-ai/drex-max-v2',
+        name: 'Drex Max v2',
+        match: {
+          or: [
+            {
+              equals: 'nace-ai/drex-max-v2',
+            },
+            {
+              equals: 'nace-ai/drex-max-v2-20261214',
+            },
+            {
+              regex: '^nace-ai/drex-max-v2-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 262144,
+        price_comments:
+          'Input only ($0.06 per million tokens; decision model output is free), served by DeepInfra on OpenRouter. https://openrouter.ai/api/v1/models/nace-ai/drex-max-v2-20261214/endpoints',
         prices: {
           input_mtok: 0.06,
         },
@@ -44609,6 +44921,38 @@ export const data: Provider[] = [
           equals: 'nvidia/nemotron-3.5-content-safety:free',
         },
         context_window: 128000,
+        prices: {},
+      },
+      {
+        id: 'nvidia/nemotron-3.5-decision-8b',
+        name: 'Nemotron 3.5 Decision 8B',
+        match: {
+          or: [
+            {
+              equals: 'nvidia/nemotron-3.5-decision-8b',
+            },
+            {
+              equals: 'nvidia/nemotron-3.5-decision-8b-20261208',
+            },
+            {
+              regex: '^nvidia/nemotron-3\\.5-decision-8b-\\d{8}$',
+            },
+          ],
+        },
+        context_window: 131072,
+        price_comments:
+          'Input only ($0.042 per million tokens; decision model output is free), served by DeepInfra on OpenRouter. https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-decision-8b-20261208/endpoints',
+        prices: {
+          input_mtok: 0.042,
+        },
+      },
+      {
+        id: 'nvidia/nemotron-3.5-decision-8b:free',
+        name: 'Nemotron 3.5 Decision 8B (free)',
+        match: {
+          equals: 'nvidia/nemotron-3.5-decision-8b:free',
+        },
+        context_window: 131072,
         prices: {},
       },
       {
@@ -48062,6 +48406,32 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.15,
           output_mtok: 1.5,
+        },
+      },
+      {
+        id: 'perplexity/guardian-1-decider',
+        name: 'Guardian 1 Decider',
+        match: {
+          or: [
+            {
+              equals: 'perplexity/guardian-1-decider',
+            },
+            {
+              equals: 'perplexity/guardian-1-decider-20261216',
+            },
+            {
+              regex: '^perplexity/guardian-1-decider-\\d{8}$',
+            },
+            {
+              equals: '~perplexity/guardian-decider-latest',
+            },
+          ],
+        },
+        context_window: 262144,
+        price_comments:
+          "Input only ($0.02 per million tokens; decision model output is free), matching Perplexity's Decisions API. ~perplexity/guardian-decider-latest redirects to this model. Refs: https://openrouter.ai/api/v1/models/perplexity/guardian-1-decider-20261216/endpoints, https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing",
+        prices: {
+          input_mtok: 0.02,
         },
       },
       {
@@ -51666,9 +52036,6 @@ export const data: Provider[] = [
               equals: 'typesafe/jev-1.14',
             },
             {
-              equals: '~typesafe/jev-latest',
-            },
-            {
               regex: '^typesafe/jev-1\\.14-\\d{8}$',
             },
             {
@@ -51684,10 +52051,52 @@ export const data: Provider[] = [
         },
         context_window: 32000,
         price_comments:
-          "Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. ~typesafe/jev-latest redirects to the latest Jev release, Jev 1.14 since October 14, 2026, at the same rate as Jev 1.13. OpenRouter also accepts TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints",
+          "Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. OpenRouter also accepts TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints",
         prices: {
           input_mtok: 0.042,
         },
+      },
+      {
+        id: 'typesafe/jev-1.16',
+        name: 'Jev 1.16',
+        match: {
+          or: [
+            {
+              equals: 'typesafe/jev-1.16',
+            },
+            {
+              equals: '~typesafe/jev-latest',
+            },
+            {
+              regex: '^typesafe/jev-1\\.16-\\d{8}$',
+            },
+            {
+              equals: 'jev-1.16',
+            },
+            {
+              equals: 'typesafe/jev-1.16-20261216',
+            },
+          ],
+        },
+        context_window: 32000,
+        price_comments:
+          "Input only. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC), and its standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. ~typesafe/jev-latest redirects to Jev 1.16, the latest release. Refs: https://openrouter.ai/api/v1/models/typesafe/jev-1.16-20261216/endpoints, https://docs.typesafe.ai/models",
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.021,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.042,
+            },
+          },
+        ],
       },
       {
         id: 'unbiased/pareto-26.10',
@@ -54625,6 +55034,32 @@ export const data: Provider[] = [
       },
     ],
     models: [
+      {
+        id: 'guardian-1-decider',
+        name: 'Guardian 1 Decider',
+        match: {
+          or: [
+            {
+              equals: 'guardian-1-decider',
+            },
+            {
+              equals: 'perplexity/guardian-1-decider',
+            },
+            {
+              equals: 'guardian-decider-latest',
+            },
+            {
+              equals: 'perplexity/guardian-decider-latest',
+            },
+          ],
+        },
+        context_window: 262144,
+        price_comments:
+          'Decisions API: a decision model for cybersecurity. Output tokens are free and there is no per-request fee. `guardian-decider-latest` and `perplexity/guardian-decider-latest` select this model. 256K-token context window. Refs: https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/guardian',
+        prices: {
+          input_mtok: 0.02,
+        },
+      },
       {
         id: 'llama-3.1-sonar-large-128k-online',
         name: 'Llama 3.1 Sonar 70B Online',
@@ -58210,9 +58645,6 @@ export const data: Provider[] = [
               regex: '^(typesafe/)?jev-1\\.14(-\\d{8})?$',
             },
             {
-              equals: 'jev-preview',
-            },
-            {
               equals: 'jev-latest',
             },
           ],
@@ -58223,6 +58655,42 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.042,
         },
+      },
+      {
+        id: 'jev-1.16.0',
+        name: 'Jev 1.16.0',
+        match: {
+          or: [
+            {
+              equals: 'jev-1.16.0',
+            },
+            {
+              regex: '^(typesafe/)?jev-1\\.16(-\\d{8})?$',
+            },
+            {
+              equals: 'jev-preview',
+            },
+          ],
+        },
+        context_window: 32000,
+        price_comments:
+          "Released December 16, 2026. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC); the standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. `jev-preview` moved from `jev-1.14.0` to this model when 1.16 launched. Model matches are not date-scoped, so a request naming `jev-preview` before 2026-12-16 also resolves here at the introductory rate. The default context limit is 32k for state plus one question, within the 64k per-request limit; the Danger Zone long-context header raises both to 262k. Refs: https://docs.typesafe.ai/models",
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.021,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.042,
+            },
+          },
+        ],
       },
     ],
   },
