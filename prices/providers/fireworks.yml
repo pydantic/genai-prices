@@ -106,7 +106,7 @@ models:
       input_mtok: 0.3
       cache_read_mtok: 0.006
       output_mtok: 1.2
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1017
     name: DeepSeek V4.1 Flash 1017
@@ -118,7 +118,7 @@ models:
       input_mtok: 0.3
       cache_read_mtok: 0.006
       output_mtok: 1.2
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1017-flex
     name: DeepSeek V4.1 Flash 1017 Flex
@@ -128,7 +128,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.003
       output_mtok: 0.6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1017-ultrafast
     name: DeepSeek V4.1 Flash 1017 Ultra-fast (Preview)
@@ -145,7 +145,7 @@ models:
           input_mtok: 1.2
           cache_read_mtok: 0.024
           output_mtok: 4.8
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1017-us
     name: DeepSeek V4.1 Flash 1017 US
@@ -155,7 +155,7 @@ models:
       input_mtok: 0.45
       cache_read_mtok: 0.009
       output_mtok: 1.8
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1214
     name: DeepSeek V4.1 Flash 1214
@@ -165,7 +165,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.003
       output_mtok: 0.6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1214-ultrafast
     name: DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)
@@ -175,7 +175,7 @@ models:
       input_mtok: 0.375
       cache_read_mtok: 0.0075
       output_mtok: 1.5
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-1214-us
     name: DeepSeek V4.1 Flash 1214 US
@@ -185,7 +185,7 @@ models:
       input_mtok: 0.1875
       cache_read_mtok: 0.00375
       output_mtok: 0.75
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: deepseek-v4p1-flash-us
     name: DeepSeek V4.1 Flash US
@@ -195,7 +195,7 @@ models:
       input_mtok: 0.45
       cache_read_mtok: 0.009
       output_mtok: 1.8
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: ember-1
     name: Ember-1
@@ -205,7 +205,7 @@ models:
       input_mtok: 3
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: gemma-3-27b-it
     name: Gemma 3 27B Instruct
@@ -289,7 +289,7 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.26
       output_mtok: 4.4
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-fast
     name: GLM 5.3 Fast
@@ -299,7 +299,7 @@ models:
       input_mtok: 2.1
       cache_read_mtok: 0.39
       output_mtok: 6.6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-flash
     name: GLM 5.3 Flash
@@ -309,7 +309,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-flash-flex
     name: GLM 5.3 Flash Flex
@@ -319,7 +319,7 @@ models:
       input_mtok: 0.075
       cache_read_mtok: 0.015
       output_mtok: 0.25
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-flash-us
     name: GLM 5.3 Flash US
@@ -329,7 +329,7 @@ models:
       input_mtok: 0.225
       cache_read_mtok: 0.045
       output_mtok: 0.75
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-flex
     name: GLM 5.3 Flex
@@ -339,7 +339,7 @@ models:
       input_mtok: 0.7
       cache_read_mtok: 0.13
       output_mtok: 2.2
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: glm-5p3-us
     name: GLM 5.3 US
@@ -349,7 +349,7 @@ models:
       input_mtok: 2.1
       cache_read_mtok: 0.39
       output_mtok: 6.6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: gpt-oss-120b
     name: OpenAI gpt-oss-120b
@@ -396,7 +396,7 @@ models:
       input_mtok: 0.07
       cache_read_mtok: 0.003
       output_mtok: 0.281
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: inkling
     name: Inkling
@@ -431,7 +431,7 @@ models:
           input_mtok: 0.1875
           cache_read_mtok: 0.01875
           output_mtok: 0.625
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: inkling-2-small
     name: Inkling 2 Small
@@ -441,7 +441,7 @@ models:
       input_mtok: 0.3
       cache_read_mtok: 0.03
       output_mtok: 1
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: kimi-k2p5
     name: Kimi K2.5
@@ -512,7 +512,7 @@ models:
     match:
       equals: accounts/fireworks/models/kimi-k3
     context_window: 1040000
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
     price_comments: Standard serverless pricing. See https://fireworks.ai/models/fireworks/kimi-k3. Fast and US router
       variants have separate model IDs.
     prices:
@@ -525,7 +525,7 @@ models:
     match:
       equals: accounts/fireworks/routers/kimi-k3-fast
     context_window: 1040000
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
     price_comments: Fast serverless pricing. See https://docs.fireworks.ai/serverless/pricing.
     prices:
       input_mtok: 4.50
@@ -537,7 +537,7 @@ models:
     match:
       equals: accounts/fireworks/routers/kimi-k3-us
     context_window: 1040000
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
     price_comments: >-
       US-only serverless pricing. Since 2026-09-01 US-only models cost 1.5x the base model.
       See https://docs.fireworks.ai/serverless/us-only-serverless.
@@ -561,7 +561,7 @@ models:
       input_mtok: 2
       cache_read_mtok: 0.2
       output_mtok: 10
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: kimi-k3p1-pro-ultrafast
     name: Kimi K3.1 Pro Ultra-fast (Preview)
@@ -571,7 +571,7 @@ models:
       input_mtok: 5
       cache_read_mtok: 0.5
       output_mtok: 25
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: kimi-k3p1-pro-us
     name: Kimi K3.1 Pro US
@@ -581,7 +581,7 @@ models:
       input_mtok: 2.5
       cache_read_mtok: 0.25
       output_mtok: 12.5
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: llama-v3p1-8b-instruct
     name: Llama 3.1 8B Instruct
@@ -645,7 +645,7 @@ models:
     match:
       equals: accounts/fireworks/models/minimax-m3
     context_window: 524288
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
     prices:
       input_mtok: 0.30
       cache_read_mtok: 0.06
@@ -659,7 +659,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.015
       output_mtok: 0.6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: minimax-m4
     name: MiniMax M4
@@ -669,7 +669,7 @@ models:
       input_mtok: 0.8
       cache_read_mtok: 0.05
       output_mtok: 3.1
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: muse-spark-open
     name: Muse Spark Open
@@ -679,7 +679,7 @@ models:
       input_mtok: 1.25
       cache_read_mtok: 0.15
       output_mtok: 4.25
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: nemotron-3-ultra-nvfp4
     name: NVIDIA Nemotron 3 Ultra NVFP4
@@ -691,7 +691,7 @@ models:
     match:
       equals: accounts/fireworks/models/nemotron-3-ultra-nvfp4
     context_window: 262000
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
     prices:
       input_mtok: 0.60
       cache_read_mtok: 0.12
@@ -705,7 +705,7 @@ models:
       input_mtok: 0.05
       cache_read_mtok: 0.01
       output_mtok: 0.2
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: qwen2p5-vl-72b-instruct
     name: Qwen2.5-VL 72B Instruct
@@ -766,7 +766,7 @@ models:
       input_mtok: 2
       cache_read_mtok: 0.25
       output_mtok: 6
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: qwen4-max
     name: Qwen 4 Max
@@ -776,7 +776,7 @@ models:
       input_mtok: 1.5
       cache_read_mtok: 0.075
       output_mtok: 4.5
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: ultramarine-1-flash
     name: Ultramarine 1 Flash
@@ -786,7 +786,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
-    prices_checked: 2026-12-19
+    prices_checked: 2026-12-20
 
   - id: ultramarine-1-flash-us
     name: Ultramarine 1 Flash US
