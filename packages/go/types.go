@@ -405,6 +405,9 @@ func validateNumber(label string, value float64) error {
 	return nil
 }
 
+const unitAdvice = "Affected estimates may be inaccurate. Check custom keys for typos or load a v3 pricing feed. " +
+	"If the unit is still unsupported, upgrade genai-prices."
+
 func calculationWarnings(usage Usage, prices modelPrice, registry *unitRegistry) []string {
 	usageKeys := make([]string, 0)
 	for key := range usage {
@@ -421,11 +424,13 @@ func calculationWarnings(usage Usage, prices modelPrice, registry *unitRegistry)
 	var warnings []string
 	if len(usageKeys) > 0 {
 		sort.Strings(usageKeys)
-		warnings = append(warnings, "Unsupported usage key for standard pricing: "+strings.Join(usageKeys, ", "))
+		warnings = append(warnings, "Unsupported usage key for standard pricing: "+strings.Join(usageKeys, ", ")+
+			". Pricing ignores this usage. "+unitAdvice)
 	}
 	if len(priceKeys) > 0 {
 		sort.Strings(priceKeys)
-		warnings = append(warnings, "Unsupported price key for standard pricing: "+strings.Join(priceKeys, ", "))
+		warnings = append(warnings, "Unsupported price key for standard pricing: "+strings.Join(priceKeys, ", ")+
+			". Pricing skips these rates. "+unitAdvice)
 	}
 	return warnings
 }

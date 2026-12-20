@@ -84,7 +84,7 @@ func dimensionKey(dimensions map[string]string) string {
 
 func isDimensionSubset(ancestor, descendant *unitDef) bool {
 	for key, value := range ancestor.dimensions {
-		if descendant.dimensions[key] != value {
+		if other, found := descendant.dimensions[key]; !found || other != value {
 			return false
 		}
 	}

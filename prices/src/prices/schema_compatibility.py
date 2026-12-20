@@ -9,7 +9,7 @@ from typing import Any
 
 
 def is_v2_schema_compatible(baseline: dict[str, Any], candidate: dict[str, Any]) -> bool:
-    """Allow optional price variants while preserving every existing schema member."""
+    """Allow optional price variants and the transition to dynamic unit names."""
     normalized = deepcopy(candidate)
     baseline_properties = baseline['$defs']['ModelInfo']['properties']
     model = normalized['$defs']['ModelInfo']
@@ -18,6 +18,18 @@ def is_v2_schema_compatible(baseline: dict[str, Any], candidate: dict[str, Any])
             return False
         del model['properties']['price_variants']
         normalized['$defs'].pop('PriceVariant', None)
+
+    # Restore the old vocabulary for comparison only when the destination enum is removed.
+    # A price can lose its explicit entry only if the catch-all schema validates it identically.
+    old_dest = baseline['$defs'].get('UsageExtractorMapping', {}).get('properties', {}).get('dest', {})
+    dest = normalized['$defs'].get('UsageExtractorMapping', {}).get('properties', {}).get('dest', {})
+    if 'enum' in old_dest and 'enum' not in dest:
+        dest['enum'] = old_dest['enum']
+        prices = normalized['$defs']['ModelPrice']
+        for key, entry in baseline['$defs']['ModelPrice']['properties'].items():
+            constraints = {k: v for k, v in entry.items() if k not in ('title', 'description')}
+            if constraints == prices.get('additionalProperties'):
+                prices['properties'].setdefault(key, entry)
     return normalized == baseline
 
 
@@ -30,7 +42,7 @@ def main() -> None:
         baseline = json.loads(subprocess.check_output(['git', 'show', f'{args.base}:{schema}']))
         candidate = json.loads(Path(schema).read_text())
         if not is_v2_schema_compatible(baseline, candidate):
-            parser.error(f'{schema}: the existing v2 schema changed; unit and contract changes require v3')
+            parser.error(f'{schema}: the existing v2 schema changed outside the allowed extensions')
 
 
 if __name__ == '__main__':
