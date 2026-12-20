@@ -1,6 +1,7 @@
 package genai_prices_test
 
 import (
+	"cmp"
 	"errors"
 	"maps"
 	"math"
@@ -212,6 +213,7 @@ func TestOpenAIDecisionsPricingAndExtraction(t *testing.T) {
 
 func TestOpenAILongContextBoundary(t *testing.T) {
 	tests := []struct {
+		provider string
 		model    string
 		baseRate float64
 		longRate float64
@@ -227,6 +229,10 @@ func TestOpenAILongContextBoundary(t *testing.T) {
 		{model: "gpt-6.1-terra", baseRate: 1, longRate: 2},
 		{model: "gpt-6.2-astra", baseRate: 8, longRate: 16},
 		{model: "gpt-6.2-sol", baseRate: 2, longRate: 4},
+		{provider: "aws", model: "global.openai.gpt-6.3-astra", baseRate: 8, longRate: 16},
+		{provider: "aws", model: "us.openai.gpt-6.3-astra", baseRate: 8.8, longRate: 17.6},
+		{provider: "aws", model: "openai.gpt-6.3-astra", baseRate: 8.8, longRate: 17.6},
+		{provider: "aws", model: "gpt-6.3-astra", baseRate: 8.8, longRate: 17.6},
 	}
 	for _, test := range tests {
 		t.Run(test.model, func(t *testing.T) {
@@ -240,7 +246,7 @@ func TestOpenAILongContextBoundary(t *testing.T) {
 				calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
 					Usage:      genai_prices.Usage{genai_prices.UsageInputTokens: boundary.tokens},
 					Model:      test.model,
-					ProviderID: "openai",
+					ProviderID: cmp.Or(test.provider, "openai"),
 					Timestamp:  pricesAsOf,
 				})
 				if err != nil {
