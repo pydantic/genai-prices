@@ -3480,6 +3480,32 @@ models:
             price: 60
     prices_checked: 2026-12-21
 
+  - id: gpt-6.2-cyber
+    match:
+      equals: gpt-6.2-cyber
+    prices:
+      input_mtok:
+        base: 40
+        tiers:
+          - start: 272000
+            price: 80
+      cache_write_mtok:
+        base: 50
+        tiers:
+          - start: 272000
+            price: 100
+      cache_read_mtok:
+        base: 2
+        tiers:
+          - start: 272000
+            price: 4
+      output_mtok:
+        base: 200
+        tiers:
+          - start: 272000
+            price: 300
+    prices_checked: 2026-12-21
+
   - id: gpt-6.2-sol
     name: GPT-6.2 Sol
     description: A reasoning model for text, images, and tool use.
