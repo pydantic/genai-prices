@@ -2077,6 +2077,34 @@ def test_gemini_helium_standard_price() -> None:
     assert price.total_price == Decimal('8.8575')
 
 
+@pytest.mark.parametrize('model_ref', ['gpt-image-2.6-flare', 'gpt-image-2.6-sunburst'])
+def test_gpt_image_2_6_standard_price(model_ref: str) -> None:
+    price = calc_price(
+        Usage(
+            input_tokens=1_000_000,
+            input_image_tokens=400_000,
+            cache_read_tokens=250_000,
+            cache_image_read_tokens=100_000,
+            output_tokens=1_000_000,
+        ),
+        model_ref=model_ref,
+        provider_id='openai',
+        genai_request_timestamp=datetime(2026, 11, 4, tzinfo=UTC),
+    )
+
+    assert price.model.id == model_ref
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('5'),
+        input_image_mtok=Decimal('8'),
+        cache_read_mtok=Decimal('1.25'),
+        cache_image_read_mtok=Decimal('2'),
+        output_mtok=Decimal('30'),
+    )
+    # 450K uncached text at $5, 300K uncached image at $8, 150K cached text at $1.25,
+    # 100K cached image at $2 and 1M output at $30.
+    assert price.total_price == Decimal('35.0375')
+
+
 def test_sync_success_with_url():
     price = calc_price(
         Usage(input_tokens=1000, output_tokens=100, cache_write_tokens=20, cache_read_tokens=30),

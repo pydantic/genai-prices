@@ -96,6 +96,10 @@ func TestBatchProcessing(t *testing.T) {
 		total           float64
 	}{
 		{"openai", "o3", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 4.875},
+		{"openai", "gpt-image-2.6-flare", time.Date(2026, 11, 3, 0, 0, 0, 0, time.UTC), 34.0625},
+		{"openai", "gpt-image-2.6-flare", time.Date(2026, 11, 4, 0, 0, 0, 0, time.UTC), 17.03125},
+		{"openai", "gpt-image-2.6-sunburst", time.Date(2026, 11, 3, 0, 0, 0, 0, time.UTC), 34.0625},
+		{"openai", "gpt-image-2.6-sunburst", time.Date(2026, 11, 4, 0, 0, 0, 0, time.UTC), 17.03125},
 		{"anthropic", "claude-sonnet-5", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.775},
 		{"google", "gemini-4-argon", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.7625},
 		{"google", "gemini-4-argon", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
