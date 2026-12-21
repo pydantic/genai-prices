@@ -260,8 +260,9 @@ class ModelPrice(_Model):
     input_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million uncached text input/prompt token"""
 
+    # A zero rate makes writes free, while an omitted rate falls back to input pricing.
     cache_write_mtok: Annotated[DollarAmount, Ge(0)] | TieredPrices | None = None
-    """USD per million cache writes. Zero makes writes free. Omission uses the input rate."""
+    """price in USD per million tokens written to the cache"""
     cache_read_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million tokens read from the cache"""
 
