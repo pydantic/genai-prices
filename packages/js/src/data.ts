@@ -5173,10 +5173,19 @@ export const data: Provider[] = [
               equals: 'au.anthropic.claude-sonnet-5-6',
             },
             {
+              equals: 'apac.anthropic.claude-sonnet-5-6',
+            },
+            {
               equals: 'eu.anthropic.claude-sonnet-5-6',
             },
             {
+              equals: 'us-gov.anthropic.claude-sonnet-5-6',
+            },
+            {
               equals: 'jp.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'ca.anthropic.claude-sonnet-5-6',
             },
             {
               contains: 'us.anthropic.claude-sonnet-5-6-v1',
@@ -5185,10 +5194,19 @@ export const data: Provider[] = [
               contains: 'au.anthropic.claude-sonnet-5-6-v1',
             },
             {
+              contains: 'apac.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
               contains: 'eu.anthropic.claude-sonnet-5-6-v1',
             },
             {
+              contains: 'us-gov.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
               contains: 'jp.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'ca.anthropic.claude-sonnet-5-6-v1',
             },
           ],
         },
