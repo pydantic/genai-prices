@@ -749,7 +749,7 @@ providers: list[Provider] = [
                 name='Claude Opus 5.6',
                 description='For long-running agentic coding and knowledge work',
                 context_window=1000000,
-                price_comments='Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Anthropic lists no fast mode price for this model on the Claude API. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+                price_comments='Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Fast mode (`speed: fast`) is $8 input / $40 output across the full context window, and the prompt caching multipliers apply on top. Anthropic offers it for this model on claude.googleapis.com only; api.anthropic.com returns an error. Fast mode refs: https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing and https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
                 prices=ModelPrice(
                     input_mtok=Decimal('4'),
                     cache_write_mtok=Decimal('5'),
@@ -768,7 +768,17 @@ providers: list[Provider] = [
                             output_mtok=Decimal('10'),
                             cache_write_1h_mtok=Decimal('4'),
                         ),
-                    )
+                    ),
+                    PriceVariant(
+                        when={'speed': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('8'),
+                            cache_write_mtok=Decimal('10'),
+                            cache_read_mtok=Decimal('0.4'),
+                            output_mtok=Decimal('40'),
+                            cache_write_1h_mtok=Decimal('16'),
+                        ),
+                    ),
                 ],
             ),
             ModelInfo(
@@ -8314,14 +8324,37 @@ providers: list[Provider] = [
                     ]
                 ),
                 context_window=1000000,
-                price_comments='Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6',
+                price_comments="Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard. Web search is $10 per 1,000 searches. Fast mode (`speed: fast`) is 2x the standard rate on every token type; web search stays at the standard rate. Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6",
                 prices=ModelPrice(
                     input_mtok=Decimal('4'),
                     cache_write_mtok=Decimal('5'),
                     cache_read_mtok=Decimal('0.2'),
                     output_mtok=Decimal('20'),
                     cache_write_1h_mtok=Decimal('8'),
+                    web_searches_kcount=Decimal('10'),
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'),
+                            cache_write_mtok=Decimal('2.5'),
+                            cache_read_mtok=Decimal('0.1'),
+                            output_mtok=Decimal('10'),
+                            cache_write_1h_mtok=Decimal('4'),
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'speed': 'fast'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('8'),
+                            cache_write_mtok=Decimal('10'),
+                            cache_read_mtok=Decimal('0.4'),
+                            output_mtok=Decimal('40'),
+                            cache_write_1h_mtok=Decimal('16'),
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='claude-sonnet-4-5',
@@ -8388,14 +8421,27 @@ providers: list[Provider] = [
                     ]
                 ),
                 context_window=1000000,
-                price_comments='Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6',
+                price_comments="Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard. Web search is $10 per 1,000 searches. Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6",
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2.5'),
                     cache_read_mtok=Decimal('0.1'),
                     output_mtok=Decimal('10'),
                     cache_write_1h_mtok=Decimal('4'),
+                    web_searches_kcount=Decimal('10'),
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'),
+                            cache_write_mtok=Decimal('1.25'),
+                            cache_read_mtok=Decimal('0.05'),
+                            output_mtok=Decimal('5'),
+                            cache_write_1h_mtok=Decimal('2'),
+                        ),
+                    )
+                ],
             ),
             ModelInfo(
                 id='codestral-2',
@@ -20842,6 +20888,8 @@ providers: list[Provider] = [
                     cache_write_mtok=Decimal('5'),
                     cache_read_mtok=Decimal('0.2'),
                     output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                    web_searches_kcount=Decimal('10'),
                 ),
             ),
             ModelInfo(
@@ -21008,6 +21056,8 @@ providers: list[Provider] = [
                     cache_write_mtok=Decimal('2.5'),
                     cache_read_mtok=Decimal('0.1'),
                     output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                    web_searches_kcount=Decimal('10'),
                 ),
             ),
             ModelInfo(

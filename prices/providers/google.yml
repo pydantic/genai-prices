@@ -737,6 +737,9 @@ models:
     price_comments: >-
       Global endpoint pricing, flat across the full 1M context window. Multi-region and regional
       endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x).
+      Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard.
+      Web search is $10 per 1,000 searches.
+      Fast mode (`speed: fast`) is 2x the standard rate on every token type; web search stays at the standard rate.
       Ref: https://cloud.google.com/model-garden/partner-models/pricing
       Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6
     prices:
@@ -745,6 +748,26 @@ models:
       cache_write_mtok: 5
       cache_write_1h_mtok: 8
       output_mtok: 20
+      # https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/web-search#supported-models
+      web_searches_kcount: 10
+    price_variants:
+      # Google publishes these rates, but its batch page does not list this model yet:
+      # https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/batch
+      - when: { processing: batch }
+        prices:
+          input_mtok: 2
+          cache_read_mtok: 0.10
+          cache_write_mtok: 2.50
+          cache_write_1h_mtok: 4
+          output_mtok: 10
+      # https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/fast-mode
+      - when: { speed: fast }
+        prices:
+          input_mtok: 8
+          cache_read_mtok: 0.40
+          cache_write_mtok: 10
+          cache_write_1h_mtok: 16
+          output_mtok: 40
 
   - id: claude-sonnet-4-5
     canonical_model: anthropic/claude-sonnet-4-5
@@ -844,6 +867,8 @@ models:
     price_comments: >-
       Global endpoint pricing, flat across the full 1M context window. Multi-region and regional
       endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x).
+      Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard.
+      Web search is $10 per 1,000 searches.
       Ref: https://cloud.google.com/model-garden/partner-models/pricing
       Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6
     prices:
@@ -852,6 +877,16 @@ models:
       cache_write_mtok: 2.5
       cache_write_1h_mtok: 4
       output_mtok: 10
+      # https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/web-search#supported-models
+      web_searches_kcount: 10
+    price_variants:
+      - when: { processing: batch }
+        prices:
+          input_mtok: 1
+          cache_read_mtok: 0.05
+          cache_write_mtok: 1.25
+          cache_write_1h_mtok: 2
+          output_mtok: 5
 
   - id: codestral-2
     name: Codestral 2
