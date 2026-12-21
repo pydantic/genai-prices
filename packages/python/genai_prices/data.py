@@ -735,6 +735,17 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='claude-opus-5-6',
+                match=ClauseEquals(equals='claude-opus-5-6'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                ),
+            ),
+            ModelInfo(
                 id='claude-sonnet-4-0',
                 match=ClauseOr(
                     or_=[
@@ -938,6 +949,17 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
                     )
                 ],
+            ),
+            ModelInfo(
+                id='claude-sonnet-5-6',
+                match=ClauseEquals(equals='claude-sonnet-5-6'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                ),
             ),
             ModelInfo(
                 id='claude-v1',

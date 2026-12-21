@@ -1107,6 +1107,19 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'claude-opus-5-6',
+        match: {
+          equals: 'claude-opus-5-6',
+        },
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+          cache_write_1h_mtok: 8,
+        },
+      },
+      {
         id: 'claude-sonnet-4-0',
         name: 'Claude Sonnet 4',
         description: 'Optimal balance of intelligence, cost, and speed',
@@ -1478,6 +1491,19 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'claude-sonnet-5-6',
+        match: {
+          equals: 'claude-sonnet-5-6',
+        },
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+          cache_write_1h_mtok: 4,
+        },
       },
       {
         id: 'claude-v1',
