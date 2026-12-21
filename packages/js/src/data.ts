@@ -34759,6 +34759,50 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gpt-6.3-astra-law',
+        match: {
+          equals: 'gpt-6.3-astra-law',
+        },
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
         id: 'gpt-audio',
         name: 'GPT Audio',
         description:
