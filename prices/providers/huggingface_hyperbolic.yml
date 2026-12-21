@@ -216,3 +216,15 @@ models:
     prices:
       input_mtok: 0.1
       output_mtok: 0.1
+
+  - id: zai-org/GLM-5.3-Flash
+    name: GLM-5.3-Flash
+    match:
+      or:
+        - equals: zai-org/glm-5.3-flash
+        - equals: zai-org/glm-5.3-flash-fast
+    context_window: 1048576
+    prices:
+      input_mtok: 0.06375
+      output_mtok: 0.2175
+    prices_checked: 2026-12-21

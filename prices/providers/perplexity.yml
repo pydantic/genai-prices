@@ -77,6 +77,27 @@ extractors:
       - path: prompt_tokens
         dest: input_tokens
 models:
+  - id: guardian-1-decider
+    name: Guardian 1 Decider
+    # A different model from Decider V1.3, at the same rate.
+    collapse: false
+    match:
+      or:
+        - equals: guardian-1-decider
+        - equals: perplexity/guardian-1-decider
+        # Move these with each release: the pricing page names the model the aliases select.
+        - equals: guardian-decider-latest
+        - equals: perplexity/guardian-decider-latest
+    context_window: 262144
+    prices:
+      input_mtok: 0.02
+    prices_checked: 2026-12-17
+    price_comments: >-
+      Decisions API: a decision model for cybersecurity. Output tokens are free and there is no per-request fee.
+      `guardian-decider-latest` and `perplexity/guardian-decider-latest` select this model. 256K-token context
+      window. Refs: https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
+      https://docs.perplexity.ai/docs/decisions/guardian
+
   - id: llama-3.1-sonar-large-128k-online
     name: Llama 3.1 Sonar 70B Online
     description: >-

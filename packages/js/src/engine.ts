@@ -15,7 +15,7 @@ import {
   UnitDef,
   Usage,
 } from './types'
-import { getActiveRegistry, UnitRegistry } from './units'
+import { getActiveRegistry, UNIT_ADVICE, UnitRegistry } from './units'
 import { getUsageValue, warnUnsupportedUsageKeys } from './usage'
 import { validatePricedUnits } from './validation'
 
@@ -38,7 +38,9 @@ export function collectResolvedModelPrices(modelPrice: ModelPrice, registry: Uni
     resolvedPrices.push({ price: validatePriceValue(priceKey, price), unit })
   }
   if (unsupportedPriceKeys.length) {
-    console.warn(`Unsupported price key for standard pricing: ${unsupportedPriceKeys.sort().join(', ')}`)
+    console.warn(
+      `Unsupported price key for standard pricing: ${unsupportedPriceKeys.sort().join(', ')}. Pricing skips these rates, so the estimated cost may be inaccurate. ${UNIT_ADVICE}`
+    )
   }
   return resolvedPrices
 }

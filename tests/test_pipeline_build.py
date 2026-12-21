@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 from genai_prices import types as runtime_types
@@ -45,6 +46,46 @@ def prepare_build(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, units: str
     monkeypatch.setattr(build, 'package_dir', prices_dir)
     monkeypatch.setattr(build, 'root_dir', tmp_path)
     return providers_dir
+
+
+def test_new_unit_updates_both_feeds_without_changing_wire_schemas(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    providers_dir = prepare_build(monkeypatch, tmp_path)
+    provider = providers_dir / 'testing.yml'
+    provider.write_text(PROVIDER_YAML)
+    build.build()
+    data_dir = providers_dir.parent / 'new_data'
+    stems = ('data', 'data_slim')
+    schemas = [data_dir / version / f'{stem}.schema.json' for version in ('v2', 'v3') for stem in stems]
+    before = [path.read_bytes() for path in schemas]
+
+    (providers_dir.parent / 'units.yml').write_text(
+        UNITS_YAML + 'remote_events: {per: 1000, dimensions: {family: events}}\n'
+    )
+    provider.write_text(
+        PROVIDER_YAML.replace('input_mtok: 1.25', 'remote_events: 2')
+        + """
+extractors:
+  - root: usage
+    mappings: [{path: events, dest: remote_events}]
+"""
+    )
+    build.build()
+
+    assert [path.read_bytes() for path in schemas] == before
+    for stem in stems:
+        v3 = json.loads((data_dir / 'v3' / f'{stem}.json').read_bytes())
+        assert v3['units']['remote_events'] == {'per': 1000, 'dimensions': {'family': 'events'}}
+        payload = json.loads((data_dir / 'v2' / f'{stem}.json').read_bytes())
+        for version, data in (('v2', payload), ('v3', v3)):
+            jsonschema.validate(data, json.loads((data_dir / version / f'{stem}.schema.json').read_bytes()))
+        assert v3['providers'] == payload
+        assert payload[0]['models'][0]['prices'] == {'remote_events': 2}
+        assert payload[0]['extractors'][0]['mappings'][0]['dest'] == 'remote_events'
+    authoring = json.loads((providers_dir / '.schema.json').read_bytes())['$defs']
+    assert 'remote_events' in authoring['ModelPrice']['properties']
+    assert 'remote_events' in authoring['UsageExtractorMapping']['properties']['dest']['enum']
 
 
 def test_build_writes_and_updates_published_data(
@@ -269,6 +310,10 @@ models:
         ),
         ('constructor:\n  per: 1\n  dimensions: {family: tokens}\n', 'is reserved'),
         ('tokens:\n  per: 1\n  dimensions: {family: tokens, Å: ring}\n', 'Invalid unit dimension key'),
+        (
+            'tokens:\n  per: 1\n  dimensions: {family: tokens, tier: 3}\n',
+            'Invalid dimension tier for unit tokens: expected a string, got 3',
+        ),
     ],
 )
 def test_build_reports_invalid_units(

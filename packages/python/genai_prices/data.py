@@ -4422,6 +4422,16 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+                match=ClauseEquals(equals='@cf/deepseek-ai/deepseek-v4.1-flash-1214'),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048576,
+                price_comments='Cloudflare Workers AI pricing ($0.30 input, $0.006 cached input, $1.20 output). Ref: https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='@cf/google/embeddinggemma-2',
                 match=ClauseEquals(equals='@cf/google/embeddinggemma-2'),
                 name='embeddinggemma-2',
@@ -9160,6 +9170,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.1')),
             ),
             ModelInfo(
+                id='gemini-decision-2',
+                match=ClauseEquals(equals='gemini-decision-2'),
+                name='Gemini Decision 2',
+                description="Google's latest multimodal decision model. It answers typed questions about text, images, video, audio and PDFs through the Decisions API, and generates no output tokens.",
+                context_window=262144,
+                price_comments='Released 2026-12-15 on the Gemini API. Input only: $0.10 per million tokens for text, images, video, audio and PDFs, and output is zero tokens. Shared input is billed once per request. There is no context caching rate and no Batch API. Refs: https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2, https://ai.google.dev/gemini-api/docs/models/gemini-decision-2',
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='gemini-embedding-001',
                 match=ClauseEquals(equals='gemini-embedding-001'),
                 prices=ModelPrice(input_mtok=Decimal('0.15')),
@@ -10087,6 +10106,18 @@ providers: list[Provider] = [
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.35'), output_mtok=Decimal('0.75')),
             ),
+            ModelInfo(
+                id='thinkingmachines/Inkling-2-Small',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='thinkingmachines/inkling-2-small'),
+                        ClauseEquals(equals='thinkingmachines/inkling-2-small-fast'),
+                    ]
+                ),
+                name='Inkling-2-Small',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.19'), output_mtok=Decimal('1.5')),
+            ),
         ],
     ),
     Provider(
@@ -10162,6 +10193,56 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('1.2')),
             ),
             ModelInfo(
+                id='MiniMaxAI/MiniMax-M3.1-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='minimaxai/minimax-m3.1-flash'),
+                        ClauseEquals(equals='minimaxai/minimax-m3.1-flash-fast'),
+                    ]
+                ),
+                name='MiniMax-M3.1-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.6')),
+            ),
+            ModelInfo(
+                id='Qwen/Qwen3.8-2.4T-A95B',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='qwen/qwen3.8-2.4t-a95b'),
+                        ClauseEquals(equals='qwen/qwen3.8-2.4t-a95b-fast'),
+                    ]
+                ),
+                name='Qwen3.8-2.4T-A95B',
+                context_window=1000000,
+                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('6')),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-fast'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017-fast'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.6')),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1214'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1214-fast'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash-1214',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.075'), output_mtok=Decimal('0.3')),
+            ),
+            ModelInfo(
                 id='meta-llama/Llama-3.3-70B-Instruct',
                 match=ClauseOr(
                     or_=[
@@ -10174,13 +10255,57 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.9'), output_mtok=Decimal('0.9')),
             ),
             ModelInfo(
+                id='meta-models/Muse-Spark-Open-816B-A42B',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta-models/muse-spark-open-816b-a42b'),
+                        ClauseEquals(equals='meta-models/muse-spark-open-816b-a42b-fast'),
+                    ]
+                ),
+                name='Muse-Spark-Open-816B-A42B',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.25'), output_mtok=Decimal('4.25')),
+            ),
+            ModelInfo(
                 id='moonshotai/Kimi-K3',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='moonshotai/kimi-k3'), ClauseEquals(equals='moonshotai/kimi-k3-fast')]
                 ),
                 name='Kimi-K3',
                 context_window=1048576,
-                prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('15')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('15'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(input_mtok=Decimal('1.5'), output_mtok=Decimal('7.5')),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='moonshotai/Kimi-K3.1-Pro',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='moonshotai/kimi-k3.1-pro'),
+                        ClauseEquals(equals='moonshotai/kimi-k3.1-pro-fast'),
+                    ]
+                ),
+                name='Kimi-K3.1-Pro',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('5')),
+            ),
+            ModelInfo(
+                id='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16'),
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3-ultra-550b-a55b-bf16-fast'),
+                    ]
+                ),
+                name='NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('1.2')),
             ),
             ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4',
@@ -10193,6 +10318,18 @@ providers: list[Provider] = [
                 name='NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4',
                 context_window=262144,
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('2.4')),
+            ),
+            ModelInfo(
+                id='nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16'),
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-bf16-fast'),
+                    ]
+                ),
+                name='NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.025'), output_mtok=Decimal('0.1')),
             ),
             ModelInfo(
                 id='openai/gpt-oss-120b',
@@ -10211,6 +10348,36 @@ providers: list[Provider] = [
                 name='gpt-oss-20b',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.05'), output_mtok=Decimal('0.2')),
+            ),
+            ModelInfo(
+                id='tencent/Hy4-flash',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='tencent/hy4-flash'), ClauseEquals(equals='tencent/hy4-flash-fast')]
+                ),
+                name='Hy4-flash',
+                context_window=524288,
+                prices=ModelPrice(input_mtok=Decimal('0.035'), output_mtok=Decimal('0.1405')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='zai-org/glm-5.3'), ClauseEquals(equals='zai-org/glm-5.3-fast')]
+                ),
+                name='GLM-5.3',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.05'), output_mtok=Decimal('3.3')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='zai-org/glm-5.3-flash'),
+                        ClauseEquals(equals='zai-org/glm-5.3-flash-fast'),
+                    ]
+                ),
+                name='GLM-5.3-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.075'), output_mtok=Decimal('0.25')),
             ),
         ],
     ),
@@ -10276,11 +10443,35 @@ providers: list[Provider] = [
         ],
         models=[
             ModelInfo(
+                id='MiniMaxAI/MiniMax-M2.7',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='minimaxai/minimax-m2.7'),
+                        ClauseEquals(equals='minimaxai/minimax-m2.7-fast'),
+                    ]
+                ),
+                name='MiniMax-M2.7',
+                context_window=196608,
+                prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('1.8')),
+            ),
+            ModelInfo(
                 id='Qwen/Qwen3-32B',
                 match=ClauseOr(or_=[ClauseEquals(equals='qwen/qwen3-32b'), ClauseEquals(equals='qwen/qwen3-32b-fast')]),
                 name='Qwen3-32B',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.29'), output_mtok=Decimal('0.59')),
+            ),
+            ModelInfo(
+                id='meta-llama/Llama-3.1-8B-Instruct',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta-llama/llama-3.1-8b-instruct'),
+                        ClauseEquals(equals='meta-llama/llama-3.1-8b-instruct-fast'),
+                    ]
+                ),
+                name='Llama-3.1-8B-Instruct',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.05'), output_mtok=Decimal('0.08')),
             ),
             ModelInfo(
                 id='meta-llama/Llama-3.3-70B-Instruct',
@@ -10313,7 +10504,15 @@ providers: list[Provider] = [
                 ),
                 name='gpt-oss-120b',
                 context_window=131072,
-                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.75')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.75'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(input_mtok=Decimal('0.33'), output_mtok=Decimal('0.71')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='openai/gpt-oss-20b',
@@ -10322,7 +10521,27 @@ providers: list[Provider] = [
                 ),
                 name='gpt-oss-20b',
                 context_window=131072,
-                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.5')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.5'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(input_mtok=Decimal('0.17'), output_mtok=Decimal('0.36')),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='openai/gpt-oss-safeguard-20b',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-oss-safeguard-20b'),
+                        ClauseEquals(equals='openai/gpt-oss-safeguard-20b-fast'),
+                    ]
+                ),
+                name='gpt-oss-safeguard-20b',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.17'), output_mtok=Decimal('0.36')),
             ),
         ],
     ),
@@ -10524,6 +10743,18 @@ providers: list[Provider] = [
                 name='gpt-oss-20b',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='zai-org/glm-5.3-flash'),
+                        ClauseEquals(equals='zai-org/glm-5.3-flash-fast'),
+                    ]
+                ),
+                name='GLM-5.3-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.06375'), output_mtok=Decimal('0.2175')),
             ),
         ],
     ),
@@ -10728,6 +10959,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.4'), output_mtok=Decimal('1.8')),
             ),
             ModelInfo(
+                id='Qwen/Qwen3.8-27B',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='qwen/qwen3.8-27b'), ClauseEquals(equals='qwen/qwen3.8-27b-fast')]
+                ),
+                name='Qwen3.8-27B',
+                context_window=1000000,
+                prices=ModelPrice(input_mtok=Decimal('0.45'), output_mtok=Decimal('3')),
+            ),
+            ModelInfo(
                 id='deepseek-ai/DeepSeek-R1-0528',
                 match=ClauseOr(
                     or_=[
@@ -10750,6 +10990,30 @@ providers: list[Provider] = [
                 name='DeepSeek-V3-0324',
                 context_window=32768,
                 prices=ModelPrice(input_mtok=Decimal('0.75'), output_mtok=Decimal('2.25')),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4-Pro-0813',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4-pro-0813'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4-pro-0813-fast'),
+                    ]
+                ),
+                name='DeepSeek-V4-Pro-0813',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.32'), output_mtok=Decimal('3.96')),
+            ),
+            ModelInfo(
+                id='deepseek-ai/DeepSeek-V4.1-Flash-1017',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017-fast'),
+                    ]
+                ),
+                name='DeepSeek-V4.1-Flash-1017',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('1.2')),
             ),
             ModelInfo(
                 id='google/gemma-2-2b-it',
@@ -10779,7 +11043,15 @@ providers: list[Provider] = [
                 ),
                 name='gemma-3-27b-it',
                 context_window=110000,
-                prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.6')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('0.6'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.3')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='meta-llama/Llama-3.1-8B-Instruct',
@@ -10806,6 +11078,18 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.25'), output_mtok=Decimal('0.75')),
             ),
             ModelInfo(
+                id='meta-models/Muse-Spark-Open-816B-A42B',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta-models/muse-spark-open-816b-a42b'),
+                        ClauseEquals(equals='meta-models/muse-spark-open-816b-a42b-fast'),
+                    ]
+                ),
+                name='Muse-Spark-Open-816B-A42B',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.25'), output_mtok=Decimal('4.25')),
+            ),
+            ModelInfo(
                 id='moonshotai/Kimi-K2-Instruct',
                 match=ClauseOr(
                     or_=[
@@ -10830,6 +11114,27 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('2.5')),
             ),
             ModelInfo(
+                id='moonshotai/Kimi-K3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='moonshotai/kimi-k3'), ClauseEquals(equals='moonshotai/kimi-k3-fast')]
+                ),
+                name='Kimi-K3',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('15')),
+            ),
+            ModelInfo(
+                id='moonshotai/Kimi-K3.1-Pro',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='moonshotai/kimi-k3.1-pro'),
+                        ClauseEquals(equals='moonshotai/kimi-k3.1-pro-fast'),
+                    ]
+                ),
+                name='Kimi-K3.1-Pro',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
                 id='nvidia/Llama-3_1-Nemotron-Ultra-253B-v1',
                 match=ClauseOr(
                     or_=[
@@ -10840,6 +11145,30 @@ providers: list[Provider] = [
                 name='Llama-3_1-Nemotron-Ultra-253B-v1',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('1.8')),
+            ),
+            ModelInfo(
+                id='nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16'),
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16-fast'),
+                    ]
+                ),
+                name='NVIDIA-Nemotron-3-Nano-30B-A3B-BF16',
+                context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24')),
+            ),
+            ModelInfo(
+                id='nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16'),
+                        ClauseEquals(equals='nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b-bf16-fast'),
+                    ]
+                ),
+                name='NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('0.9')),
             ),
             ModelInfo(
                 id='nvidia/NVIDIA-Nemotron-Nano-12B-v2',
@@ -10863,6 +11192,30 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.6')),
             ),
             ModelInfo(
+                id='reflection/Beam-1.0-501B-A23B',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='reflection/beam-1.0-501b-a23b'),
+                        ClauseEquals(equals='reflection/beam-1.0-501b-a23b-fast'),
+                    ]
+                ),
+                name='Beam-1.0-501B-A23B',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.25'), output_mtok=Decimal('1')),
+            ),
+            ModelInfo(
+                id='thinkingmachines/Inkling-2-Small',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='thinkingmachines/inkling-2-small'),
+                        ClauseEquals(equals='thinkingmachines/inkling-2-small-fast'),
+                    ]
+                ),
+                name='Inkling-2-Small',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('1')),
+            ),
+            ModelInfo(
                 id='zai-org/GLM-4.5',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='zai-org/glm-4.5'), ClauseEquals(equals='zai-org/glm-4.5-fast')]
@@ -10879,6 +11232,36 @@ providers: list[Provider] = [
                 name='GLM-4.5-Air',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('1.2')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.2',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='zai-org/glm-5.2'), ClauseEquals(equals='zai-org/glm-5.2-fast')]
+                ),
+                name='GLM-5.2',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.4'), output_mtok=Decimal('4.4')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='zai-org/glm-5.3'), ClauseEquals(equals='zai-org/glm-5.3-fast')]
+                ),
+                name='GLM-5.3',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.4'), output_mtok=Decimal('4.4')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='zai-org/glm-5.3-flash'),
+                        ClauseEquals(equals='zai-org/glm-5.3-flash-fast'),
+                    ]
+                ),
+                name='GLM-5.3-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.5')),
             ),
         ],
     ),
@@ -12681,6 +13064,18 @@ providers: list[Provider] = [
         ],
         models=[
             ModelInfo(
+                id='MiniMaxAI/MiniMax-M3.1-Flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='minimaxai/minimax-m3.1-flash'),
+                        ClauseEquals(equals='minimaxai/minimax-m3.1-flash-fast'),
+                    ]
+                ),
+                name='MiniMax-M3.1-Flash',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.6')),
+            ),
+            ModelInfo(
                 id='Qwen/Qwen3-32B',
                 match=ClauseOr(or_=[ClauseEquals(equals='qwen/qwen3-32b'), ClauseEquals(equals='qwen/qwen3-32b-fast')]),
                 name='Qwen3-32B',
@@ -12724,6 +13119,18 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('4.5')),
             ),
             ModelInfo(
+                id='google/gemma-4-31B-it',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemma-4-31b-it'),
+                        ClauseEquals(equals='google/gemma-4-31b-it-fast'),
+                    ]
+                ),
+                name='gemma-4-31B-it',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.38'), output_mtok=Decimal('1.15')),
+            ),
+            ModelInfo(
                 id='meta-llama/Llama-3.1-8B-Instruct',
                 match=ClauseOr(
                     or_=[
@@ -12754,7 +13161,15 @@ providers: list[Provider] = [
                 ),
                 name='gpt-oss-120b',
                 context_window=131072,
-                prices=ModelPrice(input_mtok=Decimal('0.22'), output_mtok=Decimal('0.59')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.22'), output_mtok=Decimal('0.59'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(input_mtok=Decimal('0.14'), output_mtok=Decimal('0.95')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='tokyotech-llm/Llama-3.3-Swallow-70B-Instruct-v0.4',
@@ -12767,6 +13182,15 @@ providers: list[Provider] = [
                 name='Llama-3.3-Swallow-70B-Instruct-v0.4',
                 context_window=131072,
                 prices=ModelPrice(input_mtok=Decimal('0.6'), output_mtok=Decimal('1.2')),
+            ),
+            ModelInfo(
+                id='zai-org/GLM-5.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='zai-org/glm-5.3'), ClauseEquals(equals='zai-org/glm-5.3-fast')]
+                ),
+                name='GLM-5.3',
+                context_window=1048576,
+                prices=ModelPrice(input_mtok=Decimal('1.4'), output_mtok=Decimal('4.4')),
             ),
         ],
     ),
@@ -13871,6 +14295,46 @@ providers: list[Provider] = [
                             input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0075'), output_mtok=Decimal('0.075')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='mistral-5-flash',
+                match=ClauseOr(or_=[ClauseEquals(equals='mistral-5-flash'), ClauseEquals(equals='mistral-5-0-flash')]),
+                name='Mistral 5 Flash',
+                description='Mistral 5 Flash (NemoChonk Flash, 422B total / 24B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+                context_window=1000000,
+                price_comments='Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-flash. Batching is listed in the model catalog at the provider-wide 50% discount.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.21'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('0.6')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.105'), cache_read_mtok=Decimal('0.0125'), output_mtok=Decimal('0.3')
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='mistral-5-nano',
+                match=ClauseOr(or_=[ClauseEquals(equals='mistral-5-nano'), ClauseEquals(equals='mistral-5-0-nano')]),
+                name='Mistral 5 Nano',
+                description='Mistral 5 Nano (NemoChonk Nano, 95B total / 6.7B active MoE) is an open-weight multimodal reasoning model jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral.',
+                context_window=1000000,
+                price_comments='Rates and context window from https://docs.mistral.ai/inference/pricing (USD table) and https://docs.mistral.ai/models/mistral-5-nano. Batching is listed in the model catalog at the provider-wide 50% discount.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.105'), cache_read_mtok=Decimal('0.0125'), output_mtok=Decimal('0.3')
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.0525'),
+                            cache_read_mtok=Decimal('0.00625'),
+                            output_mtok=Decimal('0.15'),
+                        ),
                     )
                 ],
             ),
@@ -19552,12 +20016,21 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
+                id='amazon/ergo-1.0:batch',
+                match=ClauseEquals(equals='amazon/ergo-1.0:batch'),
+                name='Amazon Ergo (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('1.5')
+                ),
+            ),
+            ModelInfo(
                 id='amazon/ergo-1.0:tee',
                 match=ClauseEquals(equals='amazon/ergo-1.0:tee'),
                 name='Amazon Ergo (TEE)',
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.6375'), cache_read_mtok=Decimal('0.02135625'), output_mtok=Decimal('1.9875')
+                    input_mtok=Decimal('0.85'), cache_read_mtok=Decimal('0.028475'), output_mtok=Decimal('2.65')
                 ),
             ),
             ModelInfo(
@@ -20639,6 +21112,18 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.55'), output_mtok=Decimal('0.85')),
             ),
             ModelInfo(
+                id='celeris/celeris-1.1-decision',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='celeris/celeris-1.1-decision'),
+                        ClauseEquals(equals='celeris/celeris-1.1-decision-20261203'),
+                    ]
+                ),
+                name='Celeris 1.1 Decision',
+                context_window=131072,
+                prices=ModelPrice(input_mtok=Decimal('0.004')),
+            ),
+            ModelInfo(
                 id='chatgpt-4o-latest',
                 match=ClauseEquals(equals='chatgpt-4o-latest'),
                 name='ChatGPT-4o',
@@ -21345,9 +21830,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.13'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('0.27')
+                            input_mtok=Decimal('0.13'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.26')
                         ),
                     ),
                 ],
@@ -21473,9 +21958,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.0045'), output_mtok=Decimal('0.9')
+                            input_mtok=Decimal('0.195'), cache_read_mtok=Decimal('0.0039'), output_mtok=Decimal('0.78')
                         ),
                     ),
                 ],
@@ -21493,9 +21978,19 @@ providers: list[Provider] = [
                 name='DeepSeek V4.1 Flash 1017',
                 context_window=1048576,
                 price_comments='OpenRouter default routing pricing for DeepSeek V4.1 Flash 1017 ($0.045 input, $0.0025 cached input, $0.25 output). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017, https://openrouter.ai/api/v1/models',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='deepseek/deepseek-v4.1-flash-1017:batch',
@@ -21509,9 +22004,9 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.036'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.15')
+                            input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
                         ),
                     ),
                 ],
@@ -21523,6 +22018,41 @@ providers: list[Provider] = [
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1214',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1214'),
+                        ClauseEquals(equals='deepseek/deepseek-v4.1-flash-20261214'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1214-\\d{8}$'),
+                        ClauseRegex(regex='^deepseek/deepseek-v4\\.1-flash-1214-\\d{4}-\\d{2}-\\d{2}$'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1214',
+                context_window=1048576,
+                price_comments='OpenRouter default pricing for DeepSeek V4.1 Flash 1214 ($0.15 input, $0.003 cached input, $0.60 output; Cloudflare endpoint is $0.075/$0.003/$0.30). Refs: https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214, https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1214:batch',
+                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1214:batch'),
+                name='DeepSeek V4.1 Flash 1214 (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.191')
+                ),
+            ),
+            ModelInfo(
+                id='deepseek/deepseek-v4.1-flash-1214:tee',
+                match=ClauseEquals(equals='deepseek/deepseek-v4.1-flash-1214:tee'),
+                name='DeepSeek V4.1 Flash 1214 (TEE)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.55'), cache_read_mtok=Decimal('0.077'), output_mtok=Decimal('1.4')
                 ),
             ),
             ModelInfo(
@@ -22410,10 +22940,10 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('4'),
-                            cache_write_mtok=Decimal('0.375'),
+                            cache_write_mtok=Decimal('0.1875'),
                             cache_read_mtok=Decimal('0.2'),
                             output_mtok=Decimal('20'),
                         ),
@@ -22435,10 +22965,10 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('2'),
-                            cache_write_mtok=Decimal('0.375'),
+                            cache_write_mtok=Decimal('0.1875'),
                             cache_read_mtok=Decimal('0.1'),
                             output_mtok=Decimal('10'),
                         ),
@@ -22455,24 +22985,14 @@ providers: list[Provider] = [
                 ),
                 name='Gemini 4 Carbon',
                 context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('4'),
-                    cache_write_mtok=Decimal('0.375'),
-                    cache_read_mtok=Decimal('0.2'),
-                    output_mtok=Decimal('20'),
-                ),
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
             ModelInfo(
                 id='google/gemini-4-carbon:batch',
                 match=ClauseEquals(equals='google/gemini-4-carbon:batch'),
                 name='Gemini 4 Carbon (batch)',
                 context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('2'),
-                    cache_write_mtok=Decimal('0.375'),
-                    cache_read_mtok=Decimal('0.1'),
-                    output_mtok=Decimal('10'),
-                ),
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
                 id='google/gemini-4-hydrogen',
@@ -22485,10 +23005,7 @@ providers: list[Provider] = [
                 name='Gemini 4 Hydrogen',
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('1.5'),
-                    cache_write_mtok=Decimal('0.0833333333333333'),
-                    cache_read_mtok=Decimal('0.075'),
-                    output_mtok=Decimal('7.5'),
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
                 ),
             ),
             ModelInfo(
@@ -22497,10 +23014,7 @@ providers: list[Provider] = [
                 name='Gemini 4 Hydrogen (batch)',
                 context_window=1048576,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.75'),
-                    cache_write_mtok=Decimal('0.0833333333333333'),
-                    cache_read_mtok=Decimal('0.0375'),
-                    output_mtok=Decimal('3.75'),
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
                 ),
             ),
             ModelInfo(
@@ -22545,6 +23059,21 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.1')),
             ),
             ModelInfo(
+                id='google/gemini-decision-2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-decision-2'),
+                        ClauseEquals(equals='google/gemini-decision-2-20261215'),
+                        ClauseRegex(regex='^google/gemini-decision-2-\\d{8}$'),
+                        ClauseEquals(equals='~google/gemini-decision-latest'),
+                    ]
+                ),
+                name='Gemini Decision 2',
+                context_window=262144,
+                price_comments="Input only ($0.10 per million tokens; decision model output is free), matching Google's Decisions API. ~google/gemini-decision-latest redirects to this model. Refs: https://openrouter.ai/api/v1/models/google/gemini-decision-2-20261215/endpoints, https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2",
+                prices=ModelPrice(input_mtok=Decimal('0.1')),
+            ),
+            ModelInfo(
                 id='google/gemini-flash-1.5',
                 match=ClauseEquals(equals='google/gemini-flash-1.5'),
                 prices=ModelPrice(input_mtok=Decimal('0.075'), output_mtok=Decimal('0.3')),
@@ -22558,6 +23087,29 @@ providers: list[Provider] = [
                 id='google/gemini-flash-1.5-8b-exp',
                 match=ClauseEquals(equals='google/gemini-flash-1.5-8b-exp'),
                 prices=ModelPrice(),
+            ),
+            ModelInfo(
+                id='google/gemini-helium',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-helium'),
+                        ClauseEquals(equals='google/gemini-helium-20261218'),
+                    ]
+                ),
+                name='Gemini Helium',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-helium:batch',
+                match=ClauseEquals(equals='google/gemini-helium:batch'),
+                name='Gemini Helium (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                ),
             ),
             ModelInfo(
                 id='google/gemini-nano-banana-2.1',
@@ -22842,9 +23394,9 @@ providers: list[Provider] = [
                 id='google/gemma-4-31b-it:tee',
                 match=ClauseEquals(equals='google/gemma-4-31b-it:tee'),
                 name='Gemma 4 31B (TEE)',
-                context_window=131072,
+                context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.096'), cache_read_mtok=Decimal('0.05664'), output_mtok=Decimal('0.296')
+                    input_mtok=Decimal('0.12'), cache_read_mtok=Decimal('0.0708'), output_mtok=Decimal('0.37')
                 ),
             ),
             ModelInfo(
@@ -22873,6 +23425,15 @@ providers: list[Provider] = [
                     ]
                 ),
                 name='Lyria 3 Pro Preview',
+                context_window=1048576,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
+                id='google/lyria-4',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='google/lyria-4'), ClauseEquals(equals='google/lyria-4-20261215')]
+                ),
+                name='Lyria 4',
                 context_window=1048576,
                 prices=ModelPrice(),
             ),
@@ -23170,9 +23731,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.9')
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.225')
                         ),
                     ),
                 ],
@@ -23305,6 +23866,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.5'), output_mtok=Decimal('0.5')),
             ),
             ModelInfo(
+                id='juice/juice-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='juice/juice-1'), ClauseEquals(equals='juice/juice-1-20261215')]
+                ),
+                name='Juice 1',
+                context_window=32000,
+                prices=ModelPrice(input_mtok=Decimal('3.2'), output_mtok=Decimal('17.6')),
+            ),
+            ModelInfo(
                 id='kimi-dev-72b:free',
                 match=ClauseEquals(equals='kimi-dev-72b:free'),
                 name='Kimi Dev 72b (free)',
@@ -23340,9 +23910,36 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('1.48'), output_mtok=Decimal('1.48')),
             ),
             ModelInfo(
+                id='langchain/raven-1:free',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='langchain/raven-1:free'),
+                        ClauseEquals(equals='langchain/raven-1-20261208:free'),
+                        ClauseRegex(regex='^langchain/raven-1-\\d{8}:free$'),
+                    ]
+                ),
+                name='raven-1 (free)',
+                context_window=5000000,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='latitudegames/wayfarer-large-70b-llama-3.3',
                 match=ClauseEquals(equals='latitudegames/wayfarer-large-70b-llama-3.3'),
                 prices=ModelPrice(input_mtok=Decimal('0.8'), output_mtok=Decimal('0.9')),
+            ),
+            ModelInfo(
+                id='levanto/sage2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='levanto/sage2'),
+                        ClauseEquals(equals='levanto/sage2-20261209'),
+                        ClauseRegex(regex='^levanto/sage2-\\d{8}$'),
+                    ]
+                ),
+                name='Sage 2',
+                context_window=32768,
+                price_comments='Input and output both billed, unlike most decision models; served by Near AI on OpenRouter. https://openrouter.ai/api/v1/models/levanto/sage2-20261209/endpoints',
+                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('1')),
             ),
             ModelInfo(
                 id='lfm-3b',
@@ -23386,6 +23983,20 @@ providers: list[Provider] = [
                 name='d1.2-ultra',
                 context_window=65536,
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='liquid/d1.3',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='liquid/d1.3'),
+                        ClauseEquals(equals='liquid/d1.3-20261210'),
+                        ClauseRegex(regex='^liquid/d1\\.3-\\d{8}$'),
+                    ]
+                ),
+                name='d1.3',
+                context_window=65536,
+                price_comments='Input only ($0.02 per million tokens; decision model output is free), served by Liquid on OpenRouter. https://openrouter.ai/api/v1/models/liquid/d1.3-20261210/endpoints',
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
             ),
             ModelInfo(
                 id='liquid/d1.3-ultra',
@@ -23988,6 +24599,20 @@ providers: list[Provider] = [
                 prices=ModelPrice(),
             ),
             ModelInfo(
+                id='meta/muse-glimmer-1.5',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='meta/muse-glimmer-1.5'),
+                        ClauseEquals(equals='meta/muse-glimmer-1.5-20261218'),
+                    ]
+                ),
+                name='Muse Glimmer 1.5',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='meta/muse-glimmer-30b',
                 match=ClauseOr(
                     or_=[
@@ -23997,9 +24622,19 @@ providers: list[Provider] = [
                 ),
                 name='Muse Glimmer 30B',
                 context_window=131072,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.2')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.2')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.5')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='meta/muse-glimmer-30b:batch',
@@ -24589,6 +25224,58 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='mistralai/mistral-5-flash',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='mistralai/mistral-5-flash'),
+                        ClauseEquals(equals='mistralai/mistral-5-flash-20261217'),
+                    ]
+                ),
+                name='Mistral 5 Flash',
+                context_window=1048576,
+                price_comments="Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.105'), cache_read_mtok=Decimal('0.0125'), output_mtok=Decimal('0.3')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.084'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.24')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='mistralai/mistral-5-nano',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='mistralai/mistral-5-nano'),
+                        ClauseEquals(equals='mistralai/mistral-5-nano-20261217'),
+                    ]
+                ),
+                name='Mistral 5 Nano',
+                context_window=1048576,
+                price_comments="Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.0525'),
+                            cache_read_mtok=Decimal('0.00625'),
+                            output_mtok=Decimal('0.15'),
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.042'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.12')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
                 id='mistralai/mistral-7b-instruct',
                 match=ClauseOr(
                     or_=[
@@ -25061,9 +25748,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('2.5')
+                            input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('3')
                         ),
                     ),
                 ],
@@ -25209,6 +25896,15 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='moonshotai/kimi-k3:tee',
+                match=ClauseEquals(equals='moonshotai/kimi-k3:tee'),
+                name='Kimi K3 (TEE)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.85'), cache_read_mtok=Decimal('0.140045'), output_mtok=Decimal('9.5')
+                ),
+            ),
+            ModelInfo(
                 id='moonshotai/kimi-vl-a3b-thinking:free',
                 match=ClauseEquals(equals='moonshotai/kimi-vl-a3b-thinking:free'),
                 prices=ModelPrice(),
@@ -25245,6 +25941,20 @@ providers: list[Provider] = [
                 name='Morph V3 Large (batch)',
                 context_window=262144,
                 prices=ModelPrice(input_mtok=Decimal('0.45'), output_mtok=Decimal('0.95')),
+            ),
+            ModelInfo(
+                id='morph/prism',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='morph/prism'),
+                        ClauseEquals(equals='morph/prism-20261205'),
+                        ClauseRegex(regex='^morph/prism-\\d{8}$'),
+                    ]
+                ),
+                name='Prism',
+                context_window=16384,
+                price_comments='Input only ($0.042 per million tokens; decision model output is free), served by Morph on OpenRouter. https://openrouter.ai/api/v1/models/morph/prism-20261205/endpoints',
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
             ),
             ModelInfo(
                 id='morph/reflex',
@@ -25287,6 +25997,20 @@ providers: list[Provider] = [
                 ),
                 name='Drex Max Finance',
                 context_window=262144,
+                prices=ModelPrice(input_mtok=Decimal('0.06')),
+            ),
+            ModelInfo(
+                id='nace-ai/drex-max-v2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nace-ai/drex-max-v2'),
+                        ClauseEquals(equals='nace-ai/drex-max-v2-20261214'),
+                        ClauseRegex(regex='^nace-ai/drex-max-v2-\\d{8}$'),
+                    ]
+                ),
+                name='Drex Max v2',
+                context_window=262144,
+                price_comments='Input only ($0.06 per million tokens; decision model output is free), served by DeepInfra on OpenRouter. https://openrouter.ai/api/v1/models/nace-ai/drex-max-v2-20261214/endpoints',
                 prices=ModelPrice(input_mtok=Decimal('0.06')),
             ),
             ModelInfo(
@@ -25336,6 +26060,17 @@ providers: list[Provider] = [
                 id='neversleep/noromaid-20b',
                 match=ClauseEquals(equals='neversleep/noromaid-20b'),
                 prices=ModelPrice(input_mtok=Decimal('0.75'), output_mtok=Decimal('1.5')),
+            ),
+            ModelInfo(
+                id='nex-agi/nex-ic',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='nex-agi/nex-ic'), ClauseEquals(equals='nex-agi/nex-ic-20261217')]
+                ),
+                name='Nex-IC',
+                context_window=262144,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.012'), output_mtok=Decimal('2.4')
+                ),
             ),
             ModelInfo(
                 id='nex-agi/nex-n2-pro:free',
@@ -25593,9 +26328,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2.2')
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2.15')
                         ),
                     ),
                 ],
@@ -25627,6 +26362,27 @@ providers: list[Provider] = [
                 prices=ModelPrice(),
             ),
             ModelInfo(
+                id='nvidia/nemotron-3.5-decision-8b',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='nvidia/nemotron-3.5-decision-8b'),
+                        ClauseEquals(equals='nvidia/nemotron-3.5-decision-8b-20261208'),
+                        ClauseRegex(regex='^nvidia/nemotron-3\\.5-decision-8b-\\d{8}$'),
+                    ]
+                ),
+                name='Nemotron 3.5 Decision 8B',
+                context_window=131072,
+                price_comments='Input only ($0.042 per million tokens; decision model output is free), served by DeepInfra on OpenRouter. https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-decision-8b-20261208/endpoints',
+                prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='nvidia/nemotron-3.5-decision-8b:free',
+                match=ClauseEquals(equals='nvidia/nemotron-3.5-decision-8b:free'),
+                name='Nemotron 3.5 Decision 8B (free)',
+                context_window=131072,
+                prices=ModelPrice(),
+            ),
+            ModelInfo(
                 id='nvidia/nemotron-3.5-lightning',
                 match=ClauseOr(
                     or_=[
@@ -25649,9 +26405,9 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.025'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.1')
+                            input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.16')
                         ),
                     ),
                 ],
@@ -27147,12 +27903,6 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 3)),
                         prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.5')),
                     ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.055'), output_mtok=Decimal('0.75')
-                        ),
-                    ),
                 ],
             ),
             ModelInfo(
@@ -27418,6 +28168,21 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('1.5')),
             ),
             ModelInfo(
+                id='perplexity/guardian-1-decider',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='perplexity/guardian-1-decider'),
+                        ClauseEquals(equals='perplexity/guardian-1-decider-20261216'),
+                        ClauseRegex(regex='^perplexity/guardian-1-decider-\\d{8}$'),
+                        ClauseEquals(equals='~perplexity/guardian-decider-latest'),
+                    ]
+                ),
+                name='Guardian 1 Decider',
+                context_window=262144,
+                price_comments="Input only ($0.02 per million tokens; decision model output is free), matching Perplexity's Decisions API. ~perplexity/guardian-decider-latest redirects to this model. Refs: https://openrouter.ai/api/v1/models/perplexity/guardian-1-decider-20261216/endpoints, https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing",
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
+            ModelInfo(
                 id='perplexity/llama-3.1-sonar-large-128k-online',
                 match=ClauseEquals(equals='perplexity/llama-3.1-sonar-large-128k-online'),
                 prices=ModelPrice(input_mtok=Decimal('1'), output_mtok=Decimal('1')),
@@ -27642,6 +28407,27 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='prime-intellect/intellect-3'),
                 name='INTELLECT-3',
                 prices=ModelPrice(input_mtok=Decimal('0.2'), output_mtok=Decimal('1.1')),
+            ),
+            ModelInfo(
+                id='prime-intellect/intellect-4',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='prime-intellect/intellect-4'),
+                        ClauseEquals(equals='prime-intellect/intellect-4-20261218'),
+                    ]
+                ),
+                name='INTELLECT-4',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.4')
+                ),
+            ),
+            ModelInfo(
+                id='prime-intellect/intellect-4:free',
+                match=ClauseEquals(equals='prime-intellect/intellect-4:free'),
+                name='INTELLECT-4 (free)',
+                context_window=1048576,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='prism-ml/ternary-bonsai-2-27b',
@@ -28359,7 +29145,7 @@ providers: list[Provider] = [
                 name='Qwen3.5-27B (TEE)',
                 context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.18'), cache_read_mtok=Decimal('0.045'), output_mtok=Decimal('1.5')
+                    input_mtok=Decimal('0.225'), cache_read_mtok=Decimal('0.05625'), output_mtok=Decimal('1.88')
                 ),
             ),
             ModelInfo(
@@ -28522,7 +29308,7 @@ providers: list[Provider] = [
                 name='Qwen3.6 27B (TEE)',
                 context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.249'), cache_read_mtok=Decimal('0.09462'), output_mtok=Decimal('2.43')
+                    input_mtok=Decimal('0.31'), cache_read_mtok=Decimal('0.1178'), output_mtok=Decimal('3.04')
                 ),
             ),
             ModelInfo(
@@ -28722,23 +29508,6 @@ providers: list[Provider] = [
                             ),
                         ),
                     ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
-                        prices=ModelPrice(
-                            input_mtok=TieredPrices(
-                                base=Decimal('0.2208'), tiers=[Tier(start=256000, price=Decimal('0.6608'))]
-                            ),
-                            cache_write_mtok=TieredPrices(
-                                base=Decimal('0.2752'), tiers=[Tier(start=256000, price=Decimal('0.8256'))]
-                            ),
-                            cache_read_mtok=TieredPrices(
-                                base=Decimal('0.0448'), tiers=[Tier(start=256000, price=Decimal('0.1328'))]
-                            ),
-                            output_mtok=TieredPrices(
-                                base=Decimal('0.8808'), tiers=[Tier(start=256000, price=Decimal('2.6408'))]
-                            ),
-                        ),
-                    ),
                 ],
             ),
             ModelInfo(
@@ -28817,7 +29586,7 @@ providers: list[Provider] = [
                 name='Qwen3.8 27B (TEE)',
                 context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.06'), cache_read_mtok=Decimal('0.01632'), output_mtok=Decimal('1.25')
+                    input_mtok=Decimal('0.04'), cache_read_mtok=Decimal('0.01632'), output_mtok=Decimal('1.25')
                 ),
             ),
             ModelInfo(
@@ -28926,6 +29695,18 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='qwen/qwen4-35b-a3b:batch',
+                match=ClauseEquals(equals='qwen/qwen4-35b-a3b:batch'),
+                name='Qwen4 35B A3B (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.03'),
+                    cache_write_mtok=Decimal('0.0375'),
+                    cache_read_mtok=Decimal('0.002'),
+                    output_mtok=Decimal('0.18'),
+                ),
             ),
             ModelInfo(
                 id='qwen/qwen4-35b-a3b:tee',
@@ -29058,7 +29839,7 @@ providers: list[Provider] = [
                 name='DaisyRose 27B',
                 context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('1.875')
+                    input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('2.5')
                 ),
             ),
             ModelInfo(
@@ -29106,6 +29887,12 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 3)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.2')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.125'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.4')
                         ),
                     ),
                 ],
@@ -29360,6 +30147,13 @@ providers: list[Provider] = [
                 name='Summarize',
                 context_window=1000000,
                 prices=ModelPrice(input_mtok=Decimal('0.04')),
+            ),
+            ModelInfo(
+                id='scaledown/toolcall-fast:free',
+                match=ClauseEquals(equals='scaledown/toolcall-fast:free'),
+                name='Toolcall Fast (free)',
+                context_window=100000,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='scaledown/toolcall:free',
@@ -29667,7 +30461,7 @@ providers: list[Provider] = [
                 name='Inkling 2 Mini (TEE)',
                 context_window=262144,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.0241'), cache_read_mtok=Decimal('0.0113993'), output_mtok=Decimal('0.0965')
+                    input_mtok=Decimal('0.06'), cache_read_mtok=Decimal('0.02838'), output_mtok=Decimal('0.24')
                 ),
             ),
             ModelInfo(
@@ -29676,6 +30470,7 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='thinkingmachines/inkling-2-small'),
                         ClauseEquals(equals='thinkingmachines/inkling-2-small-20261107'),
+                        ClauseEquals(equals='thinkingmachines/inkling-2-small:tee'),
                     ]
                 ),
                 name='Inkling 2 Small',
@@ -29771,7 +30566,6 @@ providers: list[Provider] = [
                 match=ClauseOr(
                     or_=[
                         ClauseEquals(equals='typesafe/jev-1.14'),
-                        ClauseEquals(equals='~typesafe/jev-latest'),
                         ClauseRegex(regex='^typesafe/jev-1\\.14-\\d{8}$'),
                         ClauseEquals(equals='jev-1.14'),
                         ClauseEquals(equals='jev-latest'),
@@ -29780,8 +30574,30 @@ providers: list[Provider] = [
                 ),
                 name='Jev 1.14',
                 context_window=32000,
-                price_comments="Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. ~typesafe/jev-latest redirects to the latest Jev release, Jev 1.14 since October 14, 2026, at the same rate as Jev 1.13. OpenRouter also accepts TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints",
+                price_comments="Same $0.042 per million input tokens as TypeSafe. Output is free. System One responses name a dated id such as typesafe/jev-1.14-20261014. OpenRouter also accepts TypeSafe's bare jev-1.14 and jev-latest, but rejects typesafe/jev-latest. https://openrouter.ai/api/v1/models/typesafe/jev-1.14/endpoints",
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='typesafe/jev-1.16',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='typesafe/jev-1.16'),
+                        ClauseEquals(equals='~typesafe/jev-latest'),
+                        ClauseRegex(regex='^typesafe/jev-1\\.16-\\d{8}$'),
+                        ClauseEquals(equals='jev-1.16'),
+                        ClauseEquals(equals='typesafe/jev-1.16-20261216'),
+                    ]
+                ),
+                name='Jev 1.16',
+                context_window=32000,
+                price_comments="Input only. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC), and its standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. ~typesafe/jev-latest redirects to Jev 1.16, the latest release. Refs: https://openrouter.ai/api/v1/models/typesafe/jev-1.16-20261216/endpoints, https://docs.typesafe.ai/models",
+                prices=[
+                    ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.021'))),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
+                        prices=ModelPrice(input_mtok=Decimal('0.042')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='unbiased/pareto-26.10',
@@ -29866,7 +30682,7 @@ providers: list[Provider] = [
                 name='Solar Mini 4.5',
                 context_window=524288,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.01'), cache_read_mtok=Decimal('0.001'), output_mtok=Decimal('0.04')
+                    input_mtok=Decimal('0.03'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.12')
                 ),
             ),
             ModelInfo(
@@ -30384,6 +31200,12 @@ providers: list[Provider] = [
                             input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.11'), output_mtok=Decimal('2.2')
                         ),
                     ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2')
+                        ),
+                    ),
                 ],
             ),
             ModelInfo(
@@ -30433,6 +31255,12 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 3)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.11'), output_mtok=Decimal('2.2')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.08'), output_mtok=Decimal('1.75')
                         ),
                     ),
                 ],
@@ -30485,6 +31313,12 @@ providers: list[Provider] = [
                             input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('3.2')
                         ),
                     ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.24')
+                        ),
+                    ),
                 ],
             ),
             ModelInfo(
@@ -30518,6 +31352,12 @@ providers: list[Provider] = [
                             input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
                         ),
                     ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('4')
+                        ),
+                    ),
                 ],
             ),
             ModelInfo(
@@ -30525,9 +31365,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='z-ai/glm-5.1:tee'),
                 name='GLM 5.1 (TEE)',
                 context_window=202752,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.94'), cache_read_mtok=Decimal('0.17014'), output_mtok=Decimal('2.95')
-                ),
+                prices=ModelPrice(input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('4')),
             ),
             ModelInfo(
                 id='z-ai/glm-5.2',
@@ -30733,6 +31571,13 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='z-ai/glm-5.3:free',
+                match=ClauseEquals(equals='z-ai/glm-5.3:free'),
+                name='GLM 5.3 (free)',
+                context_window=1048576,
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='z-ai/glm-5.4',
@@ -31480,6 +32325,21 @@ providers: list[Provider] = [
             ),
         ],
         models=[
+            ModelInfo(
+                id='guardian-1-decider',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='guardian-1-decider'),
+                        ClauseEquals(equals='perplexity/guardian-1-decider'),
+                        ClauseEquals(equals='guardian-decider-latest'),
+                        ClauseEquals(equals='perplexity/guardian-decider-latest'),
+                    ]
+                ),
+                name='Guardian 1 Decider',
+                context_window=262144,
+                price_comments='Decisions API: a decision model for cybersecurity. Output tokens are free and there is no per-request fee. `guardian-decider-latest` and `perplexity/guardian-decider-latest` select this model. 256K-token context window. Refs: https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing, https://docs.perplexity.ai/docs/decisions/guardian',
+                prices=ModelPrice(input_mtok=Decimal('0.02')),
+            ),
             ModelInfo(
                 id='llama-3.1-sonar-large-128k-online',
                 match=ClauseEquals(equals='llama-3.1-sonar-large-128k-online'),
@@ -33558,7 +34418,6 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='jev-1.14.0'),
                         ClauseRegex(regex='^(typesafe/)?jev-1\\.14(-\\d{8})?$'),
-                        ClauseEquals(equals='jev-preview'),
                         ClauseEquals(equals='jev-latest'),
                     ]
                 ),
@@ -33566,6 +34425,26 @@ providers: list[Provider] = [
                 context_window=32000,
                 price_comments='Available from October 14, 2026. https://docs.typesafe.ai/models lists `jev-1.14.0` at the same $0.042 input rate as every Jev version. The default context limit is 32k for state plus one question, within the 64k per-request limit.',
                 prices=ModelPrice(input_mtok=Decimal('0.042')),
+            ),
+            ModelInfo(
+                id='jev-1.16.0',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='jev-1.16.0'),
+                        ClauseRegex(regex='^(typesafe/)?jev-1\\.16(-\\d{8})?$'),
+                        ClauseEquals(equals='jev-preview'),
+                    ]
+                ),
+                name='Jev 1.16.0',
+                context_window=32000,
+                price_comments="Released December 16, 2026. TypeSafe's introductory rate is $0.021 per million input tokens through December 31, 2026 (UTC); the standard rate of $0.042 starts January 1, 2027 at 00:00 UTC. Output is free. `jev-preview` moved from `jev-1.14.0` to this model when 1.16 launched. Model matches are not date-scoped, so a request naming `jev-preview` before 2026-12-16 also resolves here at the introductory rate. The default context limit is 32k for state plus one question, within the 64k per-request limit; the Danger Zone long-context header raises both to 262k. Refs: https://docs.typesafe.ai/models",
+                prices=[
+                    ConditionalPrice(constraint=None, prices=ModelPrice(input_mtok=Decimal('0.021'))),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),
+                        prices=ModelPrice(input_mtok=Decimal('0.042')),
+                    ),
+                ],
             ),
         ],
     ),
