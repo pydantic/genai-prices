@@ -1009,6 +1009,55 @@ def test_claude_opus_5_5_prices(provider_id: str, model_ref: str, expected_price
 
 
 @pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'expected_price'),
+    [
+        ('anthropic', 'claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('anthropic', 'claude-opus-5-6-20261221', 'claude-opus-5-6', '24.2'),
+        ('google', 'claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('google', 'publishers/anthropic/models/claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('aws', 'global.anthropic.claude-opus-5-6', 'global.anthropic.claude-opus-5-6', '24.2'),
+        ('aws', 'us.anthropic.claude-opus-5-6', 'regional.anthropic.claude-opus-5-6', '26.62'),
+        ('aws', 'anthropic.claude-opus-5-6', 'regional.anthropic.claude-opus-5-6', '26.62'),
+        ('openrouter', 'anthropic/claude-opus-5.6', 'anthropic/claude-opus-5.6', '24.2'),
+        ('openrouter', 'anthropic/claude-opus-5.6-20261221', 'anthropic/claude-opus-5.6', '24.2'),
+        ('anthropic', 'claude-sonnet-5-6', 'claude-sonnet-5-6', '12.1'),
+        ('google', 'claude-sonnet-5-6', 'claude-sonnet-5-6', '12.1'),
+        ('aws', 'global.anthropic.claude-sonnet-5-6', 'global.anthropic.claude-sonnet-5-6', '12.1'),
+        ('aws', 'eu.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('openrouter', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-sonnet-5.6', '12.1'),
+    ],
+)
+def test_claude_5_6_prices(provider_id: str, model_ref: str, model_id: str, expected_price: str) -> None:
+    """Opus 5.6 and Sonnet 5.6 keep their 5.5 rates under their own ids; Bedrock regional adds 10%."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
+
+    assert price.model.id == model_id
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_price'),
+    [('claude-opus-5-6', '12.1'), ('claude-sonnet-5-6', '6.05')],
+)
+def test_claude_5_6_batch_prices(model_ref: str, expected_price: str) -> None:
+    """The Batch API halves every Opus 5.6 and Sonnet 5.6 rate."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+        price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
     ('provider_id', 'model_ref', 'model_id'),
     [
         ('anthropic', 'claude-opus-5-20260901', 'claude-opus-5'),
