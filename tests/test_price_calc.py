@@ -2055,6 +2055,24 @@ def test_gemini_4_neon_standard_price() -> None:
     assert price.total_price == Decimal('17.715')
 
 
+def test_gemini_helium_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-helium',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 18, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('1.5'),
+        cache_read_mtok=Decimal('0.075'),
+        output_mtok=Decimal('7.5'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('8.8575')
+
+
 def test_sync_success_with_url():
     price = calc_price(
         Usage(input_tokens=1000, output_tokens=100, cache_write_tokens=20, cache_read_tokens=30),

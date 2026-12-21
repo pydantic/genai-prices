@@ -9446,6 +9446,46 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gemini-helium',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='gemini-helium'),
+                        ClauseStartsWith(starts_with='gemini-helium-preview'),
+                        ClauseRegex(regex='^gemini-helium-\\d'),
+                    ]
+                ),
+                name='Gemini Helium',
+                description="Google's Gemini model for high-volume workloads, parallel subagents and complex everyday tasks, with a 1M-token context window and five thinking levels. It succeeds Gemini 4 Hydrogen.",
+                context_window=1048576,
+                price_comments='See https://ai.google.dev/gemini-api/docs/pricing#gemini-helium. Released 2026-12-18 (https://ai.google.dev/gemini-api/docs/changelog). Standard tier shown. Flat across the 1M context, with no prompt-size tiers, no promotional period and no separate audio input rate. Batch and Flex are half of standard; Priority is 1.8x. All four tiers launched with the model, so the variants carry no start date. Implicit caching only; explicit caching is not supported. Vertex lists a global cache-write rate of $1.875 per 1M tokens effective 2027-01-12 (https://cloud.google.com/vertex-ai/generative-ai/pricing); it is not scheduled here, because this card is shared with the Gemini API, which publishes no cache-write price. Vertex global rates match these figures; multi-region endpoints add a 10% premium and are not encoded. Grounding is $14 per 1,000 search queries.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_read_mtok=Decimal('0.075'),
+                    output_mtok=Decimal('7.5'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                        ),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.7'), cache_read_mtok=Decimal('0.135'), output_mtok=Decimal('13.5')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
                 id='gemini-live-2.5-flash',
                 match=ClauseOr(
                     or_=[
@@ -22776,6 +22816,29 @@ providers: list[Provider] = [
                 prices=ModelPrice(),
             ),
             ModelInfo(
+                id='google/gemini-helium',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-helium'),
+                        ClauseEquals(equals='google/gemini-helium-20261218'),
+                    ]
+                ),
+                name='Gemini Helium',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-helium:batch',
+                match=ClauseEquals(equals='google/gemini-helium:batch'),
+                name='Gemini Helium (batch)',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                ),
+            ),
+            ModelInfo(
                 id='google/gemini-nano-banana-2.1',
                 match=ClauseOr(
                     or_=[
@@ -30653,6 +30716,15 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='~google/gemini-helium-latest',
+                match=ClauseEquals(equals='~google/gemini-helium-latest'),
+                name='Google Gemini Helium Latest',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
             ),
             ModelInfo(
                 id='~google/gemini-pro-latest',
