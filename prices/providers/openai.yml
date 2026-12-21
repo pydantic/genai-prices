@@ -4116,6 +4116,66 @@ models:
           cache_image_read_mtok: 1
           output_mtok: 15
 
+  - id: gpt-image-2.6-flare
+    name: GPT Image 2.6 Flare
+    description: >-
+      OpenAI's GPT Image 2.6 model for image generation and editing with fast iteration.
+    collapse: false
+    match:
+      equals: gpt-image-2.6-flare
+    prices_checked: 2026-12-21
+    price_comments: >-
+      See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare.
+      Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.
+    prices:
+      input_mtok: 5
+      input_image_mtok: 8
+      cache_read_mtok: 1.25
+      cache_image_read_mtok: 2
+      # The model's sole supported output modality is image, so the aggregate
+      # catch-all carries that modality's rate.
+      output_mtok: 30
+    price_variants:
+      - when: { processing: batch }
+        # Released on 2026-11-04: https://developers.openai.com/api/docs/changelog
+        constraint: { start_date: 2026-11-04 }
+        prices:
+          input_mtok: 2.5
+          input_image_mtok: 4
+          cache_read_mtok: 0.625
+          cache_image_read_mtok: 1
+          output_mtok: 15
+
+  - id: gpt-image-2.6-sunburst
+    name: GPT Image 2.6 Sunburst
+    description: >-
+      OpenAI's GPT Image 2.6 model for image generation and editing in detailed visual work.
+    collapse: false
+    match:
+      equals: gpt-image-2.6-sunburst
+    prices_checked: 2026-12-21
+    price_comments: >-
+      See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst.
+      Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.
+    prices:
+      input_mtok: 5
+      input_image_mtok: 8
+      cache_read_mtok: 1.25
+      cache_image_read_mtok: 2
+      # The model's sole supported output modality is image, so the aggregate
+      # catch-all carries that modality's rate.
+      output_mtok: 30
+    price_variants:
+      - when: { processing: batch }
+        # Released on 2026-11-04: https://developers.openai.com/api/docs/changelog
+        constraint: { start_date: 2026-11-04 }
+        prices:
+          input_mtok: 2.5
+          input_image_mtok: 4
+          cache_read_mtok: 0.625
+          cache_image_read_mtok: 1
+          output_mtok: 15
+
   - id: gpt-live-1
     match:
       or:
