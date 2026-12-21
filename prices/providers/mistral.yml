@@ -967,6 +967,15 @@ models:
       input_audio_hours: 0.21
     prices_checked: 2026-12-21
 
+  - id: voxtral-mini-transcribe-3-1
+    name: Voxtral Mini Transcribe 3.1
+    match:
+      equals: voxtral-mini-transcribe-3-1
+    prices:
+      audio_hours: 0.21
+      input_audio_hours: 0.21
+    prices_checked: 2026-12-21
+
   - id: voxtral-mini-transcribe-realtime-2602
     name: Voxtral Mini Transcribe Realtime
     match:
@@ -980,6 +989,15 @@ models:
     name: Voxtral Mini Transcribe Realtime 3
     match:
       equals: voxtral-mini-transcribe-realtime-3-0
+    prices:
+      audio_hours: 0.48
+      input_audio_hours: 0.48
+    prices_checked: 2026-12-21
+
+  - id: voxtral-mini-transcribe-realtime-3-1
+    name: Voxtral Mini Transcribe Realtime 3.1
+    match:
+      equals: voxtral-mini-transcribe-realtime-3-1
     prices:
       audio_hours: 0.48
       input_audio_hours: 0.48
@@ -1043,6 +1061,15 @@ models:
     name: Voxtral Small Transcribe 3
     match:
       equals: voxtral-small-transcribe-3-0
+    prices:
+      audio_hours: 0.24
+      input_audio_hours: 0.24
+    prices_checked: 2026-12-21
+
+  - id: voxtral-small-transcribe-3-1
+    name: Voxtral Small Transcribe 3.1
+    match:
+      equals: voxtral-small-transcribe-3-1
     prices:
       audio_hours: 0.24
       input_audio_hours: 0.24

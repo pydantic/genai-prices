@@ -14601,6 +14601,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(audio_hours=Decimal('0.21'), input_audio_hours=Decimal('0.21')),
             ),
             ModelInfo(
+                id='voxtral-mini-transcribe-3-1',
+                match=ClauseEquals(equals='voxtral-mini-transcribe-3-1'),
+                name='Voxtral Mini Transcribe 3.1',
+                prices=ModelPrice(audio_hours=Decimal('0.21'), input_audio_hours=Decimal('0.21')),
+            ),
+            ModelInfo(
                 id='voxtral-mini-transcribe-realtime-2602',
                 match=ClauseEquals(equals='voxtral-mini-transcribe-realtime-2602'),
                 name='Voxtral Mini Transcribe Realtime',
@@ -14610,6 +14616,12 @@ providers: list[Provider] = [
                 id='voxtral-mini-transcribe-realtime-3-0',
                 match=ClauseEquals(equals='voxtral-mini-transcribe-realtime-3-0'),
                 name='Voxtral Mini Transcribe Realtime 3',
+                prices=ModelPrice(audio_hours=Decimal('0.48'), input_audio_hours=Decimal('0.48')),
+            ),
+            ModelInfo(
+                id='voxtral-mini-transcribe-realtime-3-1',
+                match=ClauseEquals(equals='voxtral-mini-transcribe-realtime-3-1'),
+                name='Voxtral Mini Transcribe Realtime 3.1',
                 prices=ModelPrice(audio_hours=Decimal('0.48'), input_audio_hours=Decimal('0.48')),
             ),
             ModelInfo(
@@ -14677,6 +14689,12 @@ providers: list[Provider] = [
                 id='voxtral-small-transcribe-3-0',
                 match=ClauseEquals(equals='voxtral-small-transcribe-3-0'),
                 name='Voxtral Small Transcribe 3',
+                prices=ModelPrice(audio_hours=Decimal('0.24'), input_audio_hours=Decimal('0.24')),
+            ),
+            ModelInfo(
+                id='voxtral-small-transcribe-3-1',
+                match=ClauseEquals(equals='voxtral-small-transcribe-3-1'),
+                name='Voxtral Small Transcribe 3.1',
                 prices=ModelPrice(audio_hours=Decimal('0.24'), input_audio_hours=Decimal('0.24')),
             ),
             ModelInfo(

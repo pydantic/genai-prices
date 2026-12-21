@@ -65,7 +65,7 @@ The following providers are currently supported:
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
-- [Mistral](prices/providers/mistral.yml) - 55 models
+- [Mistral](prices/providers/mistral.yml) - 58 models
 - [Modal](prices/providers/modal.yml) - 20 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
 - [Novita](prices/providers/novita.yml) - 119 models

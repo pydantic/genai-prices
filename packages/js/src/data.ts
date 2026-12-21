@@ -25448,6 +25448,17 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'voxtral-mini-transcribe-3-1',
+        name: 'Voxtral Mini Transcribe 3.1',
+        match: {
+          equals: 'voxtral-mini-transcribe-3-1',
+        },
+        prices: {
+          audio_hours: 0.21,
+          input_audio_hours: 0.21,
+        },
+      },
+      {
         id: 'voxtral-mini-transcribe-realtime-2602',
         name: 'Voxtral Mini Transcribe Realtime',
         match: {
@@ -25463,6 +25474,17 @@ export const data: Provider[] = [
         name: 'Voxtral Mini Transcribe Realtime 3',
         match: {
           equals: 'voxtral-mini-transcribe-realtime-3-0',
+        },
+        prices: {
+          audio_hours: 0.48,
+          input_audio_hours: 0.48,
+        },
+      },
+      {
+        id: 'voxtral-mini-transcribe-realtime-3-1',
+        name: 'Voxtral Mini Transcribe Realtime 3.1',
+        match: {
+          equals: 'voxtral-mini-transcribe-realtime-3-1',
         },
         prices: {
           audio_hours: 0.48,
@@ -25563,6 +25585,17 @@ export const data: Provider[] = [
         name: 'Voxtral Small Transcribe 3',
         match: {
           equals: 'voxtral-small-transcribe-3-0',
+        },
+        prices: {
+          audio_hours: 0.24,
+          input_audio_hours: 0.24,
+        },
+      },
+      {
+        id: 'voxtral-small-transcribe-3-1',
+        name: 'Voxtral Small Transcribe 3.1',
+        match: {
+          equals: 'voxtral-small-transcribe-3-1',
         },
         prices: {
           audio_hours: 0.24,
