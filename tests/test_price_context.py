@@ -80,6 +80,10 @@ def test_openai_service_tiers(model: str, tier: str, total: str) -> None:
     'provider,model,timestamp,total',
     [
         ('openai', 'o3', datetime(2026, 10, 14), '4.875'),
+        ('openai', 'gpt-image-2.6-flare', datetime(2026, 11, 3), '34.0625'),
+        ('openai', 'gpt-image-2.6-flare', datetime(2026, 11, 4), '17.03125'),
+        ('openai', 'gpt-image-2.6-sunburst', datetime(2026, 11, 3), '34.0625'),
+        ('openai', 'gpt-image-2.6-sunburst', datetime(2026, 11, 4), '17.03125'),
         ('anthropic', 'claude-sonnet-5', datetime(2026, 10, 14), '5.775'),
         ('google', 'gemini-4-argon', datetime(2026, 10, 14), '5.7625'),
         ('google', 'gemini-4-argon', datetime(2026, 12, 1), '11.525'),
