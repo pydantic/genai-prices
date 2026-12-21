@@ -847,10 +847,12 @@ def test_claude_5_2_batch_and_web_search(
         # Each fast rate applies from the model's launch day.
         ('anthropic', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '228.42'),
         ('anthropic', 'claude-mythos-5-2', date(2026, 11, 9), '114.22', '228.42'),
+        ('anthropic', 'claude-opus-5-6', date(2026, 12, 21), '57.22', '114.42'),
+        ('google', 'claude-opus-5-6', date(2026, 12, 21), '57.22', '114.42'),
         ('anthropic', 'claude-opus-5-5', date(2026, 9, 22), '57.22', '114.42'),
         ('anthropic', 'claude-opus-5', date(2026, 7, 24), '71.77', '143.52'),
         ('anthropic', 'claude-opus-4-8', date(2026, 5, 28), '71.77', '143.52'),
-        # Google publishes no fast mode rate for Claude on Vertex AI.
+        # The Vertex AI Fable 5.2 entry has no fast mode rate.
         ('google', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '114.22'),
     ],
 )
@@ -1055,6 +1057,40 @@ def test_claude_5_6_batch_prices(model_ref: str, expected_price: str) -> None:
         provider_id='anthropic',
         genai_request_timestamp=PRICES_AS_OF,
         price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'processing', 'expected_price'),
+    [
+        ('google', 'claude-opus-5-6', None, '57.22'),
+        ('google', 'claude-opus-5-6', 'batch', '28.62'),
+        ('google', 'claude-sonnet-5-6', None, '28.62'),
+        ('google', 'claude-sonnet-5-6', 'batch', '14.32'),
+        ('openrouter', 'anthropic/claude-opus-5.6', None, '57.22'),
+        ('openrouter', 'anthropic/claude-sonnet-5.6', None, '28.62'),
+    ],
+)
+def test_claude_5_6_cache_writes_batch_and_web_search(
+    provider_id: str, model_ref: str, processing: str | None, expected_price: str
+) -> None:
+    """Batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches."""
+    # 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    price = calc_price(
+        Usage(
+            input_tokens=10_000_000,
+            cache_read_tokens=1_000_000,
+            cache_write_tokens=5_000_000,
+            cache_write_1h_tokens=2_000_000,
+            output_tokens=500_000,
+            web_searches=2,
+        ),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+        price_context={'processing': processing} if processing else None,
     )
 
     assert price.total_price == Decimal(expected_price)

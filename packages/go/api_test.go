@@ -619,10 +619,12 @@ func TestClaudeFastMode(t *testing.T) {
 		// Each fast rate applies from the model's launch day.
 		{"anthropic", "claude-fable-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 228.42},
 		{"anthropic", "claude-mythos-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 228.42},
+		{"anthropic", "claude-opus-5-6", time.Date(2026, 12, 21, 0, 0, 0, 0, time.UTC), 57.22, 114.42},
+		{"google", "claude-opus-5-6", time.Date(2026, 12, 21, 0, 0, 0, 0, time.UTC), 57.22, 114.42},
 		{"anthropic", "claude-opus-5-5", time.Date(2026, 9, 22, 0, 0, 0, 0, time.UTC), 57.22, 114.42},
 		{"anthropic", "claude-opus-5", time.Date(2026, 7, 24, 0, 0, 0, 0, time.UTC), 71.77, 143.52},
 		{"anthropic", "claude-opus-4-8", time.Date(2026, 5, 28, 0, 0, 0, 0, time.UTC), 71.77, 143.52},
-		// Google publishes no fast mode rate for Claude on Vertex AI.
+		// The Vertex AI Fable 5.2 entry has no fast mode rate.
 		{"google", "claude-fable-5-2", time.Date(2026, 11, 9, 0, 0, 0, 0, time.UTC), 114.22, 114.22},
 	}
 	// 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
@@ -921,6 +923,61 @@ func TestOpenRouterClaudeSonnetLatestMovesToSonnet55(t *testing.T) {
 		if math.Abs(calculation.TotalPrice-test.want) > 1e-9 {
 			t.Fatalf("at %s got %g, want %g", test.timestamp, calculation.TotalPrice, test.want)
 		}
+	}
+}
+
+// Opus 5.6 is $4 / $20 and Sonnet 5.6 $2 / $10 per MTok. Bedrock regional endpoints add 10%, batch is 50% of
+// standard, cache rates included, and web search stays at $10 per 1,000 searches.
+func TestClaude56Prices(t *testing.T) {
+	batch := map[string]string{"processing": "batch"}
+	tests := []struct {
+		providerID   string
+		model        string
+		wantModel    string
+		webSearches  float64
+		priceContext map[string]string
+		want         float64
+	}{
+		{"anthropic", "claude-opus-5-6-20261221", "claude-opus-5-6", 2, nil, 57.22},
+		{"anthropic", "claude-opus-5-6", "claude-opus-5-6", 2, batch, 28.62},
+		{"anthropic", "claude-sonnet-5-6-20261221", "claude-sonnet-5-6", 2, nil, 28.62},
+		{"anthropic", "claude-sonnet-5-6", "claude-sonnet-5-6", 2, batch, 14.32},
+		{"google", "publishers/anthropic/models/claude-opus-5-6", "claude-opus-5-6", 2, nil, 57.22},
+		{"google", "claude-opus-5-6", "claude-opus-5-6", 2, batch, 28.62},
+		{"google", "publishers/anthropic/models/claude-sonnet-5-6", "claude-sonnet-5-6", 2, nil, 28.62},
+		{"google", "claude-sonnet-5-6", "claude-sonnet-5-6", 2, batch, 14.32},
+		{"openrouter", "anthropic/claude-opus-5.6", "anthropic/claude-opus-5.6", 2, nil, 57.22},
+		{"openrouter", "anthropic/claude-sonnet-5.6", "anthropic/claude-sonnet-5.6", 2, nil, 28.62},
+		{"aws", "global.anthropic.claude-opus-5-6", "global.anthropic.claude-opus-5-6", 0, nil, 57.2},
+		{"aws", "us.anthropic.claude-opus-5-6", "regional.anthropic.claude-opus-5-6", 0, nil, 62.92},
+		{"aws", "global.anthropic.claude-sonnet-5-6", "global.anthropic.claude-sonnet-5-6", 0, nil, 28.6},
+		{"aws", "in.anthropic.claude-sonnet-5-6", "regional.anthropic.claude-sonnet-5-6", 0, nil, 31.46},
+	}
+	for _, test := range tests {
+		t.Run(test.providerID+"/"+test.model+"/"+test.priceContext["processing"], func(t *testing.T) {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Timestamp: pricesAsOf,
+				// 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+				Usage: genai_prices.Usage{
+					genai_prices.UsageInputTokens:        10_000_000,
+					genai_prices.UsageCacheReadTokens:    1_000_000,
+					genai_prices.UsageCacheWriteTokens:   5_000_000,
+					genai_prices.UsageCacheWrite1HTokens: 2_000_000,
+					genai_prices.UsageOutputTokens:       500_000,
+					genai_prices.UsageWebSearches:        test.webSearches,
+				},
+				Model: test.model, ProviderID: test.providerID, PriceContext: test.priceContext,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result.ModelID != test.wantModel {
+				t.Fatalf("got model %q, want %q", result.ModelID, test.wantModel)
+			}
+			if math.Abs(result.TotalPrice-test.want) > 1e-9 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, test.want)
+			}
+		})
 	}
 }
 
