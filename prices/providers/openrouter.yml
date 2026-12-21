@@ -3230,6 +3230,30 @@ models:
       equals: google/gemini-flash-1.5-8b-exp
     prices: {}
 
+  - id: google/gemini-helium
+    name: Gemini Helium
+    match:
+      or:
+        - equals: google/gemini-helium
+        - equals: google/gemini-helium-20261218
+    context_window: 1048576
+    prices:
+      input_mtok: 1.5
+      cache_read_mtok: 0.075
+      output_mtok: 7.5
+    prices_checked: 2026-12-21
+
+  - id: google/gemini-helium:batch
+    name: Gemini Helium (batch)
+    match:
+      equals: google/gemini-helium:batch
+    context_window: 1048576
+    prices:
+      input_mtok: 0.75
+      cache_read_mtok: 0.0375
+      output_mtok: 3.75
+    prices_checked: 2026-12-21
+
   - id: google/gemini-nano-banana-2.1
     name: Nano Banana 2.1
     match:
@@ -12351,6 +12375,17 @@ models:
           output_mtok: 3.75
     context_window: 1048576
     prices_checked: 2026-10-19
+
+  - id: ~google/gemini-helium-latest
+    name: Google Gemini Helium Latest
+    match:
+      equals: ~google/gemini-helium-latest
+    prices:
+      input_mtok: 1.5
+      cache_read_mtok: 0.075
+      output_mtok: 7.5
+    context_window: 1048576
+    prices_checked: 2026-12-21
 
   - id: ~google/gemini-pro-latest
     name: Google Gemini Pro Latest
