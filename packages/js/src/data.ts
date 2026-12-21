@@ -35684,6 +35684,76 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'gpt-image-2.6-flare',
+        name: 'GPT Image 2.6 Flare',
+        description: "OpenAI's GPT Image 2.6 model for image generation and editing with fast iteration.",
+        match: {
+          equals: 'gpt-image-2.6-flare',
+        },
+        price_comments:
+          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+        prices: {
+          input_mtok: 5,
+          cache_read_mtok: 1.25,
+          output_mtok: 30,
+          input_image_mtok: 8,
+          cache_image_read_mtok: 2,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 2.5,
+              cache_read_mtok: 0.625,
+              output_mtok: 15,
+              input_image_mtok: 4,
+              cache_image_read_mtok: 1,
+            },
+            constraint: {
+              start_date: '2026-11-04',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gpt-image-2.6-sunburst',
+        name: 'GPT Image 2.6 Sunburst',
+        description: "OpenAI's GPT Image 2.6 model for image generation and editing in detailed visual work.",
+        match: {
+          equals: 'gpt-image-2.6-sunburst',
+        },
+        price_comments:
+          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+        prices: {
+          input_mtok: 5,
+          cache_read_mtok: 1.25,
+          output_mtok: 30,
+          input_image_mtok: 8,
+          cache_image_read_mtok: 2,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 2.5,
+              cache_read_mtok: 0.625,
+              output_mtok: 15,
+              input_image_mtok: 4,
+              cache_image_read_mtok: 1,
+            },
+            constraint: {
+              start_date: '2026-11-04',
+              type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
         id: 'gpt-live-1',
         match: {
           or: [
