@@ -37,18 +37,18 @@ The following providers are currently supported:
 - [Anthropic](prices/providers/anthropic.yml) - 29 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 130 models
+- [AWS Bedrock](prices/providers/aws.yml) - 135 models
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
-- [Baseten](prices/providers/baseten.yml) - 24 models
-- [Cerebras](prices/providers/cerebras.yml) - 8 models
+- [Baseten](prices/providers/baseten.yml) - 26 models
+- [Cerebras](prices/providers/cerebras.yml) - 9 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
-- [Databricks](prices/providers/databricks.yml) - 21 models
+- [Databricks](prices/providers/databricks.yml) - 23 models
 - [Deepseek](prices/providers/deepseek.yml) - 8 models
-- [Doubleword](prices/providers/doubleword.yml) - 31 models
+- [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 54 models
+- [Fireworks](prices/providers/fireworks.yml) - 63 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
 - [Google](prices/providers/google.yml) - 101 models
 - [Groq](prices/providers/groq.yml) - 38 models
@@ -65,17 +65,17 @@ The following providers are currently supported:
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 11 models
-- [Mistral](prices/providers/mistral.yml) - 55 models
-- [Modal](prices/providers/modal.yml) - 12 models
+- [Mistral](prices/providers/mistral.yml) - 58 models
+- [Modal](prices/providers/modal.yml) - 20 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
-- [Novita](prices/providers/novita.yml) - 117 models
-- [OpenAI](prices/providers/openai.yml) - 123 models
+- [Novita](prices/providers/novita.yml) - 119 models
+- [OpenAI](prices/providers/openai.yml) - 127 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 993 models
-- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
-- [Perplexity](prices/providers/perplexity.yml) - 28 models
-- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
-- [Together AI](prices/providers/together.yml) - 101 models
+- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
+- [Perplexity](prices/providers/perplexity.yml) - 29 models
+- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 92 models
+- [Together AI](prices/providers/together.yml) - 105 models
 - [TypeSafe](prices/providers/typesafe.yml) - 3 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
 - [X AI](prices/providers/x_ai.yml) - 22 models
