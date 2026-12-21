@@ -1025,7 +1025,8 @@ def test_claude_opus_5_5_prices(provider_id: str, model_ref: str, expected_price
         ('aws', 'global.anthropic.claude-sonnet-5-6', 'global.anthropic.claude-sonnet-5-6', '12.1'),
         ('aws', 'eu.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
         ('aws', 'apac.anthropic.claude-sonnet-5-6', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
-        ('aws', 'us-gov.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('aws', 'in.anthropic.claude-sonnet-5-6', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('aws', 'in.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
         ('openrouter', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-sonnet-5.6', '12.1'),
     ],
 )

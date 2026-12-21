@@ -1946,7 +1946,10 @@ models:
     canonical_model: anthropic/claude-opus-5-6
     prices_checked: 2026-12-21
     price_comments: >-
-      Regional endpoints and US/EU/JP/AU inference profiles carry a 10% premium over the global endpoint.
+      Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock's model card
+      lists only the us. geo profile at launch; eu., jp. and au. are matched ahead of time. GovCloud (us-gov.)
+      is not matched: it costs 20% over global ($4.80 input), not 10%.
+      Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html
       Cache hits are 0.05x base input (not the usual 0.1x).
       Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)"
       (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)
@@ -2075,7 +2078,10 @@ models:
     canonical_model: anthropic/claude-sonnet-5-6
     prices_checked: 2026-12-21
     price_comments: >-
-      Regional endpoints and US/EU/JP/AU inference profiles carry a 10% premium over the global endpoint.
+      Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock's model card
+      lists only the us. and in. geo profiles at launch; eu., jp., au., apac. and ca. are matched ahead of time.
+      GovCloud (us-gov.) is deliberately not matched: it costs 20% over global ($2.40 input), not 10%.
+      Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html
       Cache hits are 0.05x base input (not the usual 0.1x).
       Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)"
       (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)
@@ -2089,15 +2095,15 @@ models:
         - equals: au.anthropic.claude-sonnet-5-6
         - equals: apac.anthropic.claude-sonnet-5-6
         - equals: eu.anthropic.claude-sonnet-5-6
-        - equals: us-gov.anthropic.claude-sonnet-5-6
         - equals: jp.anthropic.claude-sonnet-5-6
+        - equals: in.anthropic.claude-sonnet-5-6
         - equals: ca.anthropic.claude-sonnet-5-6
         - contains: us.anthropic.claude-sonnet-5-6-v1
         - contains: au.anthropic.claude-sonnet-5-6-v1
         - contains: apac.anthropic.claude-sonnet-5-6-v1
         - contains: eu.anthropic.claude-sonnet-5-6-v1
-        - contains: us-gov.anthropic.claude-sonnet-5-6-v1
         - contains: jp.anthropic.claude-sonnet-5-6-v1
+        - contains: in.anthropic.claude-sonnet-5-6-v1
         - contains: ca.anthropic.claude-sonnet-5-6-v1
     prices:
       input_mtok: 2.2

@@ -2966,7 +2966,7 @@ providers: list[Provider] = [
                     ]
                 ),
                 context_window=1000000,
-                price_comments='Regional endpoints and US/EU/JP/AU inference profiles carry a 10% premium over the global endpoint. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+                price_comments='Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. geo profile at launch; eu., jp. and au. are matched ahead of time. GovCloud (us-gov.) is not matched: it costs 20% over global ($4.80 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
                 prices=ModelPrice(
                     input_mtok=Decimal('4.4'),
                     cache_write_mtok=Decimal('5.5'),
@@ -3091,20 +3091,20 @@ providers: list[Provider] = [
                         ClauseEquals(equals='au.anthropic.claude-sonnet-5-6'),
                         ClauseEquals(equals='apac.anthropic.claude-sonnet-5-6'),
                         ClauseEquals(equals='eu.anthropic.claude-sonnet-5-6'),
-                        ClauseEquals(equals='us-gov.anthropic.claude-sonnet-5-6'),
                         ClauseEquals(equals='jp.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='in.anthropic.claude-sonnet-5-6'),
                         ClauseEquals(equals='ca.anthropic.claude-sonnet-5-6'),
                         ClauseContains(contains='us.anthropic.claude-sonnet-5-6-v1'),
                         ClauseContains(contains='au.anthropic.claude-sonnet-5-6-v1'),
                         ClauseContains(contains='apac.anthropic.claude-sonnet-5-6-v1'),
                         ClauseContains(contains='eu.anthropic.claude-sonnet-5-6-v1'),
-                        ClauseContains(contains='us-gov.anthropic.claude-sonnet-5-6-v1'),
                         ClauseContains(contains='jp.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='in.anthropic.claude-sonnet-5-6-v1'),
                         ClauseContains(contains='ca.anthropic.claude-sonnet-5-6-v1'),
                     ]
                 ),
                 context_window=1000000,
-                price_comments='Regional endpoints and US/EU/JP/AU inference profiles carry a 10% premium over the global endpoint. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+                price_comments='Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. and in. geo profiles at launch; eu., jp., au., apac. and ca. are matched ahead of time. GovCloud (us-gov.) is deliberately not matched: it costs 20% over global ($2.40 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.2'),
                     cache_write_mtok=Decimal('2.75'),
