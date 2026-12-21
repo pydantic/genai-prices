@@ -78,6 +78,13 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
                 ('Nova 2.0 Lite', 'USE1-Nova2.0Lite-input-tokens-cross-region-global', '1K tokens', '0.0003'),
                 ('Nova 2.0 Lite', 'USE1-Nova2.0Lite-input-tokens-custom-model', '1K tokens', '0.0003'),
                 ('Nova 2.0 Lite', 'USE1-Nova2.0Lite-cache-write-input-token-count', '1K tokens', '0'),
+                (
+                    'Nova 2.0 Lite',
+                    'USE1-Nova2.0Lite-cache-write-input-token-count-cross-region-global',
+                    '1K tokens',
+                    '0',
+                ),
+                ('Nova 2.0 Lite', 'USE1-Nova2.0Lite-output-tokens', '1K tokens', '0'),
                 ('Nova 2.0 Lite', 'USE1-Nova2.0Lite-ProvisionedThroughput-NoCommit-ModelUnits', 'hour', '60.5'),
                 ('Nova Sonic', 'USE1-NovaSonic-speech-input-tokens', '1K tokens', '0.0034'),
                 ('Nova Sonic', 'USE1-NovaSonic-speech-output-tokens', '1k tokens', '0.0136'),
@@ -122,8 +129,8 @@ def test_aws_splits_in_region_and_global_rates_per_model() -> None:
     )
 
     assert models == [
-        model('us.amazon.nova-2-lite-v1:0', input_mtok='0.33'),
-        model('global.amazon.nova-2-lite-v1:0', input_mtok='0.3'),
+        model('us.amazon.nova-2-lite-v1:0', input_mtok='0.33', cache_write_mtok='0'),
+        model('global.amazon.nova-2-lite-v1:0', input_mtok='0.3', cache_write_mtok='0'),
         model('amazon.nova-sonic-v1:0', input_audio_mtok='3.4', output_audio_mtok='13.6', output_mtok='0.24'),
         model('google.gemma-3-4b-it', output_mtok='0.08'),
         model('moonshotai.kimi-k3', input_mtok='3.3'),

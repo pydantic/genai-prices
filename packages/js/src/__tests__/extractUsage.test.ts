@@ -1317,6 +1317,15 @@ describe('extractUsage', () => {
       expect(usage).toEqual({ cache_read_tokens: 0, cache_write_tokens: 11207, input_tokens: 11216, output_tokens: 5 })
     })
 
+    it('should count Nova cache writes without billing them as ordinary input', () => {
+      const { model, usage } = extractUsage(bedrockProvider, {
+        model: 'us.amazon.nova-pro-v1:0',
+        usage: { cacheReadInputTokens: 2000, cacheWriteInputTokens: 3000, inputTokens: 1000, outputTokens: 500 },
+      })
+      expect(usage.input_tokens).toBe(6000)
+      expect(calcPrice(usage, model!, { providerId: 'aws', timestamp: PRICES_AS_OF })?.total_price).toBeCloseTo(0.0028, 12)
+    })
+
     // 0.75M five-minute and 0.25M one-hour cache writes. The regional endpoint carries a 10% premium.
     it.each([
       { expectedPrice: 4.3125, model: 'global.anthropic.claude-sonnet-4-6' },

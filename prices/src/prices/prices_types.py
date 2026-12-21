@@ -5,7 +5,7 @@ from datetime import date, time
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from annotated_types import Gt, MaxLen
+from annotated_types import Ge, Gt, MaxLen
 from pydantic import (
     AfterValidator,
     BaseModel,
@@ -242,12 +242,12 @@ def serialize_decimal(v: Decimal) -> float | int:
     return float(v) if v % 1 != 0 else int(v)
 
 
-DollarPrice = Annotated[
+DollarAmount = Annotated[
     Decimal,
-    Gt(0),
     WithJsonSchema({'type': 'number'}),
     PlainSerializer(serialize_decimal, return_type=float | int, when_used='json'),
 ]
+DollarPrice = Annotated[DollarAmount, Gt(0)]
 
 
 class ModelPrice(_Model):
@@ -260,8 +260,8 @@ class ModelPrice(_Model):
     input_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million uncached text input/prompt token"""
 
-    cache_write_mtok: DollarPrice | TieredPrices | None = None
-    """price in USD per million tokens written to the cache"""
+    cache_write_mtok: Annotated[DollarAmount, Ge(0)] | TieredPrices | None = None
+    """USD per million cache writes. Zero makes writes free. Omission uses the input rate."""
     cache_read_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million tokens read from the cache"""
 

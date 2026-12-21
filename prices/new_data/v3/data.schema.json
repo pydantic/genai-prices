@@ -355,7 +355,7 @@
               "$ref": "#/$defs/TieredPrices"
             }
           ],
-          "description": "price in USD per million tokens written to the cache",
+          "description": "USD per million cache writes. Zero makes writes free. Omission uses the input rate.",
           "title": "Cache Write Mtok"
         },
         "cache_read_mtok": {

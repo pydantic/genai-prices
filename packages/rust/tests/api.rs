@@ -267,6 +267,20 @@ fn databricks_provider_selection() {
 }
 
 #[test]
+fn aws_nova_free_cache_writes() {
+    let counts = usage([
+        (UsageKey::INPUT_TOKENS, 6_000.0),
+        (UsageKey::CACHE_READ_TOKENS, 2_000.0),
+        (UsageKey::CACHE_WRITE_TOKENS, 3_000.0),
+        (UsageKey::OUTPUT_TOKENS, 500.0),
+    ]);
+    let request =
+        PriceRequest::new("us.amazon.nova-pro-v1:0", &counts).with_provider_id("aws").with_timestamp(prices_as_of());
+    let price = genai_prices::calculate(&request).unwrap();
+    assert_close(price.total_price, 0.0028, 1e-12);
+}
+
+#[test]
 fn aws_converse_cache_write_ttl() {
     let want_usage = usage([
         (UsageKey::INPUT_TOKENS, 1_000_000.0),

@@ -25,6 +25,28 @@ def mtok(rate: str, tokens: int) -> Decimal:
     return Decimal(rate) * tokens / MILLION
 
 
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_usd'),
+    [
+        ('amazon.nova-micro-v1:0', '0.0001225'),
+        ('amazon.nova-lite-v1:0', '0.00021'),
+        ('us.amazon.nova-pro-v1:0', '0.0028'),
+        ('us.amazon.nova-2-lite-v1:0', '0.00187'),
+        ('global.amazon.nova-2-lite-v1:0', '0.0017'),
+    ],
+)
+def test_aws_nova_cache_writes_are_free(model_ref: str, expected_usd: str) -> None:
+    # Only the 1,000 uncached inputs, cache reads and output are billed.
+    price = calc_price(
+        Usage(input_tokens=6_000, cache_read_tokens=2_000, cache_write_tokens=3_000, output_tokens=500),
+        model_ref=model_ref,
+        provider_id='aws',
+        genai_request_timestamp=PRICES_AS_OF,
+    )
+
+    assert price.total_price == Decimal(expected_usd)
+
+
 @pytest.mark.parametrize('model_ref', ['command-a', 'command-a-03-2025'])
 def test_cohere_command_a_known_ids(model_ref: str) -> None:
     price = calc_price(
