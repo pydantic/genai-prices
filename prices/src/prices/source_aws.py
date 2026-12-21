@@ -138,9 +138,11 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
                         scale = UNIT_SCALES.get(dimension['unit'].replace('1k', '1K'))
                         if scale is None:
                             continue
-                        if not (price := Decimal(dimension['pricePerUnit']['USD'])):
-                            continue
+                        price = Decimal(dimension['pricePerUnit']['USD'])
                         key = _price_key(usage)
+                        # Omitting a free cache write would bill those tokens at the input rate.
+                        if price == 0 and key != 'cache_write_mtok':
+                            continue
                         if key is None:
                             raise UnreadableRowError(f'unrecognised token usage type {usage!r}')
                         price = (price * scale).normalize()

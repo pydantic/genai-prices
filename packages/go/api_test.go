@@ -1120,6 +1120,24 @@ func TestDatabricksExtractUsage(t *testing.T) {
 	}
 }
 
+func TestAWSNovaFreeCacheWrites(t *testing.T) {
+	calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
+		Model: "us.amazon.nova-pro-v1:0", ProviderID: "aws", Timestamp: pricesAsOf,
+		Usage: genai_prices.Usage{
+			genai_prices.UsageInputTokens:      6_000,
+			genai_prices.UsageCacheReadTokens:  2_000,
+			genai_prices.UsageCacheWriteTokens: 3_000,
+			genai_prices.UsageOutputTokens:     500,
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if math.Abs(calculation.TotalPrice-0.0028) > 1e-12 {
+		t.Fatalf("got %g, want 0.0028", calculation.TotalPrice)
+	}
+}
+
 // 0.75M five-minute and 0.25M one-hour cache writes. The regional endpoint carries a 10% premium.
 func TestAWSConverseCacheWriteTTL(t *testing.T) {
 	wantUsage := genai_prices.Usage{

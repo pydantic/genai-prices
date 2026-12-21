@@ -96,9 +96,11 @@ models:
     context_window: 300000
     prices:
       input_mtok: 0.06
+      cache_write_mtok: 0
       cache_read_mtok: 0.015
       output_mtok: 0.24
-    prices_checked: 2026-10-19
+    prices_checked: 2026-12-21
+    price_comments: AWS Price List for AmazonBedrock in us-east-1 lists cache writes at zero USD (SKU NF8UDYEDB4HXGNAZ).
 
   - id: amazon.nova-micro-v1:0
     name: Nova Micro
@@ -113,9 +115,11 @@ models:
     context_window: 128000
     prices:
       input_mtok: 0.035
+      cache_write_mtok: 0
       cache_read_mtok: 0.00875
       output_mtok: 0.14
-    prices_checked: 2026-10-19
+    prices_checked: 2026-12-21
+    price_comments: AWS Price List for AmazonBedrock in us-east-1 lists cache writes at zero USD (SKU 7JUJCEZMJF9JADGK).
 
   - id: amazon.nova-premier-v1:0
     name: Nova Premier
@@ -139,9 +143,11 @@ models:
     context_window: 300000
     prices:
       input_mtok: 0.8
+      cache_write_mtok: 0
       cache_read_mtok: 0.2
       output_mtok: 3.2
-    prices_checked: 2026-10-19
+    prices_checked: 2026-12-21
+    price_comments: AWS Price List for AmazonBedrock in us-east-1 lists cache writes at zero USD (SKU XQ27CMF66QP5ZU2W).
 
   - id: amazon.nova-sonic-v1:0
     name: Nova Sonic
@@ -230,12 +236,14 @@ models:
 
   - id: global.amazon.nova-2-lite-v1:0
     name: Nova 2 Lite
-    prices_checked: 2026-10-19
+    prices_checked: 2026-12-21
+    price_comments: AWS Price List for AmazonBedrock in us-east-1 lists cache writes at zero USD (SKU BTWETBBM42ADRDYS).
     match:
       contains: global.amazon.nova-2-lite
     context_window: 1000000
     prices:
       input_mtok: 0.3
+      cache_write_mtok: 0
       cache_read_mtok: 0.075
       output_mtok: 2.5
 
@@ -1447,7 +1455,8 @@ models:
 
   - id: regional.amazon.nova-2-lite-v1:0
     name: Nova 2 Lite
-    prices_checked: 2026-10-19
+    prices_checked: 2026-12-21
+    price_comments: AWS Price List for AmazonBedrock in us-east-1 lists cache writes at zero USD (SKU RUKFVY37BYV339ZG).
     description: >-
       Amazon Nova 2 Lite is an advanced multimodal reasoning model that intelligently balances performance and efficiency
       by dynamically adjusting reasoning depth based on task complexity. With flexible controls for developers to adjust
@@ -1461,6 +1470,7 @@ models:
     context_window: 1000000
     prices:
       input_mtok: 0.33
+      cache_write_mtok: 0
       cache_read_mtok: 0.0825
       output_mtok: 2.75
 
