@@ -735,6 +735,43 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='claude-opus-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='claude-opus-5-6'),
+                        ClauseRegex(regex='^claude-opus-5-6-\\d{8}$'),
+                        ClauseStartsWith(starts_with='claude-opus-5-6@'),
+                        ClauseStartsWith(starts_with='claude-opus-5.6'),
+                        ClauseStartsWith(starts_with='claude-5-6-opus'),
+                        ClauseStartsWith(starts_with='claude-5.6-opus'),
+                    ]
+                ),
+                name='Claude Opus 5.6',
+                description='For long-running agentic coding and knowledge work',
+                context_window=1000000,
+                price_comments='Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Anthropic lists no fast mode price for this model on the Claude API. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                    web_searches_kcount=Decimal('10'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2'),
+                            cache_write_mtok=Decimal('2.5'),
+                            cache_read_mtok=Decimal('0.1'),
+                            output_mtok=Decimal('10'),
+                            cache_write_1h_mtok=Decimal('4'),
+                        ),
+                    )
+                ],
+            ),
+            ModelInfo(
                 id='claude-sonnet-4-0',
                 match=ClauseOr(
                     or_=[
@@ -936,6 +973,43 @@ providers: list[Provider] = [
                             cache_write_1h_mtok=Decimal('2'),
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='claude-sonnet-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='claude-sonnet-5-6'),
+                        ClauseRegex(regex='^claude-sonnet-5-6-\\d{8}$'),
+                        ClauseStartsWith(starts_with='claude-sonnet-5-6@'),
+                        ClauseStartsWith(starts_with='claude-sonnet-5.6'),
+                        ClauseStartsWith(starts_with='claude-5-6-sonnet'),
+                        ClauseStartsWith(starts_with='claude-5.6-sonnet'),
+                    ]
+                ),
+                name='Claude Sonnet 5.6',
+                description='The best combination of speed and intelligence',
+                context_window=1000000,
+                price_comments='Released 2026-12-21. Same rates as Sonnet 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                    web_searches_kcount=Decimal('10'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1'),
+                            cache_write_mtok=Decimal('1.25'),
+                            cache_read_mtok=Decimal('0.05'),
+                            output_mtok=Decimal('5'),
+                            cache_write_1h_mtok=Decimal('2'),
+                        ),
                     )
                 ],
             ),
@@ -1787,6 +1861,24 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='global.anthropic.claude-opus-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEndsWith(ends_with='global.anthropic.claude-opus-5-6'),
+                        ClauseContains(contains='global.anthropic.claude-opus-5-6-v1'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                ),
+            ),
+            ModelInfo(
                 id='global.anthropic.claude-sonnet-4-20250514-v1:0',
                 match=ClauseContains(contains='global.anthropic.claude-sonnet-4-20250514'),
                 context_window=200000,
@@ -1833,6 +1925,24 @@ providers: list[Provider] = [
                 ),
                 context_window=1000000,
                 price_comments='Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.5 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                ),
+            ),
+            ModelInfo(
+                id='global.anthropic.claude-sonnet-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEndsWith(ends_with='global.anthropic.claude-sonnet-5-6'),
+                        ClauseContains(contains='global.anthropic.claude-sonnet-5-6-v1'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2.5'),
@@ -2838,6 +2948,34 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='regional.anthropic.claude-opus-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='anthropic.claude-opus-5-6'),
+                        ClauseEquals(equals='claude-opus-5-6'),
+                        ClauseStartsWith(starts_with='anthropic.claude-opus-5-6-v1'),
+                        ClauseStartsWith(starts_with='claude-opus-5-6-v1'),
+                        ClauseEquals(equals='us.anthropic.claude-opus-5-6'),
+                        ClauseEquals(equals='au.anthropic.claude-opus-5-6'),
+                        ClauseEquals(equals='eu.anthropic.claude-opus-5-6'),
+                        ClauseEquals(equals='jp.anthropic.claude-opus-5-6'),
+                        ClauseContains(contains='us.anthropic.claude-opus-5-6-v1'),
+                        ClauseContains(contains='au.anthropic.claude-opus-5-6-v1'),
+                        ClauseContains(contains='eu.anthropic.claude-opus-5-6-v1'),
+                        ClauseContains(contains='jp.anthropic.claude-opus-5-6-v1'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. geo profile at launch; eu., jp. and au. are matched ahead of time. GovCloud (us-gov.) is not matched: it costs 20% over global ($4.80 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('4.4'),
+                    cache_write_mtok=Decimal('5.5'),
+                    cache_read_mtok=Decimal('0.22'),
+                    output_mtok=Decimal('22'),
+                    cache_write_1h_mtok=Decimal('8.8'),
+                ),
+            ),
+            ModelInfo(
                 id='regional.anthropic.claude-sonnet-4-20250514-v1:0',
                 match=ClauseOr(
                     or_=[
@@ -2933,6 +3071,40 @@ providers: list[Provider] = [
                 ),
                 context_window=1000000,
                 price_comments='Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.5 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.2'),
+                    cache_write_mtok=Decimal('2.75'),
+                    cache_read_mtok=Decimal('0.11'),
+                    output_mtok=Decimal('11'),
+                    cache_write_1h_mtok=Decimal('4.4'),
+                ),
+            ),
+            ModelInfo(
+                id='regional.anthropic.claude-sonnet-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='claude-sonnet-5-6'),
+                        ClauseStartsWith(starts_with='anthropic.claude-sonnet-5-6-v1'),
+                        ClauseStartsWith(starts_with='claude-sonnet-5-6-v1'),
+                        ClauseEquals(equals='us.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='au.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='apac.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='eu.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='jp.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='in.anthropic.claude-sonnet-5-6'),
+                        ClauseEquals(equals='ca.anthropic.claude-sonnet-5-6'),
+                        ClauseContains(contains='us.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='au.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='apac.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='eu.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='jp.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='in.anthropic.claude-sonnet-5-6-v1'),
+                        ClauseContains(contains='ca.anthropic.claude-sonnet-5-6-v1'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. and in. geo profiles at launch; eu., jp., au., apac. and ca. are matched ahead of time. GovCloud (us-gov.) is deliberately not matched: it costs 20% over global ($2.40 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.2'),
                     cache_write_mtok=Decimal('2.75'),
@@ -7927,6 +8099,26 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='claude-opus-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseContains(contains='claude-opus-5-6'),
+                        ClauseContains(contains='claude-opus-5.6'),
+                        ClauseContains(contains='claude-5-6-opus'),
+                        ClauseContains(contains='claude-5.6-opus'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6',
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                    cache_write_1h_mtok=Decimal('8'),
+                ),
+            ),
+            ModelInfo(
                 id='claude-sonnet-4-5',
                 match=ClauseOr(
                     or_=[ClauseContains(contains='claude-sonnet-4-5'), ClauseContains(contains='claude-sonnet-4.5')]
@@ -7972,6 +8164,26 @@ providers: list[Provider] = [
                 ),
                 context_window=1000000,
                 price_comments="Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Rates match Anthropic's list price and OpenRouter's Google endpoint. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models Anthropic ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing OpenRouter ref: https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints",
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                    cache_write_1h_mtok=Decimal('4'),
+                ),
+            ),
+            ModelInfo(
+                id='claude-sonnet-5-6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseContains(contains='claude-sonnet-5-6'),
+                        ClauseContains(contains='claude-sonnet-5.6'),
+                        ClauseContains(contains='claude-5-6-sonnet'),
+                        ClauseContains(contains='claude-5.6-sonnet'),
+                    ]
+                ),
+                context_window=1000000,
+                price_comments='Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6',
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2.5'),
@@ -20193,6 +20405,25 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='anthropic/claude-opus-5.6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='anthropic/claude-opus-5.6'),
+                        ClauseEquals(equals='anthropic/claude-opus-5.6:beta'),
+                        ClauseEquals(equals='anthropic/claude-opus-5.6-20261221'),
+                    ]
+                ),
+                name='Claude Opus 5.6',
+                context_window=1000000,
+                price_comments='Flat pricing across the full 1M context window (no tiered pricing). Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Rates and dated id confirmed via https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('4'),
+                    cache_write_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('20'),
+                ),
+            ),
+            ModelInfo(
                 id='anthropic/claude-opus-5:batch',
                 match=ClauseEquals(equals='anthropic/claude-opus-5:batch'),
                 name='Claude Opus 5 (batch)',
@@ -20337,6 +20568,25 @@ providers: list[Provider] = [
                     cache_write_mtok=Decimal('1.25'),
                     cache_read_mtok=Decimal('0.05'),
                     output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='anthropic/claude-sonnet-5.6',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='anthropic/claude-sonnet-5.6'),
+                        ClauseEquals(equals='anthropic/claude-sonnet-5.6:beta'),
+                        ClauseEquals(equals='anthropic/claude-sonnet-5.6-20261221'),
+                    ]
+                ),
+                name='Claude Sonnet 5.6',
+                context_window=1000000,
+                price_comments='Flat pricing across the full 1M context window (no tiered pricing). Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Rates and dated id confirmed via https://openrouter.ai/api/v1/models',
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
                 ),
             ),
             ModelInfo(

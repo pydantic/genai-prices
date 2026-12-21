@@ -1107,6 +1107,58 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'claude-opus-5-6',
+        name: 'Claude Opus 5.6',
+        description: 'For long-running agentic coding and knowledge work',
+        match: {
+          or: [
+            {
+              equals: 'claude-opus-5-6',
+            },
+            {
+              regex: '^claude-opus-5-6-\\d{8}$',
+            },
+            {
+              starts_with: 'claude-opus-5-6@',
+            },
+            {
+              starts_with: 'claude-opus-5.6',
+            },
+            {
+              starts_with: 'claude-5-6-opus',
+            },
+            {
+              starts_with: 'claude-5.6-opus',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Anthropic lists no fast mode price for this model on the Claude API. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+          cache_write_1h_mtok: 8,
+          web_searches_kcount: 10,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 2,
+              cache_write_mtok: 2.5,
+              cache_read_mtok: 0.1,
+              output_mtok: 10,
+              cache_write_1h_mtok: 4,
+            },
+          },
+        ],
+      },
+      {
         id: 'claude-sonnet-4-0',
         name: 'Claude Sonnet 4',
         description: 'Optimal balance of intelligence, cost, and speed',
@@ -1475,6 +1527,58 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'claude-sonnet-5-6',
+        name: 'Claude Sonnet 5.6',
+        description: 'The best combination of speed and intelligence',
+        match: {
+          or: [
+            {
+              equals: 'claude-sonnet-5-6',
+            },
+            {
+              regex: '^claude-sonnet-5-6-\\d{8}$',
+            },
+            {
+              starts_with: 'claude-sonnet-5-6@',
+            },
+            {
+              starts_with: 'claude-sonnet-5.6',
+            },
+            {
+              starts_with: 'claude-5-6-sonnet',
+            },
+            {
+              starts_with: 'claude-5.6-sonnet',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Released 2026-12-21. Same rates as Sonnet 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+          cache_write_1h_mtok: 4,
+          web_searches_kcount: 10,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_write_mtok: 1.25,
+              cache_read_mtok: 0.05,
+              output_mtok: 5,
+              cache_write_1h_mtok: 2,
             },
           },
         ],
@@ -2735,6 +2839,29 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.anthropic.claude-opus-5-6',
+        match: {
+          or: [
+            {
+              ends_with: 'global.anthropic.claude-opus-5-6',
+            },
+            {
+              contains: 'global.anthropic.claude-opus-5-6-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+          cache_write_1h_mtok: 8,
+        },
+      },
+      {
         id: 'global.anthropic.claude-sonnet-4-20250514-v1:0',
         match: {
           contains: 'global.anthropic.claude-sonnet-4-20250514',
@@ -2792,6 +2919,29 @@ export const data: Provider[] = [
         context_window: 1000000,
         price_comments:
           'Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.5 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+          cache_write_1h_mtok: 4,
+        },
+      },
+      {
+        id: 'global.anthropic.claude-sonnet-5-6',
+        match: {
+          or: [
+            {
+              ends_with: 'global.anthropic.claude-sonnet-5-6',
+            },
+            {
+              contains: 'global.anthropic.claude-sonnet-5-6-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Global endpoint (no premium), flat across the full 1M context window. Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json) Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
         prices: {
           input_mtok: 2,
           cache_write_mtok: 2.5,
@@ -4759,6 +4909,59 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'regional.anthropic.claude-opus-5-6',
+        match: {
+          or: [
+            {
+              equals: 'anthropic.claude-opus-5-6',
+            },
+            {
+              equals: 'claude-opus-5-6',
+            },
+            {
+              starts_with: 'anthropic.claude-opus-5-6-v1',
+            },
+            {
+              starts_with: 'claude-opus-5-6-v1',
+            },
+            {
+              equals: 'us.anthropic.claude-opus-5-6',
+            },
+            {
+              equals: 'au.anthropic.claude-opus-5-6',
+            },
+            {
+              equals: 'eu.anthropic.claude-opus-5-6',
+            },
+            {
+              equals: 'jp.anthropic.claude-opus-5-6',
+            },
+            {
+              contains: 'us.anthropic.claude-opus-5-6-v1',
+            },
+            {
+              contains: 'au.anthropic.claude-opus-5-6-v1',
+            },
+            {
+              contains: 'eu.anthropic.claude-opus-5-6-v1',
+            },
+            {
+              contains: 'jp.anthropic.claude-opus-5-6-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. geo profile at launch; eu., jp. and au. are matched ahead of time. GovCloud (us-gov.) is not matched: it costs 20% over global ($4.80 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Opus 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+        prices: {
+          input_mtok: 4.4,
+          cache_write_mtok: 5.5,
+          cache_read_mtok: 0.22,
+          output_mtok: 22,
+          cache_write_1h_mtok: 8.8,
+        },
+      },
+      {
         id: 'regional.anthropic.claude-sonnet-4-20250514-v1:0',
         match: {
           or: [
@@ -4939,6 +5142,77 @@ export const data: Provider[] = [
         context_window: 1000000,
         price_comments:
           'Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.5 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
+        prices: {
+          input_mtok: 2.2,
+          cache_write_mtok: 2.75,
+          cache_read_mtok: 0.11,
+          output_mtok: 11,
+          cache_write_1h_mtok: 4.4,
+        },
+      },
+      {
+        id: 'regional.anthropic.claude-sonnet-5-6',
+        match: {
+          or: [
+            {
+              equals: 'anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'claude-sonnet-5-6',
+            },
+            {
+              starts_with: 'anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              starts_with: 'claude-sonnet-5-6-v1',
+            },
+            {
+              equals: 'us.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'au.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'apac.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'eu.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'jp.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'in.anthropic.claude-sonnet-5-6',
+            },
+            {
+              equals: 'ca.anthropic.claude-sonnet-5-6',
+            },
+            {
+              contains: 'us.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'au.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'apac.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'eu.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'jp.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'in.anthropic.claude-sonnet-5-6-v1',
+            },
+            {
+              contains: 'ca.anthropic.claude-sonnet-5-6-v1',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Regional endpoints and inference profiles carry a 10% premium over the global endpoint. Bedrock\'s model card lists only the us. and in. geo profiles at launch; eu., jp., au., apac. and ca. are matched ahead of time. GovCloud (us-gov.) is deliberately not matched: it costs 20% over global ($2.40 input), not 10%. Model card: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html Cache hits are 0.05x base input (not the usual 0.1x). Ref: AWS price list API, AmazonBedrockFoundationModels "Claude Sonnet 5.6 (Amazon Bedrock Edition)" (https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json)',
         prices: {
           input_mtok: 2.2,
           cache_write_mtok: 2.75,
@@ -13790,6 +14064,35 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'claude-opus-5-6',
+        match: {
+          or: [
+            {
+              contains: 'claude-opus-5-6',
+            },
+            {
+              contains: 'claude-opus-5.6',
+            },
+            {
+              contains: 'claude-5-6-opus',
+            },
+            {
+              contains: 'claude-5.6-opus',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6',
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+          cache_write_1h_mtok: 8,
+        },
+      },
+      {
         id: 'claude-sonnet-4-5',
         match: {
           or: [
@@ -13896,6 +14199,35 @@ export const data: Provider[] = [
         context_window: 1000000,
         price_comments:
           "Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Rates match Anthropic's list price and OpenRouter's Google endpoint. Cache hits are 0.05x base input (not the usual 0.1x), as on Opus 5.5. Ref: https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models Anthropic ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing OpenRouter ref: https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints",
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+          cache_write_1h_mtok: 4,
+        },
+      },
+      {
+        id: 'claude-sonnet-5-6',
+        match: {
+          or: [
+            {
+              contains: 'claude-sonnet-5-6',
+            },
+            {
+              contains: 'claude-sonnet-5.6',
+            },
+            {
+              contains: 'claude-5-6-sonnet',
+            },
+            {
+              contains: 'claude-5.6-sonnet',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6',
         prices: {
           input_mtok: 2,
           cache_write_mtok: 2.5,
@@ -36517,6 +36849,32 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'anthropic/claude-opus-5.6',
+        name: 'Claude Opus 5.6',
+        match: {
+          or: [
+            {
+              equals: 'anthropic/claude-opus-5.6',
+            },
+            {
+              equals: 'anthropic/claude-opus-5.6:beta',
+            },
+            {
+              equals: 'anthropic/claude-opus-5.6-20261221',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Flat pricing across the full 1M context window (no tiered pricing). Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Rates and dated id confirmed via https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+        },
+      },
+      {
         id: 'anthropic/claude-opus-5:batch',
         name: 'Claude Opus 5 (batch)',
         match: {
@@ -36769,6 +37127,32 @@ export const data: Provider[] = [
           cache_write_mtok: 1.25,
           cache_read_mtok: 0.05,
           output_mtok: 5,
+        },
+      },
+      {
+        id: 'anthropic/claude-sonnet-5.6',
+        name: 'Claude Sonnet 5.6',
+        match: {
+          or: [
+            {
+              equals: 'anthropic/claude-sonnet-5.6',
+            },
+            {
+              equals: 'anthropic/claude-sonnet-5.6:beta',
+            },
+            {
+              equals: 'anthropic/claude-sonnet-5.6-20261221',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Flat pricing across the full 1M context window (no tiered pricing). Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Rates and dated id confirmed via https://openrouter.ai/api/v1/models',
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
         },
       },
       {
