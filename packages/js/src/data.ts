@@ -1134,7 +1134,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Anthropic lists no fast mode price for this model on the Claude API. Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
+          'Released 2026-12-21. Same rates as Opus 5.5: flat pricing across the full 1M context window, cache hits at 0.05x base input (not the usual 0.1x), batch at 50% off. Fast mode (`speed: fast`) is $8 input / $40 output across the full context window, and the prompt caching multipliers apply on top. Anthropic offers it for this model on claude.googleapis.com only; api.anthropic.com returns an error. Fast mode refs: https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing and https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing Batch ref: https://platform.claude.com/docs/en/about-claude/pricing#batch-processing Model ID ref: https://platform.claude.com/docs/en/about-claude/models/overview',
         prices: {
           input_mtok: 4,
           cache_write_mtok: 5,
@@ -1154,6 +1154,18 @@ export const data: Provider[] = [
               cache_read_mtok: 0.1,
               output_mtok: 10,
               cache_write_1h_mtok: 4,
+            },
+          },
+          {
+            when: {
+              speed: 'fast',
+            },
+            prices: {
+              input_mtok: 8,
+              cache_write_mtok: 10,
+              cache_read_mtok: 0.4,
+              output_mtok: 40,
+              cache_write_1h_mtok: 16,
             },
           },
         ],
@@ -14083,14 +14095,41 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6',
+          "Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard. Web search is $10 per 1,000 searches. Fast mode (`speed: fast`) is 2x the standard rate on every token type; web search stays at the standard rate. Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/opus-5-6",
         prices: {
           input_mtok: 4,
           cache_write_mtok: 5,
           cache_read_mtok: 0.2,
           output_mtok: 20,
           cache_write_1h_mtok: 8,
+          web_searches_kcount: 10,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 2,
+              cache_write_mtok: 2.5,
+              cache_read_mtok: 0.1,
+              output_mtok: 10,
+              cache_write_1h_mtok: 4,
+            },
+          },
+          {
+            when: {
+              speed: 'fast',
+            },
+            prices: {
+              input_mtok: 8,
+              cache_write_mtok: 10,
+              cache_read_mtok: 0.4,
+              output_mtok: 40,
+              cache_write_1h_mtok: 16,
+            },
+          },
+        ],
       },
       {
         id: 'claude-sonnet-4-5',
@@ -14227,14 +14266,29 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6',
+          "Global endpoint pricing, flat across the full 1M context window. Multi-region and regional endpoints carry a 10% premium. Cache hits are 0.05x base input (not the usual 0.1x). Batch rates, including batch cache writes and hits, are the pricing page's Global rates, 50% of standard. Web search is $10 per 1,000 searches. Ref: https://cloud.google.com/model-garden/partner-models/pricing Model ref: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/sonnet-5-6",
         prices: {
           input_mtok: 2,
           cache_write_mtok: 2.5,
           cache_read_mtok: 0.1,
           output_mtok: 10,
           cache_write_1h_mtok: 4,
+          web_searches_kcount: 10,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1,
+              cache_write_mtok: 1.25,
+              cache_read_mtok: 0.05,
+              output_mtok: 5,
+              cache_write_1h_mtok: 2,
+            },
+          },
+        ],
       },
       {
         id: 'codestral-2',
@@ -36872,6 +36926,8 @@ export const data: Provider[] = [
           cache_write_mtok: 5,
           cache_read_mtok: 0.2,
           output_mtok: 20,
+          cache_write_1h_mtok: 8,
+          web_searches_kcount: 10,
         },
       },
       {
@@ -37153,6 +37209,8 @@ export const data: Provider[] = [
           cache_write_mtok: 2.5,
           cache_read_mtok: 0.1,
           output_mtok: 10,
+          cache_write_1h_mtok: 4,
+          web_searches_kcount: 10,
         },
       },
       {
