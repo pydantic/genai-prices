@@ -16070,6 +16070,66 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gemini-helium',
+        name: 'Gemini Helium',
+        description:
+          "Google's Gemini model for high-volume workloads, parallel subagents and complex everyday tasks, with a 1M-token context window and five thinking levels. It succeeds Gemini 4 Hydrogen.",
+        match: {
+          or: [
+            {
+              equals: 'gemini-helium',
+            },
+            {
+              starts_with: 'gemini-helium-preview',
+            },
+            {
+              regex: '^gemini-helium-\\d',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments:
+          'See https://ai.google.dev/gemini-api/docs/pricing#gemini-helium. Released 2026-12-18 (https://ai.google.dev/gemini-api/docs/changelog). Standard tier shown. Flat across the 1M context, with no prompt-size tiers, no promotional period and no separate audio input rate. Batch and Flex are half of standard; Priority is 1.8x. All four tiers launched with the model, so the variants carry no start date. Implicit caching only; explicit caching is not supported. Vertex lists a global cache-write rate of $1.875 per 1M tokens effective 2027-01-12 (https://cloud.google.com/vertex-ai/generative-ai/pricing); it is not scheduled here, because this card is shared with the Gemini API, which publishes no cache-write price. Vertex global rates match these figures; multi-region endpoints add a 10% premium and are not encoded. Grounding is $14 per 1,000 search queries.',
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+          web_searches_kcount: 14,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.0375,
+              output_mtok: 3.75,
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.0375,
+              output_mtok: 3.75,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.135,
+              output_mtok: 13.5,
+            },
+          },
+        ],
+      },
+      {
         id: 'gemini-live-2.5-flash',
         name: 'Gemini Live 2.5 Flash',
         description:
@@ -39996,6 +40056,39 @@ export const data: Provider[] = [
         prices: {},
       },
       {
+        id: 'google/gemini-helium',
+        name: 'Gemini Helium',
+        match: {
+          or: [
+            {
+              equals: 'google/gemini-helium',
+            },
+            {
+              equals: 'google/gemini-helium-20261218',
+            },
+          ],
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'google/gemini-helium:batch',
+        name: 'Gemini Helium (batch)',
+        match: {
+          equals: 'google/gemini-helium:batch',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.0375,
+          output_mtok: 3.75,
+        },
+      },
+      {
         id: 'google/gemini-nano-banana-2.1',
         name: 'Nano Banana 2.1',
         match: {
@@ -53982,6 +54075,19 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: '~google/gemini-helium-latest',
+        name: 'Google Gemini Helium Latest',
+        match: {
+          equals: '~google/gemini-helium-latest',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+        },
       },
       {
         id: '~google/gemini-pro-latest',
