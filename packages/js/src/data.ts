@@ -14513,7 +14513,7 @@ export const data: Provider[] = [
         },
         context_window: 1048576,
         price_comments:
-          "Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-flash requests to Gemini 3.5 Flash-Lite and bills them at that model's rates: text input, cache-read and output are unchanged, audio input drops from $1.00 to $0.30 and audio cache-read from $0.10 to $0.03 per Mtok. Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.5 Flash-Lite's batch rates too. Vertex AI pricing is separate and unaffected by this rerouting.",
+          "Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog), at the rates in https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing. From 2026-12-01 the Gemini API routes gemini-2.5-flash requests to Gemini 3.5 Flash-Lite and bills them at that model's rates: text input, cache-read and output are unchanged, audio input drops from $1.00 to $0.30 and audio cache-read from $0.10 to $0.03 per Mtok. Google bills all rerouted requests at the target model's rates, so batch, Flex and Priority follow Gemini 3.5 Flash-Lite's rates too. Vertex AI pricing is separate and unaffected by this rerouting.",
         prices: [
           {
             prices: {
@@ -14547,10 +14547,10 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: 0.15,
-              cache_read_mtok: 0.02,
+              cache_read_mtok: 0.015,
               output_mtok: 1.25,
               input_audio_mtok: 0.15,
-              cache_audio_read_mtok: 0.02,
+              cache_audio_read_mtok: 0.015,
             },
             constraint: {
               start_date: '2026-12-01',
@@ -14568,6 +14568,68 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.02,
+              output_mtok: 1.25,
+              input_audio_mtok: 0.15,
+              cache_audio_read_mtok: 0.02,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.15,
+              output_mtok: 1.25,
+              input_audio_mtok: 0.5,
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.54,
+              cache_read_mtok: 0.05,
+              output_mtok: 4.5,
+              input_audio_mtok: 0.54,
+              cache_audio_read_mtok: 0.05,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.54,
+              cache_read_mtok: 0.054,
+              output_mtok: 4.5,
+              input_audio_mtok: 1.8,
+              cache_audio_read_mtok: 0.18,
+            },
+            constraint: {
+              start_date: '2026-04-01',
               type: 'start_date',
             },
           },
@@ -14622,7 +14684,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate.',
+          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate. Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog). The pricing page archived that day (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and the current page list the same rates. Flex halves input and output and keeps the standard context caching rate; Priority is 1.8x standard, caching included.',
         prices: {
           input_mtok: 0.1,
           cache_read_mtok: 0.01,
@@ -14643,6 +14705,36 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.05,
+              output_mtok: 0.2,
+              input_audio_mtok: 0.15,
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.18,
+              cache_read_mtok: 0.018,
+              output_mtok: 0.72,
+              input_audio_mtok: 0.54,
+              cache_audio_read_mtok: 0.054,
+            },
+            constraint: {
+              start_date: '2026-04-01',
               type: 'start_date',
             },
           },
@@ -14745,7 +14837,7 @@ export const data: Provider[] = [
           ],
         },
         price_comments:
-          "See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate. From 2026-12-01 the Gemini API routes gemini-2.5-pro requests to Gemini 3.8 Flash and bills them at that model's rates (the over-200K-prompt tier no longer applies; grounding keeps the recorded 2.x rate pending documentation). Google bills all rerouted requests at the target model's rates, so batch follows Gemini 3.8 Flash's batch rates too, including its 2027-01-01 rise. Vertex AI pricing is separate and unaffected by this Gemini API rerouting.",
+          "See https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching stays at the standard rate. Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog), at the rates in https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing. From 2026-12-01 the Gemini API routes gemini-2.5-pro requests to Gemini 3.8 Flash and bills them at that model's rates (the over-200K-prompt tier no longer applies; grounding keeps the recorded 2.x rate). Google bills all rerouted requests at the target model's rates, so batch, Flex and Priority follow Gemini 3.8 Flash's rates too, including their 2027-01-01 rise. Vertex AI pricing is separate and unaffected by this Gemini API rerouting.",
         prices: [
           {
             prices: {
@@ -14862,6 +14954,129 @@ export const data: Provider[] = [
               type: 'start_date',
             },
           },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: {
+                base: 0.625,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 1.25,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 5,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 7.5,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 13.5,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 1.35,
+              cache_read_mtok: 0.135,
+              output_mtok: 6.75,
+            },
+            constraint: {
+              start_date: '2026-12-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 2.25,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 4.5,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.225,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 0.45,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 18,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 27,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
         ],
       },
       {
@@ -14917,7 +15132,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard pricing shown; Batch API offers 50% discount on input/output. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching is "Same as Standard".',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Standard pricing shown; Batch API offers 50% discount on input/output. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching is "Same as Standard". Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog). The pricing page archived that day (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and the current page list the same rates. Flex halves input and output and keeps the standard context caching rate; Priority is 1.8x standard, caching included.',
         prices: [
           {
             prices: {
@@ -14955,6 +15170,36 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.25,
+              output_mtok: 1.5,
+              input_audio_mtok: 0.5,
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.9,
+              cache_read_mtok: 0.09,
+              output_mtok: 5.4,
+              input_audio_mtok: 1.8,
+              cache_audio_read_mtok: 0.18,
+            },
+            constraint: {
+              start_date: '2026-04-01',
               type: 'start_date',
             },
           },
@@ -15161,7 +15406,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching. Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog). The pricing page archived that day (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and the current page list the same rates. Flex halves input, output and context caching; Priority is 1.8x standard.',
         prices: {
           input_mtok: 0.25,
           cache_read_mtok: 0.025,
@@ -15184,6 +15429,38 @@ export const data: Provider[] = [
             },
             constraint: {
               start_date: '2026-10-14',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.125,
+              cache_read_mtok: 0.0125,
+              output_mtok: 0.75,
+              input_audio_mtok: 0.25,
+              cache_audio_read_mtok: 0.025,
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.45,
+              cache_read_mtok: 0.045,
+              output_mtok: 2.7,
+              input_audio_mtok: 0.9,
+              cache_audio_read_mtok: 0.09,
+            },
+            constraint: {
+              start_date: '2026-04-01',
               type: 'start_date',
             },
           },
@@ -15282,7 +15559,7 @@ export const data: Provider[] = [
           ],
         },
         price_comments:
-          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching is "Same as Standard".',
+          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output in both prompt-size tiers; context caching is "Same as Standard". Flex and Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog). The pricing page archived that day (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and the current page list the same rates. Flex halves input and output and keeps the standard context caching rate; Priority is 1.8x standard, caching included.',
         prices: {
           input_mtok: {
             base: 2,
@@ -15343,6 +15620,73 @@ export const data: Provider[] = [
               type: 'start_date',
             },
           },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: {
+                base: 1,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 2,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 6,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 9,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: {
+                base: 3.6,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 7.2,
+                  },
+                ],
+              },
+              cache_read_mtok: {
+                base: 0.36,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 0.72,
+                  },
+                ],
+              },
+              output_mtok: {
+                base: 21.6,
+                tiers: [
+                  {
+                    start: 200000,
+                    price: 32.4,
+                  },
+                ],
+              },
+            },
+            constraint: {
+              start_date: '2026-04-01',
+              type: 'start_date',
+            },
+          },
         ],
       },
       {
@@ -15365,13 +15709,45 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount on input/output.',
+          "See https://ai.google.dev/gemini-api/docs/pricing. Batch, Flex and Priority launched with the model on 2026-05-19, so the variants carry no start date. Their rates are from the last archived pricing page that lists this model (https://web.archive.org/web/20261007121522/https://ai.google.dev/gemini-api/docs/pricing). Batch and Flex halve input and output; context caching is $0.075 in batch and $0.08 in Flex. Priority is 1.8x standard. Since 2026-10-08 the Gemini API has routed gemini-3.5-flash requests to Gemini 3.6 Flash (https://ai.google.dev/gemini-api/docs/changelog). Google does not say at which rates, so this entry keeps the model's own.",
         prices: {
           input_mtok: 1.5,
           cache_read_mtok: 0.15,
           output_mtok: 9,
           web_searches_kcount: 14,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 4.5,
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.08,
+              output_mtok: 4.5,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 16.2,
+            },
+          },
+        ],
       },
       {
         id: 'gemini-3.5-flash-lite',
@@ -15390,7 +15766,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. Input rate is unified across text/image/video/audio (no separate audio rate). Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; batch context caching is $0.02, not half of the $0.03 standard rate.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. Input rate is unified across text/image/video/audio (no separate audio rate). Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; its context caching was $0.02 until the page listed $0.015 on 2026-11-03 (https://web.archive.org/web/20261103141154/https://aistudio.google.com/docs/pricing). Flex and Priority launched with the model on 2026-07-21, so those variants carry no start date. Flex halves input and output and Priority is 1.8x standard, with context caching published as $0.02 and $0.05.',
         prices: {
           input_mtok: 0.3,
           cache_read_mtok: 0.03,
@@ -15404,12 +15780,46 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: 0.15,
+              cache_read_mtok: 0.015,
+              output_mtok: 1.25,
+            },
+            constraint: {
+              start_date: '2026-11-03',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.15,
               cache_read_mtok: 0.02,
               output_mtok: 1.25,
             },
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.02,
+              output_mtok: 1.25,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.54,
+              cache_read_mtok: 0.05,
+              output_mtok: 4.5,
             },
           },
         ],
@@ -15468,7 +15878,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex is half of standard and Priority 1.8x, at both rate levels. They start on 2026-08-13, when the pricing page first listed the introductory rates (https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing); tier rates before then are not modelled.',
         prices: [
           {
             prices: {
@@ -15520,6 +15930,62 @@ export const data: Provider[] = [
               type: 'start_date',
             },
           },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+            constraint: {
+              start_date: '2026-08-13',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 13.5,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 1.35,
+              cache_read_mtok: 0.135,
+              output_mtok: 6.75,
+            },
+            constraint: {
+              start_date: '2026-08-13',
+              type: 'start_date',
+            },
+          },
         ],
       },
       {
@@ -15532,7 +15998,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount, Priority tier is 1.8x. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Batch, Flex and Priority launched with the model on 2026-08-13, so their introductory rates carry no start date; all rates are from the last archived pricing page that lists this model (https://web.archive.org/web/20261007121522/https://ai.google.dev/gemini-api/docs/pricing). Batch and Flex are half of standard and Priority is 1.8x, at both rate levels. Since 2026-10-08 the Gemini API has routed gemini-3.7-flash requests to Gemini 3.8 Flash, which has the same rates. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here.',
         prices: [
           {
             prices: {
@@ -15552,6 +16018,80 @@ export const data: Provider[] = [
               cache_read_mtok: 0.15,
               output_mtok: 7.5,
               web_searches_kcount: 14,
+            },
+          },
+        ],
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 13.5,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 1.35,
+              cache_read_mtok: 0.135,
+              output_mtok: 6.75,
             },
           },
         ],
@@ -15580,7 +16120,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount, Priority tier is 1.8x. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount, Priority tier is 1.8x. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex and Priority launched with the model on 2026-09-02, so their introductory rates carry no start date; they are half of standard and 1.8x at both rate levels.',
         prices: [
           {
             prices: {
@@ -15630,6 +16170,54 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.375,
+              cache_read_mtok: 0.0375,
+              output_mtok: 1.875,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 13.5,
+            },
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 1.35,
+              cache_read_mtok: 0.135,
+              output_mtok: 6.75,
             },
           },
         ],

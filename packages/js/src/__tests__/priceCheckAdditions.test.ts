@@ -121,7 +121,7 @@ it.each([
   ['gemini-2.5-pro', '2026-12-01', 2.2875],
   ['gemini-2.5-pro', '2027-01-01', 4.575],
   ['gemini-2.5-flash', '2026-11-30', 1.93],
-  ['gemini-2.5-flash', '2026-12-01', 1.57],
+  ['gemini-2.5-flash', '2026-12-01', 1.565],
 ])('prices %s batch on %s at the rerouted model batch rates', (model, day, total) => {
   const usage =
     model === 'gemini-2.5-pro'

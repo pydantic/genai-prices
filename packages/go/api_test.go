@@ -551,7 +551,7 @@ func TestGemini25ReroutedBatch(t *testing.T) {
 		{"gemini-2.5-pro", pro, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 2.2875},
 		{"gemini-2.5-pro", pro, time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.575},
 		{"gemini-2.5-flash", flash, time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 1.93},
-		{"gemini-2.5-flash", flash, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 1.57},
+		{"gemini-2.5-flash", flash, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 1.565},
 	}
 	for _, test := range tests {
 		t.Run(test.model+"/"+test.day.Format(time.DateOnly), func(t *testing.T) {

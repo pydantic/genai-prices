@@ -81,6 +81,11 @@ def test_openai_service_tiers(model: str, tier: str, total: str) -> None:
     [
         ('openai', 'o3', datetime(2026, 10, 14), '4.875'),
         ('anthropic', 'claude-sonnet-5', datetime(2026, 10, 14), '5.775'),
+        ('google', 'gemini-3.5-flash', datetime(2026, 5, 19), '5.08125'),
+        ('google', 'gemini-3.5-flash-lite', datetime(2026, 11, 2), '1.3675'),
+        ('google', 'gemini-3.5-flash-lite', datetime(2026, 11, 3), '1.36625'),
+        ('google', 'gemini-3.7-flash', datetime(2026, 12, 31), '2.165625'),
+        ('google', 'gemini-3.7-flash', datetime(2027, 1, 1), '4.33125'),
         ('google', 'gemini-4-argon', datetime(2026, 10, 14), '5.7625'),
         ('google', 'gemini-4-argon', datetime(2026, 12, 1), '11.525'),
         ('google', 'gemini-4-carbon', datetime(2026, 11, 16), '5.7625'),
@@ -247,6 +252,74 @@ def test_google_gemini_4_service_tiers(model: str, tier: str, timestamp: datetim
         price_context={'service_tier': tier},
     )
     assert result.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
+    'model,timestamp,flex,priority',
+    [
+        ('gemini-2.5-flash', datetime(2026, 3, 31), '2.9495', '2.9495'),
+        ('gemini-2.5-flash', datetime(2026, 4, 1), '1.482', '5.3091'),
+        ('gemini-2.5-flash', datetime(2026, 11, 30), '1.482', '5.3091'),
+        ('gemini-2.5-flash', datetime(2026, 12, 1), '1.3675', '4.9175'),
+        ('gemini-2.5-flash-lite', datetime(2026, 3, 31), '0.5395', '0.5395'),
+        ('gemini-2.5-flash-lite', datetime(2026, 4, 1), '0.272', '0.9711'),
+        ('gemini-2.5-pro', datetime(2026, 3, 31), '16.9375', '16.9375'),
+        ('gemini-2.5-pro', datetime(2026, 4, 1), '8.5', '30.4875'),
+        ('gemini-2.5-pro', datetime(2026, 11, 30), '8.5', '30.4875'),
+        ('gemini-2.5-pro', datetime(2026, 12, 1), '2.165625', '7.79625'),
+        ('gemini-2.5-pro', datetime(2026, 12, 31), '2.165625', '7.79625'),
+        ('gemini-2.5-pro', datetime(2027, 1, 1), '4.33125', '15.5925'),
+        ('gemini-3-flash-preview', datetime(2026, 3, 31), '3.5425', '3.5425'),
+        ('gemini-3-flash-preview', datetime(2026, 4, 1), '1.78', '6.3765'),
+        ('gemini-3.1-flash-lite', datetime(2026, 3, 31), '1.77125', '1.77125'),
+        ('gemini-3.1-flash-lite', datetime(2026, 4, 1), '0.885625', '3.18825'),
+        ('gemini-3.1-pro-preview', datetime(2026, 3, 31), '21.1', '21.1'),
+        ('gemini-3.1-pro-preview', datetime(2026, 4, 1), '10.6', '37.98'),
+        ('gemini-3.5-flash', datetime(2026, 5, 19), '5.0825', '18.2925'),
+        ('gemini-3.5-flash-lite', datetime(2026, 7, 21), '1.3675', '4.9175'),
+        ('gemini-3.6-flash', datetime(2026, 8, 12), '4.33125', '4.33125'),
+        ('gemini-3.6-flash', datetime(2026, 8, 13), '2.165625', '7.79625'),
+        ('gemini-3.6-flash', datetime(2026, 12, 31), '2.165625', '7.79625'),
+        ('gemini-3.6-flash', datetime(2027, 1, 1), '4.33125', '15.5925'),
+        ('gemini-3.7-flash', datetime(2026, 12, 31), '2.165625', '7.79625'),
+        ('gemini-3.7-flash', datetime(2027, 1, 1), '4.33125', '15.5925'),
+        ('gemini-3.8-flash', datetime(2026, 12, 31), '2.165625', '7.79625'),
+        ('gemini-3.8-flash', datetime(2027, 1, 1), '4.33125', '15.5925'),
+    ],
+)
+def test_google_gemini_2_5_and_3_service_tiers(model: str, timestamp: datetime, flex: str, priority: str) -> None:
+    """Both sides of each tier launch, rerouting and price change, with audio and cached audio in the usage."""
+    usage = Usage(
+        input_tokens=1_000_000,
+        input_audio_tokens=400_000,
+        cache_read_tokens=250_000,
+        cache_audio_read_tokens=100_000,
+        output_tokens=1_000_000,
+    )
+    for tier, total in (('flex', flex), ('priority', priority)):
+        result = calc_price(
+            usage, model, provider_id='google', genai_request_timestamp=timestamp, price_context={'service_tier': tier}
+        )
+        assert result.total_price == Decimal(total), tier
+
+
+@pytest.mark.parametrize(
+    'model,flex,priority',
+    [
+        ('gemini-2.5-pro', '0.6', '2.14875'),
+        ('gemini-3.1-pro-preview', '0.76', '2.718'),
+    ],
+)
+def test_google_gemini_pro_service_tiers_up_to_200k(model: str, flex: str, priority: str) -> None:
+    for tier, total in (('flex', flex), ('priority', priority)):
+        result = calc_price(
+            Usage(input_tokens=200_000, cache_read_tokens=50_000, output_tokens=100_000),
+            model,
+            provider_id='google',
+            genai_request_timestamp=datetime(2026, 11, 30),
+            price_context={'service_tier': tier},
+        )
+        assert result.total_price == Decimal(total), tier
 
 
 @pytest.mark.parametrize(

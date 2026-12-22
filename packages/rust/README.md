@@ -69,7 +69,8 @@ OpenAI variants cover `flex`, `priority`, and `fast` where the published rate ta
 
 If a context matches no variant, you receive the standard-price estimate.
 This includes unsupported models, unknown tiers, misspelled keys, and dates without verified tier rates.
-The bundled tier rates are verified from October 12, 2026; earlier tier history is not modeled.
+The bundled tier rates are verified from October 12, 2026, except Flex and Priority for Gemini 2.5 and 3 models, which go
+back to April 1, 2026 at the earliest. Earlier tier history is not modeled.
 
 ## Batch API
 
