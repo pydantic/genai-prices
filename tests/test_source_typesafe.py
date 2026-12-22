@@ -4,6 +4,7 @@ import re
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 import time_machine
@@ -81,6 +82,11 @@ def test_typesafe_rejects_unexpected_page_shapes(markdown: str, error: str) -> N
             'Unexpected TypeSafe model column: jev-1.14.0 Contact us',
             ['jev-1.13.0'],
         ),
+        (
+            MODELS_MARKDOWN.replace('\\$42 / \\$0.042', '\\$4.2.0 / \\$0.042'),
+            'Unexpected TypeSafe model column: jev-1.14.0 \\$4.2.0 / \\$0.042',
+            ['jev-1.13.0'],
+        ),
     ],
 )
 def test_typesafe_reports_an_unreadable_column_or_alias_and_reads_the_others(
@@ -101,7 +107,8 @@ INTRODUCTORY_MARKDOWN = MODELS_MARKDOWN.replace('## Current models\n', f'## Curr
 
 @pytest.mark.parametrize(('day', 'rate'), [('2026-12-31T23:59Z', '0.021'), ('2027-01-01T00:00Z', '0.042')])
 def test_typesafe_reads_an_introductory_rate_until_it_ends(day: str, rate: str) -> None:
-    with time_machine.travel(datetime.fromisoformat(day), tick=False):
+    # The rate ends at midnight UTC, whatever the date where the importer runs.
+    with time_machine.travel(datetime.fromisoformat(day).astimezone(ZoneInfo('America/New_York')), tick=False):
         models = source_typesafe.parse_models_markdown(INTRODUCTORY_MARKDOWN)
 
     assert [(model.id, model.prices) for model in models] == [

@@ -92,7 +92,8 @@ Muse Ember 1.0 (`muse-ember-1.0`) bills requests with more than 200K input token
 Muse Ember 1.1 (`muse-ember-1.1`) rates:
 
 {TABLE}
-Muse Ember 1.0 (`muse-ember-1.0`) has two price tiers. A request can continue another with `previous_response_id`.
+Muse Ember 1.0 (`muse-ember-1.0`) has two price tiers.
+A request can continue another with `previous_response_id`.
 
 {LONG_CONTEXT_TABLE}
 """
@@ -168,6 +169,12 @@ SKIPPED_SPARK = 'Meta: skipped a row it cannot read for muse-spark-1.3; update i
         (
             # A `Price` column alone does not make a model an image, video or audio one.
             '### Muse Spark\n\nModel: `muse-spark-1.3`.\n\n| Usage | Price |\n| :- | :- |\n| Input | $1.25 per 1M |\n',
+            f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
+            ['muse-ember-1.0'],
+        ),
+        (
+            # A unit without a readable price is not an image, video or audio price either.
+            '### Muse Spark\n\nModel: `muse-spark-1.3`.\n\n| Usage | Price |\n| :- | :- |\n| Input | Free per image |\n',
             f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
             ['muse-ember-1.0'],
         ),

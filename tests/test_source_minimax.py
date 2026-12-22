@@ -315,7 +315,15 @@ def test_minimax_main_fetches_recorded_pricing_page(
         'Unexpected MiniMax pricing row: **DeepSeek-Flash** (Off-peak)\n'
         'MiniMax prices updated: 2 added, 2 updated\n'
     )
-    added = ProviderYaml(provider_path).provider.find_model('MiniMax-M4-Highspeed')
+    provider = ProviderYaml(provider_path).provider
+    flash = provider.find_model('MiniMax-M3.1-Flash')
+    assert flash is not None
+    assert flash.context_window == 1_000_000
+    assert flash.description is not None and flash.description.startswith('Frontier multimodal coding model')
+    added = provider.find_model('MiniMax-M4-Highspeed')
     assert added is not None
     assert added.context_window == 1_000_000
     assert added.description is not None and added.description.startswith('High-speed version of MiniMax-M4')
+    assert added.prices == ModelPrice(
+        input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('6.2')
+    )

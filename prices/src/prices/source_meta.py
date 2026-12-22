@@ -16,9 +16,9 @@ STANDARD_HEADER = ['Usage', 'Standard mode (per 1M tokens)']
 LONG_CONTEXT_HEADER = ['Usage', 'Up to 200K input tokens (per 1M tokens)', 'Over 200K input tokens (per 1M tokens)']
 LONG_CONTEXT_START = 200_000
 ROWS = {'Cached input': 'cache_read_mtok', 'Input': 'input_mtok', 'Output': 'output_mtok'}
-MEDIA_PRICE = re.compile(r'per (?:1,000 )?(?:image|frame|second|minute|hour)s?')
+MEDIA_PRICE = re.compile(r'\$[0-9]+(?:\.[0-9]+)? per (?:1,000 )?(?:image|frame|second|minute|hour)s?')
 # A table and the paragraph above it.
-TABLE = re.compile(r'(?:^([^|\n].*)\n+)?((?:^\|.*\n?)+)', re.MULTILINE)
+TABLE = re.compile(r'(?:^((?:[^|\n].*\n)+)\n*)?((?:^\|.*\n?)+)', re.MULTILINE)
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
@@ -40,7 +40,8 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
             ]
             # Images, video and audio have a `Price` column instead, per image, frame, second, minute or hour.
             if (tables or model_line is None) and all(
-                header[-1] == 'Price' and all(MEDIA_PRICE.search(row[-1]) for row in rows) for _, header, rows in tables
+                header[-1] == 'Price' and all(MEDIA_PRICE.fullmatch(row[-1]) for row in rows)
+                for _, header, rows in tables
             ):
                 continue
             family_name = family.split('\n', 1)[0]

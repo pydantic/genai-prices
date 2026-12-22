@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, cast
@@ -16,7 +16,8 @@ PRICE_ROWS = ('Standard price (per Btok / per Mtok)', 'Price (per Btok / per Mto
 PROMOTION = re.compile(r'introductory|promotion|discount|% off', flags=re.IGNORECASE)
 INTRODUCTORY_RATE = re.compile(
     r'The introductory rate for `([^`]+)` is \\?\$([0-9]+(?:\.[0-9]+)?) per million input tokens\. The standard rate of '
-    r'\\?\$[0-9.]+ per million input tokens applies automatically starting (\w+ \d+, \d{4}) at 00:00 UTC\.'
+    r'\\?\$[0-9]+(?:\.[0-9]+)? per million input tokens applies automatically starting (\w+ \d+, \d{4}) '
+    r'at 00:00 UTC\.'
 )
 
 
@@ -52,7 +53,7 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
             if not rates or rates.keys() != named:
                 raise UnreadableRowError(f'Unexpected TypeSafe promotion: {" ".join(note.split())}')
             for model_id, rate in rates.items():
-                if date.today() < datetime.strptime(rate[3], '%B %d, %Y').date():
+                if datetime.now(UTC) < datetime.strptime(rate[3], '%B %d, %Y').replace(tzinfo=UTC):
                     introductory[model_id] = Decimal(rate[2])
     contexts = current.get('Context length', [''] * len(model_ids))
     models: list[ModelInfo] = []
@@ -60,7 +61,7 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
         if model_id in duplicates or model_id in unreadable:
             continue
         with skipping_unreadable_row('TypeSafe'):
-            rate = re.fullmatch(r'\\?\$[0-9.]+ / \\?\$([0-9]+(?:\.[0-9]+)?)', price)
+            rate = re.fullmatch(r'\\?\$[0-9]+(?:\.[0-9]+)? / \\?\$([0-9]+(?:\.[0-9]+)?)', price)
             if not model_id.startswith('jev-') or rate is None:
                 raise UnreadableRowError(f'Unexpected TypeSafe model column: {model_id} {price}')
             clauses: list[MatchLogic] = [ClauseEquals(equals=model_id)]
