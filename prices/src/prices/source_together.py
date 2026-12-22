@@ -37,7 +37,9 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
                 cache_read_mtok=_price(cache_read_price, line),
                 output_mtok=_price(output_price, line),
             )
-            if prices.is_free():
+            # Keep an explicitly Free model so upsert_models clears any previous rate. A row of only '-' is not a
+            # price declaration and continues to be skipped.
+            if prices.is_free() and 'Free' not in (input_price, cache_read_price, output_price):
                 continue
             if not context.isdigit() and context != '-':
                 raise UnreadableRowError(f'Unexpected Together context length {context!r} in row: {line}')

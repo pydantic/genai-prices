@@ -21,6 +21,9 @@ COLUMN_KEYS: dict[str, str | None] = {
     'output': 'output_mtok',
 }
 NON_STANDARD_TABS = {'Batch', 'Flex', 'Fast', 'Ultrafast', 'Priority'}
+# These tables may contain token-looking columns, but price a different product or unit and are intentionally not read
+# by this standard inference-token importer.
+NON_TOKEN_COLUMNS = {'Modality', 'Price per minute', 'Training', 'Use case'}
 # Long context starts above 272K input tokens; the engines select a tier when the count is greater than `start`.
 LONG_CONTEXT_START = 272_000
 # The specialized-models table lists a model's short and long context rates on separate rows.
@@ -101,8 +104,20 @@ def _standard_tables(markdown: str) -> list[tuple[int, list[tuple[bool, str | No
         if tab in NON_STANDARD_TABS or heading.partition(' ')[0] in NON_STANDARD_TABS:
             continue
         for header, rows in markdown_tables(section):
-            if 'Model' in header[:2] and (columns := _columns(header[header.index('Model') + 1 :])):
-                tables.append((header.index('Model'), columns, rows))
+            if 'Model' not in header[:2]:
+                continue
+            model_column = header.index('Model')
+            names = header[model_column + 1 :]
+            # These tables use a different product or unit. A new column on an otherwise standard text table is
+            # different: report it so it cannot silently leave tracked rates stale.
+            if set(names) & NON_TOKEN_COLUMNS:
+                continue
+            if (columns := _columns(names)) is None:
+                report_manual_update(
+                    f'OpenAI: skipped a pricing table with unexpected columns {header}; update it by hand'
+                )
+                continue
+            tables.append((model_column, columns, rows))
     return tables
 
 

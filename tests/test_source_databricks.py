@@ -63,6 +63,14 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
     )
 
 
+def test_databricks_reads_a_table_row_with_attributes() -> None:
+    models = source_databricks.parse_page_data(
+        page_data(TABLE.replace('<tr><td>Kimi K3', '<tr class="rate"><td>Kimi K3'))
+    )
+
+    assert [model.id for model in models][:1] == ['databricks-kimi-k3']
+
+
 @pytest.mark.parametrize(
     ('data', 'error'),
     [

@@ -32,7 +32,17 @@ SEARCH_RATE = re.compile(
 MODALITIES = {'text', 'image', 'reference image', 'audio', 'video'}
 NOISE = [
     re.compile(r'{% sup %}[^{]*{% /sup %}'),
-    re.compile(r',? equivalent to .*$', re.IGNORECASE),
+    # The equivalence can be followed by prose, then another actual rate.  Only strip it through the next complete
+    # rate: an equivalence such as "$0.039 per image" is not itself a per-token rate.
+    re.compile(
+        r',? equivalent to .*?(?=\s+\$\d+(?:\.\d+)?'
+        r'(?:,? prompts (?:<=|>) \d+k(?: tokens)?)?'
+        r'(?: or \$[\d.]+/min)?'
+        r'(?: \([a-z /,]+\))?'
+        r'(?: (?:through|starting) \w+ \d+, \d{4}\.)?'
+        r'(?=\s*(?:\$|$))|$)',
+        re.IGNORECASE,
+    ),
     re.compile(r' ?\(\$[\d.]+ per \w+\)'),
     re.compile(r' ?\$[\d.]+ / 1,000,000 tokens per hour \(storage price\)(?: (?:through|starting) \w+ \d+, \d{4}\.)?'),
     re.compile(r' ?Implicit caching only \(explicit caching is not supported\)\.'),
@@ -76,13 +86,18 @@ def parse_pricing_markdown(
         heading = re.sub(r'\s*{%.*?%}', '', heading)
         model_ids = MODEL_IDS.findall(id_list[1]) if (id_list := MODEL_ID_LIST.search(body)) else []
         table = MARKDOC_TABLE.search(body.split('{% tab title="Standard" %}', 1)[-1])
-        if not model_ids or table is None:
+        if table is None:
+            continue
+        if not model_ids:
+            # These are catalog-wide tool tables, not a model section with an unreadable ID list.
+            if heading not in {'Pricing for tools', 'Pricing for agents'}:
+                report_manual_update(f'Google: skipped {heading}, its model ids cannot be read; update it by hand')
             continue
         with skipping_unreadable_row('Google', unreadable) as row:
             row.model_ids.update(model_ids)
             header, *rows = _markdoc_rows(table[1])
             if len(header) != 3 or 'per 1M tokens' not in header[2]:
-                print(f'Google: skipped {heading}, its prices are not per 1M tokens')
+                report_manual_update(f'Google: skipped {heading}, its prices are not per 1M tokens; update it by hand')
                 continue
             cells = {label: paid for label, _, paid in rows}
             try:
@@ -92,7 +107,7 @@ def parse_pricing_markdown(
                     report_manual_update(f'Google: skipped {heading}, {e}; update it by hand')
                 continue
             if prices.input_mtok is None:
-                print(f'Google: skipped {heading}, it has no paid input price')
+                report_manual_update(f'Google: skipped {heading}, it has no paid input price; update it by hand')
                 continue
             models.extend(
                 ModelInfo(id=model_id, match=ClauseEquals(equals=model_id), prices=prices, prices_checked=today)
@@ -164,7 +179,13 @@ def _prices(cells: dict[str, str], today: date) -> ModelPrice:
             continue
         row = next((row for prefix, row in ROWS.items() if label.startswith(prefix)), None)
         # Gemini Decision 1 lists its output price as "Not applicable (0 output tokens)".
-        if row is None or cell.strip() in ('Not available', '') or cell.startswith('Not applicable'):
+        if row is None:
+            # Tables also include non-price metadata (for example, whether Google uses a request to improve its
+            # products). A newly named price row must stop this model's update rather than retain a curated rate.
+            if 'price' in label.lower():
+                raise UnreadableRowError(f'unknown Google pricing row {label!r}')
+            continue
+        if cell.strip() in ('Not available', '') or cell.startswith('Not applicable'):
             continue
         for key, rate in _cell_rates(row, cell, today).items():
             if key in keys:
@@ -182,19 +203,28 @@ def _cell_rates(row: str, cell: str, today: date) -> dict[str, Rate]:
     if not matches or ' '.join(m[0] for m in matches) != text:
         raise UnreadableRowError(f'unreadable price {cell!r}')
 
-    # A "through <date>." or "starting <date>." clause dates every rate since the previous clause.
+    # A "through <date>." or "starting <date>." clause dates every rate since the previous clause. A future
+    # "through" rate remains in effect; the rates after it are not active until that date has passed.
     current: list[re.Match[str]] = []
     pending: list[re.Match[str]] = []
+    future_through = False
     for match in matches:
         pending.append(match)
         if match['when'] is None:
             continue
-        if match['when'] == 'starting':
-            if (start := datetime.strptime(match['date'], '%B %d, %Y').date()) > today:
-                raise ScheduledRateError(start)
-            current += pending
+        boundary = datetime.strptime(match['date'], '%B %d, %Y').date()
+        if match['when'] == 'through':
+            if today <= boundary:
+                current = pending
+                future_through = True
+        else:
+            if boundary > today:
+                raise ScheduledRateError(boundary)
+            current = pending
+            future_through = False
         pending = []
-    current += pending
+    if pending and not future_through:
+        current = pending
 
     rates: dict[str, Rate] = {}
     tiers = [m for m in current if m['op']]

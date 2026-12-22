@@ -30,20 +30,41 @@ MODELS_MARKDOWN = f"""\
 """
 
 
-def test_together_parses_chat_models_and_skips_free_ones() -> None:
+def test_together_parses_chat_models_and_preserves_explicitly_free_models() -> None:
     models = source_together.parse_models_markdown(MODELS_MARKDOWN)
 
     assert [(model.id, model.name, model.context_window) for model in models] == [
         ('deepseek-ai/DeepSeek-V4.1-Flash', 'DeepSeek V4.1 Flash', 1_000_000),
         ('Qwen/Qwen3.7-Max', 'Qwen3.7 Max', None),
         ('together/Tev1-4B', 'Tev1 4B', 32_768),
+        ('Prism-ML/Bonsai-27B', 'Bonsai 27B', 262144),
     ]
     assert [model.prices for model in models] == [
         ModelPrice(input_mtok=Decimal('0.30'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.20')),
         ModelPrice(input_mtok=Decimal('2.50'), output_mtok=Decimal('7.50')),
         ModelPrice(input_mtok=Decimal('0.042')),
+        ModelPrice(),
     ]
     assert models[0].prices_checked == date.today()
+
+
+def test_together_skips_a_model_with_no_published_rates() -> None:
+    markdown = MODELS_MARKDOWN.replace(
+        '\n\n**Chat model examples**',
+        '\n| Example AI | Unpriced | example/unpriced | 8192 | - | - | - | - | - | - |\n\n**Chat model examples**',
+    )
+
+    models = source_together.parse_models_markdown(markdown)
+
+    assert [(model.id, model.prices) for model in models] == [
+        (
+            'deepseek-ai/DeepSeek-V4.1-Flash',
+            ModelPrice(input_mtok=Decimal('0.30'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.20')),
+        ),
+        ('Qwen/Qwen3.7-Max', ModelPrice(input_mtok=Decimal('2.50'), output_mtok=Decimal('7.50'))),
+        ('together/Tev1-4B', ModelPrice(input_mtok=Decimal('0.042'))),
+        ('Prism-ML/Bonsai-27B', ModelPrice()),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -71,7 +92,7 @@ def test_together_reports_an_unreadable_row_and_reads_the_others(
 ) -> None:
     models = source_together.parse_models_markdown(markdown)
 
-    assert [model.id for model in models] == ['Qwen/Qwen3.7-Max', 'together/Tev1-4B']
+    assert [model.id for model in models] == ['Qwen/Qwen3.7-Max', 'together/Tev1-4B', 'Prism-ML/Bonsai-27B']
     assert capsys.readouterr().out.startswith(f'Together: skipped a row it cannot read; update it by hand. {error}')
 
 
@@ -83,4 +104,4 @@ def test_together_main_fetches_recorded_models_page(
 
     source_together.main(provider_path)
 
-    assert capsys.readouterr().out == 'Together prices updated: 0 added, 20 updated\n'
+    assert capsys.readouterr().out == 'Together prices updated: 1 added, 20 updated\n'

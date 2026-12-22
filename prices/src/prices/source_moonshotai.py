@@ -25,7 +25,9 @@ CONTEXT_WINDOW = re.compile(r'support a ([0-9,]+)-token context window')
 
 
 def parse_pricing_page(page: str) -> list[ModelInfo]:
-    tables = list(re.finditer(r'columns:\[(.*?)\],rows:\[\[(.*?)\]\]\}', page))
+    # A DocTable can grow arbitrary properties after `rows`, including object-valued ones. The rows array is all this
+    # parser needs, so don't require it to be the final property of the table object.
+    tables = list(re.finditer(r'columns:\[(.*?)\],rows:\[\[(.*?)\]\]', page))
     if not tables:
         raise RuntimeError('Moonshot AI pricing page has no DocTable price tables')
     models: list[ModelInfo] = []
