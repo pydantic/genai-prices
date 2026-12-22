@@ -5655,6 +5655,7 @@ providers: list[Provider] = [
                 name='DeepSeek Chat',
                 description='DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations reveal that the model outperforms other open-source models and rivals leading closed-source models.',
                 context_window=64000,
+                price_comments='Off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929). `start_date` has day granularity, so the new prices apply from 00:00 UTC on those days: 2025-09-05 before 16:00 UTC is overpriced and 2025-09-29 before 10:00 UTC is underpriced. From 2026-04-24 until its retirement on 2026-07-24 DeepSeek routed this name to `deepseek-v4-flash`, which is not recorded here, so that window is overpriced.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -5668,6 +5669,18 @@ providers: list[Provider] = [
                         ),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.27'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.1')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 5)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.56'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.68')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.28'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.42')
                         ),
                     ),
                 ],
@@ -5717,6 +5730,7 @@ providers: list[Provider] = [
                 name='Deepseek R1',
                 description="DeepSeek R1 is here: Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active in an inference pass.",
                 context_window=64000,
+                price_comments='Same price history as `deepseek-chat`: off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929).',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -5730,6 +5744,18 @@ providers: list[Provider] = [
                         ),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.55'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.19')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 5)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.56'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.68')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.28'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.42')
                         ),
                     ),
                 ],

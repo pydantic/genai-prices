@@ -148910,8 +148910,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.00001155",
-            "output_price": "0.00309666",
+            "input_price": "0.00000588",
+            "output_price": "0.00059388",
             "provider_id": "azure"
           },
           {
@@ -148936,8 +148936,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.00001155",
-            "output_price": "0.00309666",
+            "input_price": "0.00000588",
+            "output_price": "0.00059388",
             "provider_id": "deepseek"
           },
           {
@@ -149124,7 +149124,7 @@
         "extractors": [
           {
             "api_flavor": "embeddings",
-            "input_price": "0.00001155",
+            "input_price": "0.00000588",
             "output_price": "0.00",
             "provider_id": "azure"
           },
@@ -149187,8 +149187,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.0002882",
-            "output_price": "0.0034821",
+            "input_price": "0.00014672",
+            "output_price": "0.0006678",
             "provider_id": "azure"
           },
           {
@@ -149213,8 +149213,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.0002882",
-            "output_price": "0.0034821",
+            "input_price": "0.00014672",
+            "output_price": "0.0006678",
             "provider_id": "deepseek"
           },
           {
@@ -149401,7 +149401,7 @@
         "extractors": [
           {
             "api_flavor": "embeddings",
-            "input_price": "0.0002882",
+            "input_price": "0.00014672",
             "output_price": "0.00",
             "provider_id": "azure"
           },
@@ -153355,8 +153355,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.0000066",
-            "output_price": "0.00172791",
+            "input_price": "0.00000336",
+            "output_price": "0.00033138",
             "provider_id": "azure"
           },
           {
@@ -153373,8 +153373,8 @@
           },
           {
             "api_flavor": "chat",
-            "input_price": "0.0000066",
-            "output_price": "0.00172791",
+            "input_price": "0.00000336",
+            "output_price": "0.00033138",
             "provider_id": "deepseek"
           },
           {
@@ -153540,7 +153540,7 @@
         "extractors": [
           {
             "api_flavor": "embeddings",
-            "input_price": "0.0000066",
+            "input_price": "0.00000336",
             "output_price": "0.00",
             "provider_id": "azure"
           },
