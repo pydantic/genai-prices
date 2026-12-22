@@ -7,7 +7,7 @@ from pathlib import Path
 
 from prices.prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice, Tier, TieredPrices
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
-from prices.utils import get_markdown, markdown_tables, package_dir
+from prices.utils import get_markdown, html_tables, markdown_tables, package_dir
 
 PRICING_URL = 'https://platform.minimax.io/docs/pricing/overview.md'
 MODELS_URL = 'https://platform.minimax.io/docs/guides/text-generation.md'
@@ -18,6 +18,8 @@ PRICE_COLUMNS = {
     'Prompt caching Read': 'cache_read_mtok',
     'Prompt caching Write': 'cache_write_mtok',
 }
+# These rows price a separate host, `api-us.minimax.io`, which `api_pattern` in minimax.yml does not match.
+US_HOSTING = ' US Hosting (by partners)'
 
 Rates = dict[str, Decimal]
 # HTML tags and Markdown links, keeping a link's label.
@@ -31,10 +33,11 @@ def parse_pricing_markdown(markdown: str, excluded: set[str] | None = None) -> l
     section = re.search(r'^## LLM\s*$(.*?)(?=^## |\Z)', markdown, flags=re.MULTILINE | re.DOTALL)
     if section is None:
         raise RuntimeError('MiniMax pricing page has no LLM section')
+    # The tabs of a legacy model are nested in an accordion: `> > [tab] Priority`.
     standard = re.sub(
-        r'^> \[tab\] Priority(?:\\\*)?$(?:\n>(?! \[tab\] )[^\n]*)*', '', section.group(1), flags=re.MULTILINE
+        r'^(>(?: >)*) \[tab\] Priority(?:\\\*)?$(?:\n\1(?! \[tab\] )[^\n]*)*', '', section.group(1), flags=re.MULTILINE
     )
-    if set(re.findall(r'^> \[tab\] ([^\n]+)', standard, flags=re.MULTILINE)) - {'Standard'}:
+    if set(re.findall(r'^>(?: >)* \[tab\] ([^\n]+)', standard, flags=re.MULTILINE)) - {'Standard'}:
         raise RuntimeError('MiniMax LLM pricing has a tier other than Standard and Priority')
 
     flat: dict[str, Rates] = {}
@@ -53,6 +56,8 @@ def parse_pricing_markdown(markdown: str, excluded: set[str] | None = None) -> l
                 if not (model := re.fullmatch(r'\*\*([A-Za-z0-9.-]+)\*\*(.*)', row[0])):
                     raise UnreadableRowError(f'Unexpected MiniMax model cell: {row[0]}')
                 name, label = model.groups()
+                if label == US_HOSTING:
+                    continue
                 source_row.model_ids.add(name)
                 rates = {PRICE_COLUMNS[column]: _price(cell) for column, cell in zip(header[1:], row[1:])}
                 if band := re.fullmatch(r' ([≤>]) ([0-9]+)k input tokens(?:\\\*)?(?: Permanent [0-9]+% off)?', label):
@@ -91,14 +96,21 @@ def parse_pricing_markdown(markdown: str, excluded: set[str] | None = None) -> l
 def parse_models_markdown(markdown: str) -> dict[str, tuple[int | None, str]]:
     """Each model's context window and description from the text generation guide's model tables."""
     details: dict[str, tuple[int | None, str]] = {}
-    for header, rows in markdown_tables(markdown):
+    tables = [[header, *rows] for header, rows in markdown_tables(markdown)] + html_tables(markdown)
+    for header, *rows in tables:
         if header != ['Model Name', 'Context Window', 'Description']:
             continue
-        for name, context, description in rows:
-            name = MARKUP.sub(r'\1', name).replace('**', '').strip()
-            context = context.replace(',', '').replace(' ', '')
-            window = int(context[:-1]) * 1000 if context.endswith('K') else int(context) if context.isdigit() else None
-            details[name] = (window, MARKUP.sub(r'\1', description).replace('**', '').strip())
+        for row in rows:
+            with skipping_unreadable_row('MiniMax'):
+                if len(row) != len(header):
+                    raise UnreadableRowError(f'Unexpected MiniMax model guide row: {row}')
+                name, context, description = row
+                name = MARKUP.sub(r'\1', name).replace('**', '').strip()
+                context = context.replace(',', '').replace(' ', '')
+                window = (
+                    int(context[:-1]) * 1000 if context.endswith('K') else int(context) if context.isdigit() else None
+                )
+                details[name] = (window, MARKUP.sub(r'\1', description).replace('**', '').replace('\\~', '~').strip())
     return details
 
 

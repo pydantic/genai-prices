@@ -23,6 +23,7 @@ M3_ROWS = (
 )
 FLAT_HEADER = '| Model | Input | Output | Prompt caching Read | Prompt caching Write |\n| :- | :- | :- | :- | :- |\n'
 M27_ROW = '| **MiniMax-M2.7** | \\$0.3 | \\$1.2 | \\$0.06 | \\$0.375 |\n'
+M27_US_ROW = '| **MiniMax-M2.7** US Hosting (by partners) | \\$0.45 | \\$1.8 | \\$0.09 | \\$0.56 |\n'
 PRIORITY_ROWS = M3_ROWS.replace('\\$0.30 |', '\\$0.45 |')
 
 
@@ -45,22 +46,20 @@ def tab(name: str, table: str) -> str:
     return f'> [tab] {name}\n>\n' + ''.join(f'> {line}\n' for line in table.splitlines()) + '\n'
 
 
-PRIORITY_TAB = tab('Priority\\*', M3_HEADER + PRIORITY_ROWS)
-PRICING_MARKDOWN = page(
-    f"""\
-{FLAT_HEADER}{M27_ROW}
-{tab('Standard', M3_HEADER + M3_ROWS)}{PRIORITY_TAB}\
-> [!NOTE]
->
-> Note:
-"""
+TABS = tab('Standard', M3_HEADER + M3_ROWS) + tab('Priority\\*', M3_HEADER + PRIORITY_ROWS)
+# The page nests the tabs of its legacy models in an accordion.
+ACCORDION = '> [accordion] Legacy Models\n>\n' + ''.join(
+    f'> {line}'.rstrip() + '\n' for line in f'{TABS}{M3_HEADER}{M3_ROWS.replace("M3", "M1")}'.splitlines()
 )
 
 
-def test_minimax_parses_standard_tab_bands_and_flat_models() -> None:
-    models = source_minimax.parse_pricing_markdown(PRICING_MARKDOWN)
+@pytest.mark.parametrize(('legacy', 'model_ids'), [(TABS, ['MiniMax-M3']), (ACCORDION, ['MiniMax-M3', 'MiniMax-M1'])])
+def test_minimax_parses_standard_tab_bands_and_flat_models(legacy: str, model_ids: list[str]) -> None:
+    pricing = page(f'{FLAT_HEADER}{M27_ROW}{M27_US_ROW}\n{legacy}\n> [!NOTE]\n>\n> Note:\n')
 
-    assert [model.id for model in models] == ['MiniMax-M2.7', 'MiniMax-M3']
+    models = source_minimax.parse_pricing_markdown(pricing)
+
+    assert [model.id for model in models] == ['MiniMax-M2.7', *model_ids]
     assert models[0].match == ClauseOr.model_validate(
         {'or': [ClauseEquals(equals='MiniMax-M2.7'), ClauseEquals(equals='minimax-m2.7')]}
     )
@@ -76,7 +75,7 @@ def test_minimax_parses_standard_tab_bands_and_flat_models() -> None:
         output_mtok=TieredPrices(base=Decimal('1.20'), tiers=[Tier(start=512000, price=Decimal('2.40'))]),
     )
     assert models[1].prices_checked == date.today()
-    assert source_minimax.parse_pricing_markdown(PRICING_MARKDOWN.split('## Audio')[0]) == models
+    assert source_minimax.parse_pricing_markdown(pricing.split('## Audio')[0]) == models
 
 
 @pytest.mark.parametrize(
@@ -84,6 +83,7 @@ def test_minimax_parses_standard_tab_bands_and_flat_models() -> None:
     [
         ('## Audio\n', 'has no LLM section'),
         (page('> [tab] Batch\n'), 'tier other than Standard and Priority'),
+        (page('> [accordion] Legacy Models\n>\n> > [tab] Batch\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Batch API\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Priority Plus\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Priority\n> [tab] Batch\n'), 'tier other than Standard and Priority'),
@@ -244,7 +244,9 @@ def test_minimax_keeps_a_shared_model_unchanged_when_a_sibling_row_conflicts_or_
     assert ProviderYaml(provider_path).provider.find_model('MiniMax-M2') == shared
 
 
-def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables() -> None:
+def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     markdown = """\
 | Model Name | Context Window | Description |
 | :- | :- | :- |
@@ -255,13 +257,47 @@ def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables() 
 | Field | Value |
 | :- | :- |
 | `model` | See above |
+
+<table>
+  <thead>
+    <tr>
+      <th>Model Name</th>
+      <th>Context Window</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td colSpan="3">Text models</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M4-Highspeed</td>
+      <td>1,000,000</td>
+      <td>**High-speed version of MiniMax-M4 with \\~2–3x output speed.**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M4\\
+      US Hosting (by partners)</td>
+      <td>1,000,000</td>
+      <td>**Uses `api-us.minimax.io`.**</td>
+    </tr>
+  </tbody>
+</table>
 """
 
     assert source_minimax.parse_models_markdown(markdown) == {
         'MiniMax-M3.1-Flash': (1_000_000, 'Frontier coding model. Open-weight.'),
         'M2-her': (64_000, 'Designed for dialogue'),
         'MiniMax-Next': (None, 'Preview'),
+        'MiniMax-M4-Highspeed': (1_000_000, 'High-speed version of MiniMax-M4 with ~2–3x output speed.'),
+        'MiniMax-M4 US Hosting (by partners)': (1_000_000, 'Uses `api-us.minimax.io`.'),
     }
+    assert capsys.readouterr().out == (
+        "MiniMax: skipped a row it cannot read; update it by hand. Unexpected MiniMax model guide row: ['Text models']\n"
+    )
 
 
 @pytest.mark.vcr()
@@ -272,8 +308,14 @@ def test_minimax_main_fetches_recorded_pricing_page(
 
     source_minimax.main(provider_path)
 
-    assert capsys.readouterr().out == 'MiniMax prices updated: 0 added, 2 updated\n'
-    flash = ProviderYaml(provider_path).provider.find_model('MiniMax-M3.1-Flash')
-    assert flash is not None
-    assert flash.context_window == 1_000_000
-    assert flash.description is not None and flash.description.startswith('Frontier multimodal coding model')
+    assert capsys.readouterr().out == (
+        'MiniMax: skipped a row it cannot read for DeepSeek-Flash; update it by hand. '
+        'Unexpected MiniMax pricing row: **DeepSeek-Flash** (Peak)\n'
+        'MiniMax: skipped a row it cannot read for DeepSeek-Flash; update it by hand. '
+        'Unexpected MiniMax pricing row: **DeepSeek-Flash** (Off-peak)\n'
+        'MiniMax prices updated: 2 added, 2 updated\n'
+    )
+    added = ProviderYaml(provider_path).provider.find_model('MiniMax-M4-Highspeed')
+    assert added is not None
+    assert added.context_window == 1_000_000
+    assert added.description is not None and added.description.startswith('High-speed version of MiniMax-M4')

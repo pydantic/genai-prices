@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import date
 from decimal import Decimal
 
@@ -12,32 +13,33 @@ from prices.update import ProviderYaml
 from .fixtures import ProviderSnapshot
 
 TODAY = date(2026, 11, 3)
+# The day the recorded pricing page was fetched.
+RECORDED = date(2026, 12, 22)
 HEADER = '| Feature | Free Tier | Paid Tier, per 1M tokens in USD |'
 
 
 def table(rows: str, header: str = HEADER) -> str:
-    """Render `|`-delimited rows as the pricing page's Markdoc table."""
-    cells = [[cell.strip() for cell in line.strip()[1:-1].split('|')] for line in [header, *rows.splitlines()]]
-    body = '\n\n  ---\n\n'.join('\n'.join(f'  * {cell}' for cell in row) for row in cells)
-    return f'{{% table %}}\n{body}\n{{% /table %}}'
+    """Render `|`-delimited rows, whose cells may span lines, as the pricing page's HTML table."""
+    lines: list[str] = []
+    for index, row in enumerate([header, *re.split(r'\n(?=\|)', rows)]):
+        # The first row of the body has `<th>` cells too.
+        tag = 'th' if index < 2 else 'td'
+        cells = ''.join(f'<{tag}>\n\n{cell.strip()}\n\n</{tag}>\n' for cell in row.strip()[1:-1].split('|'))
+        lines.append(f'<tr>\n{cells}</tr>\n')
+    return f'<table>\n<thead>\n{lines[0]}</thead>\n<tbody>\n{"".join(lines[1:])}</tbody>\n</table>\n'
 
 
 def section(heading: str, ids: str, rows: str, table_header: str = HEADER) -> str:
     return (
-        f'## {heading}  {{% id="x" %}}\n\n  *{ids}*\n\n{{% tabs %}}\n  {{% tab title="Standard" %}}\n'
-        f'{table(rows, table_header)}\n  {{% /tab %}}\n\n  {{% tab title="Batch" %}}\n'
-        f'{table("| Input price | x | $9 |")}\n  {{% /tab %}}\n{{% /tabs %}}\n'
+        f'## {heading} {{#x}}\n\n*{ids}*\n\nStandard\n\n{table(rows, table_header)}\n'
+        f'Batch\n\n{table("| Input price | x | $9 |")}'
     )
 
 
-ARGON = (
-    '## Argon\n\n*[`gemini-argon-x`](https://x)*\n\n{% table %}\n'
-    '  * Feature\n  * Free Tier\n  * Paid Tier, per 1M tokens in USD\n\n  ---\n\n'
-    '  * Input price\n  * Not available\n  * $2.00 through November 30, 2026. \\\\\n  $4.00 starting December 1, 2026.\n'
-    '\n  ---\n\n'
-    '  * Context caching price\n  * Not available\n  * $0.10 through November 30, 2026.   \n'
-    '  $0.20 starting December 1, 2026.   \n  Implicit caching only (explicit caching is not supported).\n'
-    '{% /table %}\n'
+ARGON = '## Argon\n\n*[`gemini-argon-x`](https://x)*\n\n' + table(
+    '| Input price | Not available | $2.00 through November 30, 2026. \\\\\n$4.00 starting December 1, 2026. |\n'
+    '| Context caching price | Not available | $0.10 through November 30, 2026.   \n$0.20 starting December 1, 2026.   \n'
+    'Implicit caching only (explicit caching is not supported). |'
 )
 
 PRICING_MARKDOWN = '\n'.join(
@@ -51,7 +53,7 @@ PRICING_MARKDOWN = '\n'.join(
             '$18.00, prompts > 200k |\n'
             '| Context caching price | Not available | $0.20, prompts <= 200k tokens $0.40, prompts > 200k '
             '$4.50 / 1,000,000 tokens per hour (storage price) |\n'
-            '| Grounding with Google Search{% sup %}*{% /sup %} | Not available | 5,000 free search requests per month, '
+            '| Grounding with Google Search* | Not available | 5,000 free search requests per month, '
             'then $14 per 1,000 requests. |\n'
             '| Grounding with Google Maps | Not available | then $25 / 1,000 grounded prompts |\n'
             '| Used to improve our products | N/A | No |',
@@ -76,10 +78,10 @@ PRICING_MARKDOWN = '\n'.join(
         section(
             'Image 🍌',
             '[`gemini-image-x`](https://x)',
-            '| Input price | Not available | $2.00 (text/image), equivalent to $0.0011 per image{% sup %}*{% /sup %} |\n'
+            '| Input price | Not available | $2.00 (text/image), equivalent to $0.0011 per image* |\n'
             '| Output price | Not available | $12.00 (text and thinking) $120.00 (images) Equivalent to $0.134 '
-            'per 1K/2K image{% sup %}**{% /sup %} |\n'
-            '| Grounding with Google Web and Image Search{% sup %}**{% /sup %} | Not available | then $14 per 1,000 requests '
+            'per 1K/2K image** |\n'
+            '| Grounding with Google Web and Image Search** | Not available | then $14 per 1,000 requests '
             'for text and image-based grounding. |',
         ),
         section(
@@ -98,7 +100,7 @@ PRICING_MARKDOWN = '\n'.join(
             'Genie',
             '[`genie-x`](https://x)',
             '| Input price | Not available | $1.50 (text / reference image) |\n'
-            '| Output price | Not available | $9.00 (text) $17.50 (video, audio included){% sup %}*{% /sup %} |',
+            '| Output price | Not available | $9.00 (text) $17.50 (video, audio included)* |',
         ),
         section(
             'Decision',
@@ -110,7 +112,7 @@ PRICING_MARKDOWN = '\n'.join(
         section(
             'Old image',
             '[`gemini-old-image-x`](https://x)',
-            '| Output price | Not available | $0.039 per image{% sup %}*{% /sup %} |',
+            '| Output price | Not available | $0.039 per image* |',
         ),
         section('Output only', '[`gemini-output-x`](https://x)', '| Output price | Free | $1.00 |'),
         section(
@@ -179,7 +181,7 @@ def test_google_parses_standard_rates_by_modality_and_prompt_size(capsys: pytest
     assert capsys.readouterr().out == (
         'Google: skipped Argon, a rate starts on 2026-12-01, which a dated entry must record; update it by hand\n'
         'Google: skipped a row it cannot read for gemini-old-image-x; update it by hand. '
-        "unreadable price '$0.039 per image{% sup %}*{% /sup %}'\n"
+        "unreadable price '$0.039 per image*'\n"
         'Google: skipped Output only, it has no paid input price\n'
         'Google: skipped Veo, its prices are not per 1M tokens\n'
     )
@@ -235,6 +237,14 @@ def test_google_reads_a_modality_list_with_a_serial_comma() -> None:
 
     [model] = source_google.parse_pricing_markdown(markdown, today=TODAY)
     assert model.prices == price(input_mtok=Decimal('0.30'))
+
+
+def test_google_reads_tags_with_attributes() -> None:
+    markdown = section('Even', '[`gemini-even-x`](https://x)', '| Input price | Free | $1.00 |')
+    styled = re.sub(r'<(table|tr|th|td)>', r'<\1 class="x">', markdown)
+
+    [model] = source_google.parse_pricing_markdown(styled, today=TODAY)
+    assert model.prices == price(input_mtok=Decimal('1'))
 
 
 def argon_provider(model_id: str, input_mtok: float) -> Provider:
@@ -293,7 +303,7 @@ def test_google_notes_a_future_rate_that_google_yml_does_not_record(
 def test_google_skips_a_model_whose_table_row_has_missing_cells_and_reads_the_others(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    odd = section('Odd', '[`gemini-odd-x`](https://x)', '| Input price | Free | $1.00 |').replace('  * Free\n', '')
+    odd = section('Odd', '[`gemini-odd-x`](https://x)', '| Input price | $1.00 |')
     markdown = odd + section('Even', '[`gemini-even-x`](https://x)', '| Input price | Free | $1.00 |')
 
     assert [model.id for model in source_google.parse_pricing_markdown(markdown, today=TODAY)] == ['gemini-even-x']
@@ -310,7 +320,7 @@ def test_google_main_fetches_recorded_pricing_page(
     class RecordedDay(date):
         @classmethod
         def today(cls) -> date:
-            return TODAY
+            return RECORDED
 
     monkeypatch.setattr(source_google, 'date', RecordedDay)
     provider_path = provider_snapshot('google.yml')
@@ -320,5 +330,5 @@ def test_google_main_fetches_recorded_pricing_page(
     out = capsys.readouterr().out.splitlines()
     assert 'Google: skipped gemini-3.5-transcribe, it is not in google.yml yet; add it by hand' in out
     assert out[-1] == 'Google prices updated: 0 added, 20 updated'
-    record = ProviderYaml(provider_path).provider.find_model('gemini-2.5-pro')
-    assert record is not None and record.prices_checked == TODAY
+    record = ProviderYaml(provider_path).provider.find_model('gemini-3.1-pro-preview')
+    assert record is not None and record.prices_checked == RECORDED

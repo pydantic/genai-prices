@@ -8,14 +8,14 @@ from typing import TypeAlias
 
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Provider, StartDateConstraint, Tier, TieredPrices
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
-from prices.utils import get_markdown, package_dir
+from prices.utils import get_markdown, html_tables, package_dir
 
 PRICING_URL = 'https://aistudio.google.com/docs/pricing.md'
 MIN_MODEL_COUNT = 15
 MODEL_IDS = re.compile(r'\[`([\w.-]+)`\]')
 # The italic list of model IDs under each heading, which may wrap across lines.
 MODEL_ID_LIST = re.compile(r'^ *\*(\[`.*?)\*$', re.MULTILINE | re.DOTALL)
-MARKDOC_TABLE = re.compile(r'{% table %}(.*?){% /table %}', re.DOTALL)
+TABLE = re.compile(r'<table\b.*?</table>', re.DOTALL)
 RATE = re.compile(
     r'\$(?P<price>\d+(?:\.\d+)?)'
     r'(?:,? prompts (?P<op><=|>) (?P<threshold>\d+)k(?: tokens)?)?'
@@ -31,7 +31,8 @@ SEARCH_RATE = re.compile(
 )
 MODALITIES = {'text', 'image', 'reference image', 'audio', 'video'}
 NOISE = [
-    re.compile(r'{% sup %}[^{]*{% /sup %}'),
+    # Footnote marks.
+    re.compile(r'\*+'),
     re.compile(r',? equivalent to .*$', re.IGNORECASE),
     re.compile(r' ?\(\$[\d.]+ per \w+\)'),
     re.compile(r' ?\$[\d.]+ / 1,000,000 tokens per hour \(storage price\)(?: (?:through|starting) \w+ \d+, \d{4}\.)?'),
@@ -73,14 +74,17 @@ def parse_pricing_markdown(
     unreadable: set[str] = set()
     for section in re.split(r'^## ', markdown, flags=re.MULTILINE)[1:]:
         heading, _, body = section.partition('\n')
-        heading = re.sub(r'\s*{%.*?%}', '', heading)
+        heading = re.sub(r'\s*{#.*?}', '', heading)
         model_ids = MODEL_IDS.findall(id_list[1]) if (id_list := MODEL_ID_LIST.search(body)) else []
-        table = MARKDOC_TABLE.search(body.split('{% tab title="Standard" %}', 1)[-1])
+        # A line above each table names its tier, unless the model has only one.
+        table = TABLE.search(body.split('\nStandard\n', 1)[-1])
         if not model_ids or table is None:
             continue
         with skipping_unreadable_row('Google', unreadable) as row:
             row.model_ids.update(model_ids)
-            header, *rows = _markdoc_rows(table[1])
+            [[header, *rows]] = html_tables(table[0])
+            if bad := next((row for row in rows if len(row) != len(header)), None):
+                raise UnreadableRowError(f'Table row has {len(bad)} cells, header has {len(header)}: {bad}')
             if len(header) != 3 or 'per 1M tokens' not in header[2]:
                 print(f'Google: skipped {heading}, its prices are not per 1M tokens')
                 continue
@@ -131,23 +135,6 @@ def _records(model: ModelInfo | None, start: date, cells: dict[str, str]) -> boo
         and all(dict(entry.prices).get(key) == rate for key, rate in scheduled.items())
         for entry in entries
     )
-
-
-def _markdoc_rows(table: str) -> list[list[str]]:
-    """Return a Markdoc table's rows, header first; a `* ` item starts a cell, and indented lines continue it."""
-    rows: list[list[str]] = []
-    for block in re.split(r'^ *--- *$', table, flags=re.MULTILINE):
-        cells: list[str] = []
-        for line in block.splitlines():
-            line = line.strip().removesuffix('\\\\').strip()
-            if line == '*' or line.startswith('* '):
-                cells.append(line[2:])
-            elif line:
-                cells[-1] += f' {line}'
-        if rows and len(cells) != len(rows[0]):
-            raise UnreadableRowError(f'Table row has {len(cells)} cells, header has {len(rows[0])}: {cells}')
-        rows.append(cells)
-    return rows
 
 
 def _prices(cells: dict[str, str], today: date) -> ModelPrice:

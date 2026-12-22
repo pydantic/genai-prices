@@ -13,7 +13,7 @@ interactions:
       host:
       - dev.meta.ai
       user-agent:
-      - python-httpx2/2.2.0
+      - python-httpx2/2.16.2
     body:
       type: none
   response:
@@ -30,11 +30,11 @@ interactions:
       content-type:
       - text/markdown; charset=utf-8
       date:
-      - Sun, 18 Oct 2026 20:03:53 GMT
+      - Tue, 22 Dec 2026 20:36:51 GMT
       etag:
-      - W/"c181f6be11abb9533dccd95a457ef0c3"
+      - W/"a6f61b9d835bf07159e829a5f5a57a4c"
       last-modified:
-      - Sun, 18 Oct 2026 19:00:22 GMT
+      - Tue, 22 Dec 2026 20:09:47 GMT
       link:
       - </docs/pricing-rate-limits>; rel="canonical"
       server:
@@ -45,16 +45,16 @@ interactions:
       - chunked
       via:
       - >-
-        HTTP/1.1 64.239.109.1:443 (fwdproxy2/501cca1d583c41e6a4a9de377673d8ac
-        57.144.223.168 8082 Protocol=h2)
+        HTTP/1.1 64.239.109.1:443 (fwdproxy2/6dea1d807e714d578d277b18223059fd
+        57.144.199.169 8082 Protocol=h2)
       x-connected-to:
       - 64.239.109.1
       x-connected-to-port:
       - "443"
       x-fb-fwdproxy-aggregate-rtt-ms:
-      - 0;hops=1
+      - 22;hops=1
       x-fb-fwdproxy-request-id:
-      - 340B73BB2E82444A85C8491A5987BA88
+      - 62BA20CC017A4692BE87C00B10FCDACE
       x-fb-ip-type:
       - dev.ecto1.ai:proxygen_default_allow
       x-matched-path:
@@ -62,29 +62,29 @@ interactions:
       x-vercel-cache:
       - HIT
       x-vercel-id:
-      - fra1::8hzkn-1792353833663-2905d030de58
+      - iad1::mbvgb-1797971811549-8842aadbd3f3
     body:
       type: text
       content: |
         # Pricing and rate limits
         
-        Use our models with pay-as-you-go billing on Meta Model API and in [Muse Code](https://dev.meta.ai/docs/muse-code), or in Muse Code with a monthly [subscription](https://dev.meta.ai/docs/muse-code/subscriptions). This page covers pay-as-you-go: Model API bills text models per token, image generation per image, Muse Voice Transcribe by the hour of audio processed, and Segment Anything Model (SAM) per image or video frame segmented, with no minimums or upfront commitment.
+        Use our models with pay-as-you-go billing on Meta Model API and in [Muse Code](https://dev.meta.ai/docs/muse-code), or in Muse Code with a monthly [subscription](https://dev.meta.ai/docs/muse-code/subscriptions). This page covers pay-as-you-go: Model API bills the reasoning models ([Muse Wonder](https://dev.meta.ai/docs/muse-wonder), [Muse Spark](https://dev.meta.ai/docs/muse-spark), and [Muse Ember](https://dev.meta.ai/docs/muse-ember)) per token, image generation per image, video generation per second of video, [Muse Voice Transcribe](https://dev.meta.ai/docs/speech-to-text) by the hour of audio processed, [Muse Realtime Voice](https://dev.meta.ai/docs/muse-realtime-voice) by the minute of session time, and [Segment Anything Model](https://dev.meta.ai/docs/sam/overview) (SAM) per image or video frame segmented, with no minimums or upfront commitment.
         
         ## Pricing modes
         
-        Some models can be used in two modes. Standard mode uses standard pricing. Contributor mode offers discounted pricing or more usage in exchange for permission to use your content — the prompts, code, files, and context you send, plus the model responses you get back — to train future Meta models.
+        There are two modes. Standard mode uses standard pricing. Contributor mode, available only with a Muse Code subscription, offers more usage in exchange for permission to use your content — the prompts, code, files, and context you send, plus the model responses you get back — to train future Meta models.
         
         ### Standard mode
         
-        In Standard mode, you pay standard prices and your content is not used to train Meta models. Every model on this page is available in Standard mode.
+        In Standard mode, you pay standard prices and your content is not used to train Meta models. Every model on this page is available in Standard mode, and on Model API it's the only mode.
         
         ### Contributor mode
         
-        On Model API, Contributor mode runs the same models at heavily discounted token prices, in exchange for permission to use your content to train future Meta models. It lowers the barrier to entry for prototyping, testing integrations, and scaling experiments where it's acceptable for Meta to use your content to train future Meta models.
+        Contributor mode is available only in [Muse Code](https://dev.meta.ai/docs/muse-code), with a subscription. Subscriptions default to Contributor mode, and you can turn it on or off in settings; see [Contributor mode in Muse Code](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode).
         
-        On Model API, use Contributor mode with Muse Spark 1.3 or 1.2 by calling its Contributor-mode variant: `muse-spark-1.3-contributor` or `muse-spark-1.2-contributor`. Contributor mode isn't available for Muse Wonder on Model API.
-        
-        In [Muse Code](https://dev.meta.ai/docs/muse-code), subscriptions default to Contributor mode, and you can turn it on or off in settings; see [Contributor mode in Muse Code](https://dev.meta.ai/docs/muse-code/subscriptions#contributor-mode).
+        > **NOTE: Contributor mode is no longer available on Model API**
+        >
+        > The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail. Muse Spark 1.3 and 1.2 remain available in Standard mode: change the model ID to `muse-spark-1.3` or `muse-spark-1.2`. For a lower-cost model, try [Muse Ember 1.1](https://dev.meta.ai/docs/muse-ember) and compare [its rates](https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing).
         
         ## Model pricing
         
@@ -92,55 +92,102 @@ interactions:
         
         Model: `muse-wonder-1.0`.
         
-        | Usage        | Standard mode (per 1M tokens) | Contributor mode (per 1M tokens) |
-        | :----------- | :---------------------------- | :------------------------------- |
-        | Cached input | $0.20                         | Not available                    |
-        | Input        | $4.00                         | Not available                    |
-        | Output       | $20.00                        | Not available                    |
+        | Usage        | Standard mode (per 1M tokens) |
+        | :----------- | :---------------------------- |
+        | Cached input | $0.20                         |
+        | Input        | $4.00                         |
+        | Output       | $20.00                        |
         
         ### Muse Spark
         
-        Models: `muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in Standard mode; `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` in Contributor mode. Muse Spark 1.1 is Standard mode only.
+        Models: `muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1`, in Standard mode.
         
-        | Usage        | Standard mode (per 1M tokens) | Contributor mode (per 1M tokens) |
-        | :----------- | :---------------------------- | :------------------------------- |
-        | Cached input | $0.15                         | $0.002                           |
-        | Input        | $1.25                         | $0.10                            |
-        | Output       | $4.25                         | $0.20                            |
+        | Usage        | Standard mode (per 1M tokens) |
+        | :----------- | :---------------------------- |
+        | Cached input | $0.15                         |
+        | Input        | $1.25                         |
+        | Output       | $4.25                         |
+        
+        ### Muse Ember
+        
+        Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.
+        
+        Muse Ember 1.0 (`muse-ember-1.0`) bills requests with more than 200K input tokens at higher long-context rates. Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.
+        
+        Muse Ember 1.1 (`muse-ember-1.1`) rates:
+        
+        | Usage        | Standard mode (per 1M tokens) |
+        | :----------- | :---------------------------- |
+        | Cached input | $0.002                        |
+        | Input        | $0.07                         |
+        | Output       | $0.35                         |
+        
+        Muse Ember 1.0 (`muse-ember-1.0`) has two price tiers, and the input tokens in your API request set the tier, cached tokens included. When a request continues a stored conversation with `previous_response_id`, its input includes that conversation. A request with up to 200K input tokens is billed at the rates in the "Up to 200K input tokens" column. A request with more is billed at the long-context rates in full, not only for the tokens past 200K. Your invoice and usage dashboard list the two tiers separately.
+        
+        | Usage        | Up to 200K input tokens (per 1M tokens) | Over 200K input tokens (per 1M tokens) |
+        | :----------- | :-------------------------------------- | :------------------------------------- |
+        | Cached input | $0.004                                  | $0.012                                 |
+        | Input        | $0.10                                   | $0.30                                  |
+        | Output       | $0.50                                   | $1.50                                  |
         
         ### Token pricing notes
         
-        These apply to the token-priced models above, Muse Wonder and Muse Spark.
+        These apply to the reasoning models above.
         
         - **Cached input costs less**: When part of your prompt matches a [cached prefix](https://dev.meta.ai/docs/prompt-caching), you pay the cached-input rate for those tokens. Check `cached_tokens` in the response to see how many were served from cache.
-        - **No long-context premium**: you pay the same rate whether your context window is mostly empty or almost full.
-        - **Web search grounding**: **$2.50 per 1,000 search queries**, in addition to the request's token cost. This applies to the [`web_search` tool](https://dev.meta.ai/docs/search-grounding) on text models such as [Muse Wonder](https://dev.meta.ai/docs/models#muse-wonder) and [Muse Spark](https://dev.meta.ai/docs/models#muse-spark).
+        - **No long-context premium on Muse Wonder, Muse Spark, and Muse Ember 1.1**: you pay the same rate whether your context window is mostly empty or almost full. Muse Ember 1.0 bills requests with more than 200K input tokens at higher rates; see [Muse Ember pricing](https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing).
+        - **Web search grounding**: **$2.50 per 1,000 search queries**, in addition to the request's token cost. This applies to the [`web_search` tool](https://dev.meta.ai/docs/search-grounding) on the reasoning models, Muse Wonder, Muse Spark, and Muse Ember.
+        - **Code execution**: no charge for running code until 11:59pm UTC on January 15, 2027, during a pilot. A request that uses the [`code_interpreter` tool](https://dev.meta.ai/docs/code-execution) bills its tokens at the model's rates.
         
-        > **NOTE: Muse Image search is included**
+        > **NOTE: Muse Image 1 search is included**
         >
-        > [Muse Image](https://dev.meta.ai/docs/models#muse-image)'s built-in web and image search is part of its per-image price and isn't charged separately. See [Muse Image pricing](https://dev.meta.ai/docs/pricing-rate-limits#image-generation).
+        > [Muse Image 1](https://dev.meta.ai/docs/muse-image#muse-image-1)'s built-in web and image search is part of its per-image price and isn't charged separately. See [Muse Image 1 pricing](https://dev.meta.ai/docs/pricing-rate-limits#image-generation).
         
         ### Muse Image
         
-        | Usage           | Price           |
-        | :-------------- | :-------------- |
-        | Generated image | $0.01 per image |
+        | Model            | Usage           | Price           |
+        | :--------------- | :-------------- | :-------------- |
+        | `muse-image-2.0` | Generated image | $0.01 per image |
+        | `muse-image-1.0` | Generated image | $0.01 per image |
         
-        [Muse Image](https://dev.meta.ai/docs/models#muse-image) is billed at a flat rate per generated image. The price is the same regardless of prompt length, `reasoning_strength`, or the tools the model uses during generation, including its built-in web and image search, which isn't charged separately. A request that returns `n` images is billed for `n` images. You're billed only for images the model successfully generates and returns: images that fail to generate, or that are removed by safety filtering before they're returned, aren't counted. Image responses still include a `usage` object with token counts for reference, but image generation tokens are not included in token-based pricing for other models. See the [Image generation](https://dev.meta.ai/docs/image-generation#images-response) guide for the response shape.
+        Muse Image 2 is billed per image returned, at the same rate as Muse Image 1. See the [Muse Image 2](https://dev.meta.ai/docs/muse-image) guide.
+        
+        Muse Image 1 is billed at a flat rate per generated image. The price is the same regardless of prompt length, `reasoning_strength`, or the tools the model uses during generation, including its built-in web and image search, which isn't charged separately. A request that returns `n` images is billed for `n` images. You're billed only for images the model successfully generates and returns: images that fail to generate, or that are removed by safety filtering before they're returned, aren't counted. Image responses still include a `usage` object with token counts for reference, but image generation tokens are not included in token-based pricing for other models. See [Muse Image 1](https://dev.meta.ai/docs/muse-image#muse-image-1) for how to use it.
+        
+        ### Muse Video
+        
+        Model: `muse-video-2.0`.
+        
+        | Usage           | Price            |
+        | :-------------- | :--------------- |
+        | Generated video | $0.08 per second |
+        | Input video     | $0.08 per second |
+        
+        [Muse Video 2](https://dev.meta.ai/docs/models#muse-video) is billed per second of video generated: the request's `duration`, which the job reports as `seconds`. The audio track and reference images are included. A request that sends [input video](https://dev.meta.ai/docs/muse-video#input-video), whether a clip to edit (`reference_videos`) or one to continue (`previous_video`), is also billed for each second of it. See the [Video generation](https://dev.meta.ai/docs/muse-video) guide.
         
         ### Muse Voice Transcribe
         
-        [Muse Voice Transcribe](https://dev.meta.ai/docs/speech-to-text) is billed by audio processed, metered in whole seconds.
+        Muse Voice Transcribe is billed by audio processed, metered in whole seconds.
         
         | Usage           | Price          |
         | :-------------- | :------------- |
         | Audio processed | $0.18 per hour |
         
-        Streaming and non-streaming transcription are priced the same. Zero data retention (ZDR) is priced at parity with Standard mode. Contributor mode isn't available for Muse Voice Transcribe. Audio time is billed as a separate line item from token usage, rounded down to whole seconds; other endpoints aren't billed for audio time.
+        Streaming and non-streaming transcription are priced the same. Zero data retention (ZDR) is priced at parity with Standard mode. Audio time is billed as a separate line item from token usage, rounded down to whole seconds; other endpoints aren't billed for audio time.
+        
+        ### Muse Realtime Voice
+        
+        Muse Realtime Voice is billed by session time: the wall-clock time a session is connected, from the handshake until the socket closes, metered per second. The time when nobody is speaking counts too.
+        
+        | Usage        | Price            |
+        | :----------- | :--------------- |
+        | Session time | $0.02 per minute |
+        
+        With [server-side delegation](https://dev.meta.ai/docs/muse-realtime-voice#responses-delegation), the Muse model's calls are billed separately: tokens at the chosen model's [token prices](https://dev.meta.ai/docs/pricing-rate-limits#pricing), and each `web_search` query at the [web search rate](https://dev.meta.ai/docs/pricing-rate-limits#token-pricing-notes).
         
         ### Segment Anything Model 3.1
         
-        [SAM 3.1](https://dev.meta.ai/docs/models#sam-3) segmentation is billed per image and per video frame, not per token. The same prices apply to streaming and non-streaming requests.
+        [SAM 3.1](https://dev.meta.ai/docs/models#sam-3) segmentation is billed per image and per video frame, not per token. The same prices apply to streaming and non-streaming requests. Each video request is billed for at least 50 frames, so a clip or tracking range shorter than 50 frames is billed as 50. The response's `usage.video_frames_processed` reports the frames billed for that request.
         
         | Usage              | Price                  |
         | :----------------- | :--------------------- |
@@ -151,23 +198,25 @@ interactions:
         
         Rate limits apply **per team, not per API key**: requests, tokens, and streams from every key in a team count toward the same limits. Each model below has its own limits, so traffic to one model doesn't use up another's.
         
-        | Model                        | Requests per minute (RPM) | Tokens per minute (TPM) | Other limits                                    |
-        | :--------------------------- | :------------------------ | :---------------------- | :---------------------------------------------- |
-        | `muse-wonder-1.0`            | 3,000                     | 4,000,000               |                                                 |
-        | `muse-spark-1.3`             | 3,000                     | 4,000,000               |                                                 |
-        | `muse-spark-1.2`             | 3,000                     | 4,000,000               |                                                 |
-        | `muse-spark-1.3-contributor` | 150                       | 3,000,000               |                                                 |
-        | `muse-spark-1.2-contributor` | 150                       | 3,000,000               |                                                 |
-        | `muse-spark-1.1`             | 3,000                     | 4,000,000               |                                                 |
-        | `sam-3.1`                    | 3,000                     | None                    |                                                 |
-        | `muse-image-1.0`             | 150                       | None                    |                                                 |
-        | `muse-voice-transcribe-1.0`  | None                      | None                    | 256 concurrent streams; 16,000 streams per hour |
+        | Model                       | Requests per minute (RPM) | Tokens per minute (TPM) | Other limits                                    |
+        | :-------------------------- | :------------------------ | :---------------------- | :---------------------------------------------- |
+        | `muse-wonder-1.0`           | 3,000                     | 4,000,000               |                                                 |
+        | `muse-spark-1.3`            | 3,000                     | 4,000,000               |                                                 |
+        | `muse-spark-1.2`            | 3,000                     | 4,000,000               |                                                 |
+        | `muse-spark-1.1`            | 3,000                     | 4,000,000               |                                                 |
+        | `muse-ember-1.1`            | 3,000                     | 4,000,000               |                                                 |
+        | `muse-ember-1.0`            | 3,000                     | 4,000,000               |                                                 |
+        | `sam-3.1`                   | 3,000                     | None                    |                                                 |
+        | `muse-image-2.0`            | 150                       | None                    |                                                 |
+        | `muse-image-1.0`            | 150                       | None                    |                                                 |
+        | `muse-video-2.0`            | 20                        | None                    |                                                 |
+        | `muse-voice-transcribe-1.0` | None                      | None                    | 256 concurrent streams; 16,000 streams per hour |
         
-        [SAM 3.1](https://dev.meta.ai/docs/models#sam-3) is [billed per image or frame](https://dev.meta.ai/docs/pricing-rate-limits#sam-pricing) and [Muse Image](https://dev.meta.ai/docs/models#muse-image) is [priced per image](https://dev.meta.ai/docs/pricing-rate-limits#image-generation), so neither has a TPM limit.
+        SAM 3.1 is [billed per image or frame](https://dev.meta.ai/docs/pricing-rate-limits#sam-pricing), Muse Image is [priced per image](https://dev.meta.ai/docs/pricing-rate-limits#image-generation) and Muse Video is [priced per second of video](https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing), so none of them has a TPM limit.
         
-        [Muse Voice Transcribe](https://dev.meta.ai/docs/speech-to-text) is [billed by audio processed](https://dev.meta.ai/docs/pricing-rate-limits#muse-voice-transcribe-pricing), so it's limited by streams rather than requests or tokens. **Concurrent streams** caps how many transcription sessions you hold open at once; **streams per hour** caps how many you start. Realtime and file transcription share the same budget.
+        Muse Voice Transcribe is [billed by audio processed](https://dev.meta.ai/docs/pricing-rate-limits#muse-voice-transcribe-pricing), so it's limited by streams rather than requests or tokens. **Concurrent streams** caps how many transcription sessions you hold open at once; **streams per hour** caps how many you start. Realtime and file transcription share the same budget.
         
-        Token usage counts only **your** input and output tokens. Meta injects a small amount of steering context into every prompt (a system prompt and related scaffolding); those injected tokens are not billed and are excluded from the token counts reported in your `usage` and by the [token-counting endpoints](https://dev.meta.ai/docs/token-counting#injected-tokens).
+        Token usage counts only **your** input and output tokens. Meta injects a small amount of steering context into every prompt (a system prompt and related scaffolding); those injected tokens are not billed and are excluded from the token counts reported in your `usage` and by the [token-counting endpoints](https://dev.meta.ai/docs/prompt-caching#injected-tokens).
         
         ### Background responses
         
@@ -180,6 +229,16 @@ interactions:
         ### Retry on 429 responses
         
         **Retry strategy:** Use exponential backoff with jitter. Start with a short delay such as 500 ms, double it after each consecutive rate-limit response, and add random jitter so concurrent clients don't all retry at the same moment. If the response includes a `Retry-After` header, wait at least that long.
+        
+        ### Output token reservations
+        
+        When a request starts, the API sets its maximum possible output aside against your TPM limit, and gives back the part it didn't use when the request finishes. The maximum is the output limit you set (`max_output_tokens` on Responses, `max_completion_tokens` or `max_tokens` on Chat Completions), or a default when you don't set one. So a burst of requests that start together can reach the limit while the tokens you actually use stay well below it.
+        
+        When that happens, the 429's message starts with "Output token rate limit exceeded" and, when no output limit was set or the limit is too high for your TPM, says to set or lower it. Set the output limit close to the output you expect, and retry with backoff.
+        
+        ### Ramp up traffic gradually
+        
+        If your traffic to a model grows much faster than its recent level, the API can reject the extra requests before you reach your RPM limit. The recent level is the traffic the API accepted from you over a window that ends a few minutes before the request. The 429's message reads "Your traffic to this model increased too quickly. Reduce it, then increase it gradually." and its `Retry-After` header is 60 seconds. Increase traffic in steps rather than all at once, for example when you move a workload onto a new model.
         
         ### Read rate-limit headers
         
@@ -200,6 +259,6 @@ interactions:
         
         ## See also
         
-        - [Models](https://dev.meta.ai/docs/models): every model line, its versions, and where each one is available
+        - [Models](https://dev.meta.ai/docs/models): every model line, with links to each model's versions and availability
         - [Subscriptions](https://dev.meta.ai/docs/muse-code/subscriptions): Muse Code plans, an alternative to pay-as-you-go
-  recorded_at: 2026-10-18T20:03:53.798104+00:00
+  recorded_at: 2026-11-25T12:00:00+00:00
