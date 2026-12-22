@@ -26682,6 +26682,20 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3.2-flash',
+        match: {
+          equals: 'kimi-k3.2-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.3,
+          cache_write_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+          cache_write_1h_mtok: 0.6,
+        },
+      },
+      {
         id: 'moonshot-v1-128k',
         name: 'Moonshot V1 128K',
         match: {

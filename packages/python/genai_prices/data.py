@@ -15400,6 +15400,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='kimi-k3.2-flash',
+                match=ClauseEquals(equals='kimi-k3.2-flash'),
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'),
+                    cache_write_mtok=Decimal('0.3'),
+                    cache_read_mtok=Decimal('0.006'),
+                    output_mtok=Decimal('1.2'),
+                    cache_write_1h_mtok=Decimal('0.6'),
+                ),
+            ),
+            ModelInfo(
                 id='moonshot-v1-128k',
                 match=ClauseOr(
                     or_=[
