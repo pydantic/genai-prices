@@ -32099,6 +32099,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='claude-opus-5-6',
+                match=ClauseEquals(equals='claude-opus-5-6'),
+                name='Claude Opus 5.6',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
                 id='claude-sonnet-4-6',
                 match=ClauseEquals(equals='claude-sonnet-4-6'),
                 name='Claude Sonnet 4.6',
@@ -32138,6 +32150,18 @@ providers: list[Provider] = [
                     input_mtok=Decimal('0.5'),
                     cache_write_mtok=Decimal('0.625'),
                     cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
+                id='claude-sonnet-5-6',
+                match=ClauseEquals(equals='claude-sonnet-5-6'),
+                name='Claude Sonnet 5.6',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.5'),
+                    cache_write_mtok=Decimal('0.625'),
+                    cache_read_mtok=Decimal('0.025'),
                     output_mtok=Decimal('2.5'),
                 ),
             ),

@@ -57211,6 +57211,20 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'claude-opus-5-6',
+        name: 'Claude Opus 5.6',
+        match: {
+          equals: 'claude-opus-5-6',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 1,
+          cache_write_mtok: 1.25,
+          cache_read_mtok: 0.05,
+          output_mtok: 5,
+        },
+      },
+      {
         id: 'claude-sonnet-4-6',
         name: 'Claude Sonnet 4.6',
         match: {
@@ -57271,6 +57285,20 @@ export const data: Provider[] = [
           input_mtok: 0.5,
           cache_write_mtok: 0.625,
           cache_read_mtok: 0.05,
+          output_mtok: 2.5,
+        },
+      },
+      {
+        id: 'claude-sonnet-5-6',
+        name: 'Claude Sonnet 5.6',
+        match: {
+          equals: 'claude-sonnet-5-6',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.5,
+          cache_write_mtok: 0.625,
+          cache_read_mtok: 0.025,
           output_mtok: 2.5,
         },
       },
