@@ -56,19 +56,39 @@ extractors:
 
   # Transitional: the gateway prices TypeSafe System One calls with the `default` flavor whatever the base URL, so
   # this copy of `systemone` stays until the gateway asks for `systemone` on OpenRouter. Default is also the flavor
-  # a caller gets without naming one, so the optional Responses detail fields are mapped too, as openai.yml's
-  # `responses` extractor does, rather than dropped without a warning.
+  # a caller gets without naming one, so the optional detail fields of the other two APIs that report `input_tokens`
+  # are mapped too, rather than dropped without a warning: Responses, as openai.yml's `responses` extractor does, and
+  # Anthropic Messages, as anthropic.yml's `default` extractor does. Anthropic's `input_tokens` excludes cached tokens.
+  # They go away together with this copy, and OpenRouter then has no `default`.
   - api_flavor: default
     root: usage
     model_path: model
     mappings:
       - path: input_tokens
         dest: input_tokens
+      - path: cache_creation_input_tokens
+        dest: input_tokens
+        required: false
+      - path: cache_read_input_tokens
+        dest: input_tokens
+        required: false
       - path: [input_tokens_details, cached_tokens]
+        dest: cache_read_tokens
+        required: false
+      - path: cache_read_input_tokens
         dest: cache_read_tokens
         required: false
       - path: [input_tokens_details, cache_write_tokens]
         dest: cache_write_tokens
+        required: false
+      - path: cache_creation_input_tokens
+        dest: cache_write_tokens
+        required: false
+      - path: [cache_creation, ephemeral_5m_input_tokens]
+        dest: cache_write_5m_tokens
+        required: false
+      - path: [cache_creation, ephemeral_1h_input_tokens]
+        dest: cache_write_1h_tokens
         required: false
       - path: [output_tokens_details, reasoning_tokens]
         dest: output_reasoning_tokens
