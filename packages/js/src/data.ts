@@ -11331,6 +11331,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p3-flash-ultrafast',
+        name: 'GLM 5.3 Flash Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/glm-5p3-flash-ultrafast',
+        },
+        prices: {
+          input_mtok: 0.375,
+          cache_read_mtok: 0.075,
+          output_mtok: 1.25,
+        },
+      },
+      {
         id: 'glm-5p3-flash-us',
         name: 'GLM 5.3 Flash US',
         match: {

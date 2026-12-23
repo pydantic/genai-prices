@@ -6614,6 +6614,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='glm-5p3-flash-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-ultrafast'),
+                name='GLM 5.3 Flash Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.375'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('1.25')
+                ),
+            ),
+            ModelInfo(
                 id='glm-5p3-flash-us',
                 match=ClauseEquals(equals='accounts/fireworks/routers/glm-5p3-flash-us'),
                 name='GLM 5.3 Flash US',

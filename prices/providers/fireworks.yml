@@ -321,6 +321,16 @@ models:
       output_mtok: 0.25
     prices_checked: 2026-12-23
 
+  - id: glm-5p3-flash-ultrafast
+    name: GLM 5.3 Flash Ultra-fast (Preview)
+    match:
+      equals: accounts/fireworks/routers/glm-5p3-flash-ultrafast
+    prices:
+      input_mtok: 0.375
+      cache_read_mtok: 0.075
+      output_mtok: 1.25
+    prices_checked: 2026-12-23
+
   - id: glm-5p3-flash-us
     name: GLM 5.3 Flash US
     match:
