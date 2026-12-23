@@ -32902,6 +32902,33 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='minimax-m4',
+                match=ClauseEquals(equals='minimax-m4'),
+                name='MiniMax M4',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.88'), cache_read_mtok=Decimal('0.055'), output_mtok=Decimal('3.41')
+                ),
+            ),
+            ModelInfo(
+                id='mistral-5-flash',
+                match=ClauseEquals(equals='mistral-5-flash'),
+                name='Mistral 5 Flash',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1155'), cache_read_mtok=Decimal('0.01375'), output_mtok=Decimal('0.33')
+                ),
+            ),
+            ModelInfo(
+                id='mistral-5-nano',
+                match=ClauseEquals(equals='mistral-5-nano'),
+                name='Mistral 5 Nano',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.05775'), cache_read_mtok=Decimal('0.006875'), output_mtok=Decimal('0.165')
+                ),
+            ),
+            ModelInfo(
                 id='mistral-large-4',
                 match=ClauseEquals(equals='mistral-large-4'),
                 name='Mistral Large 4',

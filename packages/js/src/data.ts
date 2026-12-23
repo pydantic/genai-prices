@@ -58585,6 +58585,45 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'minimax-m4',
+        name: 'MiniMax M4',
+        match: {
+          equals: 'minimax-m4',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.88,
+          cache_read_mtok: 0.055,
+          output_mtok: 3.41,
+        },
+      },
+      {
+        id: 'mistral-5-flash',
+        name: 'Mistral 5 Flash',
+        match: {
+          equals: 'mistral-5-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.1155,
+          cache_read_mtok: 0.01375,
+          output_mtok: 0.33,
+        },
+      },
+      {
+        id: 'mistral-5-nano',
+        name: 'Mistral 5 Nano',
+        match: {
+          equals: 'mistral-5-nano',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.05775,
+          cache_read_mtok: 0.006875,
+          output_mtok: 0.165,
+        },
+      },
+      {
         id: 'mistral-large-4',
         name: 'Mistral Large 4',
         match: {
