@@ -275,7 +275,7 @@ models:
       input_mtok: 0.06
       cache_read_mtok: 0.012
       output_mtok: 0.18
-    prices_checked: 2026-12-23
+    prices_checked: 2026-11-24
 
   - id: inclusionai/ling-3.0-flash-fin
     name: Ling 3.0 Flash Fin
@@ -286,7 +286,7 @@ models:
       input_mtok: 0.075
       cache_read_mtok: 0.015
       output_mtok: 0.22
-    prices_checked: 2026-12-23
+    prices_checked: 2026-11-24
 
   - id: inclusionai/ling-3.0-flash-sante
     name: Ling 3.0 Flash Sante
@@ -297,7 +297,7 @@ models:
       input_mtok: 0.075
       cache_read_mtok: 0.015
       output_mtok: 0.22
-    prices_checked: 2026-12-23
+    prices_checked: 2026-11-24
 
   - id: inclusionai/ling-3.0-flash-vl
     name: Ling 3.0 Flash VL
@@ -308,7 +308,7 @@ models:
       input_mtok: 0.075
       cache_read_mtok: 0.015
       output_mtok: 0.22
-    prices_checked: 2026-12-23
+    prices_checked: 2026-11-24
 
   - id: inclusionai/ling-3.1-flash
     name: Ling 3.1 Flash
