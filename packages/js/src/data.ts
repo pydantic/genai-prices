@@ -16215,7 +16215,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex is half of standard and Priority 1.8x, at both rate levels. They start on 2026-08-13, when the pricing page first listed the introductory rates (https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing); tier rates before then are not modelled.',
+          'See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex is half of standard and Priority 1.8x, at both rate levels. Both launched with the model at the full rates (https://web.archive.org/web/20260722024041/https://ai.google.dev/gemini-api/docs/pricing); the pricing page first listed the introductory rates on 2026-08-13 (https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing).',
         prices: [
           {
             prices: {
@@ -16297,6 +16297,16 @@ export const data: Provider[] = [
           },
           {
             when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.75,
+              cache_read_mtok: 0.075,
+              output_mtok: 3.75,
+            },
+          },
+          {
+            when: {
               service_tier: 'priority',
             },
             prices: {
@@ -16321,6 +16331,16 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-08-13',
               type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 2.7,
+              cache_read_mtok: 0.27,
+              output_mtok: 13.5,
             },
           },
         ],

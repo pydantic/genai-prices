@@ -9359,7 +9359,7 @@ providers: list[Provider] = [
                 name='Gemini 3.6 Flash',
                 description="Google's most intelligent model built for speed, combining frontier intelligence with improved reasoning, coding, and multimodal understanding.",
                 context_window=1000000,
-                price_comments='See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex is half of standard and Priority 1.8x, at both rate levels. They start on 2026-08-13, when the pricing page first listed the introductory rates (https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing); tier rates before then are not modelled.',
+                price_comments='See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates. Flex is half of standard and Priority 1.8x, at both rate levels. Both launched with the model at the full rates (https://web.archive.org/web/20260722024041/https://ai.google.dev/gemini-api/docs/pricing); the pricing page first listed the introductory rates on 2026-08-13 (https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing).',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -9409,6 +9409,12 @@ providers: list[Provider] = [
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 8, 13)),
                     ),
                     PriceVariant(
+                        when={'service_tier': 'flex'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
+                        ),
+                    ),
+                    PriceVariant(
                         when={'service_tier': 'priority'},
                         prices=ModelPrice(
                             input_mtok=Decimal('2.7'), cache_read_mtok=Decimal('0.27'), output_mtok=Decimal('13.5')
@@ -9421,6 +9427,12 @@ providers: list[Provider] = [
                             input_mtok=Decimal('1.35'), cache_read_mtok=Decimal('0.135'), output_mtok=Decimal('6.75')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 8, 13)),
+                    ),
+                    PriceVariant(
+                        when={'service_tier': 'priority'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.7'), cache_read_mtok=Decimal('0.27'), output_mtok=Decimal('13.5')
+                        ),
                     ),
                 ],
             ),

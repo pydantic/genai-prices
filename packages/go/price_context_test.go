@@ -315,7 +315,7 @@ func TestGoogleGemini25And3ServiceTiers(t *testing.T) {
 		{"gemini-3.1-pro-preview", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 10.6, 37.98},
 		{"gemini-3.5-flash", time.Date(2026, 5, 19, 0, 0, 0, 0, time.UTC), 5.0825, 18.2925},
 		{"gemini-3.5-flash-lite", time.Date(2026, 7, 21, 0, 0, 0, 0, time.UTC), 1.3675, 4.9175},
-		{"gemini-3.6-flash", time.Date(2026, 8, 12, 0, 0, 0, 0, time.UTC), 4.33125, 4.33125},
+		{"gemini-3.6-flash", time.Date(2026, 8, 12, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
 		{"gemini-3.6-flash", time.Date(2026, 8, 13, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
 		{"gemini-3.6-flash", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
 		{"gemini-3.6-flash", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},

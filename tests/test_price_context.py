@@ -277,7 +277,7 @@ def test_google_gemini_4_service_tiers(model: str, tier: str, timestamp: datetim
         ('gemini-3.1-pro-preview', datetime(2026, 4, 1), '10.6', '37.98'),
         ('gemini-3.5-flash', datetime(2026, 5, 19), '5.0825', '18.2925'),
         ('gemini-3.5-flash-lite', datetime(2026, 7, 21), '1.3675', '4.9175'),
-        ('gemini-3.6-flash', datetime(2026, 8, 12), '4.33125', '4.33125'),
+        ('gemini-3.6-flash', datetime(2026, 8, 12), '4.33125', '15.5925'),
         ('gemini-3.6-flash', datetime(2026, 8, 13), '2.165625', '7.79625'),
         ('gemini-3.6-flash', datetime(2026, 12, 31), '2.165625', '7.79625'),
         ('gemini-3.6-flash', datetime(2027, 1, 1), '4.33125', '15.5925'),
