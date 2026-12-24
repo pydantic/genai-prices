@@ -41,7 +41,7 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
     # A note above the table names the models billed below their standard rate until a date.
     note = ' '.join(re.findall(r'^>(.*)', _section(markdown, 'Current models'), flags=re.MULTILINE))
     introductory = {match[1]: match for match in INTRODUCTORY_RATE.finditer(note)}
-    # What is left after the readable rates and their headlines is a promotion that could apply to any other model.
+    # What is left after the readable rates and their headlines is a promotion that could apply to any model.
     unread = note
     for model_id, promotion in introductory.items():
         name = re.escape(f'Jev {model_id.removeprefix("jev-").rpartition(".")[0]}')
@@ -57,11 +57,11 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
             if not model_id.startswith('jev-') or rate is None:
                 raise UnreadableRowError(f'Unexpected TypeSafe model column: {model_id} {price}')
             input_mtok = Decimal(rate.group(1))
+            if PROMOTION.search(unread):
+                raise UnreadableRowError(f'Unexpected TypeSafe promotion for {model_id}: {note}')
             if promotion := introductory.get(model_id):
                 if datetime.now(UTC) < datetime.strptime(promotion[3], '%B %d, %Y').replace(tzinfo=UTC):
                     input_mtok = Decimal(promotion[2])
-            elif PROMOTION.search(unread):
-                raise UnreadableRowError(f'Unexpected TypeSafe promotion for {model_id}: {note}')
             clauses: list[MatchLogic] = [ClauseEquals(equals=model_id)]
             clauses += [ClauseEquals(equals=alias) for alias, target in aliases.items() if target == model_id]
             per_question = re.search(r'(\d+)k per-question', context)

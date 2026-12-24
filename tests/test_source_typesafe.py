@@ -119,24 +119,22 @@ def test_typesafe_reads_an_introductory_rate_until_it_ends(now: str, rate: str) 
 
 
 @pytest.mark.parametrize(
-    ('markdown', 'model_ids'),
+    'markdown',
     [
-        # The note names Jev 1.14 by id, but not at a rate the importer can read.
-        (PROMOTION_MARKDOWN.replace('per million input tokens. The', 'per Mtok. The'), []),
-        # Jev 1.14's rate is readable, and Jev 1.13's isn't.
-        (PROMOTION_MARKDOWN.replace('remain free.', 'remain free. `jev-1.13.0` is 10% off.'), ['jev-1.14.0']),
-        # A promotion can name a model by its display name, or no model at all.
-        (PROMOTION_MARKDOWN.replace('off Jev 1.14 API', 'off Jev 1.13 API'), ['jev-1.14.0']),
-        (PROMOTION_MARKDOWN.replace('remain free.', 'remain free. New accounts get a discount.'), ['jev-1.14.0']),
+        PROMOTION_MARKDOWN.replace('per million input tokens. The', 'per Mtok. The'),
+        # A second promotion next to a readable rate, by id, by display name, and naming no model.
+        PROMOTION_MARKDOWN.replace('remain free.', 'remain free. `jev-1.14.0` is 10% off.'),
+        PROMOTION_MARKDOWN.replace('off Jev 1.14 API', 'off Jev 1.13 API'),
+        PROMOTION_MARKDOWN.replace('remain free.', 'remain free. New accounts get a discount.'),
     ],
 )
-def test_typesafe_skips_a_model_whose_promotion_it_cannot_read(
-    markdown: str, model_ids: list[str], capsys: pytest.CaptureFixture[str]
+def test_typesafe_reads_no_price_beside_a_promotion_it_cannot_read(
+    markdown: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    models = source_typesafe.parse_models_markdown(markdown)
-
-    assert [model.id for model in models] == model_ids
-    assert 'Unexpected TypeSafe promotion for jev-1.13.0' in capsys.readouterr().out
+    assert source_typesafe.parse_models_markdown(markdown) == []
+    out = capsys.readouterr().out
+    assert 'Unexpected TypeSafe promotion for jev-1.14.0' in out
+    assert 'Unexpected TypeSafe promotion for jev-1.13.0' in out
 
 
 def test_typesafe_keeps_a_model_listed_in_two_columns_unchanged(capsys: pytest.CaptureFixture[str]) -> None:
