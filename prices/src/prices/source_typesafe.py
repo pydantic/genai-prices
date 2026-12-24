@@ -41,6 +41,12 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
     # A note above the table names the models billed below their standard rate until a date.
     note = ' '.join(re.findall(r'^>(.*)', _section(markdown, 'Current models'), flags=re.MULTILINE))
     introductory = {match[1]: match for match in INTRODUCTORY_RATE.finditer(note)}
+    # What is left after the readable rates and their headlines is a promotion that could apply to any other model.
+    unread = note
+    for model_id, promotion in introductory.items():
+        name = re.escape(f'Jev {model_id.removeprefix("jev-").rpartition(".")[0]}')
+        unread = unread.replace(promotion[0], '')
+        unread = re.sub(rf'[0-9]+% off {name} API usage through \w+ \d+, \d{{4}} \(UTC\)', '', unread)
     contexts = current.get('Context length', [''] * len(model_ids))
     models: list[ModelInfo] = []
     for model_id, price, context in zip(model_ids, current[price_row], contexts, strict=True):
@@ -54,7 +60,7 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
             if promotion := introductory.get(model_id):
                 if datetime.now(UTC) < datetime.strptime(promotion[3], '%B %d, %Y').replace(tzinfo=UTC):
                     input_mtok = Decimal(promotion[2])
-            elif PROMOTION.search(note) and (not introductory or f'`{model_id}`' in note):
+            elif PROMOTION.search(unread):
                 raise UnreadableRowError(f'Unexpected TypeSafe promotion for {model_id}: {note}')
             clauses: list[MatchLogic] = [ClauseEquals(equals=model_id)]
             clauses += [ClauseEquals(equals=alias) for alias, target in aliases.items() if target == model_id]

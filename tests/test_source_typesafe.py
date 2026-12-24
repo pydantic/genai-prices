@@ -125,6 +125,9 @@ def test_typesafe_reads_an_introductory_rate_until_it_ends(now: str, rate: str) 
         (PROMOTION_MARKDOWN.replace('per million input tokens. The', 'per Mtok. The'), []),
         # Jev 1.14's rate is readable, and Jev 1.13's isn't.
         (PROMOTION_MARKDOWN.replace('remain free.', 'remain free. `jev-1.13.0` is 10% off.'), ['jev-1.14.0']),
+        # A promotion can name a model by its display name, or no model at all.
+        (PROMOTION_MARKDOWN.replace('off Jev 1.14 API', 'off Jev 1.13 API'), ['jev-1.14.0']),
+        (PROMOTION_MARKDOWN.replace('remain free.', 'remain free. New accounts get a discount.'), ['jev-1.14.0']),
     ],
 )
 def test_typesafe_skips_a_model_whose_promotion_it_cannot_read(
