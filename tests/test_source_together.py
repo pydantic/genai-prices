@@ -1,12 +1,16 @@
 from __future__ import annotations
 
-from datetime import date
+import time
+from datetime import date, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
+import time_machine
 
 from prices import source_together
-from prices.prices_types import ModelPrice
+from prices.prices_types import ModelPrice, Provider
 
 from .fixtures import ProviderSnapshot
 
@@ -44,6 +48,121 @@ def test_together_parses_chat_models_and_skips_free_ones() -> None:
         ModelPrice(input_mtok=Decimal('0.042')),
     ]
     assert models[0].prices_checked == date.today()
+
+
+@pytest.mark.skipif(not hasattr(time, 'tzset'), reason='changing the local timezone requires tzset')
+def test_together_prices_checked_uses_local_date() -> None:
+    local_midnight = datetime(2026, 12, 14, 0, 30, tzinfo=ZoneInfo('Asia/Kolkata'))
+    with time_machine.travel(local_midnight, tick=False):
+        models = source_together.parse_models_markdown(MODELS_MARKDOWN)
+
+    assert {model.prices_checked for model in models} == {local_midnight.date()}
+
+
+@pytest.mark.parametrize('input_cell', [r'\$0.042', 'Free'])
+def test_together_reports_free_cells_that_would_leave_a_paid_rate(
+    input_cell: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    provider_path = tmp_path / 'together.yml'
+    provider_path.write_text(
+        """\
+id: together
+name: Together AI
+api_pattern: 'https://api.together.xyz'
+models:
+  - id: together/Tev1-4B
+    match:
+      equals: together/Tev1-4B
+    prices:
+      input_mtok: 0.042
+      cache_read_mtok: 0.01
+      output_mtok: 0.10
+"""
+    )
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    markdown = MODELS_MARKDOWN.replace(r'\$0.042', input_cell)
+
+    def get_markdown(_url: str) -> str:
+        return markdown
+
+    monkeypatch.setattr(source_together, 'get_markdown', get_markdown)
+    monkeypatch.setattr(source_together, 'MIN_MODEL_COUNT', 1)
+    source_together.main(provider_path)
+
+    fields = 'input, output' if input_cell == 'Free' else 'output'
+    assert notes.read_text() == (
+        f'Together lists {fields} as Free for together/Tev1-4B; record the free rate by hand\n'
+    )
+
+
+def test_together_does_not_report_a_future_paid_rate_as_active(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    provider = Provider.model_validate(
+        {
+            'id': 'together',
+            'name': 'Together AI',
+            'api_pattern': 'https://api.together.xyz',
+            'models': [
+                {
+                    'id': 'together/Tev1-4B',
+                    'match': {'equals': 'together/Tev1-4B'},
+                    'prices': [
+                        {'prices': {'input_mtok': Decimal('0.042')}},
+                        {
+                            'constraint': {'start_date': date.today() + timedelta(days=1)},
+                            'prices': {'output_mtok': Decimal('0.10')},
+                        },
+                    ],
+                }
+            ],
+        }
+    )
+    models = source_together.parse_models_markdown(MODELS_MARKDOWN, provider=provider)
+    assert any(model.id == 'together/Tev1-4B' for model in models)
+    assert not notes.exists()
+
+
+@pytest.mark.parametrize(
+    ('start', 'end', 'when', 'expect_note'),
+    [
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-13T22:59:59Z', False),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-13T23:00:00Z', True),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-14T00:59:59Z', True),
+        ('01:00:00+02:00', '03:00:00+02:00', '2026-12-14T01:00:00Z', False),
+        ('10:00:00Z', '12:00:00Z', '2026-12-13T11:00:00Z', True),
+        ('10:00:00Z', '12:00:00Z', '2026-12-13T12:00:00Z', False),
+    ],
+)
+def test_together_respects_the_current_daily_rate(
+    start: str, end: str, when: str, expect_note: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    notes = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes))
+    provider = Provider.model_validate(
+        {
+            'id': 'together',
+            'name': 'Together AI',
+            'api_pattern': 'https://api.together.xyz',
+            'models': [
+                {
+                    'id': 'together/Tev1-4B',
+                    'match': {'equals': 'together/Tev1-4B'},
+                    'prices': [
+                        {'prices': {'input_mtok': Decimal('0.042')}},
+                        {
+                            'constraint': {'start_time': start, 'end_time': end},
+                            'prices': {'output_mtok': Decimal('0.10')},
+                        },
+                    ],
+                }
+            ],
+        }
+    )
+    with time_machine.travel(when, tick=False):
+        source_together.parse_models_markdown(MODELS_MARKDOWN, provider=provider)
+    assert notes.exists() == expect_note
 
 
 @pytest.mark.parametrize(
