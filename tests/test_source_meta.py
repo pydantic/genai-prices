@@ -162,6 +162,12 @@ SKIPPED_SPARK = 'Meta: skipped a row it cannot read for muse-spark-1.3; update i
             ['muse-ember-1.0'],
         ),
         (
+            # Neither must a price with no unit.
+            '### Muse Spark\n\nModel: `muse-spark-1.3`.\n\n| Usage | Price |\n| :- | :- |\n| Input | $1.25 |\n',
+            f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
+            ['muse-ember-1.0'],
+        ),
+        (
             # A readable later occurrence of a model does not price it when an earlier one is unreadable.
             SPARK.replace('$1.25', 'Free') + SPARK,
             f'{SKIPPED_SPARK}Unexpected Meta price for muse-spark-1.3: Free',

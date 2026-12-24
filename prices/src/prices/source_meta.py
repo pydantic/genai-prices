@@ -12,6 +12,8 @@ from prices.utils import get_markdown, markdown_tables, package_dir
 
 PRICING_URL = 'https://dev.meta.ai/docs/pricing-rate-limits.md'
 MIN_MODEL_COUNT = 4
+# Images, video and audio are priced per unit in a `Price` column, which has no per-token rate to read.
+UNIT_PRICE = re.compile(r'\$[0-9]+(?:\.[0-9]+)? per (?:image|second|minute|hour|1,000 (?:images|frames))')
 STANDARD_HEADER = ['Usage', 'Standard mode (per 1M tokens)']
 # Meta bills a request over 200K input tokens, cached included, at the long-context rates in full.
 LONG_CONTEXT_HEADER = ['Usage', 'Up to 200K input tokens (per 1M tokens)', 'Over 200K input tokens (per 1M tokens)']
@@ -36,9 +38,9 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
                 for introduction, block in pairwise(re.split(r'\n{2,}', family))
                 for header, rows in markdown_tables(block)
             ]
-            # Images, video and audio are priced per unit in a `Price` column, which has no per-token rate to read.
             if (tables or model_line is None) and all(
-                header[-1] == 'Price' and not any('token' in row[-1] for row in rows) for _, header, rows in tables
+                header[-1] == 'Price' and all(UNIT_PRICE.fullmatch(row[-1]) for row in rows)
+                for _, header, rows in tables
             ):
                 continue
             family_name = family.split('\n', 1)[0]
