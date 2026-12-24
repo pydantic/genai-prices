@@ -12,6 +12,14 @@ package_dir = Path(__file__).parent.parent.parent
 root_dir = package_dir.parent
 
 
+_HTML_TABLE_ROW = re.compile(r"""<tr(?=[\s>])(?:[^<>"']|"[^"]*"|'[^']*')*>(.*?)</tr>""", re.DOTALL)
+
+
+def html_table_rows(html: str) -> list[str]:
+    """Return the contents of table rows, preserving cells when a row tag has attributes."""
+    return _HTML_TABLE_ROW.findall(html)
+
+
 def get_markdown(url: str) -> str:
     response = fetch(url)
     if response.headers.get('content-type', '').lower().startswith('text/html'):
