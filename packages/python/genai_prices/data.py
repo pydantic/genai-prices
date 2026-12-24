@@ -19632,6 +19632,60 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gpt-image-2.6-flare',
+                match=ClauseEquals(equals='gpt-image-2.6-flare'),
+                name='GPT Image 2.6 Flare',
+                description="OpenAI's GPT Image 2.6 model for image generation and editing with fast iteration.",
+                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('1.25'),
+                    output_mtok=Decimal('30'),
+                    input_image_mtok=Decimal('8'),
+                    cache_image_read_mtok=Decimal('2'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.5'),
+                            cache_read_mtok=Decimal('0.625'),
+                            output_mtok=Decimal('15'),
+                            input_image_mtok=Decimal('4'),
+                            cache_image_read_mtok=Decimal('1'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 4)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='gpt-image-2.6-sunburst',
+                match=ClauseEquals(equals='gpt-image-2.6-sunburst'),
+                name='GPT Image 2.6 Sunburst',
+                description="OpenAI's GPT Image 2.6 model for image generation and editing in detailed visual work.",
+                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('5'),
+                    cache_read_mtok=Decimal('1.25'),
+                    output_mtok=Decimal('30'),
+                    input_image_mtok=Decimal('8'),
+                    cache_image_read_mtok=Decimal('2'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('2.5'),
+                            cache_read_mtok=Decimal('0.625'),
+                            output_mtok=Decimal('15'),
+                            input_image_mtok=Decimal('4'),
+                            cache_image_read_mtok=Decimal('1'),
+                        ),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 4)),
+                    )
+                ],
+            ),
+            ModelInfo(
                 id='gpt-live-1',
                 match=ClauseOr(or_=[ClauseEquals(equals='gpt-live-1'), ClauseEquals(equals='gpt-live-1.1')]),
                 price_comments="Voice sessions are billed per second of session duration, covering both input and output audio, at $0.05/minute active = $3/hour (0.05 x 60). GPT-Live-1.1 (released 2026-11-19) has the same rates. The $0.02/minute standby rate for paused WebRTC sessions is not modeled. The Responses backend a session delegates to is billed separately, at that model's own prices. See https://developers.openai.com/api/docs/models/gpt-live-1, https://developers.openai.com/api/docs/models/gpt-live-1.1, https://developers.openai.com/api/docs/pricing#live-session-duration.",
