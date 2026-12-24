@@ -290,17 +290,17 @@ func main() {
 `NewCalculatorFromJSON` creates an immutable snapshot. A failed download or invalid payload cannot replace a
 calculator that your application is already using.
 
-### Load new units from v3
+`RemoteDataURL` points to `https://genai-prices.pydantic.dev/v2/prices`. To download straight from GitHub,
+use the [full file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
+Use a trusted source if you supply your own URL.
 
-`RemoteDataURL` still serves a v2 array. Arrays use the units shipped with the module. To pick up new units
-without upgrading, use the [full v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
-or [slim v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
-in the download example above. Use a trusted source because the publisher checks the relationships between units.
+**If you parse the download yourself**, the response is now an object instead of a provider array.
+Add custom providers to its `providers` array and pass the whole object as JSON to `NewCalculatorFromJSON`.
+Existing arrays still work. If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
 
-Pass the whole response to `NewCalculatorFromJSON`. If you add custom providers, append them to the object's
-`providers` array and serialize the whole object to keep its `units`. Use the same calculator for extraction and
-pricing. The package-level functions always use bundled data. Replace the price calculation in the download
-example with the following code.
+Use the same calculator for extraction and pricing. The package-level functions always use bundled data.
+Replace the price calculation in the download example with the following code.
 
 ```go
 extracted, err := calculator.ExtractUsage(genai_prices.ExtractRequest{
