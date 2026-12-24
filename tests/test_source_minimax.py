@@ -79,6 +79,25 @@ def test_minimax_parses_standard_tab_bands_and_flat_models() -> None:
     assert source_minimax.parse_pricing_markdown(PRICING_MARKDOWN.split('## Audio')[0]) == models
 
 
+def test_minimax_reads_the_standard_tab_inside_an_accordion() -> None:
+    tabs = tab('Standard', M3_HEADER + M3_ROWS) + PRIORITY_TAB
+    nested = '> [accordion] Legacy Models\n>\n' + ''.join(
+        f'> {line}\n' if line else '>\n' for line in tabs.splitlines()
+    )
+
+    assert source_minimax.parse_pricing_markdown(page(nested)) == source_minimax.parse_pricing_markdown(page(tabs))
+
+
+def test_minimax_leaves_out_the_us_hosting_rates(capsys: pytest.CaptureFixture[str]) -> None:
+    us_row = M27_ROW.replace('**MiniMax-M2.7**', '**MiniMax-M2.7** US Hosting (by partners)').replace('0.3 |', '0.45 |')
+
+    [model] = source_minimax.parse_pricing_markdown(page(FLAT_HEADER + M27_ROW + us_row))
+
+    assert isinstance(model.prices, ModelPrice)
+    assert model.prices.input_mtok == Decimal('0.3')
+    assert capsys.readouterr().out == ''
+
+
 @pytest.mark.parametrize(
     ('markdown', 'error'),
     [
@@ -86,6 +105,7 @@ def test_minimax_parses_standard_tab_bands_and_flat_models() -> None:
         (page('> [tab] Batch\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Batch API\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Priority Plus\n'), 'tier other than Standard and Priority'),
+        (page('> > [tab] Batch\n'), 'tier other than Standard and Priority'),
         (page('> [tab] Priority\n> [tab] Batch\n'), 'tier other than Standard and Priority'),
         (page('| Model | Price |\n| :- | :- |\n| **MiniMax-M2** | \\$1 |\n'), 'Unexpected MiniMax LLM pricing columns'),
         (page('| Model | Input |\n| :- | :- |\n'), 'Unexpected MiniMax LLM pricing columns'),
@@ -244,7 +264,9 @@ def test_minimax_keeps_a_shared_model_unchanged_when_a_sibling_row_conflicts_or_
     assert ProviderYaml(provider_path).provider.find_model('MiniMax-M2') == shared
 
 
-def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables() -> None:
+def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     markdown = """\
 | Model Name | Context Window | Description |
 | :- | :- | :- |
@@ -255,13 +277,34 @@ def test_minimax_reads_context_windows_and_descriptions_from_the_model_tables() 
 | Field | Value |
 | :- | :- |
 | `model` | See above |
+
+<table>
+  <tr>
+    <th>Model Name</th>
+    <th>Context Window</th>
+    <th>Description</th>
+  </tr>
+
+  <tr>
+    <td>MiniMax-M4-Highspeed</td>
+    <td>1,000,000</td>
+    <td>**\\~2x output speed.**</td>
+  </tr>
+
+  <tr>
+    <td>MiniMax-M5</td>
+  </tr>
+</table>
 """
 
     assert source_minimax.parse_models_markdown(markdown) == {
         'MiniMax-M3.1-Flash': (1_000_000, 'Frontier coding model. Open-weight.'),
         'M2-her': (64_000, 'Designed for dialogue'),
         'MiniMax-Next': (None, 'Preview'),
+        'MiniMax-M4-Highspeed': (1_000_000, '~2x output speed.'),
     }
+    # A row with missing cells is reported, and the others are read.
+    assert capsys.readouterr().out.startswith('MiniMax: skipped a row it cannot read; update it by hand.')
 
 
 @pytest.mark.vcr()
@@ -272,7 +315,20 @@ def test_minimax_main_fetches_recorded_pricing_page(
 
     source_minimax.main(provider_path)
 
-    assert capsys.readouterr().out == 'MiniMax prices updated: 0 added, 2 updated\n'
+    note = (
+        'MiniMax: skipped a row it cannot read for DeepSeek-Flash; update it by hand. Unexpected MiniMax pricing row: '
+    )
+    assert capsys.readouterr().out == (
+        f'{note}**DeepSeek-Flash** (Peak)\n'
+        f'{note}**DeepSeek-Flash** (Off-peak)\n'
+        'MiniMax prices updated: 2 added, 2 updated\n'
+    )
+    highspeed = ProviderYaml(provider_path).provider.find_model('MiniMax-M4-Highspeed')
+    assert highspeed is not None
+    assert highspeed.context_window == 1_000_000
+    assert highspeed.prices == ModelPrice(
+        input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('6.2')
+    )
     flash = ProviderYaml(provider_path).provider.find_model('MiniMax-M3.1-Flash')
     assert flash is not None
     assert flash.context_window == 1_000_000
