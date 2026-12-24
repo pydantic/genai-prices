@@ -1026,7 +1026,7 @@ models:
     match:
       ends_with: global.openai.gpt-6.3-astra
     context_window: 1050000
-    prices_checked: 2026-12-13
+    prices_checked: 2026-12-24
     price_comments: >-
       Launched on Bedrock 2026-12-11. Global cross-Region inference, identical to OpenAI's own list price and 10%
       below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. Requests with more than 272K
@@ -2722,7 +2722,7 @@ models:
         - equals: gpt-6.3-astra
         - ends_with: us.openai.gpt-6.3-astra
     context_window: 1050000
-    prices_checked: 2026-12-13
+    prices_checked: 2026-12-24
     price_comments: >-
       In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no
       `in.` profile for 6.3 Astra. See the global entry for tiering and cache notes.
