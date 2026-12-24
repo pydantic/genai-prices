@@ -1577,6 +1577,10 @@ def test_aws_gpt_5_6_cyber_global_is_not_priced() -> None:
         ('us.openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        ('global.openai.gpt-6.3-astra', 'global.openai.gpt-6.3-astra', Decimal('8'), Decimal('16')),
+        ('us.openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
         (
             'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.openai.gpt-6.2-astra',
             'global.openai.gpt-6.2-astra',
