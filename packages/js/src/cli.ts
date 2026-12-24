@@ -160,11 +160,9 @@ async function main(): Promise<never> {
     const timestamp = values.timestamp ? new Date(values.timestamp) : undefined
     let hadError = false
     for (const modelArg of models) {
-      let providerId: string | undefined
-      let modelId = modelArg
-      if (modelId.includes(':')) {
-        ;[providerId, modelId] = modelId.split(':', 2) as [string, string]
-      }
+      const separator = modelArg.indexOf(':')
+      const providerId = separator === -1 ? undefined : modelArg.slice(0, separator)
+      const modelId = modelArg.slice(separator + 1)
       try {
         const result = calcPrice(usage, modelId, { providerId, timestamp })
         if (!result) {
