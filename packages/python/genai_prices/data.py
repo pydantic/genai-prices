@@ -8931,15 +8931,24 @@ providers: list[Provider] = [
                 name='Gemini 3.6 Flash',
                 description="Google's most intelligent model built for speed, combining frontier intelligence with improved reasoning, coding, and multimodal understanding.",
                 context_window=1000000,
-                price_comments='See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates.',
+                price_comments='See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50% discount. No separate audio input rate documented. Released on 2026-07-21 at $1.50 / $7.50; introductory rates apply from 2026-08-13 through 2026-12-31. The cache storage price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates.',
                 prices=[
                     ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.5'),
+                            cache_read_mtok=Decimal('0.15'),
+                            output_mtok=Decimal('7.5'),
+                            web_searches_kcount=Decimal('14'),
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 8, 13)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.75'),
                             cache_read_mtok=Decimal('0.075'),
                             output_mtok=Decimal('3.75'),
                             web_searches_kcount=Decimal('14'),
-                        )
+                        ),
                     ),
                     ConditionalPrice(
                         constraint=StartDateConstraint(start_date=datetime.date(2027, 1, 1)),

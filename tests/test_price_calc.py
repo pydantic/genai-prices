@@ -1863,6 +1863,26 @@ def test_aws_titan_embed_text_v2_price() -> None:
     [
         (
             'gemini-3.6-flash',
+            datetime(2026, 8, 12, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('1.5'),
+                cache_read_mtok=Decimal('0.15'),
+                output_mtok=Decimal('7.5'),
+                web_searches_kcount=Decimal('14'),
+            ),
+        ),
+        (
+            'gemini-3.6-flash',
+            datetime(2026, 8, 13, tzinfo=UTC),
+            ModelPrice(
+                input_mtok=Decimal('0.75'),
+                cache_read_mtok=Decimal('0.075'),
+                output_mtok=Decimal('3.75'),
+                web_searches_kcount=Decimal('14'),
+            ),
+        ),
+        (
+            'gemini-3.6-flash',
             datetime(2026, 12, 31, tzinfo=UTC),
             ModelPrice(
                 input_mtok=Decimal('0.75'),

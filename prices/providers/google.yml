@@ -1716,15 +1716,26 @@ models:
     match:
       starts_with: gemini-3.6-flash
     context_window: 1000000
-    prices_checked: 2026-10-14
+    prices_checked: 2026-12-24
     price_comments: >-
       See https://ai.google.dev/gemini-api/docs/pricing. Standard tier pricing shown; Batch and Flex tiers offer 50%
-      discount. No separate audio input rate documented. Introductory rates apply through 2026-12-31. The cache storage
+      discount. No separate audio input rate documented. Released on 2026-07-21 at $1.50 / $7.50; introductory rates
+      apply from 2026-08-13 through 2026-12-31. The cache storage
       price ($0.50 per 1M tokens per hour) has no unit in prices/units.yml and is not represented here. Batch rates
       verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is
       not modelled. Batch halves input, output and context caching, at both the introductory and the 2027-01-01 rates.
     prices:
       - prices:
+          # https://web.archive.org/web/20260812042335/https://ai.google.dev/gemini-api/docs/pricing
+          input_mtok: 1.5
+          cache_read_mtok: 0.15
+          output_mtok: 7.5
+          web_searches_kcount: 14 # per search query
+      - constraint:
+          # https://web.archive.org/web/20260813181124/https://ai.google.dev/gemini-api/docs/pricing - "$0.75 through
+          # December 31, 2026"
+          start_date: 2026-08-13
+        prices:
           input_mtok: 0.75
           cache_read_mtok: 0.075
           output_mtok: 3.75
