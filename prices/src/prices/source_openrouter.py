@@ -9,6 +9,8 @@ from typing import Any, Literal
 import httpx2
 from pydantic import BaseModel, JsonValue
 
+from prices.fetch import fetch
+
 from . import source_prices
 from .prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice, Tier, TieredPrices
 from .update import ProviderYaml, UnreadableRowError, get_providers_yaml, skipping_unreadable_row
@@ -206,8 +208,7 @@ def report_unknown_pricing_fields(models: list[OpenRouterModel]) -> dict[str, in
 
 def main(mode: Literal['metadata', 'prices']):  # noqa: C901
     """Update provider prices and metadata based on OpenRouter API."""
-    r = httpx2.get(MODELS_URL)
-    r.raise_for_status()
+    r = fetch(MODELS_URL)
 
     or_response = OpenRouterResponse.model_validate_json(r.content)
     if not or_response.data:
@@ -381,8 +382,7 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
         by_id: dict[str, OpenRouterModel] = {}
         unreadable: set[str] = set()
         for params in MODEL_LIST_PARAMS:
-            response = client.get(MODELS_URL, params=params)
-            response.raise_for_status()
+            response = fetch(MODELS_URL, params=params, client=client)
             for entry in OpenRouterModelList.model_validate_json(response.content).data:
                 with skipping_unreadable_row('OpenRouter', unreadable) as row:
                     if isinstance(entry, dict) and isinstance(model_id := entry.get('id'), str):
@@ -396,8 +396,7 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
             if not model.has_fixed_price():
                 listed.append(model)
                 continue
-            response = client.get(f'{MODELS_URL}/{model.id}/endpoints')
-            response.raise_for_status()
+            response = fetch(f'{MODELS_URL}/{model.id}/endpoints', client=client)
             with skipping_unreadable_row('OpenRouter') as row:
                 row.model_ids.add(model.id)
                 endpoints = OpenRouterEndpointsResponse.model_validate_json(response.content).data.endpoints

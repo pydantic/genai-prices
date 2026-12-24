@@ -6,8 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
@@ -161,8 +160,7 @@ def parse_price_lists(offers: dict[str, dict[str, Any]]) -> list[ModelInfo]:
 def main(provider_path: Path | None = None) -> None:
     offers: dict[str, dict[str, Any]] = {}
     for offer_code in MODEL_IDS:
-        response = httpx2.get(OFFER_URL.format(offer=offer_code), timeout=30.0, follow_redirects=True)
-        response.raise_for_status()
+        response = fetch(OFFER_URL.format(offer=offer_code))
         offers[offer_code] = response.json()
     models = parse_price_lists(offers)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/aws.yml')

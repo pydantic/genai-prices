@@ -8,6 +8,7 @@ from typing import Any, cast
 
 import httpx2
 
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
@@ -85,8 +86,7 @@ def get_modal_prices() -> None:  # pragma: no cover - thin CLI alias for main
 
 
 def _get_json(client: httpx2.Client, path: str) -> dict[str, Any]:
-    response = client.get(path)
-    response.raise_for_status()
+    response = fetch(path, client=client)
     return response.json()
 
 
