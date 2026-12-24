@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, cast
@@ -12,12 +12,19 @@ from prices.utils import get_markdown, package_dir
 
 MODELS_URL = 'https://docs.typesafe.ai/models.md'
 MIN_MODEL_COUNT = 1
+PRICE_ROW = re.compile(r'(?:Standard price|Price) \(per Btok / per Mtok\)')
+PROMOTION = re.compile(r'introductory|promotion|discount|% off', re.IGNORECASE)
+INTRODUCTORY_RATE = re.compile(
+    r'introductory rate for `([^`]+)` is \\?\$([0-9]+(?:\.[0-9]+)?) per million input tokens\. The standard rate of '
+    r'\\?\$[0-9.]+ per million input tokens applies automatically starting (\w+ \d+, \d{4}) at 00:00 UTC\.'
+)
 
 
 def parse_models_markdown(markdown: str) -> list[ModelInfo]:
     current = {row[0]: row[1:] for row in _table(markdown, 'Current models')}
     aliases = _aliases(markdown)
-    if 'Model ID' not in current or 'Price (per Btok / per Mtok)' not in current:
+    price_row = next((label for label in current if PRICE_ROW.fullmatch(label)), None)
+    if 'Model ID' not in current or price_row is None:
         raise RuntimeError('TypeSafe current models table is missing the Model ID or Price row')
     model_ids = [cell.strip('`') for cell in current['Model ID']]
     duplicates = sorted({model_id for model_id in model_ids if model_ids.count(model_id) > 1})
@@ -31,15 +38,24 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
             raise UnreadableRowError(
                 f'TypeSafe aliases point at models missing from the current models table: {unknown}'
             )
+    # A note above the table names the models billed below their standard rate until a date.
+    note = ' '.join(re.findall(r'^>(.*)', _section(markdown, 'Current models'), flags=re.MULTILINE))
+    introductory = {match[1]: match for match in INTRODUCTORY_RATE.finditer(note)}
     contexts = current.get('Context length', [''] * len(model_ids))
     models: list[ModelInfo] = []
-    for model_id, price, context in zip(model_ids, current['Price (per Btok / per Mtok)'], contexts, strict=True):
+    for model_id, price, context in zip(model_ids, current[price_row], contexts, strict=True):
         if model_id in duplicates:
             continue
         with skipping_unreadable_row('TypeSafe'):
             rate = re.fullmatch(r'\\?\$[0-9.]+ / \\?\$([0-9]+(?:\.[0-9]+)?)', price)
             if not model_id.startswith('jev-') or rate is None:
                 raise UnreadableRowError(f'Unexpected TypeSafe model column: {model_id} {price}')
+            input_mtok = Decimal(rate.group(1))
+            if promotion := introductory.get(model_id):
+                if datetime.now(UTC) < datetime.strptime(promotion[3], '%B %d, %Y').replace(tzinfo=UTC):
+                    input_mtok = Decimal(promotion[2])
+            elif PROMOTION.search(note) and (not introductory or f'`{model_id}`' in note):
+                raise UnreadableRowError(f'Unexpected TypeSafe promotion for {model_id}: {note}')
             clauses: list[MatchLogic] = [ClauseEquals(equals=model_id)]
             clauses += [ClauseEquals(equals=alias) for alias, target in aliases.items() if target == model_id]
             per_question = re.search(r'(\d+)k per-question', context)
@@ -49,7 +65,7 @@ def parse_models_markdown(markdown: str) -> list[ModelInfo]:
                     name=model_id.replace('jev-', 'Jev '),
                     match=ClauseOr.model_validate({'or': clauses}) if len(clauses) > 1 else clauses[0],
                     context_window=int(per_question.group(1)) * 1000 if per_question else None,
-                    prices=ModelPrice(input_mtok=Decimal(rate.group(1))),
+                    prices=ModelPrice(input_mtok=input_mtok),
                     prices_checked=date.today(),
                 )
             )
@@ -88,9 +104,13 @@ def _aliases(markdown: str) -> dict[str, str]:
     return {row[0].strip('`'): row[1].strip('`') for row in _table(markdown, 'Aliases')}
 
 
-def _table(markdown: str, title: str) -> list[list[str]]:
+def _section(markdown: str, title: str) -> str:
     section = re.search(rf'^## {title}\s*$\n(.*?)(?=^## |\Z)', markdown, flags=re.MULTILINE | re.DOTALL)
-    lines = [line for line in section.group(1).splitlines() if line.startswith('|')] if section else []
+    return section.group(1) if section else ''
+
+
+def _table(markdown: str, title: str) -> list[list[str]]:
+    lines = [line for line in _section(markdown, title).splitlines() if line.startswith('|')]
     if len(lines) < 3:
         raise RuntimeError(f'TypeSafe models page has no "{title}" table')
     return [[cell.strip() for cell in line.strip().strip('|').split('|')] for line in lines[2:]]

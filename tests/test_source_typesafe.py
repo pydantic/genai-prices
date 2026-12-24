@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+import time_machine
 
 from prices import source_typesafe
 from prices.prices_types import ClauseEquals, ClauseOr, ClauseRegex, ModelPrice
@@ -89,6 +90,50 @@ def test_typesafe_reports_an_unreadable_column_or_alias_and_reads_the_others(
 
     assert [model.id for model in models] == model_ids
     assert capsys.readouterr().out == f'TypeSafe: skipped a row it cannot read; update it by hand. {error}\n'
+
+
+NOTE = """\
+## Current models
+
+> [!NOTE]
+>
+> **50% off Jev 1.14 API usage through December 31, 2026 (UTC).**
+>
+> The introductory rate for `jev-1.14.0` is \\$0.021 per million input tokens. The standard rate of \\$0.042 per million \
+input tokens applies automatically starting January 1, 2027 at 00:00 UTC. Output tokens remain free.
+"""
+PROMOTION_MARKDOWN = MODELS_MARKDOWN.replace('## Current models\n', NOTE).replace('| Price (', '| Standard price (')
+
+
+@pytest.mark.parametrize(
+    ('now', 'rate'), [('2026-12-31T23:59:59+00:00', '0.021'), ('2027-01-01T00:00:00+00:00', '0.042')]
+)
+def test_typesafe_reads_an_introductory_rate_until_it_ends(now: str, rate: str) -> None:
+    with time_machine.travel(now, tick=False):
+        models = source_typesafe.parse_models_markdown(PROMOTION_MARKDOWN)
+
+    assert [(model.id, model.prices) for model in models] == [
+        ('jev-1.14.0', ModelPrice(input_mtok=Decimal(rate))),
+        ('jev-1.13.0', ModelPrice(input_mtok=Decimal('0.040'))),
+    ]
+
+
+@pytest.mark.parametrize(
+    ('markdown', 'model_ids'),
+    [
+        # The note names Jev 1.14 by id, but not at a rate the importer can read.
+        (PROMOTION_MARKDOWN.replace('per million input tokens. The', 'per Mtok. The'), []),
+        # Jev 1.14's rate is readable, and Jev 1.13's isn't.
+        (PROMOTION_MARKDOWN.replace('remain free.', 'remain free. `jev-1.13.0` is 10% off.'), ['jev-1.14.0']),
+    ],
+)
+def test_typesafe_skips_a_model_whose_promotion_it_cannot_read(
+    markdown: str, model_ids: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    models = source_typesafe.parse_models_markdown(markdown)
+
+    assert [model.id for model in models] == model_ids
+    assert 'Unexpected TypeSafe promotion for jev-1.13.0' in capsys.readouterr().out
 
 
 def test_typesafe_keeps_a_model_listed_in_two_columns_unchanged(capsys: pytest.CaptureFixture[str]) -> None:
@@ -219,7 +264,7 @@ def test_typesafe_main_fetches_recorded_models_page(
 
     source_typesafe.main(provider_path)
 
-    assert capsys.readouterr().out == 'TypeSafe prices updated: 0 added, 2 updated\n'
+    assert capsys.readouterr().out == 'TypeSafe prices updated: 1 added, 2 updated\n'
     provider = ProviderYaml(provider_path).provider
     assert [(model.id, model.match, model.prices, model.prices_checked) for model in provider.models] == [
         (
@@ -229,7 +274,6 @@ def test_typesafe_main_fetches_recorded_models_page(
                     'or': [
                         ClauseEquals(equals='jev-1.13.0'),
                         ClauseRegex(regex=re.compile(r'^(typesafe/)?jev-1\.13(-\d{8})?$')),
-                        ClauseEquals(equals='jev-latest'),
                     ]
                 }
             ),
@@ -243,11 +287,18 @@ def test_typesafe_main_fetches_recorded_models_page(
                     'or': [
                         ClauseEquals(equals='jev-1.14.0'),
                         ClauseRegex(regex=re.compile(r'^(typesafe/)?jev-1\.14(-\d{8})?$')),
-                        ClauseEquals(equals='jev-preview'),
+                        ClauseEquals(equals='jev-latest'),
                     ]
                 }
             ),
             ModelPrice(input_mtok=Decimal('0.042')),
+            date.today(),
+        ),
+        (
+            'jev-1.16.0',
+            ClauseOr.model_validate({'or': [ClauseEquals(equals='jev-1.16.0'), ClauseEquals(equals='jev-preview')]}),
+            # The introductory rate, which ends on January 1, 2027.
+            ModelPrice(input_mtok=Decimal('0.021')),
             date.today(),
         ),
     ]
