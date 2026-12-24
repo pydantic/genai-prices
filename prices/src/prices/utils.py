@@ -61,6 +61,21 @@ def markdown_tables(markdown: str) -> list[tuple[list[str], list[list[str]]]]:
     return tables
 
 
+def html_tables(markdown: str) -> list[list[list[str]]]:
+    """Return every HTML table in `markdown` as its rows of cells, header first."""
+    return [
+        [
+            [
+                # A backslash at the end of a line is a Markdown line break.
+                ' '.join(re.sub(r'\\+[ \t]*$', '', cell, flags=re.MULTILINE).split())
+                for cell in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>', row, flags=re.DOTALL)
+            ]
+            for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, flags=re.DOTALL)
+        ]
+        for table in re.findall(r'<table\b[^>]*>(.*?)</table>', markdown, flags=re.DOTALL)
+    ]
+
+
 def _has_cell_delimiter(line: str) -> bool:
     return re.search(r'(?<!\\)\|', line) is not None
 
