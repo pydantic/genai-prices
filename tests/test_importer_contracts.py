@@ -139,7 +139,16 @@ def test_scheduled_importer_has_its_own_tests(importer: str) -> None:
 
 @pytest.mark.parametrize('importer', SCHEDULED)
 def test_scheduled_importer_retries_transient_failures(importer: str) -> None:
-    # `fetch` is the only caller of `raise_for_status`, so an importer that calls it bypasses the retries.
-    assert not method_calls(module_tree(importer), 'raise_for_status'), (
+    tree = module_tree(importer)
+
+    # An importer may open a client to pass to `fetch`, but not send a request with it.
+    direct = [
+        f'{node.value.id}.{node.attr}'
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id in ('httpx2', 'client')
+    ]
+    assert set(direct) <= {'httpx2.Client'} and not method_calls(tree, 'raise_for_status'), (
         f'{importer_module(importer)} sends its own requests. Use `prices.fetch.fetch`, which retries timeouts and 5xxs.'
     )

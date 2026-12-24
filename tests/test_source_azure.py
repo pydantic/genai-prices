@@ -103,6 +103,12 @@ def _failure(status: int, **headers: str) -> httpx2.Response:
             None,
             id='retry-after-date',
         ),
+        pytest.param(
+            [_failure(503, Retry_After=format_datetime((IMPORT_TIME + timedelta(seconds=45)).replace(tzinfo=None)))],
+            [45],
+            None,
+            id='retry-after-date-without-timezone',
+        ),
         pytest.param([_failure(500), _failure(502)], [10, 60], None, id='server-error-without-retry-after'),
         pytest.param([httpx2.ReadTimeout('timed out')], [10], None, id='timeout'),
         pytest.param([_failure(500)] * 3, [10, 60], '500 Internal Server Error', id='persistent-server-error'),

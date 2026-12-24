@@ -46,4 +46,6 @@ def _retry_after(response: httpx2.Response, default: float) -> float:
         retry_at = parsedate_to_datetime(value)
     except ValueError:
         return default
+    if retry_at.tzinfo is None:
+        retry_at = retry_at.replace(tzinfo=UTC)
     return max(0, (retry_at - datetime.now(UTC)).total_seconds())
