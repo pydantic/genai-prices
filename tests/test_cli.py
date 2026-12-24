@@ -571,10 +571,19 @@ def test_calc_unknown_provider_without_suggestions(capsys: pytest.CaptureFixture
     assert 'Did you mean provider:' not in err
 
 
-def test_calc_model_suggestions(capsys: pytest.CaptureFixture[str]):
+@pytest.mark.parametrize('provider', ['openai', 'OpenAI'])
+def test_calc_model_suggestions(capsys: pytest.CaptureFixture[str], provider: str):
     assert (
         cli_logic(
-            ['--plain', 'calc', '--timestamp', PRICES_AS_OF.isoformat(), '--input-tokens', '1000', 'openai:gpt-4o0']
+            [
+                '--plain',
+                'calc',
+                '--timestamp',
+                PRICES_AS_OF.isoformat(),
+                '--input-tokens',
+                '1000',
+                f'{provider}:gpt-4o0',
+            ]
         )
         == 1
     )
