@@ -13,38 +13,37 @@ interactions:
       host:
       - platform.minimax.io
       user-agent:
-      - python-httpx2/2.2.0
+      - python-httpx2/2.16.2
     body:
       type: none
   response:
     status: 200
     headers:
       alb_receive_time:
-      - "1793606056.117"
+      - "1798110974.297"
       alb_request_id:
-      - 0f051cf604c59b043fd2f18cce3c4b569608dae4
+      - 3167e156ecb411afcac7a75d26827e4aa9e2bd08
       cache-control:
       - max-age=0, no-cache, no-store
       cf-cache-status:
       - HIT
       cf-ray:
-      - a54191facfa615c5-IAD
+      - a6ef31556bc8d46a-IAD
       connection:
       - keep-alive
+      - Transfer-Encoding
       content-disposition:
       - inline
-      content-length:
-      - "8864"
       content-security-policy:
       - default-src 'none'
       content-type:
       - text/markdown; charset=utf-8
       date:
-      - Mon, 02 Nov 2026 07:54:16 GMT
+      - Thu, 24 Dec 2026 11:16:14 GMT
       expires:
-      - Mon, 02 Nov 2026 07:54:16 GMT
+      - Thu, 24 Dec 2026 11:16:14 GMT
       last-modified:
-      - Sat, 31 Oct 2026 18:10:15 GMT
+      - Wed, 23 Dec 2026 23:40:11 GMT
       link:
       - >-
         </docs/llms.txt>; rel="llms-txt", </docs/llms-full.txt>; rel="llms-full-txt",
@@ -55,10 +54,14 @@ interactions:
       - no-cache
       strict-transport-security:
       - max-age=63072000
+      transfer-encoding:
+      - chunked
       vary:
       - accept-encoding
       x-cache-status:
       - BYPASS
+      x-content-type-options:
+      - nosniff
       x-frame-options:
       - DENY
       x-from:
@@ -68,62 +71,131 @@ interactions:
       x-mint-proxy-version:
       - 1.0.0-prod
       x-mintlify-client-version:
-      - 0.0.4044
+      - 0.0.4614
       x-robots-tag:
       - noindex
       x-served-version:
-      - dpl_6cCEiK8XNNvaLBBkWzcBhdE9QfLC
+      - dpl_8spn9x5FP8TcKvTQnbBTyd4yNRqg
       x-vercel-cache:
       - MISS
       x-vercel-id:
-      - iad1::iad1::5bjmc-1793470215820-e7a06917a713
+      - iad1::iad1::4qhqn-1798069211237-a43365f277c8
       x-vercel-project-id:
       - prj_qLbcBKz7xH7FMLPokJgiafgACigN
       x-version:
-      - dpl_6cCEiK8XNNvaLBBkWzcBhdE9QfLC
+      - dpl_8spn9x5FP8TcKvTQnbBTyd4yNRqg
     body:
       type: text
       content: |
+        ---
+        agent:
+          instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+          endpoint: https://platform.minimax.io/docs/.well-known/search?q={query}
+          method: GET
+          documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+        ---
+        
         > ## Documentation Index
         > Fetch the complete documentation index at: https://platform.minimax.io/docs/llms.txt
         > Use this file to discover all available pages before exploring further.
         
         # Model Invocation
         
-        > MiniMax LLMs, supporting multilingual programming, Agent workflows and complex task scenarios.
-        
         ## Model Overview
         
-        MiniMax offers multiple LLMs to meet different scenario requirements. **MiniMax-M3.1-Flash** is the latest M-series language model for agentic reasoning, tool use, coding, and long-context tasks, and it supports tuning thinking depth with `effort`. **MiniMax-M3** also remains available.
+        **MiniMax M4** is a 2.74T-parameter natively multimodal model with 66B active parameters per token and a 1M-token context window. Our most intelligent model to date, M4 stands at the forefront of open-source AI across most of our evaluations. These span coding, domain expertise, RSI, chip design, finance and business, computer use, and design across 3D modeling, games, and video production.
+        
+        M4 is available on the MiniMax API, M Plan, and MiniMax Code, with model weights to follow. Use the model ID `MiniMax-M4` (or `MiniMax-M4-Highspeed` for \~2–3x output speed) in API requests and adjust thinking depth with `effort`. `MiniMax-M3.1-Flash`, `MiniMax-M3`, and the third-party model `DeepSeek-Flash` are also available. See [Compare Models](https://platform.minimax.io/docs/guides/text-models-matrix.md) for cross-model parameter differences.
         
         ### Supported Models
         
-        | Model Name | Context Window | Description |
-        | :- | :- | :- |
-        | MiniMax-M3.1-Flash | 1,000,000 | **Frontier multimodal coding model with 1M context window and tunable thinking depth**. An ultra-efficient open-weight model for everyday work. |
-        | MiniMax-M3 | 1,000,000 | **Frontier multimodal coding model with 1M context window** |
+        Official Models
         
-        > [!NOTE]
-        >
-        > For details on how tps (Tokens Per Second) is calculated, please refer to [FAQ > About APIs](https://platform.minimax.io/docs/faq/about-apis.md#q-how-is-tps-tokens-per-second-calculated-for-llms).
+        <table>
+          <colgroup>
+            <col />
         
-        ### **MiniMax M3.1-Flash** Key Highlights
+            <col />
         
-        > [accordion] 1M-token context
-        >
-        > MiniMax-M3.1-Flash supports up to a 1,000,000-token context window for long documents, codebases, and multi-step agent sessions.
+            <col />
+          </colgroup>
         
-        > [accordion] Agent and coding workflows
-        >
-        > MiniMax-M3.1-Flash is designed for agentic reasoning, tool use, coding, and structured task execution.
+          <thead>
+            <tr>
+              <th>Model Name</th>
+              <th>Context Window</th>
+              <th>Description</th>
+            </tr>
+          </thead>
         
-        > [accordion] Tunable thinking depth (effort)
-        >
-        > Tune thinking depth with `effort`, which accepts `low`, `medium`, `high`, `xhigh`, and `max`; higher levels think more thoroughly. When omitted, the default is `max`. See [Thinking](#thinking).
+          <tbody>
+            <tr>
+              <td>MiniMax-M4</td>
+              <td>1,000,000</td>
+              <td>**2.74T natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.**</td>
+            </tr>
         
-        > [accordion] Multimodal chat input
-        >
-        > Supports multimodal inputs, including text, images, and video, for a wide range of content understanding and analysis scenarios.
+            <tr>
+              <td>MiniMax-M4-Highspeed</td>
+              <td>1,000,000</td>
+              <td>**High-speed version of MiniMax-M4 with the same performance and \~2–3x output speed (pay-as-you-go only).**</td>
+            </tr>
+        
+            <tr>
+              <td>MiniMax-M4\
+              US Hosting (by partners)</td>
+              <td>1,000,000</td>
+              <td>**MiniMax-M4 running on U.S.-based inference infrastructure (by partners) via `api-us.minimax.io` (`model="MiniMax-M4"`, pay-as-you-go only).**</td>
+            </tr>
+        
+            <tr>
+              <td>MiniMax-M4-Highspeed\
+              US Hosting (by partners)</td>
+              <td>1,000,000</td>
+              <td>**MiniMax-M4-Highspeed running on U.S.-based inference infrastructure (by partners) via `api-us.minimax.io` (`model="MiniMax-M4-Highspeed"`), \~2–3x output speed (pay-as-you-go only).**</td>
+            </tr>
+        
+            <tr>
+              <td>MiniMax-M3.1-Flash</td>
+              <td>1,000,000</td>
+              <td>**Frontier multimodal coding model with 1M context window and tunable thinking depth**</td>
+            </tr>
+        
+            <tr>
+              <td>MiniMax-M3</td>
+              <td>1,000,000</td>
+              <td>**Frontier multimodal coding model with 1M context window**</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        Third-Party Models
+        
+        <table>
+          <colgroup>
+            <col />
+        
+            <col />
+        
+            <col />
+          </colgroup>
+        
+          <thead>
+            <tr>
+              <th>Model Name</th>
+              <th>Context Window</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+        
+          <tbody>
+            <tr>
+              <td>DeepSeek-Flash</td>
+              <td>1,000,000</td>
+              <td>**DeepSeek V4.1 Flash (1214) third-party model with 1M context, text/image input, and toggleable thinking.**</td>
+            </tr>
+          </tbody>
+        </table>
         
         ***
         
@@ -133,16 +205,16 @@ interactions:
         
         | Field | Value |
         | :- | :- |
-        | `base_url` (Anthropic-compatible, recommended) | `https://api.minimax.io/anthropic` |
-        | `base_url` (OpenAI-compatible) | `https://api.minimax.io/v1` |
-        | `api_key` | [Get Subscription Key](https://platform.minimax.io/console/plan) |
+        | `base_url` (Anthropic-compatible, recommended) | `https://api.minimax.io/anthropic` (default) `https://api-us.minimax.io/anthropic` (optional, US Hosting by partners — `MiniMax-M4` / `MiniMax-M4-Highspeed`, pay-as-you-go only) |
+        | `base_url` (OpenAI-compatible: Chat Completions / Responses) | `https://api.minimax.io/v1` (default) `https://api-us.minimax.io/v1` (optional, US Hosting by partners — `MiniMax-M4` / `MiniMax-M4-Highspeed`, pay-as-you-go only) |
+        | `api_key` | [Get API Key (Pay-as-you-go)](https://platform.minimax.io/user-center/basic-information/interface-key) or [Get Subscription Key (M Plan)](https://platform.minimax.io/console/plan). US Hosting requires a pay-as-you-go API Key (M Plan Subscription Keys are not supported). |
         | `model` | See [Supported Models](#supported-models) above |
         
         ***
         
         ## Calling Example
         
-        MiniMax accepts both Anthropic-style and OpenAI-style request formats. The two examples below are equivalent non-streaming calls; flip `stream` to `true` to switch to streaming responses.
+        MiniMax supports Anthropic Messages, OpenAI Chat Completions, and OpenAI Responses request formats. The three examples below are equivalent non-streaming calls; set `stream` to `true` for streaming responses.
         
         ### Anthropic-Compatible (Recommended)
         
@@ -153,7 +225,7 @@ interactions:
           -H "Authorization: Bearer <MINIMAX_API_KEY>" \
           -H "Content-Type: application/json" \
           -d '{
-            "model": "MiniMax-M3.1-Flash",
+            "model": "MiniMax-M4",
             "output_config": {"effort": "max"},
             "max_tokens": 4096,
             "messages": [
@@ -172,7 +244,7 @@ interactions:
         )
         
         message = client.messages.create(
-            model="MiniMax-M3.1-Flash",
+            model="MiniMax-M4",
             output_config={"effort": "max"},
             max_tokens=4096,
             messages=[
@@ -197,7 +269,7 @@ interactions:
         });
         
         const message = await client.messages.create({
-          model: "MiniMax-M3.1-Flash",
+          model: "MiniMax-M4",
           output_config: { effort: "max" },
           max_tokens: 4096,
           messages: [
@@ -214,7 +286,7 @@ interactions:
         }
         ```
         
-        ### OpenAI-Compatible
+        ### OpenAI Chat Completions Compatible
         
         Already wired up to the OpenAI SDK? Swap `base_url` and `model` for the values below and you can keep using your existing client without migrating to a new SDK.
         
@@ -223,7 +295,7 @@ interactions:
           -H "Authorization: Bearer <MINIMAX_API_KEY>" \
           -H "Content-Type: application/json" \
           -d '{
-            "model": "MiniMax-M3.1-Flash",
+            "model": "MiniMax-M4",
             "reasoning_effort": "max",
             "messages": [
               {"role": "user", "content": "Hi, how are you?"}
@@ -241,7 +313,7 @@ interactions:
         )
         
         response = client.chat.completions.create(
-            model="MiniMax-M3.1-Flash",
+            model="MiniMax-M4",
             reasoning_effort="max",
             messages=[
                 {"role": "user", "content": "Hi, how are you?"},
@@ -261,7 +333,7 @@ interactions:
         });
         
         const response = await client.chat.completions.create({
-          model: "MiniMax-M3.1-Flash",
+          model: "MiniMax-M4",
           reasoning_effort: "max",
           messages: [
             { role: "user", content: "Hi, how are you?" },
@@ -271,29 +343,145 @@ interactions:
         console.log(response.choices[0].message.content);
         ```
         
+        ### OpenAI Responses API
+        
+        Use the OpenAI Responses endpoint (`/v1/responses`) for unified multi-turn reasoning and tool calling.
+        
+        ```bash curl theme={null}
+        curl https://api.minimax.io/v1/responses \
+          -H "Authorization: Bearer <MINIMAX_API_KEY>" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "model": "MiniMax-M4",
+            "reasoning": {"effort": "max"},
+            "input": "Hi, how are you?"
+          }'
+        ```
+        
+        ```python Python theme={null}
+        # Please install the OpenAI SDK first: `pip install openai`
+        from openai import OpenAI
+        
+        client = OpenAI(
+            base_url="https://api.minimax.io/v1",
+            api_key=[FILTERED]
+        )
+        
+        response = client.responses.create(
+            model="MiniMax-M4",
+            reasoning={"effort": "max"},
+            input="Hi, how are you?",
+        )
+        
+        print(response.output_text)
+        ```
+        
+        ```javascript Node.js theme={null}
+        // Please install the OpenAI SDK first: `npm install openai`
+        import OpenAI from "openai";
+        
+        const client = new OpenAI({
+          baseURL: "https://api.minimax.io/v1",
+          apiKey: "<MINIMAX_API_KEY>",
+        });
+        
+        const response = await client.responses.create({
+          model: "MiniMax-M4",
+          reasoning: { effort: "max" },
+          input: "Hi, how are you?",
+        });
+        
+        console.log(response.output_text);
+        ```
+        
         ***
         
         ## Thinking
         
-        MiniMax-M3.1-Flash reasons before it answers, breaking a complex problem into steps before producing a response. This measurably improves accuracy on agentic reasoning, tool use, coding, and maths. Thinking is **on by default and needs no configuration**.
+        MiniMax-M4 reasons before it answers, breaking a complex problem into steps before producing a response. This measurably improves accuracy on agentic reasoning, tool use, coding, and maths. Thinking is **on by default and needs no configuration**.
         
         Thinking content comes back separately from the answer: on the OpenAI-compatible protocol, thinking is always returned on `reasoning_content` while `content` holds only the final answer, ready to display without parsing it out of `<think>` tags.
         
         ### Thinking depth (effort)
         
-        `effort` accepts `low`, `medium`, `high`, `xhigh`, and `max`. Higher levels think more thoroughly and produce more output tokens at higher latency. For `MiniMax-M3.1-Flash`, omitting `effort` defaults to `max`. The field name differs per protocol:
+        Thinking defaults and `effort` support per model:
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>`thinking` / `reasoning` omitted</th>
+              <th>`adaptive` / `enabled`</th>
+              <th>`disabled`</th>
+              <th>Default `effort`</th>
+              <th>`effort: "none"`</th>
+            </tr>
+          </thead>
+        
+          <tbody>
+            <tr>
+              <td>Official Models</td>
+        
+              <td colSpan="5" />
+            </tr>
+        
+            <tr>
+              <td>
+                `MiniMax-M4`\
+        
+                `MiniMax-M4-Highspeed`\
+        
+                `MiniMax-M3.1-Flash`
+              </td>
+        
+              <td>Thinking on</td>
+              <td>Thinking on (`adaptive`)</td>
+              <td>Not supported</td>
+              <td>`max`</td>
+              <td>Not supported</td>
+            </tr>
+        
+            <tr>
+              <td>`MiniMax-M3`</td>
+              <td>Messages / Responses: off\
+              Chat: on</td>
+              <td>Thinking on (`adaptive`)</td>
+              <td>Disables thinking</td>
+              <td>Not supported</td>
+              <td>Messages / Responses: off\
+              Chat: skips thinking</td>
+            </tr>
+        
+            <tr>
+              <td>Third-Party Models</td>
+        
+              <td colSpan="5" />
+            </tr>
+        
+            <tr>
+              <td>`DeepSeek-Flash`</td>
+              <td>Thinking on</td>
+              <td>Thinking on (`adaptive` / `enabled`)</td>
+              <td>Disables thinking</td>
+              <td>`high`</td>
+              <td>Disables thinking (when `thinking` omitted)</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        The field name differs per protocol:
         
         | Protocol | Thinking depth field | Where thinking content is returned | Output limit field |
         | :- | :- | :- | :- |
         | Anthropic-compatible | `output_config.effort` | `thinking` content block | `max_tokens` |
-        | OpenAI-compatible | `reasoning_effort` | `reasoning_content` field | `max_tokens` / `max_completion_tokens` |
+        | OpenAI Chat Completions | `reasoning_effort` | `reasoning_content` field | `max_tokens` / `max_completion_tokens` |
         | OpenAI Responses | `reasoning.effort` | `type: "reasoning"` output item | `max_output_tokens` |
         
-        For the Anthropic-compatible API, explicitly set `output_config.effort` to `max`:
+        For the Anthropic-compatible API, explicitly set `output_config.effort` to the default level, `max`:
         
         ```json theme={null}
         {
-          "model": "MiniMax-M3.1-Flash",
+          "model": "MiniMax-M4",
           "max_tokens": 4096,
           "output_config": {"effort": "max"},
           "messages": [{"role": "user", "content": "Hello"}]
@@ -305,10 +493,248 @@ interactions:
         Thinking cannot be turned off. Sending `thinking: {"type": "disabled"}` or `effort: "none"` returns `400`:
         
         ```text theme={null}
-        model "MiniMax-M3.1-Flash" requires adaptive thinking
+        model "MiniMax-M4" requires adaptive thinking
         ```
         
-        To reduce the latency and token usage of thinking, lower the `effort` level rather than trying to disable thinking.
+        To reduce the latency and token usage of thinking, lower the `effort` level rather than trying to disable thinking (`DeepSeek-Flash` and `MiniMax-M3` support disabling thinking; see [Compare Models](https://platform.minimax.io/docs/guides/text-models-matrix.md)).
+        
+        ***
+        
+        ## Tool Calling
+        
+        Tool calling lets the model choose external tools and generate call arguments during a conversation. Your application executes the tool and returns the result to the model, which can then invoke another tool or produce the final answer. See [Compare Models](https://platform.minimax.io/docs/guides/text-models-matrix.md) for per-model protocol and parameter support.
+        
+        ### Thinking & Context Preservation
+        
+        Interleaved thinking lets the model continue reasoning between tool calls: after receiving a tool result, it analyzes the output, adjusts its plan, and decides whether to call another tool or reply directly. For example, the model can check an order's status, see that it has shipped, look up the tracking details, and combine both results in its answer.
+        
+        To keep the reasoning chain intact across turns, always append the full model response — including thinking blocks or fields — together with the tool result to subsequent requests. The exact fields depend on the protocol:
+        
+        | Protocol | Tool call field in response | Context to preserve on next turn | How to return tool results |
+        | :- | :- | :- | :- |
+        | Anthropic Messages | `tool_use` blocks in `response.content` | Append the full `response.content` list (`thinking`, `text`, `tool_use`, etc.) as an `assistant` message | Add a `user` message with `type: "tool_result"` and matching `tool_use_id` |
+        | OpenAI Chat Completions | `message.tool_calls` | Append the full `response_message` object (including `reasoning_content` and `tool_calls`) to `messages` | Append a `role: "tool"` message with matching `tool_call_id` |
+        | OpenAI Responses | `type: "function_call"` items in `response.output` | Preserve all `response.output` items (`reasoning`, `message`, `function_call`) in the next `input` list | Append a `type: "function_call_output"` item with matching `call_id` and `output` |
+        
+        > [!NOTE]
+        >
+        > MiniMax-M4 thinks on demand: for simple tool calls, the model may call a tool directly without producing a `thinking` block, `reasoning_content` field, or `reasoning` item. Check whether the field exists before reading it, and always pass back the complete model response regardless.
+        
+        ### Complete Examples
+        
+        > [accordion] Anthropic Messages SDK (Python)
+        >
+        > ```python theme={null}
+        > # Please install the Anthropic SDK first: `pip install anthropic`
+        > import json
+        > import anthropic
+        >
+        > client = anthropic.Anthropic(
+        >     base_url="https://api.minimax.io/anthropic",
+        >     api_key=[FILTERED]
+        > )
+        >
+        > tools = [
+        >     {
+        >         "name": "get_weather",
+        >         "description": "Get weather of a location; the user should supply a location first.",
+        >         "input_schema": {
+        >             "type": "object",
+        >             "properties": {
+        >                 "location": {
+        >                     "type": "string",
+        >                     "description": "City and state, e.g. San Francisco, US",
+        >                 }
+        >             },
+        >             "required": ["location"],
+        >         },
+        >     }
+        > ]
+        >
+        >
+        > def send_messages(messages):
+        >     return client.messages.create(
+        >         model="MiniMax-M4",
+        >         max_tokens=4096,
+        >         messages=messages,
+        >         tools=tools,
+        >     )
+        >
+        >
+        > def print_blocks(response):
+        >     tool_use_blocks = []
+        >     for block in response.content:
+        >         if block.type == "thinking":
+        >             print(f"Thinking:\n{block.thinking}\n")
+        >         elif block.type == "text":
+        >             print(f"Model: {block.text}")
+        >         elif block.type == "tool_use":
+        >             tool_use_blocks.append(block)
+        >             print(f"Tool: {block.name}({json.dumps(block.input, ensure_ascii=False)})")
+        >     return tool_use_blocks
+        >
+        >
+        > messages = [{"role": "user", "content": "How's the weather in San Francisco?"}]
+        > response = send_messages(messages)
+        > tool_use_blocks = print_blocks(response)
+        >
+        > if tool_use_blocks:
+        >     # Preserve the complete assistant content blocks (thinking / text / tool_use)
+        >     messages.append({"role": "assistant", "content": response.content})
+        >
+        >     tool_result = "24℃, sunny"  # Replace with your real tool execution
+        >     messages.append(
+        >         {
+        >             "role": "user",
+        >             "content": [
+        >                 {
+        >                     "type": "tool_result",
+        >                     "tool_use_id": tool_use_blocks[0].id,
+        >                     "content": tool_result,
+        >                 }
+        >             ],
+        >         }
+        >     )
+        >
+        >     final_response = send_messages(messages)
+        >     print_blocks(final_response)
+        > ```
+        
+        > [accordion] OpenAI Chat Completions SDK (Python)
+        >
+        > ```python theme={null}
+        > # Please install the OpenAI SDK first: `pip install openai`
+        > import json
+        > from openai import OpenAI
+        >
+        > client = OpenAI(
+        >     base_url="https://api.minimax.io/v1",
+        >     api_key=[FILTERED]
+        > )
+        >
+        > tools = [
+        >     {
+        >         "type": "function",
+        >         "function": {
+        >             "name": "get_weather",
+        >             "description": "Get weather of a location; the user should supply a location first.",
+        >             "parameters": {
+        >                 "type": "object",
+        >                 "properties": {
+        >                     "location": {
+        >                         "type": "string",
+        >                         "description": "City and state, e.g. San Francisco, US",
+        >                     }
+        >                 },
+        >                 "required": ["location"],
+        >             },
+        >         },
+        >     }
+        > ]
+        >
+        >
+        > def send_messages(messages):
+        >     response = client.chat.completions.create(
+        >         model="MiniMax-M4",
+        >         messages=messages,
+        >         tools=tools,
+        >     )
+        >     return response.choices[0].message
+        >
+        >
+        > messages = [{"role": "user", "content": "How's the weather in San Francisco?"}]
+        > response_message = send_messages(messages)
+        >
+        > if response_message.tool_calls:
+        >     tool_call = response_message.tool_calls[0]
+        >     args = json.loads(tool_call.function.arguments)
+        >     if getattr(response_message, "reasoning_content", None):
+        >         print(f"Thinking:\n{response_message.reasoning_content}\n")
+        >     print(f"Tool: {tool_call.function.name}({args['location']})")
+        >
+        >     # Preserve the complete response_message (including reasoning_content and tool_calls)
+        >     messages.append(response_message)
+        >     messages.append(
+        >         {
+        >             "role": "tool",
+        >             "tool_call_id": tool_call.id,
+        >             "content": "24℃, sunny",  # Replace with your real tool execution
+        >         }
+        >     )
+        >
+        >     final_message = send_messages(messages)
+        >     if getattr(final_message, "reasoning_content", None):
+        >         print(f"Thinking:\n{final_message.reasoning_content}\n")
+        >     print(f"Model: {final_message.content}")
+        > else:
+        >     print(f"Model: {response_message.content}")
+        > ```
+        
+        > [accordion] OpenAI Responses SDK (Python)
+        >
+        > ```python theme={null}
+        > # Please install the OpenAI SDK first: `pip install openai`
+        > import json
+        > from openai import OpenAI
+        >
+        > client = OpenAI(
+        >     base_url="https://api.minimax.io/v1",
+        >     api_key=[FILTERED]
+        > )
+        >
+        > tools = [
+        >     {
+        >         "type": "function",
+        >         "name": "get_weather",
+        >         "description": "Get weather of a location; the user should supply a location first.",
+        >         "parameters": {
+        >             "type": "object",
+        >             "properties": {
+        >                 "location": {
+        >                     "type": "string",
+        >                     "description": "City and state, e.g. San Francisco, US",
+        >                 }
+        >             },
+        >             "required": ["location"],
+        >         },
+        >     }
+        > ]
+        >
+        > input_items = [{"role": "user", "content": "How's the weather in San Francisco?"}]
+        > response = client.responses.create(
+        >     model="MiniMax-M4",
+        >     reasoning={"effort": "max"},
+        >     input=input_items,
+        >     tools=tools,
+        > )
+        >
+        > function_calls = [item for item in response.output if item.type == "function_call"]
+        >
+        > if function_calls:
+        >     # Preserve all response.output items (including reasoning and function_call)
+        >     input_items.extend(response.output)
+        >
+        >     for call in function_calls:
+        >         args = json.loads(call.arguments)
+        >         print(f"Tool: {call.name}({args['location']})")
+        >         input_items.append(
+        >             {
+        >                 "type": "function_call_output",
+        >                 "call_id": call.call_id,
+        >                 "output": "24℃, sunny",  # Replace with your real tool execution
+        >             }
+        >         )
+        >
+        >     final_response = client.responses.create(
+        >         model="MiniMax-M4",
+        >         reasoning={"effort": "max"},
+        >         input=input_items,
+        >         tools=tools,
+        >     )
+        >     print(f"Model: {final_response.output_text}")
+        > else:
+        >     print(f"Model: {response.output_text}")
+        > ```
         
         ***
         
@@ -318,17 +744,17 @@ interactions:
         >
         > Call MiniMax models via Anthropic SDK, supporting streaming output and Interleaved Thinking
         
-        > [card] [OpenAI API Compatible](https://platform.minimax.io/docs/api-reference/text-openai-api.md)
+        > [card] [OpenAI Chat Completions Compatible](https://platform.minimax.io/docs/api-reference/text-openai-api.md)
         >
-        > Call MiniMax models via OpenAI SDK
+        > Call MiniMax models via OpenAI Chat Completions API
         
-        > [card] [Using MiniMax M-series Models in AI Coding Tools](https://platform.minimax.io/docs/m-plan/openclaw.md)
+        > [card] [OpenAI Responses API](https://platform.minimax.io/docs/api-reference/responses-create.md)
         >
-        > Use MiniMax M-series models in Claude Code, Cursor, and other tools
+        > Call MiniMax models via OpenAI Responses API with multi-turn reasoning and tool calling
         
-        > [card] [Chat Model](https://platform.minimax.io/docs/guides/text-chat)
+        > [card] [Using MiniMax M-series Models in AI Coding Tools](https://platform.minimax.io/docs/m-plan/intro.md#supported-products)
         >
-        > M2-her chat model, designed for role-playing and multi-turn dialogue scenarios
+        > Use MiniMax M-series models in MiniMax Code, Codex, OpenCode, and other tools
         
         ***
         
@@ -344,7 +770,7 @@ interactions:
         * [Anthropic SDK Documentation](https://docs.anthropic.com/en/api/client-sdks)
         * [OpenAI SDK Documentation](https://platform.openai.com/docs/libraries)
         * [MiniMax M3.1-Flash](https://www.minimax.io/blog/minimax-m31f)
-  recorded_at: 2026-11-02T07:54:16.241222+00:00
+  recorded_at: 2026-11-25T12:00:00+00:00
 - request:
     method: GET
     uri: https://platform.minimax.io/docs/pricing/overview.md
@@ -358,38 +784,37 @@ interactions:
       host:
       - platform.minimax.io
       user-agent:
-      - python-httpx2/2.2.0
+      - python-httpx2/2.16.2
     body:
       type: none
   response:
     status: 200
     headers:
       alb_receive_time:
-      - "1793606056.453"
+      - "1798110974.591"
       alb_request_id:
-      - b49eabd9dd624e8319b6c8c8989027a15f471714
+      - 54821f6ed28b0c5e4ffba6e1a54733cd57706846
       cache-control:
       - max-age=0, no-cache, no-store
       cf-cache-status:
       - HIT
       cf-ray:
-      - a54191fce9e820ba-IAD
+      - a6ef31574bc8805e-IAD
       connection:
       - keep-alive
+      - Transfer-Encoding
       content-disposition:
       - inline
-      content-length:
-      - "22184"
       content-security-policy:
       - default-src 'none'
       content-type:
       - text/markdown; charset=utf-8
       date:
-      - Mon, 02 Nov 2026 07:54:16 GMT
+      - Thu, 24 Dec 2026 11:16:14 GMT
       expires:
-      - Mon, 02 Nov 2026 07:54:16 GMT
+      - Thu, 24 Dec 2026 11:16:14 GMT
       last-modified:
-      - Sat, 31 Oct 2026 18:09:18 GMT
+      - Wed, 23 Dec 2026 23:40:07 GMT
       link:
       - >-
         </docs/llms.txt>; rel="llms-txt", </docs/llms-full.txt>; rel="llms-full-txt",
@@ -400,10 +825,14 @@ interactions:
       - no-cache
       strict-transport-security:
       - max-age=63072000
+      transfer-encoding:
+      - chunked
       vary:
       - accept-encoding
       x-cache-status:
       - BYPASS
+      x-content-type-options:
+      - nosniff
       x-frame-options:
       - DENY
       x-from:
@@ -413,22 +842,30 @@ interactions:
       x-mint-proxy-version:
       - 1.0.0-prod
       x-mintlify-client-version:
-      - 0.0.4044
+      - 0.0.4614
       x-robots-tag:
       - noindex
       x-served-version:
-      - dpl_6cCEiK8XNNvaLBBkWzcBhdE9QfLC
+      - dpl_8spn9x5FP8TcKvTQnbBTyd4yNRqg
       x-vercel-cache:
       - MISS
       x-vercel-id:
-      - iad1::iad1::jfdzd-1793470158648-9cd05045d0c2
+      - iad1::iad1::khnzk-1798069207668-3ada700e974a
       x-vercel-project-id:
       - prj_qLbcBKz7xH7FMLPokJgiafgACigN
       x-version:
-      - dpl_6cCEiK8XNNvaLBBkWzcBhdE9QfLC
+      - dpl_8spn9x5FP8TcKvTQnbBTyd4yNRqg
     body:
       type: text
       content: |
+        ---
+        agent:
+          instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+          endpoint: https://platform.minimax.io/docs/.well-known/search?q={query}
+          method: GET
+          documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+        ---
+        
         > ## Documentation Index
         > Fetch the complete documentation index at: https://platform.minimax.io/docs/llms.txt
         > Use this file to discover all available pages before exploring further.
@@ -441,9 +878,8 @@ interactions:
         
         [LLM](#models/text)
         [Video](#models/video)
-        [Audio](#models/speech)
         [Image](#models/image)
-        [Music](#models/music)
+        [Audio](#models/speech)
         
         Tool Pricing
         
@@ -453,7 +889,6 @@ interactions:
         Packages
         
         [Audio](#packages/speech)
-        [Video](#packages/video)
         
         Billing Guides
         
@@ -470,9 +905,8 @@ interactions:
         >
         > [LLM](#models/text)
         > [Video](#models/video)
-        > [Audio](#models/speech)
         > [Image](#models/image)
-        > [Music](#models/music)
+        > [Audio](#models/speech)
         >
         > Tool Pricing
         >
@@ -482,7 +916,6 @@ interactions:
         > Packages
         >
         > [Audio](#packages/speech)
-        > [Video](#packages/video)
         >
         > Billing Guides
         >
@@ -491,38 +924,61 @@ interactions:
         > [Package Usage Rules](#guides/packages)
         > [FAQ](#guides/faq)
         
-        Explore MiniMax model and tool pricing, choose an Audio or Video Package, or learn about billing.
+        Explore MiniMax model and tool pricing, choose an Audio Package, or learn about billing.
         
         ## LLM
         
         [Recharge Now](https://platform.minimax.io/user-center/payment/balance)
         
+        ### Official Models
+        
         | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
         | :- | :-: | :-: | :-: |
+        | **MiniMax-M4** | \$0.80 | \$3.10 | \$0.05 |
+        | **MiniMax-M4-Highspeed** | \$1.60 | \$6.20 | \$0.10 |
+        | **MiniMax-M4** US Hosting (by partners) | \$1.20 | \$4.65 | \$0.075 |
+        | **MiniMax-M4-Highspeed** US Hosting (by partners) | \$2.40 | \$9.30 | \$0.15 |
         | **MiniMax-M3.1-Flash** | \$0.15 | \$0.60 | \$0.015 |
-        
-        > [tab] Standard
-        >
-        > | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
-        > | :- | :-: | :-: | :-: |
-        > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~\$0.60~~ \$0.30 | ~~\$2.40~~ \$1.20 | ~~\$0.12~~ \$0.06 |
-        > | **MiniMax-M3** > 512k input tokens\* Permanent 50% off | ~~\$1.20~~ \$0.60 | ~~\$4.80~~ \$2.40 | ~~\$0.24~~ \$0.12 |
-        
-        > [tab] Priority\*
-        >
-        > | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
-        > | :- | :-: | :-: | :-: |
-        > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~\$0.90~~ \$0.45 | ~~\$3.60~~ \$1.80 | ~~\$0.18~~ \$0.09 |
-        > | **MiniMax-M3** > 512k input tokens Permanent 50% off | ~~\$1.80~~ \$0.90 | ~~\$7.20~~ \$3.60 | ~~\$0.36~~ \$0.18 |
-        >
-        > \* Priority provides priority admission for faster response times and improved request reliability. Set `service_tier` to `priority` to enable it. Pricing is 1.5x standard.
         
         > [!NOTE]
         >
-        > Note:
+        > <ol>
+        >   <li>The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption</li>
+        >   <li>Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens</li>
+        >   <li>**US Hosting (by partners)**: Dedicated U.S.-based inference endpoint (`api-us.minimax.io`, pay-as-you-go only). [View details](https://platform.minimax.io/docs/guides/models-intro.md).</li>
+        > </ol>
+        
+        ### Third-Party Models
+        
+        | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
+        | :- | :-: | :-: | :-: |
+        | **DeepSeek-Flash** (Peak) | \$0.30 | \$1.20 | \$0.006 |
+        | **DeepSeek-Flash** (Off-peak) | \$0.15 | \$0.60 | \$0.003 |
+        
+        > [!NOTE]
         >
-        > 1. The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption
-        > 2. Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
+        > <ol>
+        >   <li>Current model version: `DeepSeek-V4.1-Flash-1214`</li>
+        >   <li>`DeepSeek-Flash` follows DeepSeek's official peak/off-peak schedule: Peak is 01:00–04:00 and 06:00–10:00 UTC Monday through Friday (excluding Chinese public holidays), and all other hours, weekends, and Chinese public holidays are Off-peak (50% off).</li>
+        > </ol>
+        
+        > [accordion] Legacy Models
+        >
+        > > [tab] Standard
+        > >
+        > > | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
+        > > | :- | :-: | :-: | :-: |
+        > > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~\$0.60~~ \$0.30 | ~~\$2.40~~ \$1.20 | ~~\$0.12~~ \$0.06 |
+        > > | **MiniMax-M3** > 512k input tokens\* Permanent 50% off | ~~\$1.20~~ \$0.60 | ~~\$4.80~~ \$2.40 | ~~\$0.24~~ \$0.12 |
+        >
+        > > [tab] Priority\*
+        > >
+        > > | **Model** | **Input** \$ / M tokens | **Output** \$ / M tokens | **Prompt caching Read** \$ / M tokens |
+        > > | :- | :-: | :-: | :-: |
+        > > | **MiniMax-M3** ≤ 512k input tokens Permanent 50% off | ~~\$0.90~~ \$0.45 | ~~\$3.60~~ \$1.80 | ~~\$0.18~~ \$0.09 |
+        > > | **MiniMax-M3** > 512k input tokens Permanent 50% off | ~~\$1.80~~ \$0.90 | ~~\$7.20~~ \$3.60 | ~~\$0.36~~ \$0.18 |
+        > >
+        > > \* Priority provides priority admission for faster response times and improved request reliability. Set `service_tier` to `priority` to enable it. Pricing is 1.5x standard.
         
         ## Video
         
@@ -647,36 +1103,151 @@ interactions:
             <tr>
               <th>Model</th>
               <th>Output Resolution</th>
+              <th>Task Type</th>
               <th>Output Video\
               per second</th>
               <th>Input Video\
               per second</th>
               <th>Input Image\
-              per image\
-              beyond free quota</th>
+              per image</th>
             </tr>
           </thead>
         
           <tbody>
             <tr>
-              <td rowSpan="2">**MiniMax-H3-Max**\
-              Supports image, video, and audio references, for multi-asset video creation.</td>
+              <td rowSpan="3">**MiniMax-H3-Max**\
+              Provider: fal</td>
+              <td>1080P</td>
+              <td>All</td>
+              <td>\$0.16</td>
+              <td>\$0.143</td>
+              <td rowSpan="3">\$0.074\
+              first 2 free</td>
+            </tr>
+        
+            <tr>
               <td>768P</td>
+              <td>All</td>
               <td>\$0.08</td>
               <td>\$0.143</td>
-              <td>\$0.074</td>
             </tr>
         
             <tr>
               <td>480P</td>
+              <td>All</td>
               <td>\$0.05</td>
               <td>\$0.0553</td>
-              <td>\$0.074</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="6">**MiniMax-H3-Max-Turbo**\
+              Provider: fal</td>
+              <td rowSpan="2">1080P</td>
+              <td>t2v / i2v</td>
+              <td>\$0.08</td>
+              <td>—</td>
+              <td rowSpan="6">\$0.06\
+              first 2 free</td>
+            </tr>
+        
+            <tr>
+              <td>reference</td>
+              <td>\$0.08</td>
+              <td>\$0.12</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="2">768P</td>
+              <td>t2v / i2v</td>
+              <td>\$0.04</td>
+              <td>—</td>
+            </tr>
+        
+            <tr>
+              <td>reference</td>
+              <td>\$0.08</td>
+              <td>\$0.12</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="2">480P</td>
+              <td>t2v / i2v</td>
+              <td>\$0.025</td>
+              <td>—</td>
+            </tr>
+        
+            <tr>
+              <td>reference</td>
+              <td>\$0.05</td>
+              <td>\$0.04</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="4">**MiniMax-H3-MG**\
+              Provider: MachGen</td>
+              <td rowSpan="2">2K</td>
+              <td>t2v / i2v</td>
+              <td>\$0.10</td>
+              <td>—</td>
+              <td rowSpan="4">Free</td>
+            </tr>
+        
+            <tr>
+              <td>reference</td>
+              <td>\$0.12</td>
+              <td>\$0.12</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="2">768P</td>
+              <td>t2v / i2v</td>
+              <td>\$0.04</td>
+              <td>—</td>
+            </tr>
+        
+            <tr>
+              <td>reference</td>
+              <td>\$0.06</td>
+              <td>\$0.06</td>
+            </tr>
+        
+            <tr>
+              <td rowSpan="2">**MiniMax-H3-NC**\
+              Provider: Nunchux AI</td>
+              <td>768P</td>
+              <td>All</td>
+              <td>\$0.03</td>
+              <td>\$0.03</td>
+              <td>\$0.015\
+              first 5 free</td>
+            </tr>
+        
+            <tr>
+              <td>480P</td>
+              <td>All</td>
+              <td>\$0.022</td>
+              <td>\$0.022</td>
+              <td>\$0.011\
+              first 5 free</td>
+            </tr>
+        
+            <tr>
+              <td>**MiniMax-H3-RH**\
+              Provider: RunningHub</td>
+              <td>480P</td>
+              <td>All</td>
+              <td>\$0.038</td>
+              <td>\$0.038</td>
+              <td>\$0.04\
+              first 5 free</td>
             </tr>
           </tbody>
         </table>
         
-        * **MiniMax-H3-Max**: The first **2 images** per task are free; additional images are billed per image. Input video is billed by duration at the output resolution. Audio input is free.
+        * **Image input**: The free quota applies per task; additional images are billed per image.
+        * **Video input**: Applies to reference tasks only. Billed by input duration at the output resolution of the selected model.
+        * **Audio input**: Free for all extended models.
+        * **MiniMax-H3-RH**: Request with `model=MiniMax-H3` and `resolution=480P`; there is no separate model name.
         
         > [accordion] View extended model task types
         >
@@ -694,6 +1265,38 @@ interactions:
         >   <tbody>
         >     <tr>
         >       <td>MiniMax-H3-Max</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Image, video, audio</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>MiniMax-H3-Max-Turbo</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Image, video, audio</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>MiniMax-H3-MG</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Image, video, audio</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>MiniMax-H3-NC</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Supported</td>
+        >       <td>Image, video, audio</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>MiniMax-H3-RH</td>
         >       <td>Supported</td>
         >       <td>Supported</td>
         >       <td>Supported</td>
@@ -734,69 +1337,271 @@ interactions:
         > | MiniMax-Hailuo-02 | \$0.49 per 1080P, 6s video |
         > | MiniMax-Hailuo-02 | \$0.10 per 512P, 6s video |
         > | MiniMax-Hailuo-02 | \$0.15 per 512P, 10s video |
-        
-        ## Audio
-        
-        [Recharge Now](https://platform.minimax.io/user-center/payment/balance)
-        
-        **Automatic Speech Recognition (ASR)**
-        
-        | **API** | **Endpoint** | **Description** | **Price** |
-        | :- | :- | :- | :- |
-        | Speech Recognition | Speech-to-Text | Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export. | \$0.38 / hour |
-        
-        **Text-to-Speech (TTS)**
-        
-        | **API** | **Model** | **Description** | **Price** |
-        | :- | :- | :- | :- |
-        | **T2A** (Sync) | speech-2.8-hd | Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio. | \$100 / M characters |
-        | **T2A** (Sync) | speech-2.8-turbo | Same capabilities as hd, optimized for speed and cost. | \$60 / M characters |
-        | **T2A Async** | speech-2.8-hd | Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously. | \$100 / M characters |
-        | **T2A Async** | speech-2.8-turbo | Same capabilities as hd, optimized for speed and cost. | \$60 / M characters |
-        
-        **Voice Management**
-        
-        | **API** | **Description** | **Price** | **Notes** |
-        | :- | :- | :- | :- |
-        | **Voice Design** | Generate a voice (voice\_id) from a natural-language description; usable in both sync and async T2A endpoints. | \$3 per voice | Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at \$60 / M characters. |
-        | **Rapid Voice Cloning** | LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio. | \$1.5 per voice | Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model's rate. |
-        
-        > [accordion] Legacy Models
-        >
-        > | API | Model | Price |
-        > | :- | :- | :- |
-        > | **T2A** | speech-2.6-turbo / speech-02-turbo | \$60/M characters |
-        > | **T2A** | speech-2.6-hd / speech-02-hd | \$100/M characters |
+        > | T2V-01 / T2V-01-Director | \$0.43 per 720P, 6s video |
+        > | I2V-01 / I2V-01-live / I2V-01-Director | \$0.43 per 720P, 6s video |
+        > | S2V-01 | \$0.65 per 720P, 6s video |
         
         ## Image
         
         [Recharge Now](https://platform.minimax.io/user-center/payment/balance)
         
-        | Model | Price |
-        | :- | :- |
-        | image-01 | \$0.0035 per image |
+        > [!WARNING]
+        >
+        > **Limited-Time Offer: 50% Off 4K Image Generation:** Enjoy 50% off the total request cost for MiniMax-H3-Image and MiniMax-H3-Image-Highspeed when the final delivered image has at least 16,600,000 pixels (width × height).
         
-        ## Music
+        ### Image Generation
+        
+        | **Model** | **Input Text** \$ / M tokens | **Input Image** \$ / M tokens | **Output Image** \$ / M tokens |
+        | :- | :-: | :-: | :-: |
+        | **MiniMax-H3-Image** Standard | \$2.30 | \$1.50 | \$3.80 |
+        | **MiniMax-H3-Image-Highspeed** Highspeed | \$2.30 | \$3.00 | \$7.60 |
+        
+        ### Example cost per generated image
+        
+        > [tab] Standard
+        >
+        > Model: **MiniMax-H3-Image**
+        >
+        > <table>
+        >   <thead>
+        >     <tr>
+        >       <th>Task</th>
+        >       <th>Input image\
+        >       (each)</th>
+        >       <th>Output image</th>
+        >       <th>Example total cost\
+        >       \$ / image</th>
+        >     </tr>
+        >   </thead>
+        >
+        >   <tbody>
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.02179</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.02333</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.06879~~ **\$0.03439**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.02654</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.02658</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.07312~~ **\$0.03656**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.03563</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.04177</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.07914~~ **\$0.03957**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >   </tbody>
+        > </table>
+        
+        > [tab] Highspeed
+        >
+        > Model: **MiniMax-H3-Image-Highspeed**
+        >
+        > <table>
+        >   <thead>
+        >     <tr>
+        >       <th>Task</th>
+        >       <th>Input image\
+        >       (each)</th>
+        >       <th>Output image</th>
+        >       <th>Example total cost\
+        >       \$ / image</th>
+        >     </tr>
+        >   </thead>
+        >
+        >   <tbody>
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.03529</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.03622</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Text-to-image</td>
+        >       <td>None</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.13001~~ **\$0.06501**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.04525</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.04576</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (1 reference image)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.13673~~ **\$0.06837**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>\$0.06037</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>2K (2048 × 2048)</td>
+        >       <td>\$0.06069</td>
+        >     </tr>
+        >
+        >     <tr>
+        >       <td>Image editing (3 reference images)</td>
+        >       <td>1K (1024 × 1024)</td>
+        >       <td>4K (4096 × 4096)</td>
+        >
+        >       <td>
+        >         ~~\$0.15407~~ **\$0.07703**\\
+        >
+        >         Limited-time 50% off
+        >       </td>
+        >     </tr>
+        >   </tbody>
+        > </table>
         
         > [!NOTE]
         >
-        > Starting August 20, 2026, the paid APIs (Music Generation and Lyrics Generation) will no longer be available to new users; existing paying users can continue to use the current API services. The free music generation APIs (Music-3.0-free, Music-2.6-free, music-cover-free) will be discontinued.
-        >
-        > To experience or use music generation capabilities, please visit [MiniMax Audio](https://www.minimax.io/audio), or use the open-source [MiniMax Music 3 model on Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-Music3).
+        > The amounts above are illustrative estimates for generating a single image; even with the same input and output resolutions, actual costs may vary depending on the number of text input tokens in each request. Text input tokens include those generated by prompt enhancement.
         
-        | Model | Description | Price |
-        | :- | :- | :-: |
-        | Music-3.0 (Discontinued) | RPM = 120, contact sales to increase | \$0.15/up-to-5 minutes music |
-        | Music-2.6 (Discontinued) | RPM = 120, contact sales to increase | \$0.15/up-to-5 minutes music |
-        | Lyrics Generation (Discontinued) | Lyrics generation/editing | \$0.01/per song |
+        ### H3-Image-Context-IR (Prompt Enhancement)
+        
+        | **Model / API** | **Input** \$ / M tokens |
+        | :- | :-: |
+        | H3-Image-Context-IR | \$2.30 |
         
         > [accordion] Legacy Models
         >
-        > | Model | Description | Price |
-        > | :- | :- | :-: |
-        > | Music-2.5+ (Discontinued) | Instrumental unlocked, break through style boundaries | \$0.15/up-to-5 minutes music |
-        > | Music-2.5 (Discontinued) | Direct the detail, define the real | \$0.15/up-to-5 minutes music |
-        > | Music-2.0 (Discontinued) | Enhanced musical expression | \$0.03/up-to-5 minutes music |
+        > | Model | Price |
+        > | :- | :- |
+        > | image-01 image-01-live | \$0.0035 per image |
+        
+        ## Audio
+        
+        [Recharge Now](https://platform.minimax.io/user-center/payment/balance)
+        
+        ### Automatic Speech Recognition
+        
+        | **API** | **Model** | **Price** |
+        | :- | :- | :- |
+        | Speech to Text | asr-1.0 | \$0.38 / hour |
+        
+        ### Text to Speech
+        
+        | **API** | **Model** | **Price** |
+        | :- | :- | :- |
+        | Synchronous Text to Speech | speech-2.8-hd | \$100 / M characters |
+        | Synchronous Text to Speech | speech-2.8-turbo | \$60 / M characters |
+        | Async Text to Speech | speech-2.8-hd | \$100 / M characters |
+        | Async Text to Speech | speech-2.8-turbo | \$60 / M characters |
+        
+        ### Voice Management
+        
+        | **API** | **Voice Price** | **Preview Price** | **Notes** |
+        | :- | :- | :- | :- |
+        | **Voice Design** | \$3 / voice | \$30 / M characters | Voice is charged on first use in [Text to Speech](#models/speech/tts); preview text is charged at creation. |
+        | **Voice Cloning** | \$1.5 / voice | Selected model's rate | Voice is charged on first use in [Text to Speech](#models/speech/tts); optional preview text is charged at cloning. |
+        
+        > [accordion] Legacy Models
+        >
+        > | **API** | **Model** | **Price** |
+        > | :- | :- | :- |
+        > | Synchronous Text to Speech | speech-2.6-hd / speech-02-hd / speech-01-hd | \$100 / M characters |
+        > | Synchronous Text to Speech | speech-2.6-turbo / speech-02-turbo / speech-01-turbo | \$60 / M characters |
+        > | Async Text to Speech | speech-2.6-hd / speech-02-hd / speech-01-hd | \$100 / M characters |
+        > | Async Text to Speech | speech-2.6-turbo / speech-02-turbo / speech-01-turbo | \$60 / M characters |
         
         ## MCP
         
@@ -808,8 +1613,6 @@ interactions:
         
         When API-vlm is called through M Plan, usage deducts from the included M Plan quota according to its pay-as-you-go price. If the included quota is exhausted and purchased Credits are available, additional usage can be automatically covered by purchased Credits.
         
-        🔔 **Pricing Update Notice** — Effective July 22, 2026, the API-vlm price will be adjusted to \$0.01 per call. Accordingly, the token quota deducted per API-vlm call under M Plan subscriptions will decrease, allowing the same plan to support more calls. API endpoints and model capabilities remain unchanged — no code changes required.
-        
         ## Server Tools&#x20;
         
         [Recharge Now](https://platform.minimax.io/user-center/payment/balance)
@@ -820,7 +1623,7 @@ interactions:
         
         ## Audio
         
-        [Purchase Now](https://platform.minimax.io/subscribe/audio-subscription)
+        [Purchase Now](https://platform.minimax.io/console/resource-packs/buy/audio)
         
         | Category | Starter | Standard | Pro | Scale | Business | Customer Pricing |
         | :- | :- | :- | :- | :- | :- | :- |
@@ -828,59 +1631,32 @@ interactions:
         | **3-month Subscription** (10% off) | \$13.5 | \$81 | \$267 | \$672 | \$2,697 | / |
         | **Yearly Subscription** (20% off) | \$48 | \$288 | \$950 | \$2,390 | \$9,590 | / |
         | **Audio points per month** | 100,000 | 300,000 | 1,100,000 | 3,300,000 | 20,000,000 | As many audio points as you need |
-        | **Functions** | • Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models | • Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models | • Voice slots: 250 • RPM: 200  • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models | • Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models | • Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models | • Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees |
+        | **Functions** | • Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models | • Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models | • Voice slots: 250 • RPM: 200  • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models | • Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models | • Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models | • Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees |
         
-        ## Video
-        
-        [Purchase Now](https://platform.minimax.io/subscribe/subscription)
-        
-        Video packages support Hailuo video models. MiniMax H3 is not supported yet
-        
-        Need H3? Use the&#x20;
-        [pay-as-you-go API](https://platform.minimax.io/docs/pricing/overview.md#models/video), or contact sales for a custom plan.
-        
-        | Package Category | Standard (SAVE 5%) | Pro (SAVE 10%) | Scale  (SAVE 15%) | Business (SAVE 20%) | Custom Pricing |
-        | :- | :- | :- | :- | :- | :- |
-        | **Discounted Price** | \$1,000 | \$2,500 | \$4,500 | \$6,000 | - |
-        | **Valid** | 1 month | 1 month | 1 month | 1 month | - |
-        | **Total video points** | 3,760 video points | 9,920 video points | 18,900 video points | 26,780 video points | As many video points as you need |
-        | **Functions** | • Supports Video Generation API • RPM: 20 | • Supports Video Generation API • RPM: 30 | • Supports Video Generation API • RPM: 40 | • Supports Video Generation API • RPM: 50 | • Unlimited RPM/TPM  • Priority access to model updates  • Exclusive security and stability guarantees |
-        
-        Tips
-        
-        1. The deduction times for generating videos differ depending on the model:
-           * For model \[MiniMax-Hailuo-2.3-Fast], generating a single 768p,6s video will deduct 0.7 video points
-           * For model \[MiniMax-Hailuo-2.3-Fast], generating a single 768p,10s video will deduct 1.1 video points
-           * For model \[MiniMax-Hailuo-2.3-Fast], generating a single 1080p,6s video will deduct 1.3 video points
-           * For model \[MiniMax-Hailuo-2.3] \[MiniMax-Hailuo-02], generating a single 768p,6s video will deduct 1 video point
-           * For model \[MiniMax-Hailuo-2.3] \[MiniMax-Hailuo-02], generating a single 768p,10s video will deduct 2 video points
-           * For model \[MiniMax-Hailuo-2.3] \[MiniMax-Hailuo-02], generating a single 1080p,6s video will deduct 2 video points
-           * For model \[MiniMax-Hailuo-02], generating a single 512p,6s video will deduct 0.3 video points
-           * For model \[MiniMax-Hailuo-02], generating a single 512p,10s video will deduct 0.5 video points
-        
-        2. Video generation failures or videos that trigger security review will not result in a deduction.
-        
-        3. Resource pack remaining quantity is not inherited; it will automatically reset to zero when expired.
+        > [!NOTE]
+        >
+        > * **Point conversion**: **HD models** (`speech-2.8-hd`, `speech-2.6-hd`, `speech-02-hd`, `speech-01-hd`) consume **1 audio point per billable character**; **Turbo models** (`speech-2.8-turbo`, `speech-2.6-turbo`, `speech-02-turbo`, `speech-01-turbo`) consume **0.6 audio points per billable character** (rounded down to whole points per request). Each Chinese character counts as 2 billable characters; other characters (letters, digits, punctuation, spaces, line breaks) count as 1 character each.
+        > * **Monthly cycle & expiration**: Audio points are granted per monthly billing cycle (including 3-month and yearly subscriptions). **Unused audio points expire at the end of each monthly cycle and do not roll over.**
         
         ## Payment Methods
         
-        MiniMax offers pay-as-you-go billing, Audio and Video Packages. Choose a billing option based on the models you use, how much you expect to use them, and for how long.
+        MiniMax offers pay-as-you-go billing and Audio Packages. Choose a billing option based on the models you use, how much you expect to use them, and for how long.
         
         ### Compare Billing Options
         
-        | Feature | Pay-as-you-go | Packages |
+        | Feature | Pay-as-you-go | Audio Packages |
         | - | - | - |
-        | Use cases | Use any MiniMax model or tool and pay for what you use, with the flexibility to support a wide range of business needs and API workloads. | For speech or video workloads where you expect to make good use of the included points. |
-        | How you pay | Add funds to your account and pay for what you use | Purchase an Audio or Video Package |
-        | Coverage | All MiniMax models and tools | All speech models; Hailuo video models |
-        | Billing units | Varies by model, configuration, and type of usage | Audio points per month; video points |
-        | Get started | [Recharge Now](https://platform.minimax.io/user-center/payment/balance) | [View Audio](#packages/speech) · [View Video](#packages/video) |
+        | Use cases | Use any MiniMax model or tool and pay for what you use, with the flexibility to support a wide range of business needs and API workloads. | For speech workloads where you expect to use the included audio points. |
+        | How you pay | Add funds to your account and pay for what you use | Purchase an Audio Package |
+        | Coverage | All MiniMax models and tools | All HD and Turbo speech models |
+        | Billing units | Varies by model, configuration, and type of usage | Audio points per month |
+        | Get started | [Recharge Now](https://platform.minimax.io/user-center/payment/balance) | [View Audio Packages](#packages/speech) |
         
         ### Before You Buy
         
-        Check the supported models, included points, and how long the package lasts. Audio packages support all speech models. Video Packages support Hailuo Video models; MiniMax H3 is not yet supported.
+        Check the supported models, included points, and how long the package lasts. Audio Packages support all HD and Turbo speech models.
         
-        [View Audio](#packages/speech) · [View Video](#packages/video) · [View Usage Rules](#guides/packages)
+        [View Audio Packages](#packages/speech) · [View Usage Rules](#guides/packages)
         
         ## Pay-as-you-go Billing
         
@@ -898,35 +1674,36 @@ interactions:
         >
         > For each billing item, multiply actual usage by the applicable unit price. First, convert usage to the unit listed in the pricing table. For example, if a price is listed per million tokens, divide the token count by 1,000,000 before multiplying by the price. If a request includes multiple billing items, add their costs together.
         
-        See Model Pricing and Tool Pricing for individual rates. Audio and Video Packages are also available for supported models. To compare these options, see [Payment Methods](#guides/compare).
+        See Model Pricing and Tool Pricing for individual rates. Audio Packages are also available for speech models. To compare these options, see [Payment Methods](#guides/compare).
         
         ## Package Usage Rules
         
-        Audio and Video Packages include points for use with supported models and APIs. Before purchasing, check which models are supported, how many points are included, and how long the package lasts.
+        Audio Packages include points for use with supported speech models and APIs. Before purchasing, check which models are supported, how many points are included, and how long the package lasts.
         
         ### Coverage
         
-        | Feature | Audio | Video |
-        | - | - | - |
-        | Supported models | All speech models | Hailuo video models; MiniMax H3 is not supported yet |
-        | Supported APIs | T2A v2 and T2A large v2 | Video Generation API |
-        | Included points | Audio points per month | Video points |
-        | Package duration | 1 month, 3 months (10% off), or 1 year (20% off) | 1 month for all four standard packages |
-        | Plan details | [Audio](#packages/speech) | [Video](#packages/video) |
+        | Feature | Audio Packages |
+        | - | - |
+        | Supported models | All speech models (HD and Turbo series) |
+        | Supported APIs | T2A v2 (Sync) and T2A Async v2 |
+        | Included points | Audio points granted per monthly cycle |
+        | Package duration | 1 month, 3 months (10% off), or 1 year (20% off) |
+        | Rollover & expiration | Unused points expire at the end of each monthly cycle and do not roll over |
+        | Plan details | [Audio Packages](#packages/speech) |
         
         ### How Points Are Used
         
-        * **Audio points:** Starter, Standard, Pro, Scale, and Business each include a monthly allowance of audio points. The allowance varies by plan. See the [Audio package pricing table](#packages/speech) for included points, voice slots, and rate limits.
-        * **Video points:** Points used depend on the model, resolution, and video duration. One point does not equal one video. See the [video point deduction rules](#packages/video/package-rules).
-        * **Failed video tasks:** No points are deducted when video generation fails or a video triggers a security review.
+        * **HD models** (`speech-2.8-hd`, `speech-2.6-hd`, `speech-02-hd`, `speech-01-hd`): **1 audio point per billable character**.
+        * **Turbo models** (`speech-2.8-turbo`, `speech-2.6-turbo`, `speech-02-turbo`, `speech-01-turbo`): **0.6 audio points per billable character** (rounded down to an integer number of points per request).
+        * **Character counting**: Each Chinese character counts as 2 billable characters; Latin/Greek letters, digits, punctuation, symbols, spaces, and line breaks count as 1 billable character each.
         
-        ### Expiration and Usage Limits
+        ### Package Terms and Rollover Rules
         
-        Unused video points expire with the package and do not roll over. Your video point balance resets to zero when the package expires. For Audio packages, see the pricing table for available terms, monthly audio points, and plan features. Rate limits and other included features are listed in the relevant pricing tables.
+        Starter, Standard, Pro, Scale, and Business plans grant their monthly audio point allowance at the start of each monthly cycle (for 1-month, 3-month, and yearly subscriptions alike). **Unused audio points do not carry over to the next month and are reset at the end of each monthly cycle.** See the [Audio package pricing table](#packages/speech) for monthly allowances, voice slots, and RPM limits.
         
         ## FAQ
         
-        Find answers to common questions about pay-as-you-go billing, Audio and Video Packages. See the relevant pricing tables for exact prices and included features.
+        Find answers to common questions about pay-as-you-go billing and Audio Packages. See the relevant pricing tables for exact prices and included features.
         
         ### Billing and Usage
         
@@ -938,15 +1715,28 @@ interactions:
         >
         > H3 video output and input media are billed separately. Images beyond the free allowance incur an additional charge. Input video is billed based on its duration and the output resolution. If you regenerate a video, the input media from the original task is billed again. See the video pricing tables for the applicable rates.
         
-        > [accordion] How do I add funds to my account?
+        > [accordion] How do I add funds and check usage and charges?
         >
-        > Visit the [Recharge page](https://platform.minimax.io/user-center/payment/balance) to add funds to your account for pay-as-you-go API usage.
+        > Visit the [Recharge page](https://platform.minimax.io/user-center/payment/balance) to add funds to your account for pay-as-you-go API usage. View usage and charges on the [API Usage page](https://platform.minimax.io/console/consumption-detail).
         
-        > [accordion] Which models can I use with packages?
+        > [accordion] Which models can I use with Audio Packages, and do unused points roll over?
         >
-        > You can use Audio Packages with all speech models via the T2A v2 and T2A large v2 APIs. Video Packages support Hailuo video models, but do not currently support MiniMax H3. Before you buy, check the supported models, included points, and plan duration. For details, see [Package Usage Rules](#guides/packages).
+        > You can use Audio Packages with all HD and Turbo speech models via the T2A v2 and T2A Async v2 APIs (HD models consume 1 audio point per character; Turbo models consume 0.6 audio points per character). Monthly audio points are issued per monthly cycle, and unused points expire at the end of each monthly cycle without rolling over. For details, see [Package Usage Rules](#guides/packages).
         
-        > [accordion] What happens to unused video points when my package expires?
+        > [accordion] About Music Models
         >
-        > Any unused video points expire when your package ends, and your video point balance resets to zero. Each of the four standard video packages is valid for one month.
-  recorded_at: 2026-11-02T07:54:16.579494+00:00
+        > As of August 20, 2026, the music generation and lyrics generation APIs are no longer available to new users. Existing paying users can continue using these APIs.
+        >
+        > To generate music, visit [**MiniMax Audio**](https://www.minimax.io/audio) or try the open-source **MiniMax Music 3** model on [**Hugging Face**](https://huggingface.co/MiniMaxAI/MiniMax-Music3) or [**ModelScope**](https://modelscope.cn/models/MiniMax/MiniMax-Music3).
+        >
+        > The following rates apply to existing paying users.
+        >
+        > | **Model** | **Price** |
+        > | :- | :-: |
+        > | Music-3.0 | \$0.15 per track (up to 5 minutes) |
+        > | Music-2.6 | \$0.15 per track (up to 5 minutes) |
+        > | Lyrics Generation | \$0.01 per song |
+        > | Music-2.5+ (Retired) | \$0.15 per track (up to 5 minutes) |
+        > | Music-2.5 (Retired) | \$0.15 per track (up to 5 minutes) |
+        > | Music-2.0 (Retired) | \$0.03 per track (up to 5 minutes) |
+  recorded_at: 2026-11-25T12:00:00+00:00
