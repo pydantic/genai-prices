@@ -4844,7 +4844,7 @@ def test_gemini_2_5_flash_audio_rates_drop_on_2026_12_01(
                 output_tokens=1_000_000,
             ),
             datetime(2026, 12, 1, tzinfo=UTC),
-            Decimal('1.57'),
+            Decimal('1.565'),
         ),
     ],
 )

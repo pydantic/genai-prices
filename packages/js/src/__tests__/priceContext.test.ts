@@ -67,6 +67,11 @@ it.each([
 it.each([
   ['openai', 'o3', '2026-10-14', 4.875],
   ['anthropic', 'claude-sonnet-5', '2026-10-14', 5.775],
+  ['google', 'gemini-3.5-flash', '2026-05-19', 5.08125],
+  ['google', 'gemini-3.5-flash-lite', '2026-11-02', 1.3675],
+  ['google', 'gemini-3.5-flash-lite', '2026-11-03', 1.36625],
+  ['google', 'gemini-3.7-flash', '2026-12-31', 2.165625],
+  ['google', 'gemini-3.7-flash', '2027-01-01', 4.33125],
   ['google', 'gemini-4-argon', '2026-10-14', 5.7625],
   ['google', 'gemini-4-argon', '2026-12-01', 11.525],
   ['google', 'gemini-4-carbon', '2026-11-16', 5.7625],
@@ -197,6 +202,76 @@ it.each([
       timestamp: new Date(`${date}T00:00:00Z`),
     })?.total_price
   ).toBeCloseTo(total, 12)
+})
+
+it.each([
+  ['gemini-2.5-flash', '2026-03-31', 2.9495, 2.9495],
+  ['gemini-2.5-flash', '2026-04-01', 1.482, 5.3091],
+  ['gemini-2.5-flash', '2026-11-30', 1.482, 5.3091],
+  ['gemini-2.5-flash', '2026-12-01', 1.3675, 4.9175],
+  ['gemini-2.5-flash-lite', '2026-03-31', 0.5395, 0.5395],
+  ['gemini-2.5-flash-lite', '2026-04-01', 0.272, 0.9711],
+  ['gemini-2.5-pro', '2026-03-31', 16.9375, 16.9375],
+  ['gemini-2.5-pro', '2026-04-01', 8.5, 30.4875],
+  ['gemini-2.5-pro', '2026-11-30', 8.5, 30.4875],
+  ['gemini-2.5-pro', '2026-12-01', 2.165625, 7.79625],
+  ['gemini-2.5-pro', '2026-12-31', 2.165625, 7.79625],
+  ['gemini-2.5-pro', '2027-01-01', 4.33125, 15.5925],
+  ['gemini-3-flash-preview', '2026-03-31', 3.5425, 3.5425],
+  ['gemini-3-flash-preview', '2026-04-01', 1.78, 6.3765],
+  ['gemini-3.1-flash-lite', '2026-03-31', 1.77125, 1.77125],
+  ['gemini-3.1-flash-lite', '2026-04-01', 0.885625, 3.18825],
+  ['gemini-3.1-pro-preview', '2026-03-31', 21.1, 21.1],
+  ['gemini-3.1-pro-preview', '2026-04-01', 10.6, 37.98],
+  ['gemini-3.5-flash', '2026-05-19', 5.0825, 18.2925],
+  ['gemini-3.5-flash-lite', '2026-07-21', 1.3675, 4.9175],
+  ['gemini-3.6-flash', '2026-08-12', 4.33125, 15.5925],
+  ['gemini-3.6-flash', '2026-08-13', 2.165625, 7.79625],
+  ['gemini-3.6-flash', '2026-12-31', 2.165625, 7.79625],
+  ['gemini-3.6-flash', '2027-01-01', 4.33125, 15.5925],
+  ['gemini-3.7-flash', '2026-12-31', 2.165625, 7.79625],
+  ['gemini-3.7-flash', '2027-01-01', 4.33125, 15.5925],
+  ['gemini-3.8-flash', '2026-12-31', 2.165625, 7.79625],
+  ['gemini-3.8-flash', '2027-01-01', 4.33125, 15.5925],
+] as const)('prices Google %s Flex and Priority on %s', (model, date, flex, priority) => {
+  for (const [tier, total] of [
+    ['flex', flex],
+    ['priority', priority],
+  ] as const) {
+    expect(
+      calcPrice(
+        {
+          cache_audio_read_tokens: 100_000,
+          cache_read_tokens: 250_000,
+          input_audio_tokens: 400_000,
+          input_tokens: 1_000_000,
+          output_tokens: 1_000_000,
+        },
+        model,
+        { priceContext: { service_tier: tier }, providerId: 'google', timestamp: new Date(`${date}T00:00:00Z`) }
+      )?.total_price,
+      tier
+    ).toBeCloseTo(total, 12)
+  }
+})
+
+it.each([
+  ['gemini-2.5-pro', 0.6, 2.14875],
+  ['gemini-3.1-pro-preview', 0.76, 2.718],
+] as const)('prices Google %s Flex and Priority up to 200K input tokens', (model, flex, priority) => {
+  for (const [tier, total] of [
+    ['flex', flex],
+    ['priority', priority],
+  ] as const) {
+    expect(
+      calcPrice({ cache_read_tokens: 50_000, input_tokens: 200_000, output_tokens: 100_000 }, model, {
+        priceContext: { service_tier: tier },
+        providerId: 'google',
+        timestamp: new Date('2026-11-30T00:00:00Z'),
+      })?.total_price,
+      tier
+    ).toBeCloseTo(total, 12)
+  }
 })
 
 it.each([
