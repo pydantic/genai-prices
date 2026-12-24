@@ -5884,7 +5884,7 @@ providers: list[Provider] = [
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('1.5')
+                            input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('1.5')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 17)),
                     ),
@@ -7257,7 +7257,7 @@ providers: list[Provider] = [
                 id='gemini-4-carbon',
                 match=ClauseEquals(equals='gemini-4-carbon'),
                 name='Gemini 4 Carbon',
-                price_comments="Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. That rate isn't scheduled here because the importer compares the page with the last price entry, so a future-dated entry would be overridden; the importer will date it when the page changes. Copilot does not charge for cache writes on the Gemini models.",
+                price_comments='Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. Copilot does not charge for cache writes on the Gemini models.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -7265,7 +7265,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
                         prices=ModelPrice(
                             input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')
                         ),

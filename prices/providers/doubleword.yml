@@ -70,7 +70,7 @@ models:
         constraint: { start_date: 2026-12-17 }
         prices:
           input_mtok: 0.5
-          cache_read_mtok: 0.015
+          cache_read_mtok: 0.01
           output_mtok: 1.5
       - when: { processing: batch }
         constraint: { start_date: 2026-12-06 }

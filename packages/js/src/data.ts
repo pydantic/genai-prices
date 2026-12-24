@@ -10146,7 +10146,7 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: 0.5,
-              cache_read_mtok: 0.015,
+              cache_read_mtok: 0.01,
               output_mtok: 1.5,
             },
             constraint: {
@@ -12298,7 +12298,7 @@ export const data: Provider[] = [
           equals: 'gemini-4-carbon',
         },
         price_comments:
-          "Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. That rate isn't scheduled here because the importer compares the page with the last price entry, so a future-dated entry would be overridden; the importer will date it when the page changes. Copilot does not charge for cache writes on the Gemini models.",
+          'Promotional rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing, stated to run until December 1, 2026. From December 1, 2026 the page lists $4.00 input, $0.20 cached input and $20.00 output per 1M tokens. Copilot does not charge for cache writes on the Gemini models.',
         prices: [
           {
             prices: {
@@ -12309,7 +12309,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-07',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
