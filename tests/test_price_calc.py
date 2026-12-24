@@ -3624,7 +3624,7 @@ def test_time_of_date_constraint_is_offset_independent(offset_hours: int, hour: 
     which silently picked the wrong side of DeepSeek's off-peak window for non-UTC callers.
     """
     tz = timezone(timedelta(hours=offset_hours))
-    local = datetime(2026, 1, 15, hour, tzinfo=tz)
+    local = datetime(2025, 6, 15, hour, tzinfo=tz)
 
     usage = Usage(input_tokens=1_000)
     local_price = calc_price(usage, model_ref='deepseek-chat', provider_id='deepseek', genai_request_timestamp=local)
@@ -3758,6 +3758,34 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
 
 
 @pytest.mark.parametrize(
+    'model_ref,timestamp,input_mtok,cache_read_mtok,output_mtok',
+    [
+        ('deepseek-chat', datetime(2025, 9, 4, 12, tzinfo=UTC), '0.27', '0.07', '1.1'),
+        ('deepseek-chat', datetime(2025, 9, 10, 20, tzinfo=UTC), '0.56', '0.07', '1.68'),
+        ('deepseek-chat', datetime(2025, 12, 1, 12, tzinfo=UTC), '0.28', '0.028', '0.42'),
+        ('deepseek-reasoner', datetime(2025, 9, 4, 12, tzinfo=UTC), '0.55', '0.14', '2.19'),
+        ('deepseek-reasoner', datetime(2025, 9, 10, 20, tzinfo=UTC), '0.56', '0.07', '1.68'),
+        ('deepseek-reasoner', datetime(2025, 12, 1, 12, tzinfo=UTC), '0.28', '0.028', '0.42'),
+    ],
+)
+def test_price_deepseek_chat_reasoner_after_off_peak_ended(
+    model_ref: str, timestamp: datetime, input_mtok: str, cache_read_mtok: str, output_mtok: str
+):
+    """Off-peak pricing ended on 2025-09-05 and both names were repriced again on 2025-09-29.
+
+    The 2025-09-04 cases sit inside the old 00:30-16:30 UTC peak window, so they pin the old peak rates.
+    """
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='deepseek',
+        genai_request_timestamp=timestamp,
+    )
+    assert price.input_price == Decimal(input_mtok) + Decimal(cache_read_mtok)
+    assert price.output_price == Decimal(output_mtok)
+
+
+@pytest.mark.parametrize(
     'model_ref,first_long_token,base_input,long_input',
     [
         ('grok-4.5', 200_000, Decimal('2'), Decimal('4')),
@@ -3872,7 +3900,7 @@ EXAMPLES: list[tuple[str, str, Decimal]] = [
     ('cohere', 'command-r-plus-04-2024', snapshot(Decimal('0.0045'))),
     ('cohere', 'command-r-plus-08-2024', snapshot(Decimal('0.0035'))),
     ('cohere', 'command-r7b-12-2024', snapshot(Decimal('0.0000525'))),
-    ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000769'))),
+    ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000322'))),
     ('google', 'gemini-1.5-flash-002', snapshot(Decimal('0.000105'))),
     ('google', 'gemini-1.5-flash-123', snapshot(Decimal('0.000105'))),
     ('google', 'gemini-1.5-flash', snapshot(Decimal('0.000105'))),
