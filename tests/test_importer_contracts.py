@@ -135,3 +135,11 @@ def test_scheduled_importer_has_its_own_tests(importer: str) -> None:
     module = importer_module(importer)
 
     assert (ROOT / f'tests/test_{module}.py').is_file(), f'{module} has no tests/test_{module}.py'
+
+
+@pytest.mark.parametrize('importer', SCHEDULED)
+def test_scheduled_importer_retries_transient_failures(importer: str) -> None:
+    # `fetch` is the only caller of `raise_for_status`, so an importer that calls it bypasses the retries.
+    assert not method_calls(module_tree(importer), 'raise_for_status'), (
+        f'{importer_module(importer)} sends its own requests. Use `prices.fetch.fetch`, which retries timeouts and 5xxs.'
+    )

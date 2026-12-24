@@ -110,6 +110,9 @@ hour. If one returns suspiciously little, suspect the importer before the data. 
 `ProviderYaml.upsert_models`, which never deletes a model, adds a dated entry for each rate change, and exits non-zero
 when the source returns fewer models than the importer's `MIN_MODEL_COUNT`.
 
+Importers send requests with `fetch` (`prices/src/prices/fetch.py`), which retries timeouts, connection failures, 429s
+and 5xxs, honouring `Retry-After`. A run that still fails means either a long outage or a source that changed.
+
 When you fix a failing importer:
 
 - If one unreadable row failed it, raise `UnreadableRowError` for that row inside `skipping_unreadable_row(...)`

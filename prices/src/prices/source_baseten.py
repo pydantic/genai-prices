@@ -6,8 +6,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
@@ -142,10 +141,8 @@ def parse_models(catalog_page: str, pricing_page: str) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    catalog_response = httpx2.get(CATALOG_URL, timeout=30.0, follow_redirects=True)
-    catalog_response.raise_for_status()
-    pricing_response = httpx2.get(PRICING_URL, timeout=30.0, follow_redirects=True)
-    pricing_response.raise_for_status()
+    catalog_response = fetch(CATALOG_URL)
+    pricing_response = fetch(PRICING_URL)
     models = parse_models(catalog_response.text, pricing_response.text)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/baseten.yml')
     models_added, models_updated = provider_yaml.upsert_models(
