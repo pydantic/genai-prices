@@ -3597,6 +3597,54 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.openai.gpt-6.3-astra',
+        name: 'GPT-6.3 Astra (global)',
+        match: {
+          ends_with: 'global.openai.gpt-6.3-astra',
+        },
+        context_window: 1050000,
+        price_comments:
+          "Launched on Bedrock 2026-12-11. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. Requests with more than 272K input tokens use the long-context rates: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html, https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
         id: 'global.xai.grok-4.6',
         name: 'Grok 4.6 (global)',
         match: {
@@ -6136,6 +6184,64 @@ export const data: Provider[] = [
               {
                 start: 272000,
                 price: 16.5,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'regional.openai.gpt-6.3-astra',
+        name: 'GPT-6.3 Astra (regional)',
+        match: {
+          or: [
+            {
+              equals: 'openai.gpt-6.3-astra',
+            },
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              ends_with: 'us.openai.gpt-6.3-astra',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          'In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.3 Astra. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html',
+        prices: {
+          input_mtok: {
+            base: 8.8,
+            tiers: [
+              {
+                start: 272000,
+                price: 17.6,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 11,
+            tiers: [
+              {
+                start: 272000,
+                price: 22,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.44,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.88,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 44,
+            tiers: [
+              {
+                start: 272000,
+                price: 66,
               },
             ],
           },
