@@ -28,6 +28,7 @@ MODEL_IDS: dict[str, list[str]] = {
     'DeepSeek V4 Pro': ['databricks-deepseek-v4-pro-0813'],
     'DeepSeek V4.1 Flash': ['databricks-deepseek-v4-1-flash'],
     'DeepSeek V4.1 Flash (1017)': ['databricks-deepseek-v4-1-flash-1017'],
+    'DeepSeek V4.1 Flash (1214)': ['databricks-deepseek-v4-1-flash-1214'],
     'GLM-5.2, 5.3': ['databricks-glm-5-2', 'databricks-glm-5-3'],
     'GLM-5.3 Flash': ['databricks-glm-5-3-flash'],
     'GPT-OSS-120B': ['databricks-gpt-oss-120b'],

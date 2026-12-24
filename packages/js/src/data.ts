@@ -9394,6 +9394,24 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'databricks-deepseek-v4-1-flash-1214',
+        match: {
+          or: [
+            {
+              equals: 'databricks-deepseek-v4-1-flash-1214',
+            },
+            {
+              equals: 'system.ai.deepseek-v4-1-flash-1214',
+            },
+          ],
+        },
+        prices: {
+          input_mtok: 0.25,
+          cache_read_mtok: 0.005,
+          output_mtok: 1,
+        },
+      },
+      {
         id: 'databricks-deepseek-v4-flash-0731',
         name: 'DeepSeek V4 Flash (0731)',
         match: {

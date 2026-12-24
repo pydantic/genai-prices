@@ -806,6 +806,18 @@ def test_databricks_model_prices(model_ref: str, expected_total_price: Decimal) 
     assert price.total_price == expected_total_price
 
 
+@pytest.mark.parametrize('model_ref', ['databricks-deepseek-v4-1-flash-1214', 'system.ai.deepseek-v4-1-flash-1214'])
+def test_databricks_deepseek_flash_1214(model_ref: str) -> None:
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='databricks',
+        genai_request_timestamp=datetime(2026, 12, 24, tzinfo=UTC),
+    )
+    assert price.model.id == 'databricks-deepseek-v4-1-flash-1214'
+    assert price.total_price == Decimal('1.255')
+
+
 @pytest.mark.parametrize(
     'provider_api_url',
     [

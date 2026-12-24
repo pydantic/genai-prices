@@ -63,6 +63,16 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
     )
 
 
+def test_databricks_deepseek_flash_1214() -> None:
+    row = '<tr><td>DeepSeek V4.1 Flash (1214)</td><td>3.571</td><td>14.286</td><td>0.071</td></tr>'
+    models = source_databricks.parse_page_data(page_data(TABLE.replace('<tbody>', '<tbody>' + row, 1)))
+    (model,) = [m for m in models if m.id == 'databricks-deepseek-v4-1-flash-1214']
+    assert model.match.is_match('system.ai.deepseek-v4-1-flash-1214')
+    assert model.prices == ModelPrice(
+        input_mtok=Decimal('0.250'), output_mtok=Decimal('1.000'), cache_read_mtok=Decimal('0.005')
+    )
+
+
 @pytest.mark.parametrize(
     ('data', 'error'),
     [
