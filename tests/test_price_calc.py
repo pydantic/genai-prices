@@ -1577,6 +1577,10 @@ def test_aws_gpt_5_6_cyber_global_is_not_priced() -> None:
         ('us.openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        ('global.openai.gpt-6.3-astra', 'global.openai.gpt-6.3-astra', Decimal('8'), Decimal('16')),
+        ('us.openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
         (
             'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.openai.gpt-6.2-astra',
             'global.openai.gpt-6.2-astra',
@@ -2053,6 +2057,24 @@ def test_gemini_4_neon_standard_price() -> None:
     )
     assert price.model.context_window == 1_048_576
     assert price.total_price == Decimal('17.715')
+
+
+def test_gemini_helium_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-helium',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 18, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('1.5'),
+        cache_read_mtok=Decimal('0.075'),
+        output_mtok=Decimal('7.5'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('8.8575')
 
 
 def test_sync_success_with_url():

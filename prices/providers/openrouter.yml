@@ -866,6 +866,29 @@ models:
       output_mtok: 10
     prices_checked: 2026-11-09
 
+  - id: anthropic/claude-opus-5.6
+    name: Claude Opus 5.6
+    match:
+      or:
+        - equals: anthropic/claude-opus-5.6
+        - equals: anthropic/claude-opus-5.6:beta
+        - equals: anthropic/claude-opus-5.6-20261221
+    context_window: 1000000
+    prices:
+      input_mtok: 4
+      cache_read_mtok: 0.2
+      cache_write_mtok: 5
+      cache_write_1h_mtok: 8
+      output_mtok: 20
+      web_searches_kcount: 10
+    prices_checked: 2026-12-21
+    price_comments: >-
+      Flat pricing across the full 1M context window (no tiered pricing).
+      Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug.
+      Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+      Rates and dated id confirmed via https://openrouter.ai/api/v1/models
+    collapse: false
+
   - id: anthropic/claude-opus-5:batch
     name: Claude Opus 5 (batch)
     match:
@@ -1041,6 +1064,29 @@ models:
       cache_read_mtok: 0.05
       output_mtok: 5
     prices_checked: 2026-11-09
+
+  - id: anthropic/claude-sonnet-5.6
+    name: Claude Sonnet 5.6
+    match:
+      or:
+        - equals: anthropic/claude-sonnet-5.6
+        - equals: anthropic/claude-sonnet-5.6:beta
+        - equals: anthropic/claude-sonnet-5.6-20261221
+    context_window: 1000000
+    prices:
+      input_mtok: 2
+      cache_read_mtok: 0.1
+      cache_write_mtok: 2.5
+      cache_write_1h_mtok: 4
+      output_mtok: 10
+      web_searches_kcount: 10
+    prices_checked: 2026-12-21
+    price_comments: >-
+      Flat pricing across the full 1M context window (no tiered pricing).
+      Cache hits are 0.05x base input (not the usual 0.1x). Dated id from the canonical_slug.
+      Ref: https://platform.claude.com/docs/en/about-claude/pricing#model-pricing
+      Rates and dated id confirmed via https://openrouter.ai/api/v1/models
+    collapse: false
 
   - id: anthropic/claude-sonnet-5:batch
     name: Claude Sonnet 5 (batch)
@@ -3229,6 +3275,30 @@ models:
     match:
       equals: google/gemini-flash-1.5-8b-exp
     prices: {}
+
+  - id: google/gemini-helium
+    name: Gemini Helium
+    match:
+      or:
+        - equals: google/gemini-helium
+        - equals: google/gemini-helium-20261218
+    context_window: 1048576
+    prices:
+      input_mtok: 1.5
+      cache_read_mtok: 0.075
+      output_mtok: 7.5
+    prices_checked: 2026-12-21
+
+  - id: google/gemini-helium:batch
+    name: Gemini Helium (batch)
+    match:
+      equals: google/gemini-helium:batch
+    context_window: 1048576
+    prices:
+      input_mtok: 0.75
+      cache_read_mtok: 0.0375
+      output_mtok: 3.75
+    prices_checked: 2026-12-21
 
   - id: google/gemini-nano-banana-2.1
     name: Nano Banana 2.1
@@ -12351,6 +12421,17 @@ models:
           output_mtok: 3.75
     context_window: 1048576
     prices_checked: 2026-10-19
+
+  - id: ~google/gemini-helium-latest
+    name: Google Gemini Helium Latest
+    match:
+      equals: ~google/gemini-helium-latest
+    prices:
+      input_mtok: 1.5
+      cache_read_mtok: 0.075
+      output_mtok: 7.5
+    context_window: 1048576
+    prices_checked: 2026-12-21
 
   - id: ~google/gemini-pro-latest
     name: Google Gemini Pro Latest
