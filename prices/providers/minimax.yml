@@ -180,7 +180,7 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.015
       output_mtok: 0.6
-    prices_checked: 2026-12-24
+    prices_checked: 2026-12-25
 
   - id: MiniMax-M4
     name: MiniMax-M4
@@ -196,7 +196,7 @@ models:
       input_mtok: 0.8
       cache_read_mtok: 0.05
       output_mtok: 3.1
-    prices_checked: 2026-12-24
+    prices_checked: 2026-12-25
     price_comments: >-
       Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read
       2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from
@@ -215,7 +215,7 @@ models:
       input_mtok: 1.6
       cache_read_mtok: 0.1
       output_mtok: 6.2
-    prices_checked: 2026-12-24
+    prices_checked: 2026-12-25
 
   - id: minimax-01
     name: MiniMax-01
@@ -258,7 +258,7 @@ models:
         - equals: MiniMax-M3
         - equals: minimax-m3
     context_window: 1000000
-    prices_checked: 2026-12-24
+    prices_checked: 2026-12-25
     price_comments: >-
       Prices from MiniMax pay-as-you-go page (https://platform.minimax.io/docs/guides/pricing-paygo,
       2026-07-01), standard service tier "Permanent 50% off" effective rate. Inputs over 512K tokens
