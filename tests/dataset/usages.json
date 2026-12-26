@@ -19179,6 +19179,10 @@
           {
             "api_flavor": "default",
             "provider_id": "minimax"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -19241,10 +19245,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -19317,6 +19317,10 @@
             "input_price": "0.0033991",
             "output_price": "0.00022",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -19381,10 +19385,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -21969,6 +21969,10 @@
           {
             "api_flavor": "default",
             "provider_id": "minimax"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -22031,10 +22035,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -26348,6 +26348,10 @@
           {
             "api_flavor": "default",
             "provider_id": "minimax"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -26410,10 +26414,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -26488,6 +26488,10 @@
             "input_price": "0.0019098",
             "output_price": "0.000495",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -26552,10 +26556,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -183313,6 +183313,10 @@
             "input_price": "0.00402975",
             "output_price": "0.0009",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -183380,10 +183384,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -183471,6 +183471,10 @@
             "input_price": "0.00065745",
             "output_price": "0.00165",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -183535,10 +183539,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -198907,6 +198907,10 @@
             "input_price": "0.0055356",
             "output_price": "0.00489",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -198973,10 +198977,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -199099,6 +199099,10 @@
             "input_price": "0.0038983",
             "output_price": "0.0029",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -199165,10 +199169,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -199276,6 +199276,10 @@
             "input_price": "0.01825335",
             "output_price": "0.003165",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -199340,10 +199344,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -199451,6 +199451,10 @@
             "input_price": "0.00364095",
             "output_price": "0.00234",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -199515,10 +199519,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -199641,6 +199641,10 @@
             "input_price": "0.0203819",
             "output_price": "0.00344",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -199707,10 +199711,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -199833,6 +199833,10 @@
             "input_price": "0.003915",
             "output_price": "0.0029",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -199899,10 +199903,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -200010,6 +200010,10 @@
             "input_price": "0.0026880",
             "output_price": "0.002895",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -200074,10 +200078,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
@@ -200185,6 +200185,10 @@
             "input_price": "0.00356805",
             "output_price": "0.00234",
             "provider_id": "google"
+          },
+          {
+            "api_flavor": "default",
+            "provider_id": "openrouter"
           }
         ],
         "usage": {
@@ -200249,10 +200253,6 @@
           },
           {
             "api_flavor": "systemone",
-            "provider_id": "openrouter"
-          },
-          {
-            "api_flavor": "default",
             "provider_id": "openrouter"
           },
           {
