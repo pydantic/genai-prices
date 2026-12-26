@@ -113,7 +113,9 @@ const nonTokenReportableUnits = {
   output_audio_seconds: 'output_audio_hours',
   rerank_searches: 'rerank_searches_kcount',
   social_searches: 'social_searches_kcount',
+  standby_seconds: 'standby_hours',
   storage_searches: 'storage_searches_kcount',
+  video_seconds: 'video_hours',
   web_searches: 'web_searches_kcount',
 } as const
 

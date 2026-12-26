@@ -303,6 +303,16 @@ unit_data: dict[str, Any] = {
         'price_key': 'output_audio_hours',
         'dimensions': {'family': 'durations', 'direction': 'output', 'modality': 'audio'},
     },
+    'video_seconds': {
+        'per': 3600,
+        'price_key': 'video_hours',
+        'dimensions': {'family': 'durations', 'modality': 'video'},
+    },
+    'standby_seconds': {
+        'per': 3600,
+        'price_key': 'standby_hours',
+        'dimensions': {'family': 'durations', 'modality': 'standby'},
+    },
     'input_pixels': {
         'per': 1000000000,
         'price_key': 'input_gpixels',

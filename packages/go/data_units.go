@@ -117,8 +117,12 @@ const (
 	UsageRerankSearches UsageKey = "rerank_searches"
 	// UsageSocialSearches identifies the social_searches usage value.
 	UsageSocialSearches UsageKey = "social_searches"
+	// UsageStandbySeconds identifies the standby_seconds usage value.
+	UsageStandbySeconds UsageKey = "standby_seconds"
 	// UsageStorageSearches identifies the storage_searches usage value.
 	UsageStorageSearches UsageKey = "storage_searches"
+	// UsageVideoSeconds identifies the video_seconds usage value.
+	UsageVideoSeconds UsageKey = "video_seconds"
 	// UsageWebSearches identifies the web_searches usage value.
 	UsageWebSearches UsageKey = "web_searches"
 )
@@ -181,6 +185,8 @@ var bundledUnits = map[UsageKey]unitDef{
 	UsageRequests:                    {priceKey: "requests_kcount", per: 1000, dimensions: map[string]string{"family": "requests"}},
 	UsageRerankSearches:              {priceKey: "rerank_searches_kcount", per: 1000, dimensions: map[string]string{"family": "rerank"}},
 	UsageSocialSearches:              {priceKey: "social_searches_kcount", per: 1000, dimensions: map[string]string{"family": "tool_calls", "tool_type": "social_search"}},
+	UsageStandbySeconds:              {priceKey: "standby_hours", per: 3600, dimensions: map[string]string{"family": "durations", "modality": "standby"}},
 	UsageStorageSearches:             {priceKey: "storage_searches_kcount", per: 1000, dimensions: map[string]string{"family": "tool_calls", "tool_type": "storage_search"}},
+	UsageVideoSeconds:                {priceKey: "video_hours", per: 3600, dimensions: map[string]string{"family": "durations", "modality": "video"}},
 	UsageWebSearches:                 {priceKey: "web_searches_kcount", per: 1000, dimensions: map[string]string{"family": "tool_calls", "tool_type": "web_search"}},
 }

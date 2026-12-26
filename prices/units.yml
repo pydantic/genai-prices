@@ -231,6 +231,14 @@ output_audio_seconds:
   per: 3_600
   price_key: output_audio_hours
   dimensions: { family: durations, direction: output, modality: audio }
+video_seconds:
+  per: 3_600
+  price_key: video_hours
+  dimensions: { family: durations, modality: video }
+standby_seconds:
+  per: 3_600
+  price_key: standby_hours
+  dimensions: { family: durations, modality: standby }
 input_pixels:
   per: 1_000_000_000
   price_key: input_gpixels

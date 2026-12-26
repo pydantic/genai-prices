@@ -3,8 +3,68 @@ import { describe, expect, it } from 'vitest'
 import { calcPrice } from '../api'
 import * as providerDataModule from '../data'
 import { unitData } from '../dataUnits'
+import { extractUsage } from '../extractUsage'
 import { UnitRegistry } from '../units'
 import { PRICES_AS_OF } from './pricesAsOf'
+
+describe('GPT-Live session pricing', () => {
+  const provider = providerDataModule.data.find((provider) => provider.id === 'openai')
+  if (!provider) throw new Error('OpenAI provider not found')
+
+  it.each([
+    [60, 0, 0, 0.05],
+    [60, 60, 0, 0.07],
+    [0, 0, 60, 0.02],
+    [120, 60, 30, 0.13],
+    [90, 30, 15, 0.09],
+    [0.6, 0.3, 0.3, 0.0007],
+    [0, 0, 0, 0],
+  ])('prices active %s, video %s, standby %s seconds', (active, video, paused, expected) => {
+    const extracted = extractUsage(
+      provider,
+      {
+        usage: { active_seconds: active, paused_seconds: paused, seconds: active + paused, video_seconds: video },
+      },
+      'live-webrtc'
+    )
+    expect(extracted.usage).toEqual({ audio_seconds: active, standby_seconds: paused, video_seconds: video })
+    const result = calcPrice(extracted.usage, 'gpt-live-1.2', { providerId: 'openai', timestamp: PRICES_AS_OF })
+    expect(result?.model.id).toBe('gpt-live-1.2')
+    expect(result?.total_price).toBeCloseTo(expected, 12)
+    expect(result?.input_price).toBe(0)
+    expect(result?.output_price).toBe(0)
+  })
+
+  it.each(['gpt-live-1', 'gpt-live-1.1', 'gpt-live-1.2'])('preserves legacy audio and prices standby for %s', (model) => {
+    const legacy = extractUsage(provider, { usage: { seconds: 90 } }, 'live')
+    expect(legacy.usage).toEqual({ audio_seconds: 90 })
+    const options = { providerId: 'openai', timestamp: PRICES_AS_OF }
+    expect(calcPrice(legacy.usage, model, options)?.total_price).toBeCloseTo(0.075, 12)
+
+    const detailed = extractUsage(
+      provider,
+      {
+        usage: { active_seconds: 60, paused_seconds: 30, seconds: 90 },
+      },
+      'live-webrtc'
+    )
+    expect(detailed.usage).toEqual({ audio_seconds: 60, standby_seconds: 30 })
+    expect(calcPrice(detailed.usage, model, options)?.total_price).toBeCloseTo(0.06, 12)
+  })
+
+  it.each(['video_seconds', 'standby_seconds'])('rejects negative %s', (key) => {
+    expect(() =>
+      calcPrice({ [key]: -1 }, 'gpt-live-1.2', {
+        providerId: 'openai',
+        timestamp: PRICES_AS_OF,
+      })
+    ).toThrow(key)
+  })
+
+  it('requires active seconds for the WebRTC extractor', () => {
+    expect(() => extractUsage(provider, { usage: { seconds: 90 } }, 'live-webrtc')).toThrow('active_seconds')
+  })
+})
 
 describe('QuickSilver long-context catalog tiers', () => {
   it.each([
@@ -85,6 +145,8 @@ const nonTokenUsageKeys = [
   'input_document_pages',
   'input_annotated_document_pages',
   'output_audio_seconds',
+  'video_seconds',
+  'standby_seconds',
   'rerank_searches',
   'web_searches',
   'social_searches',

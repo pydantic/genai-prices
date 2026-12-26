@@ -69,7 +69,7 @@ The following providers are currently supported:
 - [Modal](prices/providers/modal.yml) - 20 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
 - [Novita](prices/providers/novita.yml) - 119 models
-- [OpenAI](prices/providers/openai.yml) - 128 models
+- [OpenAI](prices/providers/openai.yml) - 129 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 995 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
@@ -101,6 +101,22 @@ See the [Go README](packages/go/README.md) for instructions on how to install an
 ### Rust Crate
 
 See the [Rust README](packages/rust/README.md) for instructions on how to install and use the Rust crate.
+
+### GPT-Live session pricing
+
+For GPT-Live WebRTC usage reports with the active/paused breakdown, select the OpenAI
+`live-webrtc` API flavor. It maps `active_seconds` to `audio_seconds`, `paused_seconds` to
+`standby_seconds`, and `video_seconds` to `video_seconds`. The latter is a surcharge on
+GPT-Live-1.2 active time, not a separate full session rate.
+
+When supplying usage directly, report all active seconds in `audio_seconds` (including
+time with video), the video subset in `video_seconds`, and paused seconds in
+`standby_seconds`. For example, 120 active seconds, 60 of them with video, and 30 seconds
+on standby cost $0.13. Delegated model and tool costs are separate.
+
+The legacy `live` API flavor still reads `usage.seconds` as active audio only; use it
+only when no mode-specific breakdown is available. Live usage reports are cumulative:
+price the final report, or differences between reports, rather than summing reports.
 
 ### Download data
 

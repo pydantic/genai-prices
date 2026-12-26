@@ -119,14 +119,18 @@ impl UsageKey {
     pub const RERANK_SEARCHES: UsageKey = UsageKey::from_static("rerank_searches");
     /// Identifies the `social_searches` usage value.
     pub const SOCIAL_SEARCHES: UsageKey = UsageKey::from_static("social_searches");
+    /// Identifies the `standby_seconds` usage value.
+    pub const STANDBY_SECONDS: UsageKey = UsageKey::from_static("standby_seconds");
     /// Identifies the `storage_searches` usage value.
     pub const STORAGE_SEARCHES: UsageKey = UsageKey::from_static("storage_searches");
+    /// Identifies the `video_seconds` usage value.
+    pub const VIDEO_SECONDS: UsageKey = UsageKey::from_static("video_seconds");
     /// Identifies the `web_searches` usage value.
     pub const WEB_SEARCHES: UsageKey = UsageKey::from_static("web_searches");
 }
 
 /// The number of registered units, so per-unit state can live in fixed-size arrays.
-pub(crate) const UNIT_COUNT: usize = 59;
+pub(crate) const UNIT_COUNT: usize = 61;
 
 pub(crate) static BUNDLED_UNITS: [UnitDef; UNIT_COUNT] = [
     UnitDef { usage_key: "audio_seconds", price_key: "audio_hours", per: 3600.0, dimensions: &[("family", "durations"), ("modality", "audio")] },
@@ -186,6 +190,8 @@ pub(crate) static BUNDLED_UNITS: [UnitDef; UNIT_COUNT] = [
     UnitDef { usage_key: "requests", price_key: "requests_kcount", per: 1000.0, dimensions: &[("family", "requests")] },
     UnitDef { usage_key: "rerank_searches", price_key: "rerank_searches_kcount", per: 1000.0, dimensions: &[("family", "rerank")] },
     UnitDef { usage_key: "social_searches", price_key: "social_searches_kcount", per: 1000.0, dimensions: &[("family", "tool_calls"), ("tool_type", "social_search")] },
+    UnitDef { usage_key: "standby_seconds", price_key: "standby_hours", per: 3600.0, dimensions: &[("family", "durations"), ("modality", "standby")] },
     UnitDef { usage_key: "storage_searches", price_key: "storage_searches_kcount", per: 1000.0, dimensions: &[("family", "tool_calls"), ("tool_type", "storage_search")] },
+    UnitDef { usage_key: "video_seconds", price_key: "video_hours", per: 3600.0, dimensions: &[("family", "durations"), ("modality", "video")] },
     UnitDef { usage_key: "web_searches", price_key: "web_searches_kcount", per: 1000.0, dimensions: &[("family", "tool_calls"), ("tool_type", "web_search")] },
 ];
