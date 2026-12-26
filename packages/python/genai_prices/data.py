@@ -6680,6 +6680,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='glm-5p4',
+                match=ClauseEquals(equals='accounts/fireworks/models/glm-5p4'),
+                name='GLM 5.4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                ),
+            ),
+            ModelInfo(
                 id='gpt-oss-120b',
                 match=ClauseEquals(equals='accounts/fireworks/models/gpt-oss-120b'),
                 name='OpenAI gpt-oss-120b',
@@ -14153,6 +14161,18 @@ providers: list[Provider] = [
                 price_comments='Rates from the MiniMax pay-as-you-go LLM table (https://platform.minimax.io/docs/pricing/overview, read 2026-12-06). The page lists one flat rate with no length tiers and no cache-write rate. 1M context window from https://platform.minimax.io/docs/guides/models-intro.md and https://github.com/MiniMax-AI/MiniMax-M4.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.8'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3.1')
+                ),
+            ),
+            ModelInfo(
+                id='MiniMax-M4-Highspeed',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='MiniMax-M4-Highspeed'), ClauseEquals(equals='minimax-m4-highspeed')]
+                ),
+                name='MiniMax-M4-Highspeed',
+                description='High-speed version of MiniMax-M4 with the same performance and ~2–3x output speed (pay-as-you-go only).',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('6.2')
                 ),
             ),
             ModelInfo(
