@@ -11485,6 +11485,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p4',
+        name: 'GLM 5.4',
+        match: {
+          equals: 'accounts/fireworks/models/glm-5p4',
+        },
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
+        },
+      },
+      {
         id: 'gpt-oss-120b',
         name: 'OpenAI gpt-oss-120b',
         description:

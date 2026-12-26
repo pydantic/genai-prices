@@ -6680,6 +6680,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='glm-5p4',
+                match=ClauseEquals(equals='accounts/fireworks/models/glm-5p4'),
+                name='GLM 5.4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
+                ),
+            ),
+            ModelInfo(
                 id='gpt-oss-120b',
                 match=ClauseEquals(equals='accounts/fireworks/models/gpt-oss-120b'),
                 name='OpenAI gpt-oss-120b',
