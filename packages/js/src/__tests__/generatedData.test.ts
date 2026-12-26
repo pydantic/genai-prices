@@ -6,6 +6,20 @@ import { unitData } from '../dataUnits'
 import { UnitRegistry } from '../units'
 import { PRICES_AS_OF } from './pricesAsOf'
 
+describe('GPT-Live session duration pricing', () => {
+  it.each(['gpt-live-1', 'gpt-live-1.1', 'gpt-live-1.2'])('prices %s by session duration', (model) => {
+    for (const [seconds, expected] of [
+      [60, 0.05],
+      [3_600, 3],
+      [90, 0.075],
+    ] as const) {
+      const result = calcPrice({ audio_seconds: seconds }, model, { providerId: 'openai', timestamp: PRICES_AS_OF })
+      expect(result?.model.id).toBe('gpt-live-1')
+      expect(result?.total_price).toBeCloseTo(expected, 12)
+    }
+  })
+})
+
 describe('QuickSilver long-context catalog tiers', () => {
   it.each([
     ['claude-haiku-5-5', 0.025, 0.125, 0.0025, 5, 5],
