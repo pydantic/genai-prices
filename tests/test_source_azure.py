@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import time
-from datetime import date
+from contextlib import nullcontext
+from datetime import date, timedelta
 from decimal import Decimal
+from email.utils import format_datetime
 from typing import Any
 
 import httpx2
@@ -11,7 +13,7 @@ import pytest
 from prices import source_azure
 from prices.prices_types import ModelPrice
 
-from .fixtures import ProviderSnapshot
+from .fixtures import IMPORT_TIME, ProviderSnapshot
 
 
 def _items() -> list[dict[str, Any]]:
@@ -83,28 +85,61 @@ def test_azure_main_fetches_recorded_retail_prices(
     assert capsys.readouterr().out == 'Azure prices updated: 0 added, 15 updated\n'
 
 
-@pytest.mark.parametrize(('throttled', 'error'), [(2, None), (3, '429 Too Many Requests')])
-def test_azure_main_retries_throttled_requests(
-    monkeypatch: pytest.MonkeyPatch, provider_snapshot: ProviderSnapshot, throttled: int, error: str | None
+def _failure(status: int, **headers: str) -> httpx2.Response:
+    return httpx2.Response(
+        status,
+        headers={name.replace('_', '-'): value for name, value in headers.items()},
+        request=httpx2.Request('GET', source_azure.PRICES_URL),
+    )
+
+
+@pytest.mark.parametrize(
+    ('failures', 'sleeps', 'error'),
+    [
+        pytest.param([_failure(429, Retry_After='30')] * 2, [30, 30], None, id='retry-after-seconds'),
+        pytest.param(
+            [_failure(503, Retry_After=format_datetime(IMPORT_TIME + timedelta(seconds=45), usegmt=True))],
+            [45],
+            None,
+            id='retry-after-date',
+        ),
+        pytest.param(
+            [_failure(503, Retry_After=format_datetime((IMPORT_TIME + timedelta(seconds=45)).replace(tzinfo=None)))],
+            [45],
+            None,
+            id='retry-after-date-without-timezone',
+        ),
+        pytest.param([_failure(500), _failure(502)], [10, 60], None, id='server-error-without-retry-after'),
+        pytest.param([httpx2.ReadTimeout('timed out')], [10], None, id='timeout'),
+        pytest.param([_failure(500)] * 3, [10, 60], '500 Internal Server Error', id='persistent-server-error'),
+        pytest.param([httpx2.ReadTimeout('timed out')] * 3, [10, 60], 'timed out', id='persistent-timeout'),
+        pytest.param([_failure(503, Retry_After='3600')], [], '503 Service Unavailable', id='retry-after-too-long'),
+        pytest.param([_failure(404)], [], '404 Not Found', id='permanent-error'),
+    ],
+)
+def test_azure_main_retries_transient_failures(
+    monkeypatch: pytest.MonkeyPatch,
+    provider_snapshot: ProviderSnapshot,
+    failures: list[httpx2.Response | httpx2.ReadTimeout],
+    sleeps: list[float],
+    error: str | None,
 ) -> None:
     provider_path = provider_snapshot('azure.yml')
-    responses = [
-        httpx2.Response(429, headers={'Retry-After': '60'}, request=httpx2.Request('GET', source_azure.PRICES_URL))
-    ] * throttled
-    sleeps: list[float] = []
+    remaining = failures.copy()
+    slept: list[float] = []
 
     def get(url: str, params: dict[str, str], **_: object) -> httpx2.Response:
-        if responses:
-            return responses.pop()
+        if remaining:
+            failure = remaining.pop(0)
+            if isinstance(failure, httpx2.ReadTimeout):
+                raise failure
+            return failure
         items = [item for item in _items() if f"meterName eq '{item['meterName']}'" in params['$filter']]
         return httpx2.Response(200, json={'Items': items}, request=httpx2.Request('GET', url))
 
     monkeypatch.setattr(httpx2, 'get', get)
-    monkeypatch.setattr(time, 'sleep', sleeps.append)
+    monkeypatch.setattr(time, 'sleep', slept.append)
 
-    if error is None:
+    with pytest.raises(httpx2.HTTPError, match=error) if error else nullcontext():
         source_azure.main(provider_path)
-    else:
-        with pytest.raises(httpx2.HTTPStatusError, match=error):
-            source_azure.main(provider_path)
-    assert sleeps == [60, 60]
+    assert slept == sleeps

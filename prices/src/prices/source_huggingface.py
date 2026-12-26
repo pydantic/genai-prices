@@ -2,8 +2,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
@@ -58,8 +57,7 @@ def get_model_infos(models: list[dict[str, Any]]) -> dict[str, list[ModelInfo]]:
 
 def main(providers_dir: Path | None = None) -> None:
     providers_dir = providers_dir or package_dir / 'providers'
-    response = httpx2.get(MODELS_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(MODELS_URL)
     model_infos = get_model_infos(response.json()['data'])
     # Each sub-provider can legitimately list very few models, so only the router as a whole is checked.
     if (total := sum(map(len, model_infos.values()))) < MIN_MODEL_COUNT:
