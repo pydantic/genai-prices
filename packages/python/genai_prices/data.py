@@ -14156,6 +14156,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='MiniMax-M4-Highspeed',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='MiniMax-M4-Highspeed'), ClauseEquals(equals='minimax-m4-highspeed')]
+                ),
+                name='MiniMax-M4-Highspeed',
+                description='High-speed version of MiniMax-M4 with the same performance and ~2–3x output speed (pay-as-you-go only).',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('6.2')
+                ),
+            ),
+            ModelInfo(
                 id='minimax-01',
                 match=ClauseEquals(equals='minimax-01'),
                 name='MiniMax-01',
