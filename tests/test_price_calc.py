@@ -931,7 +931,7 @@ def test_gpt_5_6_cache_write_price_context_boundary(
         assert price.total_price == expected_input_price
 
 
-@pytest.mark.parametrize('model_ref', ['gpt-live-1', 'gpt-live-1.1'])
+@pytest.mark.parametrize('model_ref', ['gpt-live-1', 'gpt-live-1.1', 'gpt-live-1.2'])
 @pytest.mark.parametrize(
     ('audio_seconds', 'total'),
     [(60, Decimal('0.05')), (3_600, Decimal('3')), (90, Decimal('0.075'))],
