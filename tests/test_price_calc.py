@@ -1577,6 +1577,10 @@ def test_aws_gpt_5_6_cyber_global_is_not_priced() -> None:
         ('us.openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('openai.gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
         ('gpt-6.2-sol', 'regional.openai.gpt-6.2-sol', Decimal('2.2'), Decimal('4.4')),
+        ('global.openai.gpt-6.3-astra', 'global.openai.gpt-6.3-astra', Decimal('8'), Decimal('16')),
+        ('us.openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('openai.gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
+        ('gpt-6.3-astra', 'regional.openai.gpt-6.3-astra', Decimal('8.8'), Decimal('17.6')),
         (
             'arn:aws:bedrock:us-east-1:123456789012:inference-profile/global.openai.gpt-6.2-astra',
             'global.openai.gpt-6.2-astra',
@@ -2053,6 +2057,24 @@ def test_gemini_4_neon_standard_price() -> None:
     )
     assert price.model.context_window == 1_048_576
     assert price.total_price == Decimal('17.715')
+
+
+def test_gemini_helium_standard_price() -> None:
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='gemini-helium',
+        provider_id='google',
+        genai_request_timestamp=datetime(2026, 12, 18, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(
+        input_mtok=Decimal('1.5'),
+        cache_read_mtok=Decimal('0.075'),
+        output_mtok=Decimal('7.5'),
+        web_searches_kcount=Decimal('14'),
+    )
+    assert price.model.context_window == 1_048_576
+    assert price.total_price == Decimal('8.8575')
 
 
 def test_sync_success_with_url():
@@ -2656,7 +2678,14 @@ def test_model_price_str_preserves_tiered_unregistered_price_fallback() -> None:
 def test_calc_price_warns_and_ignores_unregistered_dynamic_extra() -> None:
     price = ModelPrice(hovercraft_mtok=Decimal('NaN'))
 
-    with pytest.warns(UserWarning, match='Unsupported price key for standard pricing: hovercraft_mtok'):
+    with pytest.warns(
+        UserWarning,
+        match=(
+            'Unsupported price key for standard pricing: hovercraft_mtok.*'
+            'skips these rates, so the estimated cost may be inaccurate.*'
+            'Check the spelling of custom keys or refresh from a v3 pricing feed.*upgrade genai-prices'
+        ),
+    ):
         result = price.calc_price(Usage(input_tokens=1))
 
     assert result == {
@@ -4351,7 +4380,10 @@ def test_openrouter_gpt_56_sol_cache_write_price():
         ('openrouter', 'typesafe/jev-1.13-20260917', 'typesafe/jev-1.13', 476, Decimal('0.000019992')),
         ('openrouter', 'typesafe/jev-1.14', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
         ('openrouter', 'typesafe/jev-1.14-20261014', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
-        ('openrouter', '~typesafe/jev-latest', 'typesafe/jev-1.14', 285, Decimal('0.00001197')),
+        ('openrouter', 'typesafe/jev-1.16', 'typesafe/jev-1.16', 285, Decimal('0.000005985')),
+        ('openrouter', 'typesafe/jev-1.16-20261216', 'typesafe/jev-1.16', 285, Decimal('0.000005985')),
+        ('openrouter', '~typesafe/jev-latest', 'typesafe/jev-1.16', 285, Decimal('0.000005985')),
+        ('openrouter', 'jev-1.16', 'typesafe/jev-1.16', 283, Decimal('0.000005943')),
         ('openrouter', 'jev-1.14', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
         ('openrouter', 'jev-latest', 'typesafe/jev-1.14', 283, Decimal('0.000011886')),
         ('typesafe', 'typesafe/jev-1.13', 'jev-1.13.0', 476, Decimal('0.000019992')),
@@ -4360,6 +4392,9 @@ def test_openrouter_gpt_56_sol_cache_write_price():
         ('typesafe', 'typesafe/jev-1.14-20261014', 'jev-1.14.0', 285, Decimal('0.00001197')),
         ('typesafe', 'jev-1.14', 'jev-1.14.0', 285, Decimal('0.00001197')),
         ('typesafe', 'jev-1.14-20261014', 'jev-1.14.0', 285, Decimal('0.00001197')),
+        ('typesafe', 'jev-1.16', 'jev-1.16.0', 285, Decimal('0.000005985')),
+        ('typesafe', 'jev-1.16-20261216', 'jev-1.16.0', 285, Decimal('0.000005985')),
+        ('typesafe', 'jev-preview', 'jev-1.16.0', 285, Decimal('0.000005985')),
     ],
 )
 def test_decision_model_input_only_prices(
@@ -4383,6 +4418,18 @@ def test_decision_model_input_only_prices(
     [
         ('google/gemini-decision-1', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
         ('google/gemini-decision-1-20261111', 'google/gemini-decision-1', 262_144, Decimal('0.1')),
+        ('google/gemini-decision-2', 'google/gemini-decision-2', 262_144, Decimal('0.1')),
+        ('google/gemini-decision-2-20261215', 'google/gemini-decision-2', 262_144, Decimal('0.1')),
+        ('~google/gemini-decision-latest', 'google/gemini-decision-2', 262_144, Decimal('0.1')),
+        ('langchain/raven-1:free', 'langchain/raven-1:free', 5_000_000, Decimal(0)),
+        ('liquid/d1.3', 'liquid/d1.3', 65_536, Decimal('0.02')),
+        ('morph/prism', 'morph/prism', 16_384, Decimal('0.042')),
+        ('nace-ai/drex-max-v2', 'nace-ai/drex-max-v2', 262_144, Decimal('0.06')),
+        ('nvidia/nemotron-3.5-decision-8b', 'nvidia/nemotron-3.5-decision-8b', 131_072, Decimal('0.042')),
+        ('nvidia/nemotron-3.5-decision-8b:free', 'nvidia/nemotron-3.5-decision-8b:free', 131_072, Decimal(0)),
+        ('perplexity/guardian-1-decider', 'perplexity/guardian-1-decider', 262_144, Decimal('0.02')),
+        ('~perplexity/guardian-decider-latest', 'perplexity/guardian-1-decider', 262_144, Decimal('0.02')),
+        ('typesafe/jev-1.16', 'typesafe/jev-1.16', 32_000, Decimal('0.021')),
         ('microsoft/microsoft-decision-1.1', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
         ('microsoft/microsoft-decision-1.1-20261117', 'microsoft/microsoft-decision-1.1', 32_768, Decimal('0.042')),
         ('openai/gpt-6-luna-decisions', 'openai/gpt-6-luna-decisions', 1_050_000, Decimal('0.1')),
@@ -4411,6 +4458,54 @@ def test_openrouter_decision_models(model_ref: str, model_id: str, context_windo
     assert price.model.context_window == context_window
     assert price.output_price == 0
     assert price.total_price == total
+
+
+def test_openrouter_levanto_sage2_bills_input_and_output() -> None:
+    """Sage 2 bills output tokens too, unlike the other OpenRouter decision models."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='levanto/sage2-20261209',
+        provider_id='openrouter',
+        genai_request_timestamp=datetime(2026, 12, 17, tzinfo=UTC),
+    )
+
+    assert price.model_price == ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('1'))
+    assert price.total_price == Decimal('1.1')
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref'),
+    [
+        ('typesafe', 'jev-1.16.0'),
+        ('typesafe', 'jev-preview'),
+        ('typesafe', 'typesafe/jev-1.16'),
+        ('openrouter', 'typesafe/jev-1.16'),
+        ('openrouter', 'typesafe/jev-1.16-20261216'),
+        ('openrouter', '~typesafe/jev-latest'),
+        ('openrouter', 'jev-1.16'),
+    ],
+)
+@pytest.mark.parametrize(
+    ('request_timestamp', 'expected'),
+    [
+        (datetime(2026, 12, 31, 23, 59, tzinfo=UTC), Decimal('0.021')),
+        (datetime(2027, 1, 1, tzinfo=UTC), Decimal('0.042')),
+    ],
+)
+def test_jev_1_16_introductory_price_expiry(
+    provider_id: str, model_ref: str, request_timestamp: datetime, expected: Decimal
+) -> None:
+    """TypeSafe's introductory $0.021 rate ends at the start of 2027-01-01 UTC."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=70),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=request_timestamp,
+    )
+
+    assert price.model.id in {'jev-1.16.0', 'typesafe/jev-1.16'}
+    assert price.model_price == ModelPrice(input_mtok=expected)
+    assert price.output_price == 0
 
 
 @pytest.mark.parametrize(
@@ -4464,6 +4559,35 @@ def test_openrouter_minimax_m3_1_flash_paid_route(model_ref: str) -> None:
     [
         ('google', 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
         (None, 'gemini-decision-1', 'gemini-decision-1', 'Gemini Decision 1', 262_144, Decimal('0.1')),
+        ('google', 'gemini-decision-2', 'gemini-decision-2', 'Gemini Decision 2', 262_144, Decimal('0.1')),
+        (None, 'gemini-decision-2', 'gemini-decision-2', 'Gemini Decision 2', 262_144, Decimal('0.1')),
+        ('perplexity', 'guardian-1-decider', 'guardian-1-decider', 'Guardian 1 Decider', 262_144, Decimal('0.02')),
+        (
+            'perplexity',
+            'perplexity/guardian-1-decider',
+            'guardian-1-decider',
+            'Guardian 1 Decider',
+            262_144,
+            Decimal('0.02'),
+        ),
+        (
+            'perplexity',
+            'guardian-decider-latest',
+            'guardian-1-decider',
+            'Guardian 1 Decider',
+            262_144,
+            Decimal('0.02'),
+        ),
+        (
+            'perplexity',
+            'perplexity/guardian-decider-latest',
+            'guardian-1-decider',
+            'Guardian 1 Decider',
+            262_144,
+            Decimal('0.02'),
+        ),
+        ('typesafe', 'jev-1.16.0', 'jev-1.16.0', 'Jev 1.16.0', 32_000, Decimal('0.021')),
+        ('typesafe', 'jev-preview', 'jev-1.16.0', 'Jev 1.16.0', 32_000, Decimal('0.021')),
         ('azure', 'microsoft-decision-1', 'microsoft-decision-1', 'Microsoft Decision 1', 32_768, Decimal('0.042')),
         (
             'azure',

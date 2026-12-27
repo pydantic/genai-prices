@@ -286,6 +286,8 @@ def test_openrouter_payload_builds_model_info_for_every_priced_model():
 
 
 class FakeResponse:
+    status_code = 200
+
     def __init__(self, content: bytes) -> None:
         self.content = content
 
@@ -388,7 +390,7 @@ def fake_providers() -> tuple[dict[str, FakeProviderYaml], FakeProviderYaml, Fak
 
 
 def test_openrouter_main_exits_nonzero_on_empty_payload(monkeypatch: pytest.MonkeyPatch):
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(b'{"data": []}')
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -404,7 +406,7 @@ def test_openrouter_main_updates_metadata_and_reports_unknown_pricing_fields(
     providers, openrouter_yaml, anthropic_yaml = fake_providers()
     response = orchestration_response()
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 
@@ -438,7 +440,7 @@ def test_openrouter_main_writes_prices(monkeypatch: pytest.MonkeyPatch):
     def fake_write(source: str, prices: source_prices.SourcePricesType) -> None:
         written[source] = prices
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 
@@ -499,7 +501,7 @@ models:
         data=[openrouter_model('anthropic/new-model', canonical_slug='anthropic/new-model-20260825')]
     )
 
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(response.model_dump_json().encode())
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -526,7 +528,7 @@ def test_openrouter_main_deduplicates_native_models(monkeypatch: pytest.MonkeyPa
     model = openrouter_model('anthropic/new-model')
     response = OpenRouterResponse(data=[model, model])
 
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(response.model_dump_json().encode())
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -554,7 +556,7 @@ def test_openrouter_main_metadata_reports_only_the_changed_kind(
     response = OpenRouterResponse(data=[openrouter_model('anthropic/one')])
     openrouter_yaml = FakeProviderYaml(FakeProvider('openrouter', {}), existing_model_ids=existing_model_ids)
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 

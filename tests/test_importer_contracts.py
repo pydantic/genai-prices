@@ -135,3 +135,20 @@ def test_scheduled_importer_has_its_own_tests(importer: str) -> None:
     module = importer_module(importer)
 
     assert (ROOT / f'tests/test_{module}.py').is_file(), f'{module} has no tests/test_{module}.py'
+
+
+@pytest.mark.parametrize('importer', SCHEDULED)
+def test_scheduled_importer_retries_transient_failures(importer: str) -> None:
+    tree = module_tree(importer)
+
+    # An importer may open a client to pass to `fetch`, but not send a request with it.
+    direct = [
+        f'{node.value.id}.{node.attr}'
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id in ('httpx2', 'client')
+    ]
+    assert set(direct) <= {'httpx2.Client'} and not method_calls(tree, 'raise_for_status'), (
+        f'{importer_module(importer)} sends its own requests. Use `prices.fetch.fetch`, which retries timeouts and 5xxs.'
+    )

@@ -5,8 +5,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice, Tier, TieredPrices
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
@@ -91,8 +90,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(PRICING_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(PRICING_URL)
     models = parse_pricing_markdown(response.text)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/cursor.yml')
     models_added, models_updated = provider_yaml.upsert_models(

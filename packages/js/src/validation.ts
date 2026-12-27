@@ -1,6 +1,6 @@
 import type { Provider, UnitDef } from './types'
 
-import { getActiveRegistry, isCompatible, UnitRegistry } from './units'
+import { getActiveRegistry, isCompatible, UNIT_ADVICE, UnitRegistry } from './units'
 
 const warnedExtractorDestinations = new WeakMap<Provider, Set<string>>()
 
@@ -96,7 +96,9 @@ export function warnUnsupportedExtractorDestinations(providerData: Provider[], r
   }
 
   if (unsupportedDestinations.size) {
-    console.warn(`Unsupported extractor destination for standard extraction: ${[...unsupportedDestinations].sort().join(', ')}`)
+    console.warn(
+      `Unsupported extractor destination for standard extraction: ${[...unsupportedDestinations].sort().join(', ')}. Extraction skips these mappings. Only estimates that rely on them may be inaccurate. ${UNIT_ADVICE}`
+    )
   }
 }
 

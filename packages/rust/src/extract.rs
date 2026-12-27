@@ -8,6 +8,7 @@ use crate::error::{Error, ErrorKind, Result, validate_number};
 use crate::matching::{MatchLogic, Subject, find_model, find_provider, fold_case};
 use crate::model::{PathStep, UsageExtractor};
 use crate::request::{Body, ExtractRequest, ExtractedUsage, ProviderUsage};
+use crate::units::UNIT_ADVICE;
 use crate::usage::Usage;
 
 impl Calculator {
@@ -173,7 +174,10 @@ impl Calculator {
             Vec::new()
         } else {
             let destinations: Vec<&str> = unsupported_destinations.into_iter().collect();
-            vec![format!("Unsupported extractor destination for standard extraction: {}", destinations.join(", "))]
+            vec![format!(
+                "Unsupported extractor destination for standard extraction: {}. Extraction skips these mappings. {UNIT_ADVICE}",
+                destinations.join(", ")
+            )]
         };
         Ok((usage, warnings))
     }

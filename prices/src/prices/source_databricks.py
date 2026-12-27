@@ -8,8 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, cast
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
@@ -95,8 +94,7 @@ def parse_page_data(page_data: dict[str, Any]) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(PRICING_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(PRICING_URL)
     models = parse_page_data(response.json())
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/databricks.yml')
     added, updated = provider_yaml.upsert_models(models, source='Databricks', min_count=MIN_MODEL_COUNT)

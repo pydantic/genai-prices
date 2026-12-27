@@ -1,6 +1,7 @@
 package genai_prices
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -27,10 +28,45 @@ func NewCalculator() (*Calculator, error) {
 	return NewCalculatorFromJSON(bundledProviderData)
 }
 
-// NewCalculatorFromJSON constructs a calculator using a v2 provider-data payload.
+type pricingData struct {
+	Providers []provider                  `json:"providers"`
+	Units     map[UsageKey]downloadedUnit `json:"units"`
+}
+
+type downloadedUnit struct {
+	Per        uint64            `json:"per"`
+	Dimensions map[string]string `json:"dimensions"`
+	PriceKey   string            `json:"price_key"`
+}
+
+// NewCalculatorFromJSON constructs an immutable calculator from a v2 provider
+// array (bundled units) or a v3 object (its own units and providers).
+// Pass the entire download from a trusted source. The publisher checks the
+// relationships between units. Use the returned calculator for both
+// ExtractUsage and Calculate, and check the warnings on each result.
 func NewCalculatorFromJSON(data []byte) (*Calculator, error) {
 	var decoded []provider
-	if err := json.Unmarshal(data, &decoded); err != nil {
+	units := bundledUnits
+	if bytes.HasPrefix(bytes.TrimSpace(data), []byte("{")) {
+		var feed pricingData
+		if err := json.Unmarshal(data, &feed); err != nil {
+			return nil, fmt.Errorf("%w: %v", ErrInvalidData, err)
+		}
+		if feed.Units == nil {
+			return nil, fmt.Errorf("%w: expected a units object", ErrInvalidData)
+		}
+		decoded = feed.Providers
+		units = make(map[UsageKey]unitDef, len(feed.Units))
+		for key, unit := range feed.Units {
+			if unit.Per == 0 || unit.Dimensions == nil {
+				return nil, fmt.Errorf("%w: unit %q requires a positive per and a dimensions object", ErrInvalidData, key)
+			}
+			if unit.PriceKey == "" {
+				unit.PriceKey = string(key)
+			}
+			units[key] = unitDef{priceKey: unit.PriceKey, per: float64(unit.Per), dimensions: unit.Dimensions}
+		}
+	} else if err := json.Unmarshal(data, &decoded); err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrInvalidData, err)
 	}
 	if decoded == nil {
@@ -41,7 +77,7 @@ func NewCalculatorFromJSON(data []byte) (*Calculator, error) {
 	for index := range decoded {
 		providers[index] = &decoded[index]
 	}
-	calculator := &Calculator{providers: providers, registry: newUnitRegistry(bundledUnits)}
+	calculator := &Calculator{providers: providers, registry: newUnitRegistry(units)}
 	if err := calculator.validate(); err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrInvalidData, err)
 	}

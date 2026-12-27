@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { format } from 'node:util'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -169,6 +170,28 @@ describe('genai-prices CLI', () => {
     expect(result.stdout).toBe('Testing: (1 models)\n  testing:remote-list-model: Remote List Model')
   })
 
+  it.each(['data.json', 'data_slim.json'])('lists and prices models from v3 %s', async (file) => {
+    const feed = readFileSync(new URL(`../../../../prices/new_data/v3/${file}`, import.meta.url), 'utf8')
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(new Response(feed)))
+    const listed = await runCli('list', 'openai', '--auto-update')
+    expect(listed.code).toBe(0)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(REMOTE_DATA_JSON_URL)
+    expect(listed.stdout).toContain('openai:gpt-4o:')
+    const priced = await runCli(
+      'calc',
+      'openai:gpt-4o',
+      '--input-tokens=1000',
+      '--auto-update',
+      `--timestamp=${PRICES_AS_OF.toISOString()}`
+    )
+    expect(priced.code).toBe(0)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(REMOTE_DATA_JSON_URL)
+    const bundled = calcPrice({ input_tokens: 1000 }, 'gpt-4o', { providerId: 'openai', timestamp: PRICES_AS_OF })
+    expect(priced.stdout).toContain(`Total Price: $${String(bundled?.total_price)}`)
+  })
+
   it('exits non-zero when --auto-update download fails or returns invalid data', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined)
 
@@ -194,7 +217,9 @@ describe('genai-prices CLI', () => {
     )
     expect(invalidPayload.code).toBe(1)
     expect(invalidPayload.stdout).toBe('')
-    expect(invalidPayload.stderr).toBe('Failed to update genai-prices data: Expected Provider[] in downloaded genai-prices data')
+    expect(invalidPayload.stderr).toBe(
+      'Failed to update genai-prices data: Expected a provider array or a v3 object in downloaded genai-prices data'
+    )
   })
 
   it('calc without --auto-update makes no network requests and matches embedded output', async () => {

@@ -5,8 +5,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, cast
 
-import httpx2
-
+from .fetch import fetch
 from .prices_types import ClauseEquals, ClauseOr, MatchLogic, ModelInfo, ModelPrice, Tier, TieredPrices
 from .update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from .utils import package_dir
@@ -82,8 +81,7 @@ def parse_models(models: list[Any]) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(MODELS_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(MODELS_URL)
     payload: Any = response.json()
     data: Any = cast(dict[str, Any], payload).get('data') if isinstance(payload, dict) else None
     if not isinstance(data, list):

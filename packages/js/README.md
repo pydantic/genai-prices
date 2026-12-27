@@ -178,6 +178,34 @@ serves the live v2 `prices/new_data/v2/data.json` published in this repository. 
 header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
 none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.
 
+To receive new unit definitions alongside prices, fetch the [full v3 file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim v3 file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
+instead of the default URL. Use a trusted source because the package relies on the publisher to validate unit definitions.
+
+Pass the whole download to `setProviderData`, directly or as a promise. It accepts a v2 provider array or a v3
+object containing `providers` and `units`. If you customize prices or append providers, keep the units with them.
+This browser example uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
+
+```ts
+import { updatePrices, waitForUpdate, type WrappedProviderData } from '@pydantic/genai-prices'
+
+updatePrices(({ setProviderData }) => {
+  const url = 'https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'
+  setProviderData(
+    fetch(url).then(async (response) => {
+      if (!response.ok) throw new Error(`Price download failed (${response.status})`)
+      const feed = (await response.json()) as WrappedProviderData
+      return { ...feed, providers: [...feed.providers, customProvider] }
+    })
+  )
+})
+await waitForUpdate()
+```
+
+Cache the original download. `waitForUpdate()` still returns just the active providers, so caching its result
+would lose the downloaded unit definitions on restart. If you inspect the download yourself, check
+`Array.isArray(data)` before treating it as a provider list.
+
 The synchronous `calcPrice` uses whichever data is currently active: bundled data or data activated by your `updatePrices` setup. To ensure an in-progress update has completed before calculating, await `waitForUpdate()` after configuring the updater and before calling `calcPrice`:
 
 ```ts

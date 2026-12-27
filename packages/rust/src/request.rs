@@ -105,7 +105,7 @@ pub struct PriceCalculation {
     pub provider_id: String,
     /// The ID of the matched model.
     pub model_id: String,
-    /// Usage or price keys that this release cannot price, e.g. ones added by newer provider data.
+    /// Usage or price keys that this calculator cannot price, e.g. ones added by newer provider data.
     pub warnings: Vec<String>,
 }
 
@@ -203,7 +203,7 @@ pub struct ExtractedUsage {
     pub model_id: Option<String>,
     /// The ID of the matched provider.
     pub provider_id: String,
-    /// Extractor destinations that this release cannot represent.
+    /// Extractor destinations that this calculator cannot represent.
     pub warnings: Vec<String>,
     /// The provider that defines the model, which differs from `provider_id` for fallback providers.
     pub(crate) model_provider_id: Option<String>,
@@ -244,7 +244,7 @@ pub struct ProviderUsage {
     pub model_ref: Option<String>,
     /// The ID of the matched provider.
     pub provider_id: String,
-    /// Extractor destinations that this release cannot represent.
+    /// Extractor destinations that this calculator cannot represent.
     pub warnings: Vec<String>,
 }
 

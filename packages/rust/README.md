@@ -222,6 +222,35 @@ println!("${:.6}", price.total_price);
 calculator that your application is already using; share it across threads with an `Arc` and swap it (e.g. with
 `arc-swap`) once a new snapshot loads.
 
+[`REMOTE_DATA_URL`] still serves a v2 provider array. Arrays use the units shipped with the crate.
+To pick up new units without upgrading, download the
+[full v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or [slim v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
+and pass the entire response to `Calculator::from_json`. Use a trusted source because the publisher checks
+the relationships between units. If you add custom providers, append them to the object's `providers` array
+and serialize the whole object so the calculator also receives `units`.
+
+Use the same calculator for extraction and pricing. The free functions always use bundled data.
+
+```rust
+# fn price(body: &[u8], response: &[u8]) -> genai_prices::Result<()> {
+use genai_prices::{Calculator, ExtractRequest};
+
+let calculator = Calculator::from_json(body)?;
+let extracted = calculator.extract_usage(
+    &ExtractRequest::new(response).with_provider_id("openai").with_api_flavor("responses"),
+)?;
+if let Some(request) = extracted.price_request() {
+    println!("${:.6}", calculator.calculate(&request)?.total_price);
+}
+# Ok(())
+# }
+```
+
+For manually supplied usage, pass a new unit's name as a string, e.g. `usage.insert("remote_events", 500.0)`
+for a feed that defines `remote_events`. Check the `warnings` on extraction and calculation results.
+Skipping an unfamiliar charge or discount can make estimates too low or too high.
+
 If you only ever load data this way, disable the default `bundled` feature to leave the embedded data out of your
 binary:
 

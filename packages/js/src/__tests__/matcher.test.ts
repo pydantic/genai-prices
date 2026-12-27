@@ -639,10 +639,12 @@ describe('Claude Fable 5 vs 5.1', () => {
     // Each fast rate applies from the model's launch day.
     ['anthropic', 'claude-fable-5-2', '2026-11-09', 114.22, 228.42],
     ['anthropic', 'claude-mythos-5-2', '2026-11-09', 114.22, 228.42],
+    ['anthropic', 'claude-opus-5-6', '2026-12-21', 57.22, 114.42],
+    ['google', 'claude-opus-5-6', '2026-12-21', 57.22, 114.42],
     ['anthropic', 'claude-opus-5-5', '2026-09-22', 57.22, 114.42],
     ['anthropic', 'claude-opus-5', '2026-07-24', 71.77, 143.52],
     ['anthropic', 'claude-opus-4-8', '2026-05-28', 71.77, 143.52],
-    // Google publishes no fast mode rate for Claude on Vertex AI.
+    // The Vertex AI Fable 5.2 entry has no fast mode rate.
     ['google', 'claude-fable-5-2', '2026-11-09', 114.22, 114.22],
   ] as const)('prices %s %s fast mode on %s', (providerId, modelRef, day, expectedStandard, expectedFast) => {
     // 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
@@ -818,6 +820,42 @@ describe('Claude Sonnet 5 vs 5.5', () => {
       timestamp: new Date(timestamp),
     })
 
+    expect(price!.total_price).toBeCloseTo(expected, 10)
+  })
+})
+
+describe('Claude Opus 5.6 and Sonnet 5.6', () => {
+  // Opus 5.6 is $4 / $20 and Sonnet 5.6 $2 / $10 per MTok. Bedrock regional endpoints add 10%, batch is 50% of
+  // standard, cache rates included, and web search stays at $10 per 1,000 searches.
+  it.each([
+    ['anthropic', 'claude-opus-5-6-20261221', 'claude-opus-5-6', 2, undefined, 57.22],
+    ['anthropic', 'claude-opus-5-6', 'claude-opus-5-6', 2, 'batch', 28.62],
+    ['anthropic', 'claude-sonnet-5-6-20261221', 'claude-sonnet-5-6', 2, undefined, 28.62],
+    ['anthropic', 'claude-sonnet-5-6', 'claude-sonnet-5-6', 2, 'batch', 14.32],
+    ['google', 'publishers/anthropic/models/claude-opus-5-6', 'claude-opus-5-6', 2, undefined, 57.22],
+    ['google', 'claude-opus-5-6', 'claude-opus-5-6', 2, 'batch', 28.62],
+    ['google', 'publishers/anthropic/models/claude-sonnet-5-6', 'claude-sonnet-5-6', 2, undefined, 28.62],
+    ['google', 'claude-sonnet-5-6', 'claude-sonnet-5-6', 2, 'batch', 14.32],
+    ['openrouter', 'anthropic/claude-opus-5.6', 'anthropic/claude-opus-5.6', 2, undefined, 57.22],
+    ['openrouter', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-sonnet-5.6', 2, undefined, 28.62],
+    ['aws', 'global.anthropic.claude-opus-5-6', 'global.anthropic.claude-opus-5-6', 0, undefined, 57.2],
+    ['aws', 'us.anthropic.claude-opus-5-6', 'regional.anthropic.claude-opus-5-6', 0, undefined, 62.92],
+    ['aws', 'global.anthropic.claude-sonnet-5-6', 'global.anthropic.claude-sonnet-5-6', 0, undefined, 28.6],
+    ['aws', 'in.anthropic.claude-sonnet-5-6', 'regional.anthropic.claude-sonnet-5-6', 0, undefined, 31.46],
+  ])('prices %s %s as %s', (providerId, modelRef, modelId, webSearches, processing, expected) => {
+    // 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    const usage = {
+      cache_read_tokens: 1_000_000,
+      cache_write_1h_tokens: 2_000_000,
+      cache_write_tokens: 5_000_000,
+      input_tokens: 10_000_000,
+      output_tokens: 500_000,
+      web_searches: webSearches,
+    }
+    const priceContext = processing ? { processing } : undefined
+    const price = calcPrice(usage, modelRef, { priceContext, providerId, timestamp: PRICES_AS_OF })
+
+    expect(price!.model.id).toBe(modelId)
     expect(price!.total_price).toBeCloseTo(expected, 10)
   })
 })

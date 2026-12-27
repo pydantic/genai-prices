@@ -127,7 +127,9 @@ describe('collectResolvedModelPrices', () => {
 
     expect(collectResolvedModelPrices({ widgets: 2 }, customRegistry)).toEqual([{ price: 2, unit: customRegistry.getUnit('widgets') }])
     expect(collectResolvedModelPrices({ input_mtok: 1 }, customRegistry)).toEqual([])
-    expect(warn).toHaveBeenCalledWith('Unsupported price key for standard pricing: input_mtok')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/Unsupported price key for standard pricing: input_mtok\. .*inaccurate.*v3.*upgrade/)
+    )
     warn.mockRestore()
   })
 })
@@ -263,8 +265,14 @@ describe('Core Price Calculation Function', () => {
       output_price: 0,
       total_price: 0.001,
     })
-    expect(warn).toHaveBeenNthCalledWith(1, 'Unsupported usage key for standard pricing: future_tokens')
-    expect(warn).toHaveBeenNthCalledWith(2, 'Unsupported price key for standard pricing: future_mtok')
+    expect(warn).toHaveBeenNthCalledWith(
+      1,
+      expect.stringMatching(/Unsupported usage key for standard pricing: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
+    expect(warn).toHaveBeenNthCalledWith(
+      2,
+      expect.stringMatching(/Unsupported price key for standard pricing: future_mtok\. .*inaccurate.*v3.*upgrade/)
+    )
     warn.mockRestore()
   })
 
@@ -278,8 +286,14 @@ describe('Core Price Calculation Function', () => {
     calcPrice(usage, { input_mtok: 1 })
 
     expect(warn).toHaveBeenCalledTimes(2)
-    expect(warn).toHaveBeenNthCalledWith(1, 'Unsupported usage key for standard pricing: future_tokens')
-    expect(warn).toHaveBeenNthCalledWith(2, 'Unsupported usage key for standard pricing: later_tokens')
+    expect(warn).toHaveBeenNthCalledWith(
+      1,
+      expect.stringMatching(/Unsupported usage key for standard pricing: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
+    expect(warn).toHaveBeenNthCalledWith(
+      2,
+      expect.stringMatching(/Unsupported usage key for standard pricing: later_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
     warn.mockRestore()
   })
 
@@ -499,7 +513,9 @@ describe('Core Price Calculation Function', () => {
         output_price: 0,
         total_price: 0.0005,
       })
-      expect(warn).toHaveBeenCalledWith('Unsupported usage key for standard pricing: requests')
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringMatching(/Unsupported usage key for standard pricing: requests\. .*inaccurate.*v3.*upgrade/)
+      )
       warn.mockRestore()
     })
 
@@ -521,7 +537,9 @@ describe('Core Price Calculation Function', () => {
         output_price: 0,
         total_price: 0.001,
       })
-      expect(warn).toHaveBeenCalledWith('Unsupported usage key for standard pricing: requests')
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringMatching(/Unsupported usage key for standard pricing: requests\. .*inaccurate.*v3.*upgrade/)
+      )
       warn.mockRestore()
     })
 
@@ -561,7 +579,9 @@ describe('Core Price Calculation Function', () => {
         output_price: 0,
         total_price: 44,
       })
-      expect(warn).toHaveBeenCalledWith('Unsupported usage key for standard pricing: ignored_telemetry_units')
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringMatching(/Unsupported usage key for standard pricing: ignored_telemetry_units\. .*inaccurate.*v3.*upgrade/)
+      )
       warn.mockRestore()
     })
 

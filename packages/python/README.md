@@ -221,19 +221,18 @@ print(price.total_price)
 Please note:
 
 - this functionality is explicitly opt-in
-- the URL serves the live v2 `prices/new_data/v2/data.json` published in this repository, through a service run by
+- the URL serves the live `prices/new_data/v2/data.json` published in this repository, through a service run by
   Pydantic
 - each request sends `User-Agent: genai-prices-python/<version>`, and we log that client name and version to count
   downloads per client
 - to download straight from GitHub instead, pass
-  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v2/data.json'`
-- a custom URL can serve a v2 provider array or a v3 object. With v3, `UpdatePrices` reads `providers`
-  and ignores `units`. Both formats use the unit definitions bundled with the installed package.
+  `url='https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'`
 - after the first download, `UpdatePrices` sends the last `ETag` in `If-None-Match`, so unchanged data costs a
-  `304 Not Modified` and the prices already in use stay in place
+  `304 Not Modified` and the prices already in use stay in place. If you override `fetch()`, use `copy.deepcopy()` before making
+  changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
 - a failed download keeps the prices already in use; there is no fallback URL
 
-At the time of writing, the v2 `data.json` file downloaded by `UpdatePrices` is around 51KB when compressed, so is
+At the time of writing, the `data.json` file downloaded by `UpdatePrices` is around 51KB when compressed, so is
 generally very quick to download.
 
 By default `UpdatePrices` downloads price data immediately after it's started in the background, then every hour after that.
@@ -270,8 +269,15 @@ other libraries start theirs.
 Fetch failures are logged. If the latest fetch failed, `wait()` raises its error while its instance is started. The
 global wait functions raise it while any instance is started.
 `stop()` does not wait for the task or raise fetch failures. The task exits when no instances are started and any
-current fetch is finished. Any prices returned by that fetch are used. Fetched prices stay in use; they never revert
-to the data bundled with the package.
+current fetch is finished. Stopping leaves the active snapshot in place. If a custom `fetch()` returns `None`,
+the background task restores bundled prices and units.
+
+The background task installs v3 providers and unit definitions together. If you call `fetch()` yourself, it returns
+a snapshot without changing active prices or units. Use `set_custom_snapshot(snapshot)` from
+`genai_prices.data_snapshot` to install it before calculating with downloaded units.
+
+To restore bundled prices and units, call `set_custom_snapshot(None)`. A later background update can replace
+them again, so stop all updater instances and let any in-flight fetch finish before resetting.
 
 If you'd like to wait for prices to be updated without access to the `UpdatePrices` instance, you can use the `wait_prices_updated_sync` function:
 

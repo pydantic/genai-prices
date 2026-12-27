@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from importlib.metadata import version as _metadata_version
 from time import time
 from types import TracebackType
-from typing import cast
+from typing import Any, cast
 
 import httpx2
 
@@ -135,10 +135,15 @@ class UpdatePrices:
     def fetch(self) -> data_snapshot.DataSnapshot | None:
         """Fetches the latest provider data from the configured URL.
 
-        Accepts a v2 provider array or a v3 object. Both use the bundled unit definitions.
-        Returns the previously fetched snapshot when the server answers `304 Not Modified`.
+        A v3 snapshot carries its unit definitions. They take effect when the snapshot is installed.
+        Provider arrays from v2 are also supported.
+
+        On `304 Not Modified`, this returns the same snapshot object as the previous download.
+        It may already be active. If you override `fetch()`, use `copy.deepcopy()` before making
+        changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
         """
         from .types import _providers_from_raw  # pyright: ignore[reportPrivateUsage]
+        from .units import UnitRegistry, _get_registry  # pyright: ignore[reportPrivateUsage]
 
         url = self.url
         last_fetch = self._last_fetch if self._last_fetch is not None and self._last_fetch[0] == url else None
@@ -150,13 +155,18 @@ class UpdatePrices:
             return last_fetch[2]
         r.raise_for_status()
         raw_payload = json.loads(r.content)
-        if isinstance(raw_payload, dict) and 'units' in raw_payload:
-            raw_payload = cast(dict[str, object], raw_payload).get('providers')
-        if not isinstance(raw_payload, list):
-            raise ValueError('Expected a provider array or a v3 object with units and a providers array')
+        match raw_payload:
+            case {'units': dict(), 'providers': list()}:
+                payload = cast(dict[str, Any], raw_payload)
+                registry = UnitRegistry(payload['units'])
+                raw_payload = payload['providers']
+            case list():
+                registry = _get_registry()
+            case _:
+                raise ValueError('Expected a provider array or a v3 object with units and a providers array')
 
-        providers = _providers_from_raw(raw_payload)
-        snapshot = data_snapshot.DataSnapshot(providers, from_auto_update=True)
+        providers = _providers_from_raw(raw_payload, registry)
+        snapshot = data_snapshot.DataSnapshot(providers, from_auto_update=True, _registry=registry)
         if etag := r.headers.get('ETag'):
             self._last_fetch = (url, etag, snapshot)
         return snapshot

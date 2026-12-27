@@ -6,15 +6,14 @@ from itertools import takewhile
 from pathlib import Path
 from typing import Any, Literal, TypeVar
 
-import httpx2
+from prices.fetch import fetch
 
 package_dir = Path(__file__).parent.parent.parent
 root_dir = package_dir.parent
 
 
 def get_markdown(url: str) -> str:
-    response = httpx2.get(url, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(url)
     if response.headers.get('content-type', '').lower().startswith('text/html'):
         raise RuntimeError(f'{url} returned HTML instead of markdown')
     return response.text
@@ -60,6 +59,21 @@ def markdown_tables(markdown: str) -> list[tuple[list[str], list[list[str]]]]:
             raise ValueError(f'Table row has {len(bad)} cells, header has {len(header)}: {bad}')
         tables.append((header, [row for row in rows if any(row)]))
     return tables
+
+
+def html_tables(markdown: str) -> list[list[list[str]]]:
+    """Return every HTML table in `markdown` as its rows of cells, header first."""
+    return [
+        [
+            [
+                # A backslash at the end of a line is a Markdown line break.
+                ' '.join(re.sub(r'\\+[ \t]*$', '', cell, flags=re.MULTILINE).split())
+                for cell in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>', row, flags=re.DOTALL)
+            ]
+            for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, flags=re.DOTALL)
+        ]
+        for table in re.findall(r'<table\b[^>]*>(.*?)</table>', markdown, flags=re.DOTALL)
+    ]
 
 
 def _has_cell_delimiter(line: str) -> bool:

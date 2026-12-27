@@ -1,10 +1,11 @@
-//! Decoding and validating a v2 provider-data payload.
+//! Decoding and validating v2 provider arrays and v3 pricing data.
 //!
 //! The payload is parsed into a [`Value`] first, which keeps the last of any duplicated keys (as Python
 //! and JavaScript do), and then walked by hand so that every malformed shape is rejected with context
 //! rather than silently defaulted.
 
 use std::collections::{BTreeMap, HashSet};
+use std::sync::Arc;
 
 use fancy_regex::Regex;
 use serde_json::{Map, Value};
@@ -16,14 +17,51 @@ use crate::model::{
     Provider, Tier, UsageExtractor, UsageExtractorMapping,
 };
 use crate::time::{parse_date, parse_time_of_day};
-use crate::units::{Registry, validate_model_price};
+use crate::units::{BUNDLED_REGISTRY, Registry, Unit, validate_model_price};
 
 type DecodeResult<T> = Result<T, String>;
 
-pub(crate) fn decode_providers(data: &[u8], registry: &Registry) -> crate::Result<Vec<Provider>> {
+pub(crate) fn decode_data(data: &[u8]) -> crate::Result<(Vec<Provider>, Arc<Registry>)> {
     let value: Value = serde_json::from_slice(data)
         .map_err(|error| Error::new(ErrorKind::InvalidData, "decode provider JSON").with_source(error))?;
-    decode_provider_array(&value, registry).map_err(|message| Error::new(ErrorKind::InvalidData, message))
+    let invalid = |message| Error::new(ErrorKind::InvalidData, message);
+    let (providers, registry) = if let Value::Object(feed) = &value {
+        let Some(Value::Object(units)) = feed.get("units") else {
+            return Err(invalid("expected a v3 units object".to_owned()));
+        };
+        let providers = feed.get("providers").ok_or_else(|| invalid("missing v3 providers array".to_owned()))?;
+        let definitions = units
+            .iter()
+            .map(|(key, value)| decode_unit(key, value).map_err(|message| invalid(format!("unit {key:?}: {message}"))))
+            .collect::<crate::Result<_>>()?;
+        (providers, Arc::new(Registry::new(definitions)))
+    } else {
+        (&value, Arc::clone(&BUNDLED_REGISTRY))
+    };
+    Ok((decode_provider_array(providers, &registry).map_err(invalid)?, registry))
+}
+
+fn decode_unit(key: &str, value: &Value) -> DecodeResult<Unit> {
+    let fields = Fields::of(value, "definition")?;
+    let per =
+        fields.get("per").and_then(Value::as_u64).filter(|&per| per > 0).ok_or("per must be a positive integer")?;
+    let Some(Value::Object(dimensions)) = fields.get("dimensions") else {
+        return Err("dimensions must be an object".into());
+    };
+    let dimensions = dimensions
+        .iter()
+        .map(|(axis, value)| {
+            let label = value.as_str().ok_or_else(|| format!("dimension {axis:?} must be a string"))?;
+            Ok((axis.clone(), label.to_owned()))
+        })
+        .collect::<DecodeResult<_>>()?;
+    #[allow(clippy::cast_precision_loss)] // Published divisors are far below 2^53.
+    Ok(Unit {
+        usage_key: key.to_owned(),
+        price_key: fields.string("price_key")?.unwrap_or(key).to_owned(),
+        per: per as f64,
+        dimensions,
+    })
 }
 
 fn decode_provider_array(value: &Value, registry: &Registry) -> DecodeResult<Vec<Provider>> {

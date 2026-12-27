@@ -27,6 +27,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 fancy-regex = "0.19"
 serde = "1.0.180"
 serde_json = "1.0.100"
+smallvec = { version = "1.15", features = ["const_generics"] }
 
 [dev-dependencies]
 chrono = { version = "0.4.38", default-features = false, features = ["std"] }

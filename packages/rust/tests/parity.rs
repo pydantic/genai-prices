@@ -241,6 +241,8 @@ fn extract_usage_paths_and_cloudflare_url() {
     assert_eq!(extracted.usage, usage([(UsageKey::INPUT_TOKENS, 10.0), (UsageKey::CACHE_READ_TOKENS, 4.0)]));
     assert_eq!(extracted.warnings.len(), 1);
     assert_eq!(extracted.warnings[0].matches("future_tokens").count(), 1);
+    assert!(extracted.warnings[0].contains("skips these mappings"));
+    assert!(extracted.warnings[0].contains("v3") && extracted.warnings[0].contains("upgrade"));
 
     let overflow = calculator.extract_usage(
         &ExtractRequest::new(r#"{"usage":{"input":1e308,"input_2":1e308}}"#)
@@ -281,7 +283,10 @@ fn future_price_key_is_ignored() {
         )
         .unwrap();
     assert_eq!(calculation.total_price, 1.0);
-    assert_eq!(calculation.warnings, ["Unsupported price key for standard pricing: future_mtok"]);
+    let [warning] = calculation.warnings.as_slice() else { panic!("expected one warning") };
+    assert!(warning.starts_with("Unsupported price key for standard pricing: future_mtok"));
+    assert!(warning.contains("skips these rates"));
+    assert!(warning.contains("inaccurate") && warning.contains("v3") && warning.contains("upgrade"));
 }
 
 #[test]

@@ -2,18 +2,71 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { Provider, ProviderDataValue } from '../types'
 
-import { findProvider, updatePrices, waitForUpdate } from '../api'
+import { calcPrice, findProvider, updatePrices, waitForUpdate } from '../api'
 import { data } from '../data'
+import { unitData } from '../dataUnits'
+import { extractUsage } from '../extractUsage'
 import { getActiveRegistry } from '../units'
+import { PRICES_AS_OF } from './pricesAsOf'
 
 afterEach(() => {
   updatePrices(({ setProviderData }) => {
-    setProviderData(data)
+    setProviderData({ providers: data, units: unitData })
   })
   vi.restoreAllMocks()
 })
 
 describe('provider activation', () => {
+  it.each(['direct', 'promised'])('extracts and prices downloaded units from a %s update', async (mode) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    const feed = remoteFeed()
+    updatePrices(({ setProviderData }) => {
+      setProviderData(mode === 'direct' ? feed : Promise.resolve(feed))
+    })
+    await expect(waitForUpdate()).resolves.toEqual(feed.providers)
+
+    function checkPrice() {
+      const active = findProvider({ providerId: 'remote' })
+      if (!active) throw new Error('Missing active provider')
+      const { usage } = extractUsage(active, { model: 'test', usage: { input_tokens: 500 } })
+      expect(usage).toEqual({ remote_events: 500 })
+      expect(calcPrice(usage, 'test', { providerId: 'remote', timestamp: PRICES_AS_OF })?.total_price).toBe(1)
+    }
+
+    checkPrice()
+    expect(warn).not.toHaveBeenCalled()
+    const invalid = { providers: [{ ...providerFixture('invalid'), models: null }], units: unitData } as unknown as ProviderDataValue
+    expect(() => {
+      updatePrices(({ setProviderData }) => {
+        setProviderData(invalid)
+      })
+    }).toThrow()
+    checkPrice()
+    const broken = { providers: [], units: { bad: null } } as unknown as ProviderDataValue
+    updatePrices(({ setProviderData }) => {
+      setProviderData(Promise.resolve(broken))
+    })
+    await expect(waitForUpdate()).rejects.toThrow()
+    checkPrice()
+  })
+
+  it('keeps downloaded units when extending the provider array from waitForUpdate', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    updatePrices(({ setProviderData }) => {
+      setProviderData(remoteFeed())
+    })
+    const providers = await waitForUpdate()
+    if (!providers) throw new Error('Missing active providers')
+
+    updatePrices(({ setProviderData }) => {
+      setProviderData([...providers, providerFixture('custom')])
+    })
+
+    expect(findProvider({ providerId: 'custom' })?.id).toBe('custom')
+    expect(calcPrice({ remote_events: 500 }, 'test', { providerId: 'remote', timestamp: PRICES_AS_OF })?.total_price).toBe(1)
+    expect(warn).not.toHaveBeenCalled()
+  })
+
   it('warns for unsupported synchronous extractor destinations and preserves the registry', async () => {
     const registry = getActiveRegistry()
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
@@ -24,7 +77,9 @@ describe('provider activation', () => {
     })
 
     await expect(waitForUpdate()).resolves.toEqual([provider])
-    expect(warn).toHaveBeenCalledWith('Unsupported extractor destination for standard extraction: future_tokens')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/Unsupported extractor destination for standard extraction: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
     expect(findProvider({ providerId: 'future-provider' })?.id).toBe('future-provider')
     expect(getActiveRegistry()).toBe(registry)
   })
@@ -39,7 +94,9 @@ describe('provider activation', () => {
     })
 
     await expect(waitForUpdate()).resolves.toEqual([provider])
-    expect(warn).toHaveBeenCalledWith('Unsupported extractor destination for standard extraction: future_tokens')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/Unsupported extractor destination for standard extraction: future_tokens\. .*inaccurate.*v3.*upgrade/)
+    )
     expect(findProvider({ providerId: 'future-async-provider' })?.id).toBe('future-async-provider')
     expect(getActiveRegistry()).toBe(registry)
   })
@@ -54,7 +111,7 @@ describe('provider activation', () => {
       updatePrices(({ setProviderData }) => {
         setProviderData('garbage' as unknown as ProviderDataValue)
       })
-    }).toThrow('Expected null or Provider[]')
+    }).toThrow('Expected a provider array or a v3 object with units and providers')
     expect(findProvider({ providerId: 'stable-provider' })?.id).toBe('stable-provider')
   })
 
@@ -68,7 +125,7 @@ describe('provider activation', () => {
       setProviderData(Promise.resolve('garbage' as unknown as ProviderDataValue))
     })
 
-    await expect(waitForUpdate()).rejects.toThrow('Expected null or Provider[]')
+    await expect(waitForUpdate()).rejects.toThrow('Expected a provider array or a v3 object with units and providers')
     expect(findProvider({ providerId: 'stable-provider' })?.id).toBe('stable-provider')
   })
 
@@ -181,13 +238,22 @@ describe('provider activation', () => {
     resolveNewer([newerProvider])
     await expect(newerWait).resolves.toEqual([newerProvider])
 
-    resolveStale([providerFixture('stale-provider')])
+    const registry = getActiveRegistry()
+    resolveStale({ providers: [providerFixture('stale-provider')], units: unitData })
     await expect(staleWait).resolves.toEqual([newerProvider])
     expect(waitForUpdate()).toBe(newerWait)
+    expect(getActiveRegistry()).toBe(registry)
     expect(findProvider({ providerId: 'newer-provider' })?.id).toBe('newer-provider')
     expect(findProvider({ providerId: 'stale-provider' })).toBeUndefined()
   })
 })
+
+function remoteFeed() {
+  const provider = providerFixture('remote', 'remote_events')
+  provider.models.push({ id: 'test', match: { equals: 'test' }, prices: { remote_events_kcount: 2 } })
+  const units = { ...unitData, remote_events: { dimensions: { family: 'events' }, per: 1000, price_key: 'remote_events_kcount' } }
+  return { providers: [provider], units }
+}
 
 function providerFixture(providerId: string, dest = 'input_tokens'): Provider {
   return {

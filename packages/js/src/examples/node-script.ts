@@ -2,7 +2,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 import { version } from '../../package.json'
-import { calcPrice, Provider, updatePrices, waitForUpdate } from '../index'
+import { calcPrice, type ProviderDataValue, updatePrices, waitForUpdate } from '../index'
 
 // You can bump this to a longer TTL if you want to cache the data for longer
 const PRICE_TTL = 1000 ///* 60 // * 60 * 60 * 24 // 24 hours
@@ -18,7 +18,7 @@ updatePrices(async ({ remoteDataUrl, setProviderData }) => {
       console.log('cached file data is fresh')
       setProviderData(
         fs.promises.readFile(GENAI_DATA_FILE, 'utf-8').then((dataStr) => {
-          return JSON.parse(dataStr) as Provider[]
+          return JSON.parse(dataStr) as ProviderDataValue
         })
       )
       return
@@ -38,7 +38,7 @@ updatePrices(async ({ remoteDataUrl, setProviderData }) => {
       if (!response.ok) {
         throw new Error(`genai-prices data download failed: ${String(response.status)}`)
       }
-      return (await response.json()) as Provider[]
+      return (await response.json()) as ProviderDataValue
     })
     setProviderData(dataPromise)
     const freshData = await dataPromise

@@ -1,4 +1,4 @@
-import { calcPrice, Provider, updatePrices } from '../..'
+import { calcPrice, type ProviderDataValue, updatePrices } from '../..'
 
 const PRICE_TTL = 1000 * 60 // * 60 * 60 * 24 // 24 hours
 
@@ -19,7 +19,7 @@ updatePrices(({ onCalc, remoteDataUrl, setProviderData }) => {
 
       const dataStr = localStorage.getItem(GENAI_DATA_KEY)
       if (dataStr !== null) {
-        setProviderData(JSON.parse(dataStr) as Provider[])
+        setProviderData(JSON.parse(dataStr) as ProviderDataValue)
       }
 
       if (Date.now() - parseInt(localStorageDataTimestamp, 10) < PRICE_TTL) {
@@ -45,7 +45,7 @@ updatePrices(({ onCalc, remoteDataUrl, setProviderData }) => {
       if (!response.ok) {
         throw new Error(`genai-prices data download failed: ${String(response.status)}`)
       }
-      const freshData = (await response.json()) as Provider[]
+      const freshData = (await response.json()) as ProviderDataValue
       console.log('updated genai-prices data')
       try {
         localStorage.setItem(GENAI_DATA_TIMESTAMP_KEY, Date.now().toString())
