@@ -3597,6 +3597,54 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'global.openai.gpt-6.3-astra',
+        name: 'GPT-6.3 Astra (global)',
+        match: {
+          ends_with: 'global.openai.gpt-6.3-astra',
+        },
+        context_window: 1050000,
+        price_comments:
+          "Launched on Bedrock 2026-12-11. Global cross-Region inference, identical to OpenAI's own list price and 10% below In-Region and Geo. Cache reads are 5% of input and cache writes 1.25x. Requests with more than 272K input tokens use the long-context rates: input and cache are 2x and output 1.5x. Tier starts use 272000 because the pricing engines select a tier when the token count is greater than start. Refs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html, https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
         id: 'global.xai.grok-4.6',
         name: 'Grok 4.6 (global)',
         match: {
@@ -6136,6 +6184,64 @@ export const data: Provider[] = [
               {
                 start: 272000,
                 price: 16.5,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'regional.openai.gpt-6.3-astra',
+        name: 'GPT-6.3 Astra (regional)',
+        match: {
+          or: [
+            {
+              equals: 'openai.gpt-6.3-astra',
+            },
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              ends_with: 'us.openai.gpt-6.3-astra',
+            },
+          ],
+        },
+        context_window: 1050000,
+        price_comments:
+          'In-Region (`bedrock-mantle` in us-east-1) and US Geo (`us.`) inference, 10% above global. AWS offers no `in.` profile for 6.3 Astra. See the global entry for tiering and cache notes. Ref: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html',
+        prices: {
+          input_mtok: {
+            base: 8.8,
+            tiers: [
+              {
+                start: 272000,
+                price: 17.6,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 11,
+            tiers: [
+              {
+                start: 272000,
+                price: 22,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.44,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.88,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 44,
+            tiers: [
+              {
+                start: 272000,
+                price: 66,
               },
             ],
           },
@@ -9742,14 +9848,100 @@ export const data: Provider[] = [
         match: {
           or: [
             {
-              starts_with: 'deepseek-chat',
+              equals: 'deepseek-chat',
             },
             {
-              equals: 'deepseek-chat-v3-0324',
+              starts_with: 'deepseek-chat:',
+            },
+            {
+              starts_with: 'deepseek-chat-v3.',
             },
           ],
         },
         context_window: 64000,
+        price_comments:
+          "Off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929). `start_date` has day granularity, so the new prices apply from 00:00 UTC on those days: 2025-09-05 before 16:00 UTC is overpriced and 2025-09-29 before 10:00 UTC is underpriced. From 2026-04-24 until its retirement on 2026-07-24 DeepSeek routed this name to `deepseek-v4-flash` (https://api-docs.deepseek.com/updates), so it has that model's rates: https://web.archive.org/web/20260425165822/https://api-docs.deepseek.com/quick_start/pricing. Cache hits were cut to a tenth at 2026-04-26 12:15 UTC, so they are underpriced earlier that day.",
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.135,
+              cache_read_mtok: 0.035,
+              output_mtok: 0.55,
+            },
+          },
+          {
+            constraint: {
+              start_time: '00:30:00Z',
+              end_time: '16:30:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.27,
+              cache_read_mtok: 0.07,
+              output_mtok: 1.1,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2025-09-05',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.56,
+              cache_read_mtok: 0.07,
+              output_mtok: 1.68,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2025-09-29',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.28,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.42,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-24',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.28,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.0028,
+              output_mtok: 0.28,
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-chat-v3-0324',
+        name: 'DeepSeek V3 0324',
+        match: {
+          or: [
+            {
+              equals: 'deepseek-chat-v3',
+            },
+            {
+              starts_with: 'deepseek-chat-v3-',
+            },
+          ],
+        },
+        context_window: 64000,
+        price_comments: 'The V3 rates, without the later `deepseek-chat` prices, which are for V3.1 and newer models.',
         prices: [
           {
             prices: {
@@ -9818,24 +10010,15 @@ export const data: Provider[] = [
         ],
       },
       {
-        id: 'deepseek-reasoner',
-        name: 'Deepseek R1',
+        id: 'deepseek-r1',
+        name: 'DeepSeek R1',
         description:
           "DeepSeek R1 is here: Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active in an inference pass.",
         match: {
-          or: [
-            {
-              equals: 'deepseek-reasoner',
-            },
-            {
-              starts_with: 'deepseek-r1',
-            },
-            {
-              equals: 'deepseek-r1-0528',
-            },
-          ],
+          starts_with: 'deepseek-r1',
         },
         context_window: 64000,
+        price_comments: 'The R1 rates, without the later `deepseek-reasoner` prices, which are for V3.1 and newer models.',
         prices: [
           {
             prices: {
@@ -9854,6 +10037,82 @@ export const data: Provider[] = [
               input_mtok: 0.55,
               cache_read_mtok: 0.14,
               output_mtok: 2.19,
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-reasoner',
+        name: 'DeepSeek Reasoner',
+        description: "The thinking mode of DeepSeek's current model at the time: R1, then V3.1, V3.2 and V4 Flash.",
+        match: {
+          equals: 'deepseek-reasoner',
+        },
+        context_window: 64000,
+        price_comments:
+          'Same price history as `deepseek-chat`: off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821), the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929), and `deepseek-v4-flash` served it from 2026-04-24 until its retirement on 2026-07-24 (https://api-docs.deepseek.com/updates).',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.135,
+              cache_read_mtok: 0.035,
+              output_mtok: 0.55,
+            },
+          },
+          {
+            constraint: {
+              start_time: '00:30:00Z',
+              end_time: '16:30:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.55,
+              cache_read_mtok: 0.14,
+              output_mtok: 2.19,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2025-09-05',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.56,
+              cache_read_mtok: 0.07,
+              output_mtok: 1.68,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2025-09-29',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.28,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.42,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-24',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.28,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.0028,
+              output_mtok: 0.28,
             },
           },
         ],
@@ -11376,6 +11635,18 @@ export const data: Provider[] = [
           input_mtok: 2.1,
           cache_read_mtok: 0.39,
           output_mtok: 6.6,
+        },
+      },
+      {
+        id: 'glm-5p4',
+        name: 'GLM 5.4',
+        match: {
+          equals: 'accounts/fireworks/models/glm-5p4',
+        },
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
         },
       },
       {
@@ -25065,6 +25336,27 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'MiniMax-M4-Highspeed',
+        name: 'MiniMax-M4-Highspeed',
+        description: 'High-speed version of MiniMax-M4 with the same performance and ~2–3x output speed (pay-as-you-go only).',
+        match: {
+          or: [
+            {
+              equals: 'MiniMax-M4-Highspeed',
+            },
+            {
+              equals: 'minimax-m4-highspeed',
+            },
+          ],
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 1.6,
+          cache_read_mtok: 0.1,
+          output_mtok: 6.2,
+        },
+      },
+      {
         id: 'minimax-01',
         name: 'MiniMax-01',
         description: 'MiniMax-01 combines MiniMax-Text-01 for text generation and MiniMax-VL-01 for image understanding.',
@@ -37177,7 +37469,22 @@ export const data: Provider[] = [
             required: true,
           },
           {
+            path: 'cache_creation_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
             path: ['input_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
             dest: 'cache_read_tokens',
             required: false,
           },
@@ -37187,7 +37494,32 @@ export const data: Provider[] = [
             required: false,
           },
           {
+            path: 'cache_creation_input_tokens',
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['cache_creation', 'ephemeral_5m_input_tokens'],
+            dest: 'cache_write_5m_tokens',
+            required: false,
+          },
+          {
+            path: ['cache_creation', 'ephemeral_1h_input_tokens'],
+            dest: 'cache_write_1h_tokens',
+            required: false,
+          },
+          {
+            path: ['server_tool_use', 'web_search_requests'],
+            dest: 'web_searches',
+            required: false,
+          },
+          {
             path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'thinking_tokens'],
             dest: 'output_reasoning_tokens',
             required: false,
           },
