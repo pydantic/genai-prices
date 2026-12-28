@@ -12186,6 +12186,18 @@ export const data: Provider[] = [
           },
         ],
       },
+      {
+        id: 'ultramarine-1p5-flash',
+        name: 'Ultramarine 1.5 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/ultramarine-1p5-flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.03,
+          output_mtok: 1,
+        },
+      },
     ],
   },
   {

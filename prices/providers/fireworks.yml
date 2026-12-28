@@ -827,3 +827,13 @@ models:
           cache_read_mtok: 0.03
           output_mtok: 0.5
     prices_checked: 2026-11-25
+
+  - id: ultramarine-1p5-flash
+    name: Ultramarine 1.5 Flash
+    match:
+      equals: accounts/fireworks/models/ultramarine-1p5-flash
+    prices:
+      input_mtok: 0.3
+      cache_read_mtok: 0.03
+      output_mtok: 1
+    prices_checked: 2026-12-28

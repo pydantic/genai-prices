@@ -7125,6 +7125,12 @@ providers: list[Provider] = [
                     ),
                 ],
             ),
+            ModelInfo(
+                id='ultramarine-1p5-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/ultramarine-1p5-flash'),
+                name='Ultramarine 1.5 Flash',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
+            ),
         ],
     ),
     Provider(
