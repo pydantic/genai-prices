@@ -9848,16 +9848,19 @@ export const data: Provider[] = [
         match: {
           or: [
             {
-              starts_with: 'deepseek-chat',
+              equals: 'deepseek-chat',
             },
             {
-              equals: 'deepseek-chat-v3-0324',
+              starts_with: 'deepseek-chat:',
+            },
+            {
+              starts_with: 'deepseek-chat-v3.',
             },
           ],
         },
         context_window: 64000,
         price_comments:
-          'Off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929). `start_date` has day granularity, so the new prices apply from 00:00 UTC on those days: 2025-09-05 before 16:00 UTC is overpriced and 2025-09-29 before 10:00 UTC is underpriced. From 2026-04-24 until its retirement on 2026-07-24 DeepSeek routed this name to `deepseek-v4-flash`, which is not recorded here, so that window is overpriced.',
+          "Off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929). `start_date` has day granularity, so the new prices apply from 00:00 UTC on those days: 2025-09-05 before 16:00 UTC is overpriced and 2025-09-29 before 10:00 UTC is underpriced. From 2026-04-24 until its retirement on 2026-07-24 DeepSeek routed this name to `deepseek-v4-flash` (https://api-docs.deepseek.com/updates), so it has that model's rates: https://web.archive.org/web/20260425165822/https://api-docs.deepseek.com/quick_start/pricing. Cache hits were cut to a tenth at 2026-04-26 12:15 UTC, so they are underpriced earlier that day.",
         prices: [
           {
             prices: {
@@ -9898,6 +9901,65 @@ export const data: Provider[] = [
               input_mtok: 0.28,
               cache_read_mtok: 0.028,
               output_mtok: 0.42,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-24',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.28,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.0028,
+              output_mtok: 0.28,
+            },
+          },
+        ],
+      },
+      {
+        id: 'deepseek-chat-v3-0324',
+        name: 'DeepSeek V3 0324',
+        match: {
+          or: [
+            {
+              equals: 'deepseek-chat-v3',
+            },
+            {
+              starts_with: 'deepseek-chat-v3-',
+            },
+          ],
+        },
+        context_window: 64000,
+        price_comments: 'The V3 rates, without the later `deepseek-chat` prices, which are for V3.1 and newer models.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.135,
+              cache_read_mtok: 0.035,
+              output_mtok: 0.55,
+            },
+          },
+          {
+            constraint: {
+              start_time: '00:30:00Z',
+              end_time: '16:30:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.27,
+              cache_read_mtok: 0.07,
+              output_mtok: 1.1,
             },
           },
         ],
@@ -9948,26 +10010,47 @@ export const data: Provider[] = [
         ],
       },
       {
-        id: 'deepseek-reasoner',
-        name: 'Deepseek R1',
+        id: 'deepseek-r1',
+        name: 'DeepSeek R1',
         description:
           "DeepSeek R1 is here: Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active in an inference pass.",
         match: {
-          or: [
-            {
-              equals: 'deepseek-reasoner',
+          starts_with: 'deepseek-r1',
+        },
+        context_window: 64000,
+        price_comments: 'The R1 rates, without the later `deepseek-reasoner` prices, which are for V3.1 and newer models.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.135,
+              cache_read_mtok: 0.035,
+              output_mtok: 0.55,
             },
-            {
-              starts_with: 'deepseek-r1',
+          },
+          {
+            constraint: {
+              start_time: '00:30:00Z',
+              end_time: '16:30:00Z',
+              type: 'time_of_date',
             },
-            {
-              equals: 'deepseek-r1-0528',
+            prices: {
+              input_mtok: 0.55,
+              cache_read_mtok: 0.14,
+              output_mtok: 2.19,
             },
-          ],
+          },
+        ],
+      },
+      {
+        id: 'deepseek-reasoner',
+        name: 'DeepSeek Reasoner',
+        description: "The thinking mode of DeepSeek's current model at the time: R1, then V3.1, V3.2 and V4 Flash.",
+        match: {
+          equals: 'deepseek-reasoner',
         },
         context_window: 64000,
         price_comments:
-          'Same price history as `deepseek-chat`: off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929).',
+          'Same price history as `deepseek-chat`: off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821), the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929), and `deepseek-v4-flash` served it from 2026-04-24 until its retirement on 2026-07-24 (https://api-docs.deepseek.com/updates).',
         prices: [
           {
             prices: {
@@ -10008,6 +10091,28 @@ export const data: Provider[] = [
               input_mtok: 0.28,
               cache_read_mtok: 0.028,
               output_mtok: 0.42,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-24',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.028,
+              output_mtok: 0.28,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-04-26',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.14,
+              cache_read_mtok: 0.0028,
+              output_mtok: 0.28,
             },
           },
         ],

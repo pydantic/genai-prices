@@ -3766,12 +3766,16 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         ('deepseek-reasoner', datetime(2025, 9, 4, 12, tzinfo=UTC), '0.55', '0.14', '2.19'),
         ('deepseek-reasoner', datetime(2025, 9, 10, 20, tzinfo=UTC), '0.56', '0.07', '1.68'),
         ('deepseek-reasoner', datetime(2025, 12, 1, 12, tzinfo=UTC), '0.28', '0.028', '0.42'),
+        ('deepseek-chat', datetime(2026, 4, 25, 12, tzinfo=UTC), '0.14', '0.028', '0.28'),
+        ('deepseek-chat', datetime(2026, 6, 1, 12, tzinfo=UTC), '0.14', '0.0028', '0.28'),
+        ('deepseek-reasoner', datetime(2026, 4, 25, 12, tzinfo=UTC), '0.14', '0.028', '0.28'),
+        ('deepseek-reasoner', datetime(2026, 6, 1, 12, tzinfo=UTC), '0.14', '0.0028', '0.28'),
     ],
 )
 def test_price_deepseek_chat_reasoner_after_off_peak_ended(
     model_ref: str, timestamp: datetime, input_mtok: str, cache_read_mtok: str, output_mtok: str
 ):
-    """Off-peak pricing ended on 2025-09-05 and both names were repriced again on 2025-09-29.
+    """Off-peak pricing ended on 2025-09-05, and both names were repriced on 2025-09-29 and moved to V4 Flash in 2026.
 
     The 2025-09-04 cases sit inside the old 00:30-16:30 UTC peak window, so they pin the old peak rates.
     """
@@ -3783,6 +3787,28 @@ def test_price_deepseek_chat_reasoner_after_off_peak_ended(
     )
     assert price.input_price == Decimal(input_mtok) + Decimal(cache_read_mtok)
     assert price.output_price == Decimal(output_mtok)
+
+
+@pytest.mark.parametrize('provider_id', ['deepseek', 'azure'])
+@pytest.mark.parametrize(
+    'model_ref,model_id,input_price,output_price',
+    [
+        ('DeepSeek-R1-0528', 'deepseek-r1', '0.55', '2.19'),
+        ('deepseek-chat-v3-0324', 'deepseek-chat-v3-0324', '0.27', '1.1'),
+    ],
+)
+def test_deepseek_pinned_models_keep_their_own_prices(
+    provider_id: str, model_ref: str, model_id: str, input_price: str, output_price: str
+):
+    """`deepseek-chat` and `deepseek-reasoner` moved on to newer models, so their later prices aren't R1's or V3's."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 6, 1, 12, tzinfo=UTC),
+    )
+    assert price.model.id == model_id
+    assert (price.input_price, price.output_price) == (Decimal(input_price), Decimal(output_price))
 
 
 @pytest.mark.parametrize(
@@ -3900,7 +3926,7 @@ EXAMPLES: list[tuple[str, str, Decimal]] = [
     ('cohere', 'command-r-plus-04-2024', snapshot(Decimal('0.0045'))),
     ('cohere', 'command-r-plus-08-2024', snapshot(Decimal('0.0035'))),
     ('cohere', 'command-r7b-12-2024', snapshot(Decimal('0.0000525'))),
-    ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000322'))),
+    ('deepseek', 'deepseek-r1-distill-llama-70b', snapshot(Decimal('0.000769'))),
     ('google', 'gemini-1.5-flash-002', snapshot(Decimal('0.000105'))),
     ('google', 'gemini-1.5-flash-123', snapshot(Decimal('0.000105'))),
     ('google', 'gemini-1.5-flash', snapshot(Decimal('0.000105'))),
