@@ -84,7 +84,7 @@ fn gpt_live_legacy_and_standby_pricing() {
 
 #[test]
 fn gpt_live_invalid_duration() {
-    for key in [UsageKey::VIDEO_SECONDS, UsageKey::STANDBY_SECONDS] {
+    for key in [UsageKey::AUDIO_SECONDS, UsageKey::VIDEO_SECONDS, UsageKey::STANDBY_SECONDS] {
         let usage = usage([(key, -1.0)]);
         let request =
             PriceRequest::new("gpt-live-1.2", &usage).with_provider_id("openai").with_timestamp(prices_as_of());
