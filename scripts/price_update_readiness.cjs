@@ -10,6 +10,9 @@ const REVIEWERS = [
   { app: 'cubic-dev-ai', name: 'cubic · AI code reviewer', skipIsReview: false },
 ]
 const HOSTED_REVIEWERS = new Set(['macroscopeapp[bot]', 'macroscope[bot]', 'cubic-dev-ai[bot]'])
+// cubic posts this when its settings exclude the PR's author. It reports nothing about the PR, so no repair can clear it.
+const REVIEW_REFUSAL =
+  /^(?:>.*\n|\n)*@github-actions\[bot\] Couldn't start the review: cubic doesn't review PRs from .*\s*$/
 const CI_WORKFLOW = '.github/workflows/ci.yml'
 const MAX_PAGES = 1000
 
@@ -481,6 +484,7 @@ function evaluate(snapshot, assessments = []) {
   }
   for (const comment of snapshot.issueComments ?? []) {
     if (!HOSTED_REVIEWERS.has(comment.user?.login) || !comment.body?.trim()) continue
+    if (comment.user.login === 'cubic-dev-ai[bot]' && REVIEW_REFUSAL.test(comment.body)) continue
     add(
       finding({
         kind: 'comment',
