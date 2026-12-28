@@ -35885,7 +35885,7 @@ export const data: Provider[] = [
           ],
         },
         price_comments:
-          'Active audio sessions cost $0.05/minute ($3/hour) for all three models. The $0.07/minute active video rate for GPT-Live-1.2 and the $0.02/minute standby rate are not modeled. The delegated backend is billed separately. See https://developers.openai.com/api/docs/models/gpt-live-1, https://developers.openai.com/api/docs/models/gpt-live-1.1, https://developers.openai.com/api/docs/models/gpt-live-1.2, https://developers.openai.com/api/docs/pricing#live-session-duration.',
+          'Active audio sessions cost $0.05/minute ($3/hour) for all three models. The live extractor prices all of usage.seconds at this rate, which is exact for active audio-only sessions. GPT-Live-1.2 costs $0.07/minute ($4.20/hour) while the caller shares video, and paused WebRTC sessions cost $0.02/minute ($1.20/hour). Neither rate is modeled, so video time is undercharged. usage.seconds also includes paused time, so standby time is overcharged. The delegated backend is billed separately. See https://developers.openai.com/api/docs/models/gpt-live-1, https://developers.openai.com/api/docs/models/gpt-live-1.1, https://developers.openai.com/api/docs/models/gpt-live-1.2, https://developers.openai.com/api/docs/pricing#live-session-duration.',
         prices: {
           audio_hours: 3,
         },
