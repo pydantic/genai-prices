@@ -27473,6 +27473,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'inclusionai/ling-3.3-flash',
+        name: 'Ling 3.3 Flash',
+        match: {
+          equals: 'inclusionai/ling-3.3-flash',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.35,
+          cache_read_mtok: 0.035,
+          output_mtok: 1.35,
+        },
+      },
+      {
         id: 'jondurbin/airoboros-l2-70b',
         match: {
           equals: 'jondurbin/airoboros-l2-70b',
