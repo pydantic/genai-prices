@@ -90,7 +90,13 @@ extractors:
       - path: [cache_creation, ephemeral_1h_input_tokens]
         dest: cache_write_1h_tokens
         required: false
+      - path: [server_tool_use, web_search_requests]
+        dest: web_searches
+        required: false
       - path: [output_tokens_details, reasoning_tokens]
+        dest: output_reasoning_tokens
+        required: false
+      - path: [output_tokens_details, thinking_tokens]
         dest: output_reasoning_tokens
         required: false
       - path: output_tokens

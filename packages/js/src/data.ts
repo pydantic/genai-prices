@@ -36748,7 +36748,17 @@ export const data: Provider[] = [
             required: false,
           },
           {
+            path: ['server_tool_use', 'web_search_requests'],
+            dest: 'web_searches',
+            required: false,
+          },
+          {
             path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'thinking_tokens'],
             dest: 'output_reasoning_tokens',
             required: false,
           },

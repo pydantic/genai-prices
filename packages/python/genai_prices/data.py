@@ -20238,7 +20238,15 @@ providers: list[Provider] = [
                         required=False,
                     ),
                     UsageExtractorMapping(
+                        path=['server_tool_use', 'web_search_requests'], dest='web_searches', required=False
+                    ),
+                    UsageExtractorMapping(
                         path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'thinking_tokens'],
                         dest='output_reasoning_tokens',
                         required=False,
                     ),
