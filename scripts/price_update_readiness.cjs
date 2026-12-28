@@ -11,7 +11,8 @@ const REVIEWERS = [
 ]
 const HOSTED_REVIEWERS = new Set(['macroscopeapp[bot]', 'macroscope[bot]', 'cubic-dev-ai[bot]'])
 // cubic posts this when its settings exclude the PR's author. It reports nothing about the PR, so no repair can clear it.
-const REVIEW_REFUSAL = /^@github-actions\[bot\] Couldn't start the review: cubic doesn't review PRs from /m
+const REVIEW_REFUSAL =
+  /^(?:>.*\n|\n)*@github-actions\[bot\] Couldn't start the review: cubic doesn't review PRs from .*\s*$/
 const CI_WORKFLOW = '.github/workflows/ci.yml'
 const MAX_PAGES = 1000
 

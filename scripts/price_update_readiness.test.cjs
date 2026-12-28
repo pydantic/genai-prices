@@ -575,6 +575,8 @@ test("cubic's refusal to review the PR author is not a finding, while its other 
 @github-actions[bot] Couldn't start the review: cubic doesn't review PRs from @genai-prices-automation[bot]. Turn on Review PRs for @genai-prices-automation[bot] in your [Members settings](https://www.cubic.dev/settings?tab=members).`
   assert.equal(comment(refusal), 'ready')
   assert.equal(comment(refusal, 'macroscope[bot]'), 'repair')
+  assert.equal(comment(`${refusal}\n\nThis price is wrong.`), 'repair')
+  assert.equal(comment(`This price is wrong.\n\n${refusal}`), 'repair')
   assert.equal(
     comment("> Couldn't start the review: cubic doesn't review PRs from me\n\nThis price is wrong."),
     'repair',
