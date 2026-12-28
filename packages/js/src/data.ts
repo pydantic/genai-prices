@@ -11485,6 +11485,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'glm-5p4',
+        name: 'GLM 5.4',
+        match: {
+          equals: 'accounts/fireworks/models/glm-5p4',
+        },
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
+        },
+      },
+      {
         id: 'gpt-oss-120b',
         name: 'OpenAI gpt-oss-120b',
         description:
@@ -24560,6 +24572,27 @@ export const data: Provider[] = [
           input_mtok: 0.8,
           cache_read_mtok: 0.05,
           output_mtok: 3.1,
+        },
+      },
+      {
+        id: 'MiniMax-M4-Highspeed',
+        name: 'MiniMax-M4-Highspeed',
+        description: 'High-speed version of MiniMax-M4 with the same performance and ~2–3x output speed (pay-as-you-go only).',
+        match: {
+          or: [
+            {
+              equals: 'MiniMax-M4-Highspeed',
+            },
+            {
+              equals: 'minimax-m4-highspeed',
+            },
+          ],
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 1.6,
+          cache_read_mtok: 0.1,
+          output_mtok: 6.2,
         },
       },
       {
