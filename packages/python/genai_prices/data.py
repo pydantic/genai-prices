@@ -8787,7 +8787,7 @@ providers: list[Provider] = [
                 name='Gemini 2.5 Flash Lite',
                 description='Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family, optimized for ultra-low latency and cost efficiency. It offers improved throughput, faster token generation, and better performance across common benchmarks compared to earlier Flash models. By default, "thinking" (i.e. multi-pass reasoning) is disabled to prioritize speed, but developers can enable it via the Reasoning API parameter to selectively trade off cost for intelligence.',
                 context_window=1000000,
-                price_comments='Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output. Flex and Priority tiers verified on 2026-12-28 at https://cloud.google.com/vertex-ai/generative-ai/pricing (Standard, Priority and Flex/Batch options): Flex and Batch halve text and audio input and text output, Priority is 1.8x on text and audio input, cache reads and output. The card publishes no Flex or Batch cache-read rate, so those variants inherit the standard rates; prices/units.yml has no unit for per-hour cache storage ($0.50 per 1M tokens per hour), which is not encoded.',
+                price_comments='Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Flex and Priority rates verified on the same page on 2026-12-28. Batch and Flex halve input and output; context caching stays at the standard rate. Priority is 1.8x every standard token rate. Vertex AI (https://cloud.google.com/vertex-ai/generative-ai/pricing) lists Flex and Batch audio input at $0.05 instead.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'),
                     cache_read_mtok=Decimal('0.01'),
@@ -8800,22 +8800,14 @@ providers: list[Provider] = [
                     PriceVariant(
                         when={'processing': 'batch'},
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.05'),
-                            cache_read_mtok=Decimal('0.01'),
-                            output_mtok=Decimal('0.2'),
-                            input_audio_mtok=Decimal('0.05'),
-                            cache_audio_read_mtok=Decimal('0.03'),
+                            input_mtok=Decimal('0.05'), output_mtok=Decimal('0.2'), input_audio_mtok=Decimal('0.15')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 14)),
                     ),
                     PriceVariant(
                         when={'service_tier': 'flex'},
                         prices=ModelPrice(
-                            input_mtok=Decimal('0.05'),
-                            cache_read_mtok=Decimal('0.01'),
-                            output_mtok=Decimal('0.2'),
-                            input_audio_mtok=Decimal('0.05'),
-                            cache_audio_read_mtok=Decimal('0.03'),
+                            input_mtok=Decimal('0.05'), output_mtok=Decimal('0.2'), input_audio_mtok=Decimal('0.15')
                         ),
                     ),
                     PriceVariant(

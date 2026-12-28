@@ -32,25 +32,22 @@ it.each(ttsCases)('prices $model in $context across the January 2027 boundary', 
 })
 
 const flashLiteTierCases: { audio: number; context: PriceContext; text: number }[] = [
-  { audio: 0.03, context: {}, text: 0.41 },
-  { audio: 0.03, context: { processing: 'batch' }, text: 0.21 },
-  { audio: 0.03, context: { service_tier: 'flex' }, text: 0.21 },
-  { audio: 0.054, context: { service_tier: 'priority' }, text: 0.738 },
+  { audio: 0.33, context: {}, text: 0.51 },
+  { audio: 0.18, context: { processing: 'batch' }, text: 0.26 },
+  { audio: 0.18, context: { service_tier: 'flex' }, text: 0.26 },
+  { audio: 0.594, context: { service_tier: 'priority' }, text: 0.918 },
 ]
 
 it.each(flashLiteTierCases)('prices gemini-2.5-flash-lite text and audio in $context', ({ audio, context, text }) => {
-  // Standard $0.10 input / $0.01 cache read / $0.40 output, audio input $0.30 and audio cache reads $0.03.
-  // Batch and Flex halve text and audio input and output, Priority is 1.8x on input, audio input, cache reads and
-  // output. The Flex/Batch options publish no cache-read rate, so those variants bill caching at the standard rates.
   const cases = [
-    { total: text, usage: { cache_read_tokens: 1_000_000, input_tokens: 1_000_000, output_tokens: 1_000_000 } },
+    { total: text, usage: { cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 } },
     {
       total: audio,
       usage: {
         cache_audio_read_tokens: 1_000_000,
         cache_read_tokens: 1_000_000,
-        input_audio_tokens: 1_000_000,
-        input_tokens: 1_000_000,
+        input_audio_tokens: 2_000_000,
+        input_tokens: 2_000_000,
       },
     },
   ]

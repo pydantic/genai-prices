@@ -46,17 +46,14 @@ func TestGemini38TTSRates(t *testing.T) {
 }
 
 func TestGemini25FlashLiteServiceTiers(t *testing.T) {
-	// Standard $0.10 input / $0.01 cache read / $0.40 output, audio input $0.30 and audio cache reads $0.03.
-	// Batch and Flex halve text and audio input and output, Priority is 1.8x on input, audio input, cache reads and
-	// output. The Flex/Batch options publish no cache-read rate, so those variants bill caching at the standard rates.
 	textUsage := genai_prices.Usage{
-		genai_prices.UsageInputTokens:     1_000_000,
+		genai_prices.UsageInputTokens:     2_000_000,
 		genai_prices.UsageCacheReadTokens: 1_000_000,
 		genai_prices.UsageOutputTokens:    1_000_000,
 	}
 	audioUsage := genai_prices.Usage{
-		genai_prices.UsageInputTokens:          1_000_000,
-		genai_prices.UsageInputAudioTokens:     1_000_000,
+		genai_prices.UsageInputTokens:          2_000_000,
+		genai_prices.UsageInputAudioTokens:     2_000_000,
 		genai_prices.UsageCacheReadTokens:      1_000_000,
 		genai_prices.UsageCacheAudioReadTokens: 1_000_000,
 	}
@@ -65,10 +62,10 @@ func TestGemini25FlashLiteServiceTiers(t *testing.T) {
 		context     map[string]string
 		text, audio float64
 	}{
-		{nil, 0.41, 0.03},
-		{map[string]string{"processing": "batch"}, 0.21, 0.03},
-		{map[string]string{"service_tier": "flex"}, 0.21, 0.03},
-		{map[string]string{"service_tier": "priority"}, 0.738, 0.054},
+		{nil, 0.51, 0.33},
+		{map[string]string{"processing": "batch"}, 0.26, 0.18},
+		{map[string]string{"service_tier": "flex"}, 0.26, 0.18},
+		{map[string]string{"service_tier": "priority"}, 0.918, 0.594},
 	} {
 		for _, c := range []struct {
 			usage genai_prices.Usage
