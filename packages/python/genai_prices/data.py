@@ -5650,11 +5650,65 @@ providers: list[Provider] = [
             ModelInfo(
                 id='deepseek-chat',
                 match=ClauseOr(
-                    or_=[ClauseStartsWith(starts_with='deepseek-chat'), ClauseEquals(equals='deepseek-chat-v3-0324')]
+                    or_=[
+                        ClauseEquals(equals='deepseek-chat'),
+                        ClauseStartsWith(starts_with='deepseek-chat:'),
+                        ClauseStartsWith(starts_with='deepseek-chat-v3.'),
+                    ]
                 ),
                 name='DeepSeek Chat',
                 description='DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations reveal that the model outperforms other open-source models and rivals leading closed-source models.',
                 context_window=64000,
+                price_comments="Off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821) and the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929). `start_date` has day granularity, so the new prices apply from 00:00 UTC on those days: 2025-09-05 before 16:00 UTC is overpriced and 2025-09-29 before 10:00 UTC is underpriced. From 2026-04-24 until its retirement on 2026-07-24 DeepSeek routed this name to `deepseek-v4-flash` (https://api-docs.deepseek.com/updates), so it has that model's rates: https://web.archive.org/web/20260425165822/https://api-docs.deepseek.com/quick_start/pricing. Cache hits were cut to a tenth at 2026-04-26 12:15 UTC, so they are underpriced earlier that day.",
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.135'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('0.55')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=TimeOfDateConstraint(
+                            start_time=datetime.time(0, 30, tzinfo=datetime.UTC),
+                            end_time=datetime.time(16, 30, tzinfo=datetime.UTC),
+                        ),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.27'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.1')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 5)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.56'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.68')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.28'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.42')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 4, 24)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.28')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 4, 26)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.0028'), output_mtok=Decimal('0.28')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='deepseek-chat-v3-0324',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='deepseek-chat-v3'), ClauseStartsWith(starts_with='deepseek-chat-v3-')]
+                ),
+                name='DeepSeek V3 0324',
+                context_window=64000,
+                price_comments='The V3 rates, without the later `deepseek-chat` prices, which are for V3.1 and newer models.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -5706,17 +5760,12 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
-                id='deepseek-reasoner',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='deepseek-reasoner'),
-                        ClauseStartsWith(starts_with='deepseek-r1'),
-                        ClauseEquals(equals='deepseek-r1-0528'),
-                    ]
-                ),
-                name='Deepseek R1',
+                id='deepseek-r1',
+                match=ClauseStartsWith(starts_with='deepseek-r1'),
+                name='DeepSeek R1',
                 description="DeepSeek R1 is here: Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active in an inference pass.",
                 context_window=64000,
+                price_comments='The R1 rates, without the later `deepseek-reasoner` prices, which are for V3.1 and newer models.',
                 prices=[
                     ConditionalPrice(
                         prices=ModelPrice(
@@ -5730,6 +5779,54 @@ providers: list[Provider] = [
                         ),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.55'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.19')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
+                id='deepseek-reasoner',
+                match=ClauseEquals(equals='deepseek-reasoner'),
+                name='DeepSeek Reasoner',
+                description="The thinking mode of DeepSeek's current model at the time: R1, then V3.1, V3.2 and V4 Flash.",
+                context_window=64000,
+                price_comments='Same price history as `deepseek-chat`: off-peak pricing ended at 2025-09-05 16:00 UTC (https://api-docs.deepseek.com/news/news250821), the price was cut at 2025-09-29 10:00 UTC (https://api-docs.deepseek.com/news/news250929), and `deepseek-v4-flash` served it from 2026-04-24 until its retirement on 2026-07-24 (https://api-docs.deepseek.com/updates).',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.135'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('0.55')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=TimeOfDateConstraint(
+                            start_time=datetime.time(0, 30, tzinfo=datetime.UTC),
+                            end_time=datetime.time(16, 30, tzinfo=datetime.UTC),
+                        ),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.55'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.19')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 5)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.56'), cache_read_mtok=Decimal('0.07'), output_mtok=Decimal('1.68')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2025, 9, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.28'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.42')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 4, 24)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.28')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 4, 26)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.0028'), output_mtok=Decimal('0.28')
                         ),
                     ),
                 ],
@@ -6677,6 +6774,14 @@ providers: list[Provider] = [
                 name='GLM 5.3 US',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.1'), cache_read_mtok=Decimal('0.39'), output_mtok=Decimal('6.6')
+                ),
+            ),
+            ModelInfo(
+                id='glm-5p4',
+                match=ClauseEquals(equals='accounts/fireworks/models/glm-5p4'),
+                name='GLM 5.4',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
                 ),
             ),
             ModelInfo(
@@ -14156,6 +14261,18 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='MiniMax-M4-Highspeed',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='MiniMax-M4-Highspeed'), ClauseEquals(equals='minimax-m4-highspeed')]
+                ),
+                name='MiniMax-M4-Highspeed',
+                description='High-speed version of MiniMax-M4 with the same performance and ~2–3x output speed (pay-as-you-go only).',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('6.2')
+                ),
+            ),
+            ModelInfo(
                 id='minimax-01',
                 match=ClauseEquals(equals='minimax-01'),
                 name='MiniMax-01',
@@ -20211,14 +20328,38 @@ providers: list[Provider] = [
                 root='usage',
                 mappings=[
                     UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(path='cache_creation_input_tokens', dest='input_tokens', required=False),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='input_tokens', required=False),
                     UsageExtractorMapping(
                         path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
                     ),
+                    UsageExtractorMapping(path='cache_read_input_tokens', dest='cache_read_tokens', required=False),
                     UsageExtractorMapping(
                         path=['input_tokens_details', 'cache_write_tokens'], dest='cache_write_tokens', required=False
                     ),
                     UsageExtractorMapping(
+                        path='cache_creation_input_tokens', dest='cache_write_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['cache_creation', 'ephemeral_5m_input_tokens'],
+                        dest='cache_write_5m_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(
+                        path=['cache_creation', 'ephemeral_1h_input_tokens'],
+                        dest='cache_write_1h_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(
+                        path=['server_tool_use', 'web_search_requests'], dest='web_searches', required=False
+                    ),
+                    UsageExtractorMapping(
                         path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'thinking_tokens'],
                         dest='output_reasoning_tokens',
                         required=False,
                     ),

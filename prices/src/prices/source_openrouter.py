@@ -396,9 +396,9 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
             if not model.has_fixed_price():
                 listed.append(model)
                 continue
-            response = fetch(f'{MODELS_URL}/{model.id}/endpoints', client=client)
             with skipping_unreadable_row('OpenRouter') as row:
                 row.model_ids.add(model.id)
+                response = fetch(f'{MODELS_URL}/{model.id}/endpoints', client=client)
                 endpoints = OpenRouterEndpointsResponse.model_validate_json(response.content).data.endpoints
                 listed.append(model.model_copy(update={'pricing': representative_pricing(model, endpoints)}))
     models = parse_provider_models(listed)
