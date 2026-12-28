@@ -107,19 +107,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-12-21
-
-  - id: Qwen/Qwen3.8-2.4T-A95B
-    name: Qwen3.8-2.4T-A95B
-    match:
-      or:
-        - equals: qwen/qwen3.8-2.4t-a95b
-        - equals: qwen/qwen3.8-2.4t-a95b-fast
-    context_window: 1000000
-    prices:
-      input_mtok: 2
-      output_mtok: 6
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash
     name: DeepSeek-V4.1-Flash
@@ -133,7 +121,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: deepseek-ai/DeepSeek-V4.1-Flash-1214
     name: DeepSeek-V4.1-Flash-1214
@@ -145,7 +133,7 @@ models:
     prices:
       input_mtok: 0.075
       output_mtok: 0.3
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: meta-llama/Llama-3.3-70B-Instruct
     name: Llama-3.3-70B-Instruct
@@ -168,7 +156,7 @@ models:
     prices:
       input_mtok: 1.25
       output_mtok: 4.25
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: moonshotai/Kimi-K3
     name: Kimi-K3
@@ -186,7 +174,7 @@ models:
         prices:
           input_mtok: 1.5
           output_mtok: 7.5
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: moonshotai/Kimi-K3.1-Pro
     name: Kimi-K3.1-Pro
@@ -198,7 +186,7 @@ models:
     prices:
       input_mtok: 1
       output_mtok: 5
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
     name: NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16
@@ -210,7 +198,7 @@ models:
     prices:
       input_mtok: 0.3
       output_mtok: 1.2
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4
     name: NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4
@@ -234,7 +222,7 @@ models:
     prices:
       input_mtok: 0.025
       output_mtok: 0.1
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: openai/gpt-oss-120b
     name: gpt-oss-120b
@@ -269,7 +257,7 @@ models:
     prices:
       input_mtok: 0.035
       output_mtok: 0.1405
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: zai-org/GLM-5.3
     name: GLM-5.3
@@ -281,7 +269,7 @@ models:
     prices:
       input_mtok: 1.05
       output_mtok: 3.3
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: zai-org/GLM-5.3-Flash
     name: GLM-5.3-Flash
@@ -293,4 +281,4 @@ models:
     prices:
       input_mtok: 0.075
       output_mtok: 0.25
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28

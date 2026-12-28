@@ -191,23 +191,27 @@ fn from_json_rejects_invalid_data() {
 
 #[test]
 fn openai_long_context_boundary() {
-    for (model, base_rate, long_rate) in [
-        ("gpt-5.4", 2.5, 5.0),
-        ("gpt-5.4-pro", 30.0, 60.0),
-        ("gpt-5.5", 5.0, 10.0),
-        ("gpt-5.5-pro", 30.0, 60.0),
-        ("gpt-5.6-luna", 0.2, 0.4),
-        ("gpt-5.6-sol", 4.0, 8.0),
-        ("gpt-5.6-terra", 2.0, 4.0),
-        ("gpt-6.1-sol", 2.0, 4.0),
-        ("gpt-6.1-terra", 1.0, 2.0),
-        ("gpt-6.2-astra", 8.0, 16.0),
-        ("gpt-6.2-sol", 2.0, 4.0),
+    for (provider, model, base_rate, long_rate) in [
+        ("openai", "gpt-5.4", 2.5, 5.0),
+        ("openai", "gpt-5.4-pro", 30.0, 60.0),
+        ("openai", "gpt-5.5", 5.0, 10.0),
+        ("openai", "gpt-5.5-pro", 30.0, 60.0),
+        ("openai", "gpt-5.6-luna", 0.2, 0.4),
+        ("openai", "gpt-5.6-sol", 4.0, 8.0),
+        ("openai", "gpt-5.6-terra", 2.0, 4.0),
+        ("openai", "gpt-6.1-sol", 2.0, 4.0),
+        ("openai", "gpt-6.1-terra", 1.0, 2.0),
+        ("openai", "gpt-6.2-astra", 8.0, 16.0),
+        ("openai", "gpt-6.2-sol", 2.0, 4.0),
+        ("aws", "global.openai.gpt-6.3-astra", 8.0, 16.0),
+        ("aws", "us.openai.gpt-6.3-astra", 8.8, 17.6),
+        ("aws", "openai.gpt-6.3-astra", 8.8, 17.6),
+        ("aws", "gpt-6.3-astra", 8.8, 17.6),
     ] {
         for (tokens, rate) in [(272_000.0, base_rate), (272_001.0, long_rate)] {
             let usage = usage([(UsageKey::INPUT_TOKENS, tokens)]);
             let request =
-                PriceRequest::new(model, &usage).with_provider_id("openai").with_timestamp(date(2026, 10, 27));
+                PriceRequest::new(model, &usage).with_provider_id(provider).with_timestamp(date(2026, 10, 27));
             let calculation = genai_prices::calculate(&request).unwrap();
             assert_close(calculation.input_price, tokens * rate / 1_000_000.0, 1e-12);
         }

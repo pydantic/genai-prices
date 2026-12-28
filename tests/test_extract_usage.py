@@ -762,6 +762,40 @@ def test_openrouter_default_flavor_keeps_responses_details() -> None:
     )
 
 
+def test_openrouter_default_flavor_keeps_anthropic_details() -> None:
+    response_data = {
+        'model': 'anthropic/claude-sonnet-5.6',
+        'usage': {
+            'input_tokens': 10,
+            'cache_read_input_tokens': 1_000,
+            'cache_creation_input_tokens': 200,
+            'cache_creation': {'ephemeral_5m_input_tokens': 150, 'ephemeral_1h_input_tokens': 50},
+            'server_tool_use': {'web_search_requests': 2},
+            'output_tokens': 50,
+            'output_tokens_details': {'thinking_tokens': 20},
+        },
+    }
+
+    extracted_usage = extract_usage(response_data, provider_api_url='https://openrouter.ai/api/v1')
+
+    assert extracted_usage.provider.id == 'openrouter'
+    assert extracted_usage.usage == Usage(
+        input_tokens=1_210,
+        cache_read_tokens=1_000,
+        cache_write_tokens=200,
+        cache_write_5m_tokens=150,
+        cache_write_1h_tokens=50,
+        web_searches=2,
+        output_tokens=50,
+        output_reasoning_tokens=20,
+    )
+    price = extracted_usage.calc_price(genai_request_timestamp=PRICES_AS_OF)
+    # Input is 10 tokens at $2, 1,000 at $0.10, 150 at $2.50 and 50 at $4 per million.
+    assert price.input_price == Decimal('0.000695')
+    assert price.output_price == Decimal('0.0005')
+    assert price.total_price == Decimal('0.021195')
+
+
 def test_moonshot_chat_usage_bills_cache_writes() -> None:
     response_data = {
         'model': 'kimi-k3',

@@ -1,13 +1,11 @@
 from __future__ import annotations
 
-import time
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
@@ -15,7 +13,6 @@ from prices.utils import package_dir
 PRICES_URL = 'https://prices.azure.com/api/retail/prices'
 REGION = 'eastus'
 MIN_MODEL_COUNT = 10
-RATE_LIMIT_RETRIES = 2
 UNIT_SCALES = {'1K': Decimal(1000), '1M': Decimal(1)}
 # OpenAI models use the Global deployment meters, which the YAML's base rates represent; Phi models are serverless.
 METERS: dict[str, dict[str, str]] = {
@@ -125,14 +122,7 @@ def main(provider_path: Path | None = None) -> None:
             f"and type eq 'Consumption' and ({meter_filter})"
         }
         while url:
-            response = httpx2.get(url, params=params, timeout=30.0, follow_redirects=True)
-            # The API throttles sporadically, below its stated per-minute quota, and answers 429 with Retry-After.
-            for _ in range(RATE_LIMIT_RETRIES):
-                if response.status_code != 429:
-                    break
-                time.sleep(int(response.headers.get('Retry-After', '60')))
-                response = httpx2.get(url, params=params, timeout=30.0, follow_redirects=True)
-            response.raise_for_status()
+            response = fetch(url, params=params)
             page = response.json()
             items += page['Items']
             url, params = page.get('NextPageLink'), None

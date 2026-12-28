@@ -91,7 +91,7 @@ models:
     context_window: 262144
     prices:
       input_mtok: 0.02
-    prices_checked: 2026-12-17
+    prices_checked: 2026-12-24
     price_comments: >-
       Decisions API: a decision model for cybersecurity. Output tokens are free and there is no per-request fee.
       `guardian-decider-latest` and `perplexity/guardian-decider-latest` select this model. 256K-token context
@@ -127,7 +127,7 @@ models:
       input_mtok: 1.32
       cache_read_mtok: 0.044
       output_mtok: 3.96
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: perplexity/glm-5.3
     match:
@@ -136,7 +136,7 @@ models:
       input_mtok: 1.4
       cache_read_mtok: 0.26
       output_mtok: 4.4
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: perplexity/glm-5.3-flash
     match:
@@ -145,7 +145,16 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.5
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
+
+  - id: perplexity/hydra-1-flash
+    match:
+      equals: perplexity/hydra-1-flash
+    prices:
+      input_mtok: 0.15
+      cache_read_mtok: 0.03
+      output_mtok: 0.5
+    prices_checked: 2026-12-24
 
   - id: perplexity/kimi-k3
     match:
@@ -154,7 +163,7 @@ models:
       input_mtok: 3
       cache_read_mtok: 0.3
       output_mtok: 15
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: perplexity/nemotron-3.5-super-120b-a12b
     match:
@@ -163,7 +172,7 @@ models:
       input_mtok: 0.2
       cache_read_mtok: 0.04
       output_mtok: 0.5
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: perplexity/sonar
     match:
@@ -173,7 +182,7 @@ models:
       cache_read_mtok: 0.0625
       output_mtok: 2.5
       web_searches_kcount: 2.5
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
     price_comments: >-
       Standard web search is $2.50 per thousand invocations; Fast Search is $1 per thousand.
       Pass price_context search_type=fast for Fast Search, including presets that select it.
@@ -194,7 +203,7 @@ models:
     context_window: 262144
     prices:
       input_mtok: 0.01
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-24
     price_comments: >-
       Decisions API: output tokens are free and there is no per-request fee. 256K-token context window.
       https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
@@ -213,7 +222,7 @@ models:
     context_window: 262144
     prices:
       input_mtok: 0.01
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-24
     price_comments: >-
       Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-flash-latest` selects
       this model. 256K-token context window.
@@ -251,7 +260,7 @@ models:
     context_window: 262144
     prices:
       input_mtok: 0.02
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-24
     price_comments: >-
       Decisions API: output tokens are free and there is no per-request fee. 256K-token context window.
       https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing,
@@ -270,7 +279,7 @@ models:
     context_window: 262144
     prices:
       input_mtok: 0.02
-    prices_checked: 2026-12-02
+    prices_checked: 2026-12-24
     price_comments: >-
       Decisions API: output tokens are free and there is no per-request fee. `pplx-decider-latest` selects this
       model. 256K-token context window.
@@ -283,7 +292,7 @@ models:
       equals: pplx-embed-context-v1-0.6b
     prices:
       input_mtok: 0.008
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: pplx-embed-context-v1-4b
     name: Embed Context V1 4B
@@ -291,7 +300,7 @@ models:
       equals: pplx-embed-context-v1-4b
     prices:
       input_mtok: 0.05
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: pplx-embed-v1-0.6b
     name: Embed V1 0.6B
@@ -299,7 +308,7 @@ models:
       equals: pplx-embed-v1-0.6b
     prices:
       input_mtok: 0.004
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: pplx-embed-v1-4b
     name: Embed V1 4B
@@ -307,7 +316,7 @@ models:
       equals: pplx-embed-v1-4b
     prices:
       input_mtok: 0.03
-    prices_checked: 2026-11-24
+    prices_checked: 2026-12-24
 
   - id: pplx-embed-v2-context-0.6b
     name: Embed V2 Context 0.6B

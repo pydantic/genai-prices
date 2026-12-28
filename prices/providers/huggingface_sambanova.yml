@@ -95,7 +95,7 @@ models:
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: Qwen/Qwen3-32B
     name: Qwen3-32B
@@ -151,7 +151,7 @@ models:
     prices:
       input_mtok: 0.38
       output_mtok: 1.15
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: meta-llama/Llama-3.1-8B-Instruct
     name: Llama-3.1-8B-Instruct
@@ -191,7 +191,7 @@ models:
         prices:
           input_mtok: 0.14
           output_mtok: 0.95
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28
 
   - id: tokyotech-llm/Llama-3.3-Swallow-70B-Instruct-v0.4
     name: Llama-3.3-Swallow-70B-Instruct-v0.4
@@ -214,4 +214,4 @@ models:
     prices:
       input_mtok: 1.4
       output_mtok: 4.4
-    prices_checked: 2026-12-21
+    prices_checked: 2026-12-28

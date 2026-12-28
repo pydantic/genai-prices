@@ -225,6 +225,6 @@ models:
         - equals: zai-org/glm-5.3-flash-fast
     context_window: 1048576
     prices:
-      input_mtok: 0.06375
-      output_mtok: 0.2175
-    prices_checked: 2026-12-21
+      input_mtok: 0.12
+      output_mtok: 0.4
+    prices_checked: 2026-12-28

@@ -303,6 +303,10 @@ describe('Comprehensive API Tests', () => {
       ['openai', 'gpt-6.1-terra', 272_001, 1, 2],
       ['openai', 'gpt-6.2-astra', 272_001, 8, 16],
       ['openai', 'gpt-6.2-sol', 272_001, 2, 4],
+      ['aws', 'global.openai.gpt-6.3-astra', 272_001, 8, 16],
+      ['aws', 'us.openai.gpt-6.3-astra', 272_001, 8.8, 17.6],
+      ['aws', 'openai.gpt-6.3-astra', 272_001, 8.8, 17.6],
+      ['aws', 'gpt-6.3-astra', 272_001, 8.8, 17.6],
     ]
 
     it.each(cases)(

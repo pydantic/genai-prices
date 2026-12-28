@@ -4,9 +4,9 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import httpx2
 from pydantic import BaseModel, ConfigDict, Field
 
+from prices.fetch import fetch
 from prices.prices_types import ModelInfo, Tier, TieredPrices
 from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
@@ -85,8 +85,7 @@ def get_model_infos(models: list[dict[str, object]]) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(CATALOG_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(CATALOG_URL)
     models = get_model_infos(response.json()['models'])
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/quicksilverpro.yml')
     added, updated = provider_yaml.upsert_models(models, source='QuickSilver Pro catalog', min_count=MIN_MODEL_COUNT)

@@ -123,6 +123,7 @@ def test_google_claude_sonnet_4_aliases_do_not_fall_back_to_anthropic(model_ref:
         ('gemini-4-carbon', '14'),
         ('gemini-4-hydrogen', '14'),
         ('gemini-4-neon', '14'),
+        ('gemini-helium', '14'),
         ('gemini-2.5-flash', '35'),
         ('gemini-2.5-pro', '35'),
         ('gemini-2.0-flash', '35'),
@@ -846,10 +847,12 @@ def test_claude_5_2_batch_and_web_search(
         # Each fast rate applies from the model's launch day.
         ('anthropic', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '228.42'),
         ('anthropic', 'claude-mythos-5-2', date(2026, 11, 9), '114.22', '228.42'),
+        ('anthropic', 'claude-opus-5-6', date(2026, 12, 21), '57.22', '114.42'),
+        ('google', 'claude-opus-5-6', date(2026, 12, 21), '57.22', '114.42'),
         ('anthropic', 'claude-opus-5-5', date(2026, 9, 22), '57.22', '114.42'),
         ('anthropic', 'claude-opus-5', date(2026, 7, 24), '71.77', '143.52'),
         ('anthropic', 'claude-opus-4-8', date(2026, 5, 28), '71.77', '143.52'),
-        # Google publishes no fast mode rate for Claude on Vertex AI.
+        # The Vertex AI Fable 5.2 entry has no fast mode rate.
         ('google', 'claude-fable-5-2', date(2026, 11, 9), '114.22', '114.22'),
     ],
 )
@@ -1002,6 +1005,92 @@ def test_claude_opus_5_5_prices(provider_id: str, model_ref: str, expected_price
         model_ref=model_ref,
         provider_id=provider_id,
         genai_request_timestamp=datetime(2026, 10, 17),
+    )
+
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'model_id', 'expected_price'),
+    [
+        ('anthropic', 'claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('anthropic', 'claude-opus-5-6-20261221', 'claude-opus-5-6', '24.2'),
+        ('google', 'claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('google', 'publishers/anthropic/models/claude-opus-5-6', 'claude-opus-5-6', '24.2'),
+        ('aws', 'global.anthropic.claude-opus-5-6', 'global.anthropic.claude-opus-5-6', '24.2'),
+        ('aws', 'us.anthropic.claude-opus-5-6', 'regional.anthropic.claude-opus-5-6', '26.62'),
+        ('aws', 'anthropic.claude-opus-5-6', 'regional.anthropic.claude-opus-5-6', '26.62'),
+        ('openrouter', 'anthropic/claude-opus-5.6', 'anthropic/claude-opus-5.6', '24.2'),
+        ('openrouter', 'anthropic/claude-opus-5.6-20261221', 'anthropic/claude-opus-5.6', '24.2'),
+        ('anthropic', 'claude-sonnet-5-6', 'claude-sonnet-5-6', '12.1'),
+        ('google', 'claude-sonnet-5-6', 'claude-sonnet-5-6', '12.1'),
+        ('aws', 'global.anthropic.claude-sonnet-5-6', 'global.anthropic.claude-sonnet-5-6', '12.1'),
+        ('aws', 'eu.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('aws', 'apac.anthropic.claude-sonnet-5-6', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('aws', 'in.anthropic.claude-sonnet-5-6', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('aws', 'in.anthropic.claude-sonnet-5-6-v1:0', 'regional.anthropic.claude-sonnet-5-6', '13.31'),
+        ('openrouter', 'anthropic/claude-sonnet-5.6', 'anthropic/claude-sonnet-5.6', '12.1'),
+    ],
+)
+def test_claude_5_6_prices(provider_id: str, model_ref: str, model_id: str, expected_price: str) -> None:
+    """Opus 5.6 and Sonnet 5.6 keep their 5.5 rates under their own ids; Bedrock regional adds 10%."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
+
+    assert price.model.id == model_id
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'expected_price'),
+    [('claude-opus-5-6', '12.1'), ('claude-sonnet-5-6', '6.05')],
+)
+def test_claude_5_6_batch_prices(model_ref: str, expected_price: str) -> None:
+    """The Batch API halves every Opus 5.6 and Sonnet 5.6 rate."""
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='anthropic',
+        genai_request_timestamp=PRICES_AS_OF,
+        price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'processing', 'expected_price'),
+    [
+        ('google', 'claude-opus-5-6', None, '57.22'),
+        ('google', 'claude-opus-5-6', 'batch', '28.62'),
+        ('google', 'claude-sonnet-5-6', None, '28.62'),
+        ('google', 'claude-sonnet-5-6', 'batch', '14.32'),
+        ('openrouter', 'anthropic/claude-opus-5.6', None, '57.22'),
+        ('openrouter', 'anthropic/claude-sonnet-5.6', None, '28.62'),
+    ],
+)
+def test_claude_5_6_cache_writes_batch_and_web_search(
+    provider_id: str, model_ref: str, processing: str | None, expected_price: str
+) -> None:
+    """Batch is 50% of standard, cache rates included; web search stays at $10 per 1,000 searches."""
+    # 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    price = calc_price(
+        Usage(
+            input_tokens=10_000_000,
+            cache_read_tokens=1_000_000,
+            cache_write_tokens=5_000_000,
+            cache_write_1h_tokens=2_000_000,
+            output_tokens=500_000,
+            web_searches=2,
+        ),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+        price_context={'processing': processing} if processing else None,
     )
 
     assert price.total_price == Decimal(expected_price)
