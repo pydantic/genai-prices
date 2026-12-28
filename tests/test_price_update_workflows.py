@@ -155,6 +155,8 @@ def test_price_updates_create_pr_before_notifying_slack() -> None:
     assert 'prices/new_data/v3/data_slim.schema.json' not in pr['allowed-files']
     assert 'prices/new_data/v2/*.json' not in pr['allowed-files']
     assert 'packages/go/internal/data/prices.json' in pr['allowed-files']
+    assert 'packages/rust/data/prices.json' in pr['allowed-files']
+    assert 'packages/rust/src/data_units.rs' in pr['allowed-files']
     assert {path for path in pr['allowed-files'] if path.startswith('tests/')} == {
         'tests/test_price_calc.py',
         'tests/test_price_regressions.py',
