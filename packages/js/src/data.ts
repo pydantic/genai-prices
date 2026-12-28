@@ -15230,7 +15230,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate.',
+          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output. Flex and Priority tiers verified on 2026-12-28 at https://cloud.google.com/vertex-ai/generative-ai/pricing (Standard, Priority and Flex/Batch options): Flex and Batch halve text and audio input and text output, Priority is 1.8x on text and audio input, cache reads and output. The card publishes no Flex or Batch cache-read rate, so those variants inherit the standard rates; prices/units.yml has no unit for per-hour cache storage ($0.50 per 1M tokens per hour), which is not encoded.',
         prices: {
           input_mtok: 0.1,
           cache_read_mtok: 0.01,
@@ -15246,12 +15246,38 @@ export const data: Provider[] = [
             },
             prices: {
               input_mtok: 0.05,
+              cache_read_mtok: 0.01,
               output_mtok: 0.2,
-              input_audio_mtok: 0.15,
+              input_audio_mtok: 0.05,
+              cache_audio_read_mtok: 0.03,
             },
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.05,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.2,
+              input_audio_mtok: 0.05,
+              cache_audio_read_mtok: 0.03,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.18,
+              cache_read_mtok: 0.018,
+              output_mtok: 0.72,
+              input_audio_mtok: 0.54,
+              cache_audio_read_mtok: 0.054,
             },
           },
         ],

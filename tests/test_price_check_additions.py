@@ -38,6 +38,41 @@ def test_gemini_38_tts_rates(
 
 
 @pytest.mark.parametrize(
+    ('context', 'text_total', 'audio_total'),
+    [
+        ({}, '0.41', '0.03'),
+        ({'processing': 'batch'}, '0.21', '0.03'),
+        ({'service_tier': 'flex'}, '0.21', '0.03'),
+        ({'service_tier': 'priority'}, '0.738', '0.054'),
+    ],
+)
+def test_gemini_25_flash_lite_service_tiers(context: PriceContext, text_total: str, audio_total: str) -> None:
+    """Gemini 2.5 Flash-Lite prices text and audio input separately, and every tier scales both.
+
+    Standard $0.10 input / $0.01 cache read / $0.40 output with audio input $0.30 and audio cache reads $0.03.
+    Batch and Flex halve text and audio input and output, Priority is 1.8x on input, audio input, cache reads and
+    output. The Flex/Batch options publish no cache-read rate, so those variants bill caching at the standard rates.
+    """
+    text_usage = Usage(input_tokens=1_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000)
+    audio_usage = Usage(
+        input_tokens=1_000_000,
+        input_audio_tokens=1_000_000,
+        cache_read_tokens=1_000_000,
+        cache_audio_read_tokens=1_000_000,
+    )
+    for usage, total in ((text_usage, text_total), (audio_usage, audio_total)):
+        price = calc_price(
+            usage,
+            'gemini-2.5-flash-lite',
+            provider_id='google',
+            price_context=context,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
+        assert price.model.id == 'gemini-2.5-flash-lite'
+        assert price.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
     ('model', 'total'), [('kimi-k2.6', '4.7525'), ('kimi-k2.7-code', '4.76'), ('kimi-k2.7-code-highspeed', '9.52')]
 )
 def test_moonshot_verified_rates(model: str, total: str) -> None:
