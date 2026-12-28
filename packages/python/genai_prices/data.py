@@ -7125,6 +7125,12 @@ providers: list[Provider] = [
                     ),
                 ],
             ),
+            ModelInfo(
+                id='ultramarine-1p5-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/ultramarine-1p5-flash'),
+                name='Ultramarine 1.5 Flash',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
+            ),
         ],
     ),
     Provider(
@@ -15859,6 +15865,15 @@ providers: list[Provider] = [
                 context_window=262144,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.9')
+                ),
+            ),
+            ModelInfo(
+                id='inclusionai/ling-3.3-flash',
+                match=ClauseEquals(equals='inclusionai/ling-3.3-flash'),
+                name='Ling 3.3 Flash',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('1.35')
                 ),
             ),
             ModelInfo(
