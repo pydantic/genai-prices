@@ -871,6 +871,25 @@ models:
     ]
 
 
+def test_update_openrouter_provider_fails_when_an_endpoint_list_is_refused(
+    monkeypatch: pytest.MonkeyPatch, provider_snapshot: ProviderSnapshot
+) -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == '/api/v1/models':
+            return httpx2.Response(200, json={'data': [openrouter_model('vendor/good').model_dump(mode='json')]})
+        return httpx2.Response(403)
+
+    client = httpx2.Client(transport=httpx2.MockTransport(handler))
+
+    def mock_client(**_: object) -> httpx2.Client:
+        return client
+
+    monkeypatch.setattr(httpx2, 'Client', mock_client)
+
+    with pytest.raises(httpx2.HTTPStatusError, match='403 Forbidden'):
+        source_openrouter.update_openrouter_provider(provider_snapshot('openrouter.yml'))
+
+
 @pytest.mark.vcr()
 def test_update_openrouter_provider_fetches_recorded_models(
     provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]
@@ -889,6 +908,7 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
         openrouter_model('vendor/good').model_dump(mode='json'),
         openrouter_model('vendor/unknown-context').model_dump(mode='json') | {'context_length': 'unknown'},
         openrouter_model('vendor/odd-endpoints').model_dump(mode='json'),
+        openrouter_model('vendor/missing-endpoints').model_dump(mode='json'),
         {'name': 'A model without an id'},
         None,
         openrouter_model('vendor/listed-twice').model_dump(mode='json'),
@@ -900,6 +920,8 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
     def handler(request: httpx2.Request) -> httpx2.Response:
         if request.url.path == '/api/v1/models':
             return httpx2.Response(200, json={'data': [listed_twice] if request.url.params else listed})
+        if 'missing-endpoints' in request.url.path:
+            return httpx2.Response(404)
         if 'odd-endpoints' in request.url.path:
             endpoint_list = [endpoint | {'pricing': {'prompt': 'variable'}}]
         else:
@@ -918,7 +940,9 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
 
     source_openrouter.update_openrouter_provider(provider_path)
 
-    unknown_context, without_id, not_an_object, repeated, odd_endpoints, summary = capsys.readouterr().out.splitlines()
+    unknown_context, without_id, not_an_object, repeated, odd_endpoints, missing_endpoints, summary = (
+        capsys.readouterr().out.splitlines()
+    )
     assert unknown_context.startswith(
         'OpenRouter: skipped a row it cannot read for vendor/unknown-context; update it by hand. '
     )
@@ -930,5 +954,9 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
         'OpenRouter: skipped a row it cannot read for vendor/odd-endpoints; update it by hand. '
     )
     assert 'pricing.prompt' in odd_endpoints
+    assert missing_endpoints.startswith(
+        'OpenRouter: skipped a row it cannot read for vendor/missing-endpoints; update it by hand. '
+    )
+    assert '404 Not Found' in missing_endpoints
     assert summary == 'OpenRouter prices updated: 1 added, 0 updated'
     assert [model.id for model in update.ProviderYaml(provider_path).provider.models] == ['vendor/good']

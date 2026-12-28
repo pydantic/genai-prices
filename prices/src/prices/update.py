@@ -13,6 +13,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import Any, TypedDict, cast
 
+import httpx2
 from pydantic import ValidationError
 from ruamel.yaml import YAML, CommentedMap, CommentedSeq
 from ruamel.yaml.scalarstring import FoldedScalarString
@@ -69,7 +70,8 @@ def skipping_unreadable_row(source: str, unreadable: set[str] | None = None) -> 
 
     Wrap the code that reads one row. An `UnreadableRowError`, or any `ValueError`, `LookupError`, `TypeError`,
     `AttributeError` or `ArithmeticError` from reading the row's data (a missing key, a malformed number, a string where
-    an object belongs), skips only that row.
+    an object belongs), skips only that row. So does a 404 for a page fetched inside the block, since a source can list a
+    model that has no page. Any other failed request still fails the importer.
     `upsert_models` still fails when too few rows were readable. When a model can
     span several rows or appear twice, pass `unreadable` and add each row's model ids to the yielded `SourceRow`. A
     skipped row then adds its ids to `unreadable`, and the caller must drop those models so they keep their prices.
@@ -77,12 +79,14 @@ def skipping_unreadable_row(source: str, unreadable: set[str] | None = None) -> 
     row = SourceRow()
     try:
         yield row
-    except (ValueError, LookupError, TypeError, AttributeError, ArithmeticError) as e:
+    except (ValueError, LookupError, TypeError, AttributeError, ArithmeticError, httpx2.HTTPStatusError) as e:
+        if isinstance(e, httpx2.HTTPStatusError) and e.response.status_code != 404:
+            raise
         if unreadable is not None:
             unreadable.update(row.model_ids)
         models = f' for {", ".join(sorted(row.model_ids))}' if row.model_ids else ''
         # A bare KeyError or IndexError message, such as 'meterName', doesn't say what went wrong.
-        detail = str(e) if isinstance(e, ValueError) else f'{type(e).__name__}: {e}'
+        detail = str(e) if isinstance(e, ValueError | httpx2.HTTPStatusError) else f'{type(e).__name__}: {e}'
         report_manual_update(f'{source}: skipped a row it cannot read{models}; update it by hand. {detail}')
 
 
