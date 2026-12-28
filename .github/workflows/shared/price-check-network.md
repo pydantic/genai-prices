@@ -46,6 +46,7 @@ network:
     - open.bigmodel.cn
     - openai.com
     - openrouter.ai
+    - orvado.dev
     - platform.claude.com
     - platform.kimi.ai
     - platform.minimax.io
