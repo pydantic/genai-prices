@@ -3817,6 +3817,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('0.1')),
             ),
             ModelInfo(
+                id='azure-fast-transcription',
+                match=ClauseEquals(equals='azure-fast-transcription'),
+                name='Azure AI Speech Fast Transcription',
+                description='Synchronous speech to text for audio files, billed per second of audio. The API response reports the audio length as `durationMilliseconds` and has no token counts.',
+                price_comments='$0.36 per audio hour, "Fast Transcription Speech To Text" meter (Global, and the same in every commercial region): https://prices.azure.com/api/retail/prices?$filter=meterName%20eq%20%27Fast%20Transcription%20Speech%20To%20Text%27. Custom-model fast transcription is $0.45 per hour and is not priced here.',
+                prices=ModelPrice(audio_hours=Decimal('0.36')),
+            ),
+            ModelInfo(
                 id='babbage',
                 match=ClauseOr(or_=[ClauseEquals(equals='babbage'), ClauseEquals(equals='babbage-002')]),
                 prices=ModelPrice(input_mtok=Decimal('0.4')),
