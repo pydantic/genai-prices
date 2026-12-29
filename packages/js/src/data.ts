@@ -27494,7 +27494,7 @@ export const data: Provider[] = [
         prices: {
           input_mtok: 0.35,
           cache_read_mtok: 0.035,
-          output_mtok: 1.35,
+          output_mtok: 1.4,
         },
       },
       {

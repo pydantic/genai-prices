@@ -329,7 +329,7 @@ models:
     prices:
       input_mtok: 0.35
       cache_read_mtok: 0.035
-      output_mtok: 1.35
+      output_mtok: 1.4
     prices_checked: 2026-12-29
 
   - id: jondurbin/airoboros-l2-70b

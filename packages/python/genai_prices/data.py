@@ -15873,7 +15873,7 @@ providers: list[Provider] = [
                 name='Ling 3.3 Flash',
                 context_window=1000000,
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('1.35')
+                    input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('1.4')
                 ),
             ),
             ModelInfo(
