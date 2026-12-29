@@ -7125,6 +7125,12 @@ providers: list[Provider] = [
                     ),
                 ],
             ),
+            ModelInfo(
+                id='ultramarine-1p5-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/ultramarine-1p5-flash'),
+                name='Ultramarine 1.5 Flash',
+                prices=ModelPrice(input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1')),
+            ),
         ],
     ),
     Provider(
@@ -16251,6 +16257,15 @@ providers: list[Provider] = [
                 context_window=262144,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.9')
+                ),
+            ),
+            ModelInfo(
+                id='inclusionai/ling-3.3-flash',
+                match=ClauseEquals(equals='inclusionai/ling-3.3-flash'),
+                name='Ling 3.3 Flash',
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.035'), output_mtok=Decimal('1.4')
                 ),
             ),
             ModelInfo(
@@ -34132,9 +34147,19 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='deepseek-v4.1-flash-1214'),
                 name='DeepSeek V4.1 Flash 1214',
                 context_window=1048576,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.165'), cache_read_mtok=Decimal('0.0033'), output_mtok=Decimal('0.66')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.165'), cache_read_mtok=Decimal('0.0033'), output_mtok=Decimal('0.66')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.3')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='ergo-1.0',
@@ -34324,6 +34349,12 @@ providers: list[Provider] = [
                     ConditionalPrice(
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 6)),
                         prices=ModelPrice(input_mtok=Decimal('0.0284'), output_mtok=Decimal('0.0923')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 29)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.25')
+                        ),
                     ),
                 ],
             ),

@@ -12186,6 +12186,18 @@ export const data: Provider[] = [
           },
         ],
       },
+      {
+        id: 'ultramarine-1p5-flash',
+        name: 'Ultramarine 1.5 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/ultramarine-1p5-flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.03,
+          output_mtok: 1,
+        },
+      },
     ],
   },
   {
@@ -28119,6 +28131,19 @@ export const data: Provider[] = [
           input_mtok: 0.3,
           cache_read_mtok: 0.06,
           output_mtok: 0.9,
+        },
+      },
+      {
+        id: 'inclusionai/ling-3.3-flash',
+        name: 'Ling 3.3 Flash',
+        match: {
+          equals: 'inclusionai/ling-3.3-flash',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.35,
+          cache_read_mtok: 0.035,
+          output_mtok: 1.4,
         },
       },
       {
@@ -60632,11 +60657,26 @@ export const data: Provider[] = [
           equals: 'deepseek-v4.1-flash-1214',
         },
         context_window: 1048576,
-        prices: {
-          input_mtok: 0.165,
-          cache_read_mtok: 0.0033,
-          output_mtok: 0.66,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.165,
+              cache_read_mtok: 0.0033,
+              output_mtok: 0.66,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-29',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.002,
+              output_mtok: 0.3,
+            },
+          },
+        ],
       },
       {
         id: 'ergo-1.0',
@@ -60934,6 +60974,17 @@ export const data: Provider[] = [
             prices: {
               input_mtok: 0.0284,
               output_mtok: 0.0923,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-29',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.015,
+              output_mtok: 0.25,
             },
           },
         ],
