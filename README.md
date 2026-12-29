@@ -72,6 +72,7 @@ The following providers are currently supported:
 - [OpenAI](prices/providers/openai.yml) - 128 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 995 models
+- [Orvado](prices/providers/orvado.yml) - 9 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
 - [Perplexity](prices/providers/perplexity.yml) - 29 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 97 models

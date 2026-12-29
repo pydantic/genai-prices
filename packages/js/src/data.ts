@@ -55857,6 +55857,123 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'orvado',
+    name: 'Orvado',
+    pricing_urls: ['https://orvado.dev/v1/pricing'],
+    api_pattern: 'https://orvado\\.dev(?:[:/?#]|$)',
+    price_comments: 'Prices and model IDs synced from https://orvado.dev/v1/pricing on 2026-12-27.',
+    models: [
+      {
+        id: 'claude-opus-5-5',
+        match: {
+          equals: 'claude-opus-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 1,
+          cache_write_mtok: 1.25,
+          cache_read_mtok: 0.05,
+          output_mtok: 5,
+        },
+      },
+      {
+        id: 'claude-sonnet-5-5',
+        match: {
+          equals: 'claude-sonnet-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.5,
+          cache_write_mtok: 0.625,
+          cache_read_mtok: 0.05,
+          output_mtok: 2.5,
+        },
+      },
+      {
+        id: 'gemini-3.8-flash',
+        match: {
+          equals: 'gemini-3.8-flash',
+        },
+        prices: {
+          input_mtok: 0.375,
+          cache_read_mtok: 0.0375,
+          output_mtok: 1.875,
+        },
+      },
+      {
+        id: 'gemini-4-hydrogen',
+        match: {
+          equals: 'gemini-4-hydrogen',
+        },
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.0375,
+          output_mtok: 3.75,
+        },
+      },
+      {
+        id: 'gemini-4-neon',
+        match: {
+          equals: 'gemini-4-neon',
+        },
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'gemini-helium',
+        match: {
+          equals: 'gemini-helium',
+        },
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.0375,
+          output_mtok: 3.75,
+        },
+      },
+      {
+        id: 'gpt-6-astra',
+        match: {
+          equals: 'gpt-6-astra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 1.5,
+          cache_write_mtok: 1.875,
+          cache_read_mtok: 0.15,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'gpt-6.1-sol',
+        match: {
+          equals: 'gpt-6.1-sol',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.3,
+          cache_write_mtok: 0.375,
+          cache_read_mtok: 0.015,
+          output_mtok: 1.5,
+        },
+      },
+      {
+        id: 'gpt-6.3-astra',
+        match: {
+          equals: 'gpt-6.3-astra',
+        },
+        prices: {
+          input_mtok: 1.2,
+          cache_write_mtok: 1.5,
+          cache_read_mtok: 0.06,
+          output_mtok: 6,
+        },
+      },
+    ],
+  },
+  {
     id: 'ovhcloud',
     name: 'OVHcloud AI Endpoints',
     pricing_urls: ['https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models'],

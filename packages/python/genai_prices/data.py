@@ -31275,6 +31275,97 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='orvado',
+        name='Orvado',
+        api_pattern='https://orvado\\.dev(?:[:/?#]|$)',
+        pricing_urls=['https://orvado.dev/v1/pricing'],
+        price_comments='Prices and model IDs synced from https://orvado.dev/v1/pricing on 2026-12-27.',
+        models=[
+            ModelInfo(
+                id='claude-opus-5-5',
+                match=ClauseEquals(equals='claude-opus-5-5'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='claude-sonnet-5-5',
+                match=ClauseEquals(equals='claude-sonnet-5-5'),
+                context_window=1000000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.5'),
+                    cache_write_mtok=Decimal('0.625'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('2.5'),
+                ),
+            ),
+            ModelInfo(
+                id='gemini-3.8-flash',
+                match=ClauseEquals(equals='gemini-3.8-flash'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.375'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('1.875')
+                ),
+            ),
+            ModelInfo(
+                id='gemini-4-hydrogen',
+                match=ClauseEquals(equals='gemini-4-hydrogen'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                ),
+            ),
+            ModelInfo(
+                id='gemini-4-neon',
+                match=ClauseEquals(equals='gemini-4-neon'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='gemini-helium',
+                match=ClauseEquals(equals='gemini-helium'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('3.75')
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6-astra',
+                match=ClauseEquals(equals='gpt-6-astra'),
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    cache_write_mtok=Decimal('1.875'),
+                    cache_read_mtok=Decimal('0.15'),
+                    output_mtok=Decimal('7.5'),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.1-sol',
+                match=ClauseEquals(equals='gpt-6.1-sol'),
+                context_window=1050000,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'),
+                    cache_write_mtok=Decimal('0.375'),
+                    cache_read_mtok=Decimal('0.015'),
+                    output_mtok=Decimal('1.5'),
+                ),
+            ),
+            ModelInfo(
+                id='gpt-6.3-astra',
+                match=ClauseEquals(equals='gpt-6.3-astra'),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.2'),
+                    cache_write_mtok=Decimal('1.5'),
+                    cache_read_mtok=Decimal('0.06'),
+                    output_mtok=Decimal('6'),
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='ovhcloud',
         name='OVHcloud AI Endpoints',
         api_pattern='https://oai\\.endpoints\\.kepler\\.ai\\.cloud\\.ovh\\.net',
