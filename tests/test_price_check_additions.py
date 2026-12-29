@@ -38,6 +38,35 @@ def test_gemini_38_tts_rates(
 
 
 @pytest.mark.parametrize(
+    ('context', 'text_total', 'audio_total'),
+    [
+        ({}, '0.51', '0.33'),
+        ({'processing': 'batch'}, '0.26', '0.18'),
+        ({'service_tier': 'flex'}, '0.26', '0.18'),
+        ({'service_tier': 'priority'}, '0.918', '0.594'),
+    ],
+)
+def test_gemini_25_flash_lite_service_tiers(context: PriceContext, text_total: str, audio_total: str) -> None:
+    text_usage = Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000)
+    audio_usage = Usage(
+        input_tokens=2_000_000,
+        input_audio_tokens=2_000_000,
+        cache_read_tokens=1_000_000,
+        cache_audio_read_tokens=1_000_000,
+    )
+    for usage, total in ((text_usage, text_total), (audio_usage, audio_total)):
+        price = calc_price(
+            usage,
+            'gemini-2.5-flash-lite',
+            provider_id='google',
+            price_context=context,
+            genai_request_timestamp=PRICES_AS_OF,
+        )
+        assert price.model.id == 'gemini-2.5-flash-lite'
+        assert price.total_price == Decimal(total)
+
+
+@pytest.mark.parametrize(
     ('model', 'total'), [('kimi-k2.6', '4.7525'), ('kimi-k2.7-code', '4.76'), ('kimi-k2.7-code-highspeed', '9.52')]
 )
 def test_moonshot_verified_rates(model: str, total: str) -> None:

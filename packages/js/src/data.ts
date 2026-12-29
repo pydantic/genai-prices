@@ -15242,7 +15242,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Batch halves input and output; context caching stays at the standard rate.',
+          'Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history before then is not modelled. Flex and Priority rates verified on the same page on 2026-12-28. Batch and Flex halve input and output; context caching stays at the standard rate. Priority is 1.8x every standard token rate. Vertex AI (https://cloud.google.com/vertex-ai/generative-ai/pricing) lists Flex and Batch audio input at $0.05 instead.',
         prices: {
           input_mtok: 0.1,
           cache_read_mtok: 0.01,
@@ -15264,6 +15264,28 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-10-14',
               type: 'start_date',
+            },
+          },
+          {
+            when: {
+              service_tier: 'flex',
+            },
+            prices: {
+              input_mtok: 0.05,
+              output_mtok: 0.2,
+              input_audio_mtok: 0.15,
+            },
+          },
+          {
+            when: {
+              service_tier: 'priority',
+            },
+            prices: {
+              input_mtok: 0.18,
+              cache_read_mtok: 0.018,
+              output_mtok: 0.72,
+              input_audio_mtok: 0.54,
+              cache_audio_read_mtok: 0.054,
             },
           },
         ],
