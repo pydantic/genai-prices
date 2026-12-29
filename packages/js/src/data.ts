@@ -12462,6 +12462,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'claude-opus-5.6',
+        name: 'Claude Opus 5.6',
+        match: {
+          equals: 'claude-opus-5.6',
+        },
+        prices: {
+          input_mtok: 4,
+          cache_write_mtok: 5,
+          cache_read_mtok: 0.2,
+          output_mtok: 20,
+        },
+      },
+      {
         id: 'claude-sonnet-4',
         name: 'Claude Sonnet 4',
         match: {
@@ -12506,6 +12519,19 @@ export const data: Provider[] = [
         name: 'Claude Sonnet 5.5',
         match: {
           equals: 'claude-sonnet-5.5',
+        },
+        prices: {
+          input_mtok: 2,
+          cache_write_mtok: 2.5,
+          cache_read_mtok: 0.1,
+          output_mtok: 10,
+        },
+      },
+      {
+        id: 'claude-sonnet-5.6',
+        name: 'Claude Sonnet 5.6',
+        match: {
+          equals: 'claude-sonnet-5.6',
         },
         prices: {
           input_mtok: 2,
@@ -12639,6 +12665,20 @@ export const data: Provider[] = [
           input_mtok: 3,
           cache_read_mtok: 0.15,
           output_mtok: 15,
+        },
+      },
+      {
+        id: 'gemini-helium',
+        name: 'Gemini Helium',
+        match: {
+          equals: 'gemini-helium',
+        },
+        price_comments:
+          'Rates published at https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing. The page lists no promotional end date and no cache-write column. Copilot does not charge for cache writes on the Gemini models.',
+        prices: {
+          input_mtok: 1.5,
+          cache_read_mtok: 0.075,
+          output_mtok: 7.5,
         },
       },
       {
@@ -13426,6 +13466,59 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gpt-6.3-astra',
+        name: 'GPT-6.3 Astra',
+        match: {
+          or: [
+            {
+              equals: 'gpt-6.3-astra',
+            },
+            {
+              regex: '^gpt-6\\.3-astra-\\d{4}-\\d{2}-\\d{2}$',
+            },
+          ],
+        },
+        price_comments: 'Prompts over 272,000 tokens are billed at the long-context rates.',
+        prices: {
+          input_mtok: {
+            base: 8,
+            tiers: [
+              {
+                start: 272000,
+                price: 16,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 10,
+            tiers: [
+              {
+                start: 272000,
+                price: 20,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.4,
+            tiers: [
+              {
+                start: 272000,
+                price: 0.8,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 40,
+            tiers: [
+              {
+                start: 272000,
+                price: 60,
+              },
+            ],
+          },
+        },
+      },
+      {
         id: 'grok-4.5',
         name: 'Grok 4.5',
         match: {
@@ -13562,6 +13655,18 @@ export const data: Provider[] = [
           input_mtok: 3,
           cache_read_mtok: 0.3,
           output_mtok: 15,
+        },
+      },
+      {
+        id: 'kimi-k3.1-pro',
+        name: 'Kimi K3.1 Pro',
+        match: {
+          equals: 'kimi-k3.1-pro',
+        },
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.2,
+          output_mtok: 10,
         },
       },
       {
