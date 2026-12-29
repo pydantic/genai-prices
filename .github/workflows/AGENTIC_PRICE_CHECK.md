@@ -178,7 +178,9 @@ This workflow's PRs are picked up by the next scan.
 
 The scan starts one job per proposal. Each job waits up to 30 minutes for CI, Macroscope, and cubic on the current head,
 so a slow proposal never delays another's watch or exhausts the job timeout. A skipped Macroscope check counts as its
-review, because Macroscope skips a diff it already reviewed; a skipped cubic check keeps waiting. Unresolved findings dispatch
+review, because Macroscope skips a diff it already reviewed; a skipped cubic check keeps waiting. cubic must have "Review PRs"
+turned on for `genai-prices-automation[bot]` in its [member settings](https://www.cubic.dev/settings?tab=members). Without it,
+cubic comments that it can't start, which isn't a finding, and the job times out waiting for its check. Unresolved findings dispatch
 `repair-price-update.md`, whose trusted job pushes a validated patch to the proposal's branch. Each proposal gets at most
 three repair attempts. The count and status live in a marker comment on the PR. The finisher never merges.
 
