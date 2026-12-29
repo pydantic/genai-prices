@@ -565,6 +565,24 @@ test('check failures require dismissal evidence, while hosted comments and revie
   assert.equal(result.state, 'ready')
 })
 
+test("cubic's refusal to review the PR author is not a finding, while its other comments are", () => {
+  const comment = (body, login = 'cubic-dev-ai[bot]') =>
+    evaluate(readySnapshot({ issueComments: [{ id: 31, body, user: { login } }] })).state
+  const refusal = `> @cubic-dev-ai review this PR
+>
+> Required review requested for ${HEAD}.
+
+@github-actions[bot] Couldn't start the review: cubic doesn't review PRs from @genai-prices-automation[bot]. Turn on Review PRs for @genai-prices-automation[bot] in your [Members settings](https://www.cubic.dev/settings?tab=members).`
+  assert.equal(comment(refusal), 'ready')
+  assert.equal(comment(refusal, 'macroscope[bot]'), 'repair')
+  assert.equal(comment(`${refusal}\n\nThis price is wrong.`), 'repair')
+  assert.equal(comment(`This price is wrong.\n\n${refusal}`), 'repair')
+  assert.equal(
+    comment("> Couldn't start the review: cubic doesn't review PRs from me\n\nThis price is wrong."),
+    'repair',
+  )
+})
+
 test('the latest substantive review per author supersedes CHANGES_REQUESTED, while COMMENTED does not', () => {
   const review = (id, state, submitted_at, login = 'reviewer') => ({
     id,

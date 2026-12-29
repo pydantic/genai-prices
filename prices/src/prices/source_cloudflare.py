@@ -6,8 +6,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, report_manual_update, skipping_unreadable_row
 from prices.utils import package_dir
@@ -101,8 +100,7 @@ def update_cloudflare_provider(provider_yaml: ProviderYaml, models: list[ModelIn
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(PRICING_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(PRICING_URL)
     models = parse_pricing_markdown(response.text)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/cloudflare.yml')
     models_added, models_updated = update_cloudflare_provider(provider_yaml, models)

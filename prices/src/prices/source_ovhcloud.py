@@ -3,8 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ClauseOr, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, skipping_unreadable_row
 from prices.utils import package_dir
@@ -67,8 +66,7 @@ def get_model_infos(models: list[dict[str, Any]]) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(MODELS_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(MODELS_URL)
     models = get_model_infos(response.json()['data'])
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/ovhcloud.yml')
     added, updated = provider_yaml.upsert_models(models, source='OVHcloud AI Endpoints', min_count=MIN_MODEL_COUNT)

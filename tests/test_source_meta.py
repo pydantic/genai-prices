@@ -1,28 +1,21 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
 from prices import source_meta
-from prices.prices_types import ModelPrice
+from prices.prices_types import ModelPrice, Tier, TieredPrices
 
 from .fixtures import ProviderSnapshot
 
 TABLE = """\
-| Usage        | Standard mode (per 1M tokens) | Contributor mode (per 1M tokens) |
-| :----------- | :---------------------------- | :------------------------------- |
-| Cached input | $0.15                         | $0.002                           |
-| Input        | $1.25                         | $0.10                            |
-| Output       | $4.25                         | $0.20                            |
-"""
-# Meta has published the mode columns in both orders.
-SWAPPED_TABLE = """\
-| Usage        | Contributor mode (per 1M tokens) | Standard mode (per 1M tokens) |
-| :----------- | :------------------------------- | :---------------------------- |
-| Cached input | $0.002                           | $0.15                         |
-| Input        | $0.10                            | $1.25                         |
-| Output       | $0.20                            | $4.25                         |
+| Usage        | Standard mode (per 1M tokens) |
+| :----------- | :---------------------------- |
+| Cached input | $0.15                         |
+| Input        | $1.25                         |
+| Output       | $4.25                         |
 """
 LONG_CONTEXT_TABLE = """\
 | Usage        | Up to 200K input tokens (per 1M tokens) | Over 200K input tokens (per 1M tokens) |
@@ -30,6 +23,20 @@ LONG_CONTEXT_TABLE = """\
 | Cached input | $0.004                                  | $0.012                                 |
 | Input        | $0.10                                   | $0.30                                  |
 | Output       | $0.50                                   | $1.50                                  |
+"""
+
+TWO_TABLES = f"""\
+### Muse Ember
+
+Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.
+
+Muse Ember 1.1 (`muse-ember-1.1`) rates:
+
+{TABLE}
+Muse Ember 1.0 (`muse-ember-1.0`) has two price tiers,
+and the input tokens set the tier.
+
+{LONG_CONTEXT_TABLE}
 """
 
 
@@ -53,24 +60,40 @@ def page(family: str) -> str:
 """
 
 
-@pytest.mark.parametrize('table', [TABLE, SWAPPED_TABLE], ids=['standard-first', 'contributor-first'])
-def test_meta_parses_standard_and_contributor_models_with_web_search(table: str) -> None:
-    family = f"""\
-### Muse Spark
+def test_meta_prices_every_model_of_a_family_with_one_table() -> None:
+    models = source_meta.parse_pricing_markdown(
+        page(f'### Muse Spark\n\nModels: `muse-spark-1.3` and `muse-spark-1.2`, in Standard mode.\n\n{TABLE}')
+    )
 
-Models: `muse-spark-1.3` in Standard mode; `muse-spark-1.3-contributor` in Contributor mode.
-
-{table}"""
-    models = source_meta.parse_pricing_markdown(page(family))
-
-    assert [model.id for model in models] == ['muse-spark-1.3', 'muse-spark-1.3-contributor']
-    assert models[0].prices == ModelPrice.model_validate(
+    assert [model.id for model in models] == ['muse-spark-1.3', 'muse-spark-1.2']
+    prices = ModelPrice.model_validate(
         {'input_mtok': '1.25', 'cache_read_mtok': '0.15', 'output_mtok': '4.25', 'web_searches_kcount': '2.50'}
     )
-    assert models[1].prices == ModelPrice.model_validate(
-        {'input_mtok': '0.10', 'cache_read_mtok': '0.002', 'output_mtok': '0.20', 'web_searches_kcount': '2.50'}
-    )
-    assert models[1].prices_checked == date.today()
+    assert [(model.prices, model.prices_checked) for model in models] == [(prices, date.today())] * 2
+
+
+def test_meta_prices_each_model_from_the_table_that_names_it() -> None:
+    models = source_meta.parse_pricing_markdown(page(TWO_TABLES))
+
+    assert [(model.id, model.prices.input_mtok) for model in models if isinstance(model.prices, ModelPrice)] == [
+        ('muse-ember-1.1', Decimal('1.25')),
+        ('muse-ember-1.0', TieredPrices(base=Decimal('0.10'), tiers=[Tier(start=200_000, price=Decimal('0.30'))])),
+    ]
+
+
+def test_meta_skips_a_family_priced_per_unit(capsys: pytest.CaptureFixture[str]) -> None:
+    video = """\
+### Muse Video
+
+Model: `muse-video-2.0`.
+
+| Usage           | Price            |
+| :-------------- | :--------------- |
+| Generated video | $0.08 per second |
+"""
+
+    assert [model.id for model in source_meta.parse_pricing_markdown(page(EMBER + video))] == ['muse-ember-1.0']
+    assert capsys.readouterr().out == ''
 
 
 def test_meta_parses_long_context_tiers() -> None:
@@ -106,7 +129,7 @@ SKIPPED_SPARK = 'Meta: skipped a row it cannot read for muse-spark-1.3; update i
         (f'### Muse Spark\n\n{TABLE}', f'{SKIPPED}Unexpected Meta pricing layout for Muse Spark', ['muse-ember-1.0']),
         (
             '### Muse Spark\n\nModel: `muse-spark-1.3`.\n',
-            f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
+            f'{SKIPPED_SPARK}No Meta price table for muse-spark-1.3',
             ['muse-ember-1.0'],
         ),
         (
@@ -120,15 +143,28 @@ SKIPPED_SPARK = 'Meta: skipped a row it cannot read for muse-spark-1.3; update i
             ['muse-ember-1.0'],
         ),
         (
-            f'### Muse Spark\n\nModels: `muse-spark-1.3-contributor` and `muse-spark-1.3`.\n\n{TABLE.replace("$0.002", "Free")}',
-            'Meta: skipped a row it cannot read for muse-spark-1.3-contributor; update it by hand. '
-            'Unexpected Meta price for muse-spark-1.3-contributor: Free',
-            ['muse-ember-1.0', 'muse-spark-1.3'],
+            TWO_TABLES.replace('$1.25', 'Free').replace('ember-1.0', 'ember-0.9'),
+            'Meta: skipped a row it cannot read for muse-ember-1.1; update it by hand. '
+            'Unexpected Meta price for muse-ember-1.1: Free',
+            ['muse-ember-1.0', 'muse-ember-0.9'],
         ),
         (
-            f'### Muse Ember Contributor\n\nModel: `muse-ember-1.0-contributor`.\n\n{LONG_CONTEXT_TABLE}',
-            'Meta: skipped a row it cannot read for muse-ember-1.0-contributor; update it by hand. '
-            'Meta lists no Contributor mode long-context prices for muse-ember-1.0-contributor',
+            TWO_TABLES.replace('Muse Ember 1.1 (`muse-ember-1.1`) rates:', 'Rates:').replace('ember-1.0', 'ember-0.9'),
+            'Meta: skipped a row it cannot read for muse-ember-0.9, muse-ember-1.1; update it by hand. '
+            'No Meta price table for muse-ember-1.1',
+            ['muse-ember-1.0'],
+        ),
+        (
+            # A `Price` column that is per token must not pass for an image or video price.
+            '### Muse Spark\n\nModel: `muse-spark-1.3`.\n\n'
+            '| Usage | Price |\n| :- | :- |\n| Input | $1.25 per 1M tokens |\n',
+            f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
+            ['muse-ember-1.0'],
+        ),
+        (
+            # Neither must a price with no unit.
+            '### Muse Spark\n\nModel: `muse-spark-1.3`.\n\n| Usage | Price |\n| :- | :- |\n| Input | $1.25 |\n',
+            f'{SKIPPED_SPARK}Unexpected Meta pricing layout for Muse Spark',
             ['muse-ember-1.0'],
         ),
         (
@@ -172,4 +208,4 @@ def test_meta_main_fetches_recorded_pricing_page(
 
     source_meta.main(provider_path)
 
-    assert capsys.readouterr().out == 'Meta prices updated: 0 added, 6 updated\n'
+    assert capsys.readouterr().out == 'Meta prices updated: 1 added, 5 updated\n'

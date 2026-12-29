@@ -5,8 +5,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import httpx2
-
+from prices.fetch import fetch
 from prices.prices_types import ClauseEquals, ModelInfo, ModelPrice
 from prices.update import ProviderYaml, UnreadableRowError, skipping_unreadable_row
 from prices.utils import package_dir
@@ -64,8 +63,7 @@ def parse_pricing_page(page: str) -> list[ModelInfo]:
 
 
 def main(provider_path: Path | None = None) -> None:
-    response = httpx2.get(PRICING_URL, timeout=30.0, follow_redirects=True)
-    response.raise_for_status()
+    response = fetch(PRICING_URL)
     models = parse_pricing_page(response.text)
     provider_yaml = ProviderYaml(provider_path or package_dir / 'providers/moonshotai.yml')
     added, updated = provider_yaml.upsert_models(models, source='Moonshot AI', min_count=MIN_MODEL_COUNT)

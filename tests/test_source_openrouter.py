@@ -286,6 +286,8 @@ def test_openrouter_payload_builds_model_info_for_every_priced_model():
 
 
 class FakeResponse:
+    status_code = 200
+
     def __init__(self, content: bytes) -> None:
         self.content = content
 
@@ -388,7 +390,7 @@ def fake_providers() -> tuple[dict[str, FakeProviderYaml], FakeProviderYaml, Fak
 
 
 def test_openrouter_main_exits_nonzero_on_empty_payload(monkeypatch: pytest.MonkeyPatch):
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(b'{"data": []}')
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -404,7 +406,7 @@ def test_openrouter_main_updates_metadata_and_reports_unknown_pricing_fields(
     providers, openrouter_yaml, anthropic_yaml = fake_providers()
     response = orchestration_response()
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 
@@ -438,7 +440,7 @@ def test_openrouter_main_writes_prices(monkeypatch: pytest.MonkeyPatch):
     def fake_write(source: str, prices: source_prices.SourcePricesType) -> None:
         written[source] = prices
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 
@@ -499,7 +501,7 @@ models:
         data=[openrouter_model('anthropic/new-model', canonical_slug='anthropic/new-model-20260825')]
     )
 
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(response.model_dump_json().encode())
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -526,7 +528,7 @@ def test_openrouter_main_deduplicates_native_models(monkeypatch: pytest.MonkeyPa
     model = openrouter_model('anthropic/new-model')
     response = OpenRouterResponse(data=[model, model])
 
-    def fake_get(_url: str) -> FakeResponse:
+    def fake_get(_url: str, **_: object) -> FakeResponse:
         return FakeResponse(response.model_dump_json().encode())
 
     monkeypatch.setattr(httpx2, 'get', fake_get)
@@ -554,7 +556,7 @@ def test_openrouter_main_metadata_reports_only_the_changed_kind(
     response = OpenRouterResponse(data=[openrouter_model('anthropic/one')])
     openrouter_yaml = FakeProviderYaml(FakeProvider('openrouter', {}), existing_model_ids=existing_model_ids)
 
-    def fake_get(url: str) -> FakeResponse:
+    def fake_get(url: str, **_: object) -> FakeResponse:
         assert url == 'https://openrouter.ai/api/v1/models'
         return FakeResponse(response.model_dump_json().encode())
 
@@ -634,6 +636,12 @@ def endpoint(tag: str, prompt: str, service_tier: str | None = None) -> OpenRout
             id='author-cheapest-standard',
         ),
         pytest.param(
+            'mistralai/mistral-5-flash',
+            [endpoint('mistral/contributor', '0.000000084'), endpoint('mistral/zdr', '0.000000105')],
+            '0.000000105',
+            id='author-without-contributor',
+        ),
+        pytest.param(
             'google/gemini-3.1-flash-lite',
             [
                 endpoint('deepinfra', '0.0000001'),
@@ -653,6 +661,17 @@ def endpoint(tag: str, prompt: str, service_tier: str | None = None) -> OpenRout
             ],
             '0.0000006',
             id='lower-median-without-author',
+        ),
+        pytest.param(
+            'z-ai/glm-5.2',
+            [
+                endpoint('mistral/contributor', '0.0000005'),
+                endpoint('novita', '0.0000006'),
+                endpoint('together', '0.0000014'),
+                endpoint('fireworks', '0.0000015'),
+            ],
+            '0.0000014',
+            id='lower-median-without-contributor',
         ),
         pytest.param(
             'mistralai/mistral-large-4', [endpoint('mistral', '0.0000007', 'priority')], '0.000001', id='no-standard'
@@ -869,6 +888,25 @@ models:
     ]
 
 
+def test_update_openrouter_provider_fails_when_an_endpoint_list_is_refused(
+    monkeypatch: pytest.MonkeyPatch, provider_snapshot: ProviderSnapshot
+) -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == '/api/v1/models':
+            return httpx2.Response(200, json={'data': [openrouter_model('vendor/good').model_dump(mode='json')]})
+        return httpx2.Response(403)
+
+    client = httpx2.Client(transport=httpx2.MockTransport(handler))
+
+    def mock_client(**_: object) -> httpx2.Client:
+        return client
+
+    monkeypatch.setattr(httpx2, 'Client', mock_client)
+
+    with pytest.raises(httpx2.HTTPStatusError, match='403 Forbidden'):
+        source_openrouter.update_openrouter_provider(provider_snapshot('openrouter.yml'))
+
+
 @pytest.mark.vcr()
 def test_update_openrouter_provider_fetches_recorded_models(
     provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]
@@ -887,6 +925,8 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
         openrouter_model('vendor/good').model_dump(mode='json'),
         openrouter_model('vendor/unknown-context').model_dump(mode='json') | {'context_length': 'unknown'},
         openrouter_model('vendor/odd-endpoints').model_dump(mode='json'),
+        openrouter_model('vendor/missing-endpoints').model_dump(mode='json'),
+        openrouter_model('vendor/only-contributor').model_dump(mode='json'),
         {'name': 'A model without an id'},
         None,
         openrouter_model('vendor/listed-twice').model_dump(mode='json'),
@@ -898,8 +938,12 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
     def handler(request: httpx2.Request) -> httpx2.Response:
         if request.url.path == '/api/v1/models':
             return httpx2.Response(200, json={'data': [listed_twice] if request.url.params else listed})
+        if 'missing-endpoints' in request.url.path:
+            return httpx2.Response(404)
         if 'odd-endpoints' in request.url.path:
             endpoint_list = [endpoint | {'pricing': {'prompt': 'variable'}}]
+        elif 'only-contributor' in request.url.path:
+            endpoint_list = [endpoint | {'tag': 'vendor/contributor'}]
         else:
             endpoint_list = [endpoint]
         return httpx2.Response(200, json={'data': {'endpoints': endpoint_list}})
@@ -916,7 +960,16 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
 
     source_openrouter.update_openrouter_provider(provider_path)
 
-    unknown_context, without_id, not_an_object, repeated, odd_endpoints, summary = capsys.readouterr().out.splitlines()
+    (
+        unknown_context,
+        without_id,
+        not_an_object,
+        repeated,
+        odd_endpoints,
+        missing_endpoints,
+        only_contributor,
+        summary,
+    ) = capsys.readouterr().out.splitlines()
     assert unknown_context.startswith(
         'OpenRouter: skipped a row it cannot read for vendor/unknown-context; update it by hand. '
     )
@@ -928,5 +981,12 @@ def test_update_openrouter_provider_reports_an_unreadable_model_or_endpoint_list
         'OpenRouter: skipped a row it cannot read for vendor/odd-endpoints; update it by hand. '
     )
     assert 'pricing.prompt' in odd_endpoints
+    assert missing_endpoints.startswith(
+        'OpenRouter: skipped a row it cannot read for vendor/missing-endpoints; update it by hand. '
+    )
+    assert '404 Not Found' in missing_endpoints
+    assert only_contributor.startswith(
+        'OpenRouter: skipped a row it cannot read for vendor/only-contributor; update it by hand. '
+    )
     assert summary == 'OpenRouter prices updated: 1 added, 0 updated'
     assert [model.id for model in update.ProviderYaml(provider_path).provider.models] == ['vendor/good']
