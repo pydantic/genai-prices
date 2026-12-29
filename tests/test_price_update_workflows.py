@@ -252,6 +252,8 @@ def test_targeted_request_uses_all_provider_files_and_the_trusted_host_set() -> 
     assert {
         path for path in allowed if path.startswith('prices/providers/') and path.endswith('.yml')
     } == provider_files
+    assert 'packages/rust/data/prices.json' in allowed
+    assert 'packages/rust/src/data_units.rs' in allowed
     assert {path for path in allowed if path.startswith('tests/')} == {
         'tests/test_price_calc.py',
         'tests/test_price_regressions.py',
