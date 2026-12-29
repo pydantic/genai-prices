@@ -20,6 +20,19 @@ fn calculate() {
 }
 
 #[test]
+fn gpt_live_session_duration_pricing() {
+    for model in ["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"] {
+        for (seconds, expected) in [(60.0, 0.05), (3_600.0, 3.0), (90.0, 0.075)] {
+            let usage = usage([(UsageKey::AUDIO_SECONDS, seconds)]);
+            let request = PriceRequest::new(model, &usage).with_provider_id("openai").with_timestamp(prices_as_of());
+            let result = genai_prices::calculate(&request).unwrap();
+            assert_eq!(result.model_id, "gpt-live-1");
+            assert_close(result.total_price, expected, 1e-12);
+        }
+    }
+}
+
+#[test]
 fn calculator_is_shareable_across_threads() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<Calculator>();

@@ -37,6 +37,30 @@ func TestCalculate(t *testing.T) {
 	}
 }
 
+func TestGPTLiveSessionDurationPricing(t *testing.T) {
+	for _, model := range []string{"gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"} {
+		for _, test := range []struct {
+			seconds float64
+			want    float64
+		}{
+			{60, 0.05},
+			{3_600, 3},
+			{90, 0.075},
+		} {
+			result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage: genai_prices.Usage{genai_prices.UsageAudioSeconds: test.seconds},
+				Model: model, ProviderID: "openai", Timestamp: pricesAsOf,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result.ModelID != "gpt-live-1" || math.Abs(result.TotalPrice-test.want) > 1e-12 {
+				t.Fatalf("%s for %g seconds: got %#v, want %g", model, test.seconds, result, test.want)
+			}
+		}
+	}
+}
+
 func TestQuickSilverLongContextCatalogTiers(t *testing.T) {
 	for _, test := range []struct {
 		model                                                   string
