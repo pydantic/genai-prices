@@ -10928,7 +10928,7 @@ providers: list[Provider] = [
                         constraint=None, prices=ModelPrice(input_mtok=Decimal('3'), output_mtok=Decimal('15'))
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(input_mtok=Decimal('1.5'), output_mtok=Decimal('7.5')),
                     ),
                 ],
@@ -11171,7 +11171,7 @@ providers: list[Provider] = [
                         constraint=None, prices=ModelPrice(input_mtok=Decimal('0.15'), output_mtok=Decimal('0.75'))
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(input_mtok=Decimal('0.33'), output_mtok=Decimal('0.71')),
                     ),
                 ],
@@ -11188,7 +11188,7 @@ providers: list[Provider] = [
                         constraint=None, prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.5'))
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(input_mtok=Decimal('0.17'), output_mtok=Decimal('0.36')),
                     ),
                 ],
@@ -13676,7 +13676,7 @@ providers: list[Provider] = [
                         constraint=None, prices=ModelPrice(input_mtok=Decimal('0.22'), output_mtok=Decimal('0.59'))
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(input_mtok=Decimal('0.14'), output_mtok=Decimal('0.95')),
                     ),
                 ],
@@ -20928,7 +20928,7 @@ providers: list[Provider] = [
                         constraint=None, prices=ModelPrice(input_mtok=Decimal('0.3'), output_mtok=Decimal('2.5'))
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(input_mtok=Decimal('0.33'), output_mtok=Decimal('2.75')),
                     ),
                 ],
@@ -22553,7 +22553,7 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.27'), output_mtok=Decimal('1')),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('0.95')
                         ),
@@ -22754,7 +22754,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.13'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.28')
                         ),
@@ -22796,7 +22796,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.13'), cache_read_mtok=Decimal('0.028'), output_mtok=Decimal('0.26')
                         ),
@@ -22866,7 +22866,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('1.3'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2.6')
                         ),
@@ -22924,7 +22924,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.195'), cache_read_mtok=Decimal('0.0039'), output_mtok=Decimal('0.78')
                         ),
@@ -22972,7 +22972,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.045'), cache_read_mtok=Decimal('0.0025'), output_mtok=Decimal('0.25')
                         ),
@@ -23041,7 +23041,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.111'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.335')
                         ),
@@ -23907,7 +23907,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
                         prices=ModelPrice(
                             input_mtok=Decimal('4'),
                             cache_write_mtok=Decimal('0.1875'),
@@ -23932,7 +23932,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 1)),
                         prices=ModelPrice(
                             input_mtok=Decimal('2'),
                             cache_write_mtok=Decimal('0.1875'),
@@ -24352,7 +24352,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.14'), cache_read_mtok=Decimal('0.06'), output_mtok=Decimal('0.4')
                         ),
@@ -25439,7 +25439,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.293'), cache_read_mtok=Decimal('0.295'), output_mtok=Decimal('2.253')
                         ),
@@ -25614,7 +25614,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.35'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('1.5')
                         ),
@@ -25983,7 +25983,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.054'), output_mtok=Decimal('1.8')
                         ),
@@ -26219,19 +26219,9 @@ providers: list[Provider] = [
                 name='Mistral 5 Flash',
                 context_window=1048576,
                 price_comments="Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
-                prices=[
-                    ConditionalPrice(
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.105'), cache_read_mtok=Decimal('0.0125'), output_mtok=Decimal('0.3')
-                        )
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.084'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.24')
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.105'), cache_read_mtok=Decimal('0.0125'), output_mtok=Decimal('0.3')
+                ),
             ),
             ModelInfo(
                 id='mistralai/mistral-5-nano',
@@ -26244,21 +26234,9 @@ providers: list[Provider] = [
                 name='Mistral 5 Nano',
                 context_window=1048576,
                 price_comments="Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
-                prices=[
-                    ConditionalPrice(
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.0525'),
-                            cache_read_mtok=Decimal('0.00625'),
-                            output_mtok=Decimal('0.15'),
-                        )
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.042'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.12')
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.0525'), cache_read_mtok=Decimal('0.00625'), output_mtok=Decimal('0.15')
+                ),
             ),
             ModelInfo(
                 id='mistralai/mistral-7b-instruct',
@@ -26573,7 +26551,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.2')
                         ),
@@ -26742,7 +26720,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('3')
                         ),
@@ -26905,7 +26883,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
                         prices=ModelPrice(
                             input_mtok=Decimal('2.28'), cache_read_mtok=Decimal('0.228'), output_mtok=Decimal('11.4')
                         ),
@@ -27302,7 +27280,7 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.08'), output_mtok=Decimal('0.45')),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 16)),
                         prices=ModelPrice(input_mtok=Decimal('0.075'), output_mtok=Decimal('0.4')),
                     ),
                 ],
@@ -27413,7 +27391,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.16')
                         ),
@@ -27785,7 +27763,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('2')
                         ),
@@ -27821,7 +27799,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.4')
                         ),
@@ -28957,7 +28935,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.03'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('0.15')
                         ),
@@ -28995,7 +28973,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.0375'), output_mtok=Decimal('0.2')
                         ),
@@ -29153,7 +29131,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
                         ),
@@ -29744,7 +29722,7 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.22')),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(input_mtok=Decimal('0.12'), output_mtok=Decimal('0.24')),
                     ),
                 ],
@@ -30074,7 +30052,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.11'), output_mtok=Decimal('0.88')
                         ),
@@ -30417,7 +30395,7 @@ providers: list[Provider] = [
                         prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.95')),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('0.9')
                         ),
@@ -30713,7 +30691,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.15'),
                             cache_write_mtok=Decimal('0.2'),
@@ -30737,7 +30715,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('2'),
                             cache_write_mtok=Decimal('2.5'),
@@ -30796,7 +30774,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 14)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.06'),
                             cache_write_mtok=Decimal('0.075'),
@@ -31000,7 +30978,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.125'), cache_read_mtok=Decimal('0.015'), output_mtok=Decimal('0.4')
                         ),
@@ -31099,7 +31077,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('0.6')
                         ),
@@ -31147,7 +31125,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(
                             input_mtok=Decimal('1.9'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('6')
                         ),
@@ -31598,7 +31576,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('1.2'), cache_read_mtok=Decimal('0.27'), output_mtok=Decimal('5')
                         ),
@@ -32365,7 +32343,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('2')
                         ),
@@ -32422,7 +32400,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.08'), output_mtok=Decimal('1.75')
                         ),
@@ -32478,7 +32456,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 21)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.7'), cache_read_mtok=Decimal('0.14'), output_mtok=Decimal('2.24')
                         ),
@@ -32638,7 +32616,7 @@ providers: list[Provider] = [
                         ),
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.18')
                         ),
@@ -32706,7 +32684,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 11, 30)),
                         prices=ModelPrice(
                             input_mtok=Decimal('1.68'), cache_read_mtok=Decimal('0.336'), output_mtok=Decimal('5.28')
                         ),
@@ -32725,7 +32703,7 @@ providers: list[Provider] = [
                         )
                     ),
                     ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 28)),
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 7)),
                         prices=ModelPrice(
                             input_mtok=Decimal('0.28'), cache_read_mtok=Decimal('0.061'), output_mtok=Decimal('1.249')
                         ),

@@ -19058,7 +19058,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -19480,7 +19480,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -19513,7 +19513,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -23749,7 +23749,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -37910,7 +37910,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
@@ -40541,7 +40541,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -40868,7 +40868,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -40936,7 +40936,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -41036,7 +41036,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -41124,7 +41124,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -41195,7 +41195,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -41301,7 +41301,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -42586,7 +42586,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -42616,7 +42616,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-01',
               type: 'start_date',
             },
             prices: {
@@ -43280,7 +43280,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -45086,7 +45086,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -45354,7 +45354,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -45922,7 +45922,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -46308,26 +46308,11 @@ export const data: Provider[] = [
         context_window: 1048576,
         price_comments:
           "Launched at promotional rates (50% discount off Mistral's $0.21/$0.025/$0.60 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.105,
-              cache_read_mtok: 0.0125,
-              output_mtok: 0.3,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-28',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.084,
-              cache_read_mtok: 0.01,
-              output_mtok: 0.24,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.105,
+          cache_read_mtok: 0.0125,
+          output_mtok: 0.3,
+        },
       },
       {
         id: 'mistralai/mistral-5-nano',
@@ -46345,26 +46330,11 @@ export const data: Provider[] = [
         context_window: 1048576,
         price_comments:
           "Launched at promotional rates (50% discount off Mistral's $0.105/$0.0125/$0.30 list rates) on Mistral's ZDR OpenRouter endpoint (`mistral/zdr`). https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.0525,
-              cache_read_mtok: 0.00625,
-              output_mtok: 0.15,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-28',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.042,
-              cache_read_mtok: 0.005,
-              output_mtok: 0.12,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.0525,
+          cache_read_mtok: 0.00625,
+          output_mtok: 0.15,
+        },
       },
       {
         id: 'mistralai/mistral-7b-instruct',
@@ -46881,7 +46851,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -47169,7 +47139,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -47421,7 +47391,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-16',
               type: 'start_date',
             },
             prices: {
@@ -48103,7 +48073,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-16',
               type: 'start_date',
             },
             prices: {
@@ -48271,7 +48241,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -48903,7 +48873,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -48962,7 +48932,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -51758,7 +51728,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -51817,7 +51787,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -52095,7 +52065,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -53079,7 +53049,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
@@ -53627,7 +53597,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -54241,7 +54211,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -54781,7 +54751,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -54817,7 +54787,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -54907,7 +54877,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-14',
               type: 'start_date',
             },
             prices: {
@@ -55219,7 +55189,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -55384,7 +55354,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
@@ -55489,7 +55459,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
@@ -56231,7 +56201,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -57639,7 +57609,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -57741,7 +57711,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -57842,7 +57812,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-21',
               type: 'start_date',
             },
             prices: {
@@ -58123,7 +58093,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
@@ -58226,7 +58196,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-11-30',
               type: 'start_date',
             },
             prices: {
@@ -58254,7 +58224,7 @@ export const data: Provider[] = [
           },
           {
             constraint: {
-              start_date: '2026-12-28',
+              start_date: '2026-12-07',
               type: 'start_date',
             },
             prices: {
