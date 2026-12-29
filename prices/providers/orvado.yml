@@ -3,7 +3,7 @@ name: Orvado
 id: orvado
 pricing_urls:
   - https://orvado.dev/v1/pricing
-api_pattern: 'https://orvado\.dev'
+api_pattern: 'https://orvado\.dev(?:[:/?#]|$)'
 price_comments: >-
   Prices and model IDs synced from https://orvado.dev/v1/pricing on 2026-12-27.
 models:
