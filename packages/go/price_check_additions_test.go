@@ -45,6 +45,46 @@ func TestGemini38TTSRates(t *testing.T) {
 	}
 }
 
+func TestGemini25FlashLiteServiceTiers(t *testing.T) {
+	textUsage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens: 1_000_000,
+		genai_prices.UsageOutputTokens:    1_000_000,
+	}
+	audioUsage := genai_prices.Usage{
+		genai_prices.UsageInputTokens:          2_000_000,
+		genai_prices.UsageInputAudioTokens:     2_000_000,
+		genai_prices.UsageCacheReadTokens:      1_000_000,
+		genai_prices.UsageCacheAudioReadTokens: 1_000_000,
+	}
+	timestamp := time.Date(2026, 12, 28, 0, 0, 0, 0, time.UTC)
+	for _, test := range []struct {
+		context     map[string]string
+		text, audio float64
+	}{
+		{nil, 0.51, 0.33},
+		{map[string]string{"processing": "batch"}, 0.26, 0.18},
+		{map[string]string{"service_tier": "flex"}, 0.26, 0.18},
+		{map[string]string{"service_tier": "priority"}, 0.918, 0.594},
+	} {
+		for _, c := range []struct {
+			usage genai_prices.Usage
+			total float64
+		}{{textUsage, test.text}, {audioUsage, test.audio}} {
+			price, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Usage: c.usage, Model: "gemini-2.5-flash-lite", ProviderID: "google", Timestamp: timestamp,
+				PriceContext: test.context,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(price.TotalPrice-c.total) > 1e-9 {
+				t.Fatalf("gemini-2.5-flash-lite %v: got %g, want %g", test.context, price.TotalPrice, c.total)
+			}
+		}
+	}
+}
+
 func TestVerifiedPriceCheckAdditions(t *testing.T) {
 	tokenUsage := genai_prices.Usage{
 		genai_prices.UsageInputTokens:     1_000_000,
