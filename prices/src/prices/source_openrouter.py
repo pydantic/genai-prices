@@ -416,16 +416,15 @@ def representative_pricing(model: OpenRouterModel, endpoints: list[OpenRouterEnd
     `contributor` endpoints, whose discount pays for letting the host train on the request. Regional endpoints such as
     `mistral/eu` add a surcharge, so the author's base rate is its cheapest endpoint.
     """
-    standard = [
-        e
-        for e in endpoints
-        if e.service_tier is None and 'contributor' not in e.tag.split('/')[1:] and not e.pricing.has_negative_price()
-    ]
+    regular = [e for e in endpoints if 'contributor' not in e.tag.split('/')[1:]]
+    standard = [e for e in regular if e.service_tier is None and not e.pricing.has_negative_price()]
     author = model.canonical_slug.split('/', 1)[0]
     hosts = AUTHOR_ENDPOINTS.get(author, {author})
     own = [e for e in standard if e.tag.split('/', 1)[0] in hosts]
     candidates = sorted(own or standard, key=lambda e: e.pricing.prompt or 0)
     if not candidates:
+        if len(regular) != len(endpoints):
+            raise UnreadableRowError(f'OpenRouter lists no standard endpoint besides contributor ones for {model.id}')
         return model.pricing
     return candidates[0 if own else (len(candidates) - 1) // 2].pricing
 
