@@ -540,6 +540,14 @@ export const unitData: RawUnitsDict = {
     per: 1000,
     price_key: 'social_searches_kcount',
   },
+  standby_seconds: {
+    dimensions: {
+      family: 'durations',
+      modality: 'standby',
+    },
+    per: 3600,
+    price_key: 'standby_hours',
+  },
   storage_searches: {
     dimensions: {
       family: 'tool_calls',
@@ -547,6 +555,14 @@ export const unitData: RawUnitsDict = {
     },
     per: 1000,
     price_key: 'storage_searches_kcount',
+  },
+  video_seconds: {
+    dimensions: {
+      family: 'durations',
+      modality: 'video',
+    },
+    per: 3600,
+    price_key: 'video_hours',
   },
   web_searches: {
     dimensions: {

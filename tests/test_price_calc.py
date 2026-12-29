@@ -966,6 +966,73 @@ def test_gpt_live_1_duration_is_extracted_from_live_usage():
 
 
 @pytest.mark.parametrize(
+    ('active', 'video', 'paused', 'total'),
+    [
+        (60, 0, 0, Decimal('0.05')),
+        (60, 60, 0, Decimal('0.07')),
+        (0, 0, 60, Decimal('0.02')),
+        (120, 60, 30, Decimal('0.13')),
+        (90, 30, 15, Decimal('0.09')),
+        (0.6, 0.3, 0.3, Decimal('0.0007')),
+        (0, 0, 0, Decimal('0')),
+    ],
+)
+def test_gpt_live_1_2_webrtc_pricing(active: float, video: float, paused: float, total: Decimal):
+    extracted = extract_usage(
+        {
+            'usage': {
+                'seconds': active + paused,
+                'active_seconds': active,
+                'video_seconds': video,
+                'paused_seconds': paused,
+            }
+        },
+        provider_id='openai',
+        api_flavor='live-webrtc',
+    )
+    assert extracted.usage == Usage(audio_seconds=active, video_seconds=video, standby_seconds=paused)
+    price = calc_price(
+        extracted.usage, model_ref='gpt-live-1.2', provider_id='openai', genai_request_timestamp=PRICES_AS_OF
+    )
+    assert price.model.id == 'gpt-live-1.2'
+    assert price.total_price == total
+    assert price.input_price == price.output_price == 0
+
+
+@pytest.mark.parametrize('model_ref', ['gpt-live-1', 'gpt-live-1.1', 'gpt-live-1.2'])
+def test_gpt_live_legacy_and_standby_pricing(model_ref: str):
+    legacy = extract_usage({'usage': {'seconds': 90}}, provider_id='openai', api_flavor='live')
+    assert legacy.usage == Usage(audio_seconds=90)
+    price = calc_price(legacy.usage, model_ref=model_ref, provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
+    assert price.total_price == Decimal('0.075')
+
+    detailed = extract_usage(
+        {'usage': {'seconds': 90, 'active_seconds': 60, 'paused_seconds': 30}},
+        provider_id='openai',
+        api_flavor='live-webrtc',
+    )
+    assert detailed.usage == Usage(audio_seconds=60, standby_seconds=30)
+    price = calc_price(detailed.usage, model_ref=model_ref, provider_id='openai', genai_request_timestamp=PRICES_AS_OF)
+    assert price.total_price == Decimal('0.06')
+
+
+@pytest.mark.parametrize('usage_key', ['video_seconds', 'standby_seconds'])
+def test_gpt_live_rejects_negative_duration(usage_key: str):
+    with pytest.raises(ValueError, match=usage_key):
+        calc_price(
+            Usage(**{usage_key: -1}),
+            model_ref='gpt-live-1.2',
+            provider_id='openai',
+            genai_request_timestamp=PRICES_AS_OF,
+        )
+
+
+def test_gpt_live_webrtc_requires_active_seconds():
+    with pytest.raises(ValueError, match='active_seconds'):
+        extract_usage({'usage': {'seconds': 90}}, provider_id='openai', api_flavor='live-webrtc')
+
+
+@pytest.mark.parametrize(
     ('model_ref', 'model_id', 'short_total', 'long_total'),
     [
         ('gpt-6-sol', 'gpt-6-sol', Decimal('0.4087'), Decimal('1.2124')),
@@ -3065,7 +3132,9 @@ def test_non_directional_units_inventory() -> None:
         'requests',
         'rerank_searches',
         'social_searches',
+        'standby_seconds',
         'storage_searches',
+        'video_seconds',
         'web_searches',
     ]
 

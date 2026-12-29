@@ -970,6 +970,30 @@
           "title": "Output Audio Hours",
           "description": "price in USD per output audio hour"
         },
+        "video_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/TieredPrices"
+            }
+          ],
+          "title": "Video Hours",
+          "description": "price in USD per video hour"
+        },
+        "standby_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/TieredPrices"
+            }
+          ],
+          "title": "Standby Hours",
+          "description": "price in USD per standby hour"
+        },
         "input_gpixels": {
           "anyOf": [
             {
@@ -1350,7 +1374,9 @@
             "output_video_tokens",
             "rerank_searches",
             "social_searches",
+            "standby_seconds",
             "storage_searches",
+            "video_seconds",
             "web_searches"
           ]
         },

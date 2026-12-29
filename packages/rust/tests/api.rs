@@ -20,6 +20,82 @@ fn calculate() {
 }
 
 #[test]
+fn gpt_live_webrtc_pricing() {
+    for (active, video, paused, expected) in [
+        (60.0, 0.0, 0.0, 0.05),
+        (60.0, 60.0, 0.0, 0.07),
+        (0.0, 0.0, 60.0, 0.02),
+        (120.0, 60.0, 30.0, 0.13),
+        (90.0, 30.0, 15.0, 0.09),
+        (0.6, 0.3, 0.3, 0.0007),
+        (0.0, 0.0, 0.0, 0.0),
+    ] {
+        let body = serde_json::json!({"usage": {
+            "seconds": active + paused, "active_seconds": active,
+            "video_seconds": video, "paused_seconds": paused
+        }});
+        let extracted = genai_prices::extract_usage(
+            &ExtractRequest::from_value(&body).with_provider_id("openai").with_api_flavor("live-webrtc"),
+        )
+        .unwrap();
+        assert_eq!(
+            extracted.usage,
+            usage([
+                (UsageKey::AUDIO_SECONDS, active),
+                (UsageKey::VIDEO_SECONDS, video),
+                (UsageKey::STANDBY_SECONDS, paused),
+            ])
+        );
+        assert!(extracted.warnings.is_empty());
+        let request = PriceRequest::new("gpt-live-1.2", &extracted.usage)
+            .with_provider_id("openai")
+            .with_timestamp(prices_as_of());
+        let price = genai_prices::calculate(&request).unwrap();
+        assert_eq!(price.model_id, "gpt-live-1.2");
+        assert_close(price.total_price, expected, 1e-12);
+        assert_eq!(price.input_price, 0.0);
+        assert_eq!(price.output_price, 0.0);
+        assert!(price.warnings.is_empty());
+    }
+}
+
+#[test]
+fn gpt_live_legacy_and_standby_pricing() {
+    for (flavor, body, expected_usage, expected) in [
+        ("live", r#"{"usage":{"seconds":90}}"#, usage([(UsageKey::AUDIO_SECONDS, 90.0)]), 0.075),
+        (
+            "live-webrtc",
+            r#"{"usage":{"seconds":90,"active_seconds":60,"paused_seconds":30}}"#,
+            usage([(UsageKey::AUDIO_SECONDS, 60.0), (UsageKey::STANDBY_SECONDS, 30.0)]),
+            0.06,
+        ),
+    ] {
+        let extracted =
+            genai_prices::extract_usage(&ExtractRequest::new(body).with_provider_id("openai").with_api_flavor(flavor))
+                .unwrap();
+        assert_eq!(extracted.usage, expected_usage);
+        for model in ["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"] {
+            let request =
+                PriceRequest::new(model, &extracted.usage).with_provider_id("openai").with_timestamp(prices_as_of());
+            assert_close(genai_prices::calculate(&request).unwrap().total_price, expected, 1e-12);
+        }
+    }
+}
+
+#[test]
+fn gpt_live_invalid_duration() {
+    for key in [UsageKey::AUDIO_SECONDS, UsageKey::VIDEO_SECONDS, UsageKey::STANDBY_SECONDS] {
+        let usage = usage([(key, -1.0)]);
+        let request =
+            PriceRequest::new("gpt-live-1.2", &usage).with_provider_id("openai").with_timestamp(prices_as_of());
+        assert_eq!(error_kind(&genai_prices::calculate(&request)), Some(ErrorKind::InvalidUsage));
+    }
+    let request =
+        ExtractRequest::new(r#"{"usage":{"seconds":90}}"#).with_provider_id("openai").with_api_flavor("live-webrtc");
+    assert_eq!(error_kind(&genai_prices::extract_usage(&request)), Some(ErrorKind::InvalidResponse));
+}
+
+#[test]
 fn calculator_is_shareable_across_threads() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<Calculator>();

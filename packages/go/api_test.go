@@ -3,6 +3,7 @@ package genai_prices_test
 import (
 	"cmp"
 	"errors"
+	"fmt"
 	"maps"
 	"math"
 	"testing"
@@ -34,6 +35,94 @@ func TestCalculate(t *testing.T) {
 	}
 	if calculation.TotalPrice <= 0 {
 		t.Fatalf("expected a positive price, got %g", calculation.TotalPrice)
+	}
+}
+
+func TestGPTLiveWebRTCPricing(t *testing.T) {
+	for _, test := range []struct {
+		active, video, paused, want float64
+	}{
+		{60, 0, 0, 0.05},
+		{60, 60, 0, 0.07},
+		{0, 0, 60, 0.02},
+		{120, 60, 30, 0.13},
+		{90, 30, 15, 0.09},
+		{0.6, 0.3, 0.3, 0.0007},
+		{0, 0, 0, 0},
+	} {
+		body := fmt.Sprintf(`{"usage":{"seconds":%g,"active_seconds":%g,"video_seconds":%g,"paused_seconds":%g}}`,
+			test.active+test.paused, test.active, test.video, test.paused)
+		extracted, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+			ProviderID: "openai", APIFlavor: "live-webrtc", ResponseJSON: []byte(body),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		wantUsage := genai_prices.Usage{
+			genai_prices.UsageAudioSeconds:   test.active,
+			genai_prices.UsageVideoSeconds:   test.video,
+			genai_prices.UsageStandbySeconds: test.paused,
+		}
+		if !maps.Equal(extracted.Usage, wantUsage) || len(extracted.Warnings) != 0 {
+			t.Fatalf("unexpected extracted usage: %#v", extracted)
+		}
+		price, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Model: "gpt-live-1.2", ProviderID: "openai", Usage: extracted.Usage, Timestamp: pricesAsOf,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if price.ModelID != "gpt-live-1.2" || math.Abs(price.TotalPrice-test.want) > 1e-12 ||
+			price.InputPrice != 0 || price.OutputPrice != 0 || len(price.Warnings) != 0 {
+			t.Fatalf("usage %v: got %#v, want %g", wantUsage, price, test.want)
+		}
+	}
+}
+
+func TestGPTLiveLegacyAndStandbyPricing(t *testing.T) {
+	for _, test := range []struct {
+		flavor, body string
+		wantUsage    genai_prices.Usage
+		want         float64
+	}{
+		{"live", `{"usage":{"seconds":90}}`, genai_prices.Usage{genai_prices.UsageAudioSeconds: 90}, 0.075},
+		{"live-webrtc", `{"usage":{"seconds":90,"active_seconds":60,"paused_seconds":30}}`,
+			genai_prices.Usage{genai_prices.UsageAudioSeconds: 60, genai_prices.UsageStandbySeconds: 30}, 0.06},
+	} {
+		extracted, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+			ProviderID: "openai", APIFlavor: test.flavor, ResponseJSON: []byte(test.body),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !maps.Equal(extracted.Usage, test.wantUsage) {
+			t.Fatalf("unexpected extracted usage: %#v", extracted)
+		}
+		for _, model := range []string{"gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"} {
+			price, err := genai_prices.Calculate(genai_prices.PriceRequest{
+				Model: model, ProviderID: "openai", Usage: extracted.Usage, Timestamp: pricesAsOf,
+			})
+			if err != nil || math.Abs(price.TotalPrice-test.want) > 1e-12 {
+				t.Fatalf("%s: got %#v, err %v, want %g", model, price, err, test.want)
+			}
+		}
+	}
+}
+
+func TestGPTLiveInvalidDuration(t *testing.T) {
+	for _, key := range []genai_prices.UsageKey{genai_prices.UsageVideoSeconds, genai_prices.UsageStandbySeconds} {
+		_, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Model: "gpt-live-1.2", ProviderID: "openai", Usage: genai_prices.Usage{key: -1}, Timestamp: pricesAsOf,
+		})
+		if err == nil {
+			t.Fatalf("expected error for negative %s", key)
+		}
+	}
+	_, err := genai_prices.ExtractUsage(genai_prices.ExtractRequest{
+		ProviderID: "openai", APIFlavor: "live-webrtc", ResponseJSON: []byte(`{"usage":{"seconds":90}}`),
+	})
+	if err == nil {
+		t.Fatal("expected error for missing active_seconds")
 	}
 }
 
