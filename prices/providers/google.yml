@@ -1175,11 +1175,12 @@ models:
     prices_checked: 2026-12-28
     price_comments: >-
       Batch rates verified on 2026-10-14 at https://ai.google.dev/gemini-api/docs/pricing (Batch tab); batch history
-      before then is not modelled. Batch halves input and output; context caching stays at the standard rate. Flex and
-      Priority launched on 2026-04-01 (https://ai.google.dev/gemini-api/docs/changelog). The pricing page archived that
-      day (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and the current
-      page list the same rates. Flex halves input and output and keeps the standard context caching rate; Priority is
-      1.8x standard, caching included.
+      before then is not modelled. Flex and Priority launched on 2026-04-01
+      (https://ai.google.dev/gemini-api/docs/changelog), at the rates on the archived pricing page
+      (https://web.archive.org/web/20260401191258/https://ai.google.dev/gemini-api/docs/pricing) and verified again
+      on 2026-12-28. Batch and Flex halve input and output; context caching stays at the standard rate. Priority is
+      1.8x every standard token rate. Vertex AI (https://cloud.google.com/vertex-ai/generative-ai/pricing) lists
+      Flex and Batch audio input at $0.05 instead.
     prices:
       input_mtok: 0.1
       input_audio_mtok: 0.3

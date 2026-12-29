@@ -31,6 +31,37 @@ it.each(ttsCases)('prices $model in $context across the January 2027 boundary', 
   }
 })
 
+const flashLiteTierCases: { audio: number; context: PriceContext; text: number }[] = [
+  { audio: 0.33, context: {}, text: 0.51 },
+  { audio: 0.18, context: { processing: 'batch' }, text: 0.26 },
+  { audio: 0.18, context: { service_tier: 'flex' }, text: 0.26 },
+  { audio: 0.594, context: { service_tier: 'priority' }, text: 0.918 },
+]
+
+it.each(flashLiteTierCases)('prices gemini-2.5-flash-lite text and audio in $context', ({ audio, context, text }) => {
+  const cases = [
+    { total: text, usage: { cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 } },
+    {
+      total: audio,
+      usage: {
+        cache_audio_read_tokens: 1_000_000,
+        cache_read_tokens: 1_000_000,
+        input_audio_tokens: 2_000_000,
+        input_tokens: 2_000_000,
+      },
+    },
+  ]
+  for (const { total, usage } of cases) {
+    const price = calcPrice(usage, 'gemini-2.5-flash-lite', {
+      priceContext: context,
+      providerId: 'google',
+      timestamp: PRICES_AS_OF,
+    })
+    expect(price?.model.id).toBe('gemini-2.5-flash-lite')
+    expect(price?.total_price).toBeCloseTo(total, 12)
+  }
+})
+
 it('prices Nano Banana search grounding', () => {
   expect(calcPrice({ web_searches: 1_000 }, 'gemini-nano-banana-2.1', { providerId: 'google', timestamp: PRICES_AS_OF })?.total_price).toBe(
     14
