@@ -636,6 +636,12 @@ def endpoint(tag: str, prompt: str, service_tier: str | None = None) -> OpenRout
             id='author-cheapest-standard',
         ),
         pytest.param(
+            'mistralai/mistral-5-flash',
+            [endpoint('mistral/contributor', '0.000000084'), endpoint('mistral/zdr', '0.000000105')],
+            '0.000000105',
+            id='author-without-contributor',
+        ),
+        pytest.param(
             'google/gemini-3.1-flash-lite',
             [
                 endpoint('deepinfra', '0.0000001'),
@@ -655,6 +661,16 @@ def endpoint(tag: str, prompt: str, service_tier: str | None = None) -> OpenRout
             ],
             '0.0000006',
             id='lower-median-without-author',
+        ),
+        pytest.param(
+            'z-ai/glm-5.2',
+            [
+                endpoint('mistral/contributor', '0.0000005'),
+                endpoint('novita', '0.0000006'),
+                endpoint('together', '0.0000014'),
+            ],
+            '0.0000006',
+            id='lower-median-without-contributor',
         ),
         pytest.param(
             'mistralai/mistral-large-4', [endpoint('mistral', '0.0000007', 'priority')], '0.000001', id='no-standard'
