@@ -217,6 +217,35 @@ fn openai_gpt_6_2_ultrafast() {
 }
 
 #[test]
+fn google_gemini_2_5_pro_dated_service_tiers() {
+    // Both tiers start on 2026-04-01 with a >200K input rate, turn flat on 2026-12-01 when Google reroutes the model to
+    // Gemini 3.8 Flash, and double on 2027-01-01.
+    let usage = usage([
+        (UsageKey::INPUT_TOKENS, 1_000_000.0),
+        (UsageKey::CACHE_READ_TOKENS, 250_000.0),
+        (UsageKey::OUTPUT_TOKENS, 1_000_000.0),
+    ]);
+    for (timestamp, flex, priority) in [
+        (date(2026, 3, 31), 16.9375, 16.9375),
+        (date(2026, 4, 1), 8.5, 30.4875),
+        (date(2026, 11, 30), 8.5, 30.4875),
+        (date(2026, 12, 1), 2.165_625, 7.796_25),
+        (date(2026, 12, 31), 2.165_625, 7.796_25),
+        (date(2027, 1, 1), 4.331_25, 15.5925),
+    ] {
+        for (tier, total) in [("flex", flex), ("priority", priority)] {
+            let request = PriceRequest::new("gemini-2.5-pro", &usage)
+                .with_provider_id("google")
+                .with_timestamp(timestamp)
+                .with_price_context("service_tier", tier);
+            let result = genai_prices::calculate(&request).unwrap();
+            assert_close(result.total_price, total, 1e-12);
+            assert!(result.warnings.is_empty(), "{tier}: {:?}", result.warnings);
+        }
+    }
+}
+
+#[test]
 fn openai_published_flex_rates() {
     for (model, input_tokens, cache_read_tokens, input_price, output_price) in [
         ("o4-mini", 100_000.0, 100_000.0, 0.0138, 2.2),

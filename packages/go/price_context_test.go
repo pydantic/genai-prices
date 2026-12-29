@@ -97,6 +97,11 @@ func TestBatchProcessing(t *testing.T) {
 	}{
 		{"openai", "o3", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 4.875},
 		{"anthropic", "claude-sonnet-5", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.775},
+		{"google", "gemini-3.5-flash", time.Date(2026, 5, 19, 0, 0, 0, 0, time.UTC), 5.08125},
+		{"google", "gemini-3.5-flash-lite", time.Date(2026, 11, 2, 0, 0, 0, 0, time.UTC), 1.3675},
+		{"google", "gemini-3.5-flash-lite", time.Date(2026, 11, 3, 0, 0, 0, 0, time.UTC), 1.36625},
+		{"google", "gemini-3.7-flash", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625},
+		{"google", "gemini-3.7-flash", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125},
 		{"google", "gemini-4-argon", time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC), 5.7625},
 		{"google", "gemini-4-argon", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 11.525},
 		{"google", "gemini-4-carbon", time.Date(2026, 11, 16, 0, 0, 0, 0, time.UTC), 5.7625},
@@ -281,6 +286,95 @@ func TestGoogleGemini4ServiceTiers(t *testing.T) {
 				t.Fatalf("got warnings %v", result.Warnings)
 			}
 		})
+	}
+}
+
+func TestGoogleGemini25And3ServiceTiers(t *testing.T) {
+	for _, test := range []struct {
+		model          string
+		timestamp      time.Time
+		flex, priority float64
+	}{
+		{"gemini-2.5-flash", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 2.9495, 2.9495},
+		{"gemini-2.5-flash", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 1.482, 5.3091},
+		{"gemini-2.5-flash", time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 1.482, 5.3091},
+		{"gemini-2.5-flash", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 1.3675, 4.9175},
+		{"gemini-2.5-flash-lite", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 0.5395, 0.5395},
+		{"gemini-2.5-flash-lite", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 0.272, 0.9711},
+		{"gemini-2.5-pro", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 16.9375, 16.9375},
+		{"gemini-2.5-pro", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 8.5, 30.4875},
+		{"gemini-2.5-pro", time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC), 8.5, 30.4875},
+		{"gemini-2.5-pro", time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-2.5-pro", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-2.5-pro", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
+		{"gemini-3-flash-preview", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 3.5425, 3.5425},
+		{"gemini-3-flash-preview", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 1.78, 6.3765},
+		{"gemini-3.1-flash-lite", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 1.77125, 1.77125},
+		{"gemini-3.1-flash-lite", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 0.885625, 3.18825},
+		{"gemini-3.1-pro-preview", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC), 21.1, 21.1},
+		{"gemini-3.1-pro-preview", time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), 10.6, 37.98},
+		{"gemini-3.5-flash", time.Date(2026, 5, 19, 0, 0, 0, 0, time.UTC), 5.0825, 18.2925},
+		{"gemini-3.5-flash-lite", time.Date(2026, 7, 21, 0, 0, 0, 0, time.UTC), 1.3675, 4.9175},
+		{"gemini-3.6-flash", time.Date(2026, 8, 12, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
+		{"gemini-3.6-flash", time.Date(2026, 8, 13, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-3.6-flash", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-3.6-flash", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
+		{"gemini-3.7-flash", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-3.7-flash", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
+		{"gemini-3.8-flash", time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC), 2.165625, 7.79625},
+		{"gemini-3.8-flash", time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), 4.33125, 15.5925},
+	} {
+		for tier, total := range map[string]float64{"flex": test.flex, "priority": test.priority} {
+			t.Run(test.model+"/"+tier+"/"+test.timestamp.Format(time.DateOnly), func(t *testing.T) {
+				result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+					Usage: genai_prices.Usage{
+						genai_prices.UsageInputTokens: 1_000_000, genai_prices.UsageInputAudioTokens: 400_000,
+						genai_prices.UsageCacheReadTokens: 250_000, genai_prices.UsageCacheAudioReadTokens: 100_000,
+						genai_prices.UsageOutputTokens: 1_000_000,
+					},
+					Model: test.model, ProviderID: "google", Timestamp: test.timestamp,
+					PriceContext: map[string]string{"service_tier": tier},
+				})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if math.Abs(result.TotalPrice-total) > 1e-12 {
+					t.Fatalf("got %v, want %v", result.TotalPrice, total)
+				}
+				if len(result.Warnings) != 0 {
+					t.Fatalf("got warnings %v", result.Warnings)
+				}
+			})
+		}
+	}
+}
+
+func TestGoogleGeminiProServiceTiersUpTo200K(t *testing.T) {
+	for _, test := range []struct {
+		model          string
+		flex, priority float64
+	}{
+		{"gemini-2.5-pro", 0.6, 2.14875},
+		{"gemini-3.1-pro-preview", 0.76, 2.718},
+	} {
+		for tier, total := range map[string]float64{"flex": test.flex, "priority": test.priority} {
+			t.Run(test.model+"/"+tier, func(t *testing.T) {
+				result, err := genai_prices.Calculate(genai_prices.PriceRequest{
+					Usage: genai_prices.Usage{genai_prices.UsageInputTokens: 200_000, genai_prices.UsageCacheReadTokens: 50_000, genai_prices.UsageOutputTokens: 100_000},
+					Model: test.model, ProviderID: "google", Timestamp: time.Date(2026, 11, 30, 0, 0, 0, 0, time.UTC),
+					PriceContext: map[string]string{"service_tier": tier},
+				})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if math.Abs(result.TotalPrice-total) > 1e-12 {
+					t.Fatalf("got %v, want %v", result.TotalPrice, total)
+				}
+				if len(result.Warnings) != 0 {
+					t.Fatalf("got warnings %v", result.Warnings)
+				}
+			})
+		}
 	}
 }
 
