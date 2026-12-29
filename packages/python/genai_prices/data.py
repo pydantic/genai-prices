@@ -7050,6 +7050,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='muse-spark-open-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/muse-spark-open-ultrafast'),
+                name='Muse Spark Open Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('3.125'), cache_read_mtok=Decimal('0.375'), output_mtok=Decimal('10.625')
+                ),
+            ),
+            ModelInfo(
                 id='nemotron-3-ultra-nvfp4',
                 match=ClauseEquals(equals='accounts/fireworks/models/nemotron-3-ultra-nvfp4'),
                 name='NVIDIA Nemotron 3 Ultra NVFP4',

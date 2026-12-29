@@ -12045,6 +12045,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'muse-spark-open-ultrafast',
+        name: 'Muse Spark Open Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/muse-spark-open-ultrafast',
+        },
+        prices: {
+          input_mtok: 3.125,
+          cache_read_mtok: 0.375,
+          output_mtok: 10.625,
+        },
+      },
+      {
         id: 'nemotron-3-ultra-nvfp4',
         name: 'NVIDIA Nemotron 3 Ultra NVFP4',
         description:
