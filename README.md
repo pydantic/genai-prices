@@ -48,7 +48,7 @@ The following providers are currently supported:
 - [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 65 models
+- [Fireworks](prices/providers/fireworks.yml) - 66 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
 - [Google](prices/providers/google.yml) - 103 models
 - [Groq](prices/providers/groq.yml) - 38 models
@@ -68,7 +68,7 @@ The following providers are currently supported:
 - [Mistral](prices/providers/mistral.yml) - 58 models
 - [Modal](prices/providers/modal.yml) - 20 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
-- [Novita](prices/providers/novita.yml) - 119 models
+- [Novita](prices/providers/novita.yml) - 120 models
 - [OpenAI](prices/providers/openai.yml) - 128 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
 - [OpenRouter](prices/providers/openrouter.yml) - 1074 models
