@@ -495,7 +495,7 @@ models:
         prices:
           input_mtok: 1
           output_mtok: 2
-    prices_checked: 2026-12-29
+    prices_checked: 2026-12-24
 
   - id: minimax/minimax-m2.5
     name: MiniMax M2.5
