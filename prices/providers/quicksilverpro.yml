@@ -640,7 +640,7 @@ models:
       input_mtok: 2.24
       cache_read_mtok: 0.448
       output_mtok: 7.04
-    prices_checked: 2026-12-29
+    prices_checked: 2026-12-24
 
   - id: glm-5.4
     name: GLM 5.4
@@ -1328,7 +1328,7 @@ models:
       input_mtok: 4
       cache_read_mtok: 0.2
       output_mtok: 20
-    prices_checked: 2026-12-29
+    prices_checked: 2026-12-24
 
   - id: nemotron-3-ultra
     name: Nemotron 3 Ultra
@@ -1433,7 +1433,7 @@ models:
       cache_write_mtok: 0.425
       cache_read_mtok: 0.068
       output_mtok: 2.04
-    prices_checked: 2026-12-29
+    prices_checked: 2026-12-24
 
   - id: qwen3.8-27b-decentered
     name: Qwen3.8 27B Decentered
@@ -1478,7 +1478,7 @@ models:
       input_mtok: 4
       cache_read_mtok: 0.5
       output_mtok: 12
-    prices_checked: 2026-12-29
+    prices_checked: 2026-12-24
 
   - id: qwen3.8-omni-flash
     name: Qwen3.8 Omni Flash
