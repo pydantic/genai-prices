@@ -36974,7 +36974,7 @@ export const data: Provider[] = [
           equals: 'gpt-image-2.6-flare',
         },
         price_comments:
-          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-29 at https://developers.openai.com/api/docs/pricing.',
         prices: {
           input_mtok: 5,
           cache_read_mtok: 1.25,
@@ -37009,7 +37009,7 @@ export const data: Provider[] = [
           equals: 'gpt-image-2.6-sunburst',
         },
         price_comments:
-          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+          'See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-29 at https://developers.openai.com/api/docs/pricing.',
         prices: {
           input_mtok: 5,
           cache_read_mtok: 1.25,

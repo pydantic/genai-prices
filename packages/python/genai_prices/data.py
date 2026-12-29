@@ -20424,7 +20424,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='gpt-image-2.6-flare'),
                 name='GPT Image 2.6 Flare',
                 description="OpenAI's GPT Image 2.6 model for image generation and editing with fast iteration.",
-                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-flare. Batch rates verified on 2026-12-29 at https://developers.openai.com/api/docs/pricing.',
                 prices=ModelPrice(
                     input_mtok=Decimal('5'),
                     cache_read_mtok=Decimal('1.25'),
@@ -20451,7 +20451,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='gpt-image-2.6-sunburst'),
                 name='GPT Image 2.6 Sunburst',
                 description="OpenAI's GPT Image 2.6 model for image generation and editing in detailed visual work.",
-                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-21 at https://developers.openai.com/api/docs/pricing.',
+                price_comments='See https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst. Batch rates verified on 2026-12-29 at https://developers.openai.com/api/docs/pricing.',
                 prices=ModelPrice(
                     input_mtok=Decimal('5'),
                     cache_read_mtok=Decimal('1.25'),
