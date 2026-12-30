@@ -34875,6 +34875,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
             ModelInfo(
+                id='kimi-k3.2-flash',
+                match=ClauseEquals(equals='kimi-k3.2-flash'),
+                name='Kimi K3.2 Flash',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.33'), cache_read_mtok=Decimal('0.0066'), output_mtok=Decimal('1.32')
+                ),
+            ),
+            ModelInfo(
                 id='mimo-v2.5',
                 match=ClauseEquals(equals='mimo-v2.5'),
                 name='MiMo-V2.5',
@@ -34977,6 +34986,15 @@ providers: list[Provider] = [
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.004'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseEquals(equals='muse-ember-1.1'),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.077'), cache_read_mtok=Decimal('0.0022'), output_mtok=Decimal('0.385')
                 ),
             ),
             ModelInfo(
