@@ -396,9 +396,9 @@ def update_openrouter_provider(provider_path: Path | None = None) -> None:
             if not model.has_fixed_price():
                 listed.append(model)
                 continue
-            response = fetch(f'{MODELS_URL}/{model.id}/endpoints', client=client)
             with skipping_unreadable_row('OpenRouter') as row:
                 row.model_ids.add(model.id)
+                response = fetch(f'{MODELS_URL}/{model.id}/endpoints', client=client)
                 endpoints = OpenRouterEndpointsResponse.model_validate_json(response.content).data.endpoints
                 listed.append(model.model_copy(update={'pricing': representative_pricing(model, endpoints)}))
     models = parse_provider_models(listed)
@@ -412,15 +412,19 @@ def representative_pricing(model: OpenRouterModel, endpoints: list[OpenRouterEnd
     """The model author's cheapest endpoint, or the median endpoint by input rate when the author doesn't host it.
 
     OpenRouter lists each model at its cheapest endpoint, which one cut-rate host can set far below what others charge.
-    Service-tier endpoints such as `flex` and `priority` are opt-in, so they never set the standard price. Regional
-    endpoints such as `mistral/eu` add a surcharge, so the author's base rate is its cheapest endpoint.
+    Service-tier endpoints such as `flex` and `priority` are opt-in, so they never set the standard price. Neither do
+    `contributor` endpoints, whose discount pays for letting the host train on the request. Regional endpoints such as
+    `mistral/eu` add a surcharge, so the author's base rate is its cheapest endpoint.
     """
-    standard = [e for e in endpoints if e.service_tier is None and not e.pricing.has_negative_price()]
+    regular = [e for e in endpoints if 'contributor' not in e.tag.split('/')[1:]]
+    standard = [e for e in regular if e.service_tier is None and not e.pricing.has_negative_price()]
     author = model.canonical_slug.split('/', 1)[0]
     hosts = AUTHOR_ENDPOINTS.get(author, {author})
     own = [e for e in standard if e.tag.split('/', 1)[0] in hosts]
     candidates = sorted(own or standard, key=lambda e: e.pricing.prompt or 0)
     if not candidates:
+        if len(regular) != len(endpoints):
+            raise UnreadableRowError(f'OpenRouter lists no standard endpoint besides contributor ones for {model.id}')
         return model.pricing
     return candidates[0 if own else (len(candidates) - 1) // 2].pricing
 

@@ -582,18 +582,23 @@ def test_elevenlabs_does_not_price_other_models_in_its_namespace():
         ('claude-haiku-4.5', Decimal('6.10')),
         ('claude-opus-4.8-fast', Decimal('61')),
         ('claude-opus-5.5', Decimal('24.2')),
+        ('claude-opus-5.6', Decimal('24.2')),
         ('claude-sonnet-4.6', Decimal('18.3')),
         ('claude-sonnet-5', Decimal('12.2')),
         ('claude-sonnet-5.5', Decimal('12.1')),
+        ('claude-sonnet-5.6', Decimal('12.1')),
         ('gemini-3.6-flash', Decimal('4.575')),
         ('gemini-4-hydrogen', Decimal('9.075')),
         ('gemini-4-neon', Decimal('18.15')),
+        ('gemini-helium', Decimal('9.075')),
         ('gpt-5-mini', Decimal('2.275')),
         ('gpt-5.4-nano', Decimal('1.47')),
         ('gpt-6-astra', Decimal('97')),
         ('gpt-6.1-sol', Decimal('19.2')),
+        ('gpt-6.3-astra', Decimal('76.8')),
         ('grok-4.7', Decimal('17')),
         ('kimi-k3', Decimal('18.3')),
+        ('kimi-k3.1-pro', Decimal('12.2')),
         ('mai-code-1.1-flash', Decimal('1.42')),
     ],
 )
@@ -3624,7 +3629,7 @@ def test_time_of_date_constraint_is_offset_independent(offset_hours: int, hour: 
     which silently picked the wrong side of DeepSeek's off-peak window for non-UTC callers.
     """
     tz = timezone(timedelta(hours=offset_hours))
-    local = datetime(2026, 1, 15, hour, tzinfo=tz)
+    local = datetime(2025, 6, 15, hour, tzinfo=tz)
 
     usage = Usage(input_tokens=1_000)
     local_price = calc_price(usage, model_ref='deepseek-chat', provider_id='deepseek', genai_request_timestamp=local)
@@ -3755,6 +3760,60 @@ def test_price_deepseek_v4_flash_routed_to_v4_1_flash(timestamp: datetime, off_p
         Usage(input_tokens=100_000_000), model_ref='deepseek-v4-flash', genai_request_timestamp=timestamp
     )
     assert price.input_price == off_peak
+
+
+@pytest.mark.parametrize(
+    'model_ref,timestamp,input_mtok,cache_read_mtok,output_mtok',
+    [
+        ('deepseek-chat', datetime(2025, 9, 4, 12, tzinfo=UTC), '0.27', '0.07', '1.1'),
+        ('deepseek-chat', datetime(2025, 9, 10, 20, tzinfo=UTC), '0.56', '0.07', '1.68'),
+        ('deepseek-chat', datetime(2025, 12, 1, 12, tzinfo=UTC), '0.28', '0.028', '0.42'),
+        ('deepseek-reasoner', datetime(2025, 9, 4, 12, tzinfo=UTC), '0.55', '0.14', '2.19'),
+        ('deepseek-reasoner', datetime(2025, 9, 10, 20, tzinfo=UTC), '0.56', '0.07', '1.68'),
+        ('deepseek-reasoner', datetime(2025, 12, 1, 12, tzinfo=UTC), '0.28', '0.028', '0.42'),
+        ('deepseek-chat', datetime(2026, 4, 25, 12, tzinfo=UTC), '0.14', '0.028', '0.28'),
+        ('deepseek-chat', datetime(2026, 6, 1, 12, tzinfo=UTC), '0.14', '0.0028', '0.28'),
+        ('deepseek-reasoner', datetime(2026, 4, 25, 12, tzinfo=UTC), '0.14', '0.028', '0.28'),
+        ('deepseek-reasoner', datetime(2026, 6, 1, 12, tzinfo=UTC), '0.14', '0.0028', '0.28'),
+    ],
+)
+def test_price_deepseek_chat_reasoner_after_off_peak_ended(
+    model_ref: str, timestamp: datetime, input_mtok: str, cache_read_mtok: str, output_mtok: str
+):
+    """Off-peak pricing ended on 2025-09-05, and both names were repriced on 2025-09-29 and moved to V4 Flash in 2026.
+
+    The 2025-09-04 cases sit inside the old 00:30-16:30 UTC peak window, so they pin the old peak rates.
+    """
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id='deepseek',
+        genai_request_timestamp=timestamp,
+    )
+    assert price.input_price == Decimal(input_mtok) + Decimal(cache_read_mtok)
+    assert price.output_price == Decimal(output_mtok)
+
+
+@pytest.mark.parametrize('provider_id', ['deepseek', 'azure'])
+@pytest.mark.parametrize(
+    'model_ref,model_id,input_price,output_price',
+    [
+        ('DeepSeek-R1-0528', 'deepseek-r1', '0.55', '2.19'),
+        ('deepseek-chat-v3-0324', 'deepseek-chat-v3-0324', '0.27', '1.1'),
+    ],
+)
+def test_deepseek_pinned_models_keep_their_own_prices(
+    provider_id: str, model_ref: str, model_id: str, input_price: str, output_price: str
+):
+    """`deepseek-chat` and `deepseek-reasoner` moved on to newer models, so their later prices aren't R1's or V3's."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=datetime(2026, 6, 1, 12, tzinfo=UTC),
+    )
+    assert price.model.id == model_id
+    assert (price.input_price, price.output_price) == (Decimal(input_price), Decimal(output_price))
 
 
 @pytest.mark.parametrize(

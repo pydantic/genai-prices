@@ -45,33 +45,33 @@ The following providers are currently supported:
 - [Cohere](prices/providers/cohere.yml) - 15 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
 - [Databricks](prices/providers/databricks.yml) - 23 models
-- [Deepseek](prices/providers/deepseek.yml) - 8 models
+- [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 64 models
-- [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
+- [Fireworks](prices/providers/fireworks.yml) - 66 models
+- [GitHub Copilot](prices/providers/github_copilot.yml) - 56 models
 - [Google](prices/providers/google.yml) - 103 models
 - [Groq](prices/providers/groq.yml) - 38 models
-- [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
-- [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 6 models
-- [HuggingFace (groq)](prices/providers/huggingface_groq.yml) - 5 models
-- [HuggingFace (hyperbolic)](prices/providers/huggingface_hyperbolic.yml) - 12 models
+- [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 4 models
+- [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 18 models
+- [HuggingFace (groq)](prices/providers/huggingface_groq.yml) - 8 models
+- [HuggingFace (hyperbolic)](prices/providers/huggingface_hyperbolic.yml) - 13 models
 - [HuggingFace (nebius)](prices/providers/huggingface_nebius.yml) - 26 models
 - [HuggingFace (novita)](prices/providers/huggingface_novita.yml) - 85 models
 - [HuggingFace (nscale)](prices/providers/huggingface_nscale.yml) - 24 models
 - [HuggingFace (ovhcloud)](prices/providers/huggingface_ovhcloud.yml) - 11 models
 - [HuggingFace (publicai)](prices/providers/huggingface_publicai.yml) - 13 models
-- [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 8 models
-- [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
+- [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 11 models
+- [HuggingFace (together)](prices/providers/huggingface_together.yml) - 45 models
 - [Meta](prices/providers/meta.yml) - 8 models
-- [MiniMax](prices/providers/minimax.yml) - 11 models
+- [MiniMax](prices/providers/minimax.yml) - 12 models
 - [Mistral](prices/providers/mistral.yml) - 58 models
 - [Modal](prices/providers/modal.yml) - 20 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
-- [Novita](prices/providers/novita.yml) - 119 models
+- [Novita](prices/providers/novita.yml) - 120 models
 - [OpenAI](prices/providers/openai.yml) - 128 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 995 models
+- [OpenRouter](prices/providers/openrouter.yml) - 1074 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
 - [Perplexity](prices/providers/perplexity.yml) - 29 models
 - [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 97 models
