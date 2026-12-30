@@ -11939,6 +11939,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3p2-flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/kimi-k3p2-flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'llama-v3p1-8b-instruct',
         name: 'Llama 3.1 8B Instruct',
         description:
