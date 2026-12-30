@@ -5392,6 +5392,19 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='databricks-deepseek-v4-1-flash-1214',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-deepseek-v4-1-flash-1214'),
+                        ClauseEquals(equals='system.ai.deepseek-v4-1-flash-1214'),
+                    ]
+                ),
+                price_comments='3.571 input, 14.286 output and 0.071 cache-read DBU per 1M tokens; https://www.databricks.com/product/pricing/foundation-model-serving',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('1')
+                ),
+            ),
+            ModelInfo(
                 id='databricks-deepseek-v4-flash-0731',
                 match=ClauseOr(
                     or_=[
