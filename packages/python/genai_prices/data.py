@@ -7050,6 +7050,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='muse-spark-open-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/muse-spark-open-ultrafast'),
+                name='Muse Spark Open Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('3.125'), cache_read_mtok=Decimal('0.375'), output_mtok=Decimal('10.625')
+                ),
+            ),
+            ModelInfo(
                 id='nemotron-3-ultra-nvfp4',
                 match=ClauseEquals(equals='accounts/fireworks/models/nemotron-3-ultra-nvfp4'),
                 name='NVIDIA Nemotron 3 Ultra NVFP4',
@@ -15809,6 +15817,14 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='moonshotai/Kimi-K3.1-Pro'),
                 name='Kimi K3.1 Pro',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='moonshotai/Kimi-K3.2-Flash',
+                match=ClauseEquals(equals='moonshotai/Kimi-K3.2-Flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
             ),
             ModelInfo(
                 id='nvidia/GLM-5.3-Flash-NVFP4',
