@@ -16912,9 +16912,19 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='tencent/hy4'),
                 name='Hy4',
                 context_window=1000000,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 30)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.834'), cache_read_mtok=Decimal('0.042'), output_mtok=Decimal('2.501')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='tencent/hy4-flash',
