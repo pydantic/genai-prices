@@ -12084,6 +12084,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'nemotron-3p5-super-vl',
+        name: 'NVIDIA Nemotron 3.5 Super VL',
+        match: {
+          equals: 'accounts/fireworks/models/nemotron-3p5-super-vl',
+        },
+        prices: {
+          input_mtok: 0.2,
+          cache_read_mtok: 0.04,
+          output_mtok: 0.5,
+        },
+      },
+      {
         id: 'nemotron-lightning-3p5-30b-a3b',
         name: 'NVIDIA Nemotron 3.5 Lightning 30B A3B',
         match: {
