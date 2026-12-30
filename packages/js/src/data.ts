@@ -27441,6 +27441,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'moonshotai/Kimi-K3.2-Flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'moonshotai/Kimi-K3.2-Flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'nvidia/GLM-5.3-Flash-NVFP4',
         name: 'GLM 5.3 Flash NVFP4',
         match: {

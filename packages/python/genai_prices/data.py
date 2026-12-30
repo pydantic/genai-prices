@@ -15819,6 +15819,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
+                id='moonshotai/Kimi-K3.2-Flash',
+                match=ClauseEquals(equals='moonshotai/Kimi-K3.2-Flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='nvidia/GLM-5.3-Flash-NVFP4',
                 match=ClauseEquals(equals='nvidia/GLM-5.3-Flash-NVFP4'),
                 name='GLM 5.3 Flash NVFP4',
