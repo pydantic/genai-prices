@@ -6983,6 +6983,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='kimi-k3p2-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3p2-flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='llama-v3p1-8b-instruct',
                 match=ClauseEquals(equals='accounts/fireworks/models/llama-v3p1-8b-instruct'),
                 name='Llama 3.1 8B Instruct',
@@ -7047,6 +7055,14 @@ providers: list[Provider] = [
                 name='Muse Spark Open',
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
+                ),
+            ),
+            ModelInfo(
+                id='muse-spark-open-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/muse-spark-open-ultrafast'),
+                name='Muse Spark Open Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('3.125'), cache_read_mtok=Decimal('0.375'), output_mtok=Decimal('10.625')
                 ),
             ),
             ModelInfo(
@@ -15811,6 +15827,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
+                id='moonshotai/Kimi-K3.2-Flash',
+                match=ClauseEquals(equals='moonshotai/Kimi-K3.2-Flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
                 id='nvidia/GLM-5.3-Flash-NVFP4',
                 match=ClauseEquals(equals='nvidia/GLM-5.3-Flash-NVFP4'),
                 name='GLM 5.3 Flash NVFP4',
@@ -16888,9 +16912,19 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='tencent/hy4'),
                 name='Hy4',
                 context_window=1000000,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 30)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.834'), cache_read_mtok=Decimal('0.042'), output_mtok=Decimal('2.501')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='tencent/hy4-flash',

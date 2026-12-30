@@ -11939,6 +11939,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3p2-flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/kimi-k3p2-flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'llama-v3p1-8b-instruct',
         name: 'Llama 3.1 8B Instruct',
         description:
@@ -12042,6 +12054,18 @@ export const data: Provider[] = [
           input_mtok: 1.25,
           cache_read_mtok: 0.15,
           output_mtok: 4.25,
+        },
+      },
+      {
+        id: 'muse-spark-open-ultrafast',
+        name: 'Muse Spark Open Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/muse-spark-open-ultrafast',
+        },
+        prices: {
+          input_mtok: 3.125,
+          cache_read_mtok: 0.375,
+          output_mtok: 10.625,
         },
       },
       {
@@ -27429,6 +27453,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'moonshotai/Kimi-K3.2-Flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'moonshotai/Kimi-K3.2-Flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
+        },
+      },
+      {
         id: 'nvidia/GLM-5.3-Flash-NVFP4',
         name: 'GLM 5.3 Flash NVFP4',
         match: {
@@ -29216,11 +29252,26 @@ export const data: Provider[] = [
           equals: 'tencent/hy4',
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 0.417,
-          cache_read_mtok: 0.021,
-          output_mtok: 1.2505,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.417,
+              cache_read_mtok: 0.021,
+              output_mtok: 1.2505,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-30',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.834,
+              cache_read_mtok: 0.042,
+              output_mtok: 2.501,
+            },
+          },
+        ],
       },
       {
         id: 'tencent/hy4-flash',
