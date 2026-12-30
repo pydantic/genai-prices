@@ -24965,6 +24965,429 @@ export const data: Provider[] = [
     ],
   },
   {
+    id: 'latentide',
+    name: 'Latentide',
+    pricing_urls: ['https://latentide.com/models'],
+    api_pattern: 'https://api\\.latentide\\.com',
+    description:
+      'Multi-model API gateway exposing OpenAI Chat Completions, OpenAI Responses and Anthropic Messages endpoints under one key, billed per token.',
+    price_comments:
+      'Maintained by Latentide, the gateway operator. Prices are USD per 1M tokens, read from the public catalog at https://latentide.com/api/public/catalog (synced with https://latentide.com/llms.txt) on 2026-12-31. Cache writes are priced for the 5-minute TTL only; 1-hour cache writes are not offered.',
+    extractors: [
+      {
+        api_flavor: 'default',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'input_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_creation_input_tokens',
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: 'cache_read_input_tokens',
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'thinking_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'chat',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'prompt_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['prompt_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['prompt_tokens_details', 'cache_write_tokens'],
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['completion_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'completion_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+      {
+        api_flavor: 'responses',
+        root: 'usage',
+        model_path: 'model',
+        mappings: [
+          {
+            path: 'input_tokens',
+            dest: 'input_tokens',
+            required: true,
+          },
+          {
+            path: ['input_tokens_details', 'cached_tokens'],
+            dest: 'cache_read_tokens',
+            required: false,
+          },
+          {
+            path: ['input_tokens_details', 'cache_write_tokens'],
+            dest: 'cache_write_tokens',
+            required: false,
+          },
+          {
+            path: ['output_tokens_details', 'reasoning_tokens'],
+            dest: 'output_reasoning_tokens',
+            required: false,
+          },
+          {
+            path: 'output_tokens',
+            dest: 'output_tokens',
+            required: true,
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: 'claude-fable-5-2',
+        match: {
+          equals: 'claude-fable-5-2',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 2.5,
+          cache_write_mtok: 3.13,
+          cache_read_mtok: 0.065,
+          output_mtok: 12.5,
+        },
+      },
+      {
+        id: 'claude-haiku-5-5',
+        match: {
+          equals: 'claude-haiku-5-5',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Prices are tiered by prompt length; each tier applies its rate to all tokens of that type once the prompt crosses the threshold.',
+        prices: {
+          input_mtok: {
+            base: 0.059,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.117,
+              },
+            ],
+          },
+          cache_write_mtok: {
+            base: 0.07375,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.14625,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.0059,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.0117,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 0.295,
+            tiers: [
+              {
+                start: 100000,
+                price: 0.585,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'claude-opus-5-5',
+        match: {
+          equals: 'claude-opus-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.66,
+          cache_write_mtok: 0.83,
+          cache_read_mtok: 0.033,
+          output_mtok: 3.3,
+        },
+      },
+      {
+        id: 'claude-sonnet-5-5',
+        match: {
+          equals: 'claude-sonnet-5-5',
+        },
+        context_window: 1000000,
+        prices: {
+          input_mtok: 0.33,
+          cache_write_mtok: 0.42,
+          cache_read_mtok: 0.0165,
+          output_mtok: 1.65,
+        },
+      },
+      {
+        id: 'deepseek-v4.1-flash',
+        match: {
+          equals: 'deepseek-v4.1-flash',
+        },
+        context_window: 1000000,
+        price_comments:
+          'Peak pricing applies daily 09:00–12:00 and 14:00–18:00 Asia/Shanghai; the first price entry is the off-peak price and the UTC time-of-day entries below take precedence inside those windows.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.03,
+              cache_read_mtok: 0.0006,
+              output_mtok: 0.12,
+            },
+          },
+          {
+            constraint: {
+              start_time: '01:00:00Z',
+              end_time: '04:00:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.03,
+              cache_read_mtok: 0.0006,
+              output_mtok: 0.12,
+            },
+          },
+          {
+            constraint: {
+              start_time: '06:00:00Z',
+              end_time: '10:00:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.03,
+              cache_read_mtok: 0.0006,
+              output_mtok: 0.12,
+            },
+          },
+        ],
+      },
+      {
+        id: 'gemini-4-carbon',
+        match: {
+          equals: 'gemini-4-carbon',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 1.6,
+          cache_read_mtok: 0.08,
+          output_mtok: 8,
+        },
+      },
+      {
+        id: 'gemini-4-hydrogen',
+        match: {
+          equals: 'gemini-4-hydrogen',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.4,
+          cache_read_mtok: 0.02,
+          output_mtok: 2,
+        },
+      },
+      {
+        id: 'gemini-4-neon',
+        match: {
+          equals: 'gemini-4-neon',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.6,
+          cache_read_mtok: 0.03,
+          output_mtok: 3,
+        },
+      },
+      {
+        id: 'gpt-6-astra',
+        match: {
+          equals: 'gpt-6-astra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.65,
+          cache_write_mtok: 0.81,
+          cache_read_mtok: 0.065,
+          output_mtok: 3.24,
+        },
+      },
+      {
+        id: 'gpt-6-luna',
+        match: {
+          equals: 'gpt-6-luna',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.01,
+          cache_write_mtok: 0.012,
+          cache_read_mtok: 0.001,
+          output_mtok: 0.05,
+        },
+      },
+      {
+        id: 'gpt-6-sol',
+        match: {
+          equals: 'gpt-6-sol',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.15,
+          cache_write_mtok: 0.19,
+          cache_read_mtok: 0.015,
+          output_mtok: 0.76,
+        },
+      },
+      {
+        id: 'gpt-6.1-sol',
+        match: {
+          equals: 'gpt-6.1-sol',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.15,
+          cache_write_mtok: 0.19,
+          cache_read_mtok: 0.008,
+          output_mtok: 0.76,
+        },
+      },
+      {
+        id: 'gpt-6.1-terra',
+        match: {
+          equals: 'gpt-6.1-terra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.076,
+          cache_write_mtok: 0.095,
+          cache_read_mtok: 0.004,
+          output_mtok: 0.38,
+        },
+      },
+      {
+        id: 'gpt-6.2-astra',
+        match: {
+          equals: 'gpt-6.2-astra',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.6,
+          cache_write_mtok: 0.75,
+          cache_read_mtok: 0.03,
+          output_mtok: 3,
+        },
+      },
+      {
+        id: 'gpt-6.2-sol',
+        match: {
+          equals: 'gpt-6.2-sol',
+        },
+        context_window: 1050000,
+        prices: {
+          input_mtok: 0.15,
+          cache_write_mtok: 0.19,
+          cache_read_mtok: 0.008,
+          output_mtok: 0.76,
+        },
+      },
+      {
+        id: 'grok-4.3',
+        match: {
+          equals: 'grok-4.3',
+        },
+        context_window: 256000,
+        prices: {
+          input_mtok: 0.25,
+          cache_read_mtok: 0.025,
+          output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'grok-4.5',
+        match: {
+          equals: 'grok-4.5',
+        },
+        context_window: 500000,
+        prices: {
+          input_mtok: 0.38,
+          cache_read_mtok: 0.03734,
+          output_mtok: 1.12,
+        },
+      },
+      {
+        id: 'grok-4.6',
+        match: {
+          equals: 'grok-4.6',
+        },
+        context_window: 500000,
+        prices: {
+          input_mtok: 0.38,
+          cache_read_mtok: 0.09334,
+          output_mtok: 1.12,
+        },
+      },
+      {
+        id: 'grok-4.7',
+        match: {
+          equals: 'grok-4.7',
+        },
+        context_window: 500000,
+        prices: {
+          input_mtok: 0.38,
+          cache_read_mtok: 0.09334,
+          output_mtok: 1.12,
+        },
+      },
+    ],
+  },
+  {
     id: 'meta',
     name: 'Meta',
     pricing_urls: [
