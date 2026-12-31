@@ -29288,26 +29288,11 @@ export const data: Provider[] = [
           equals: 'tencent/hy4',
         },
         context_window: 1000000,
-        prices: [
-          {
-            prices: {
-              input_mtok: 0.417,
-              cache_read_mtok: 0.021,
-              output_mtok: 1.2505,
-            },
-          },
-          {
-            constraint: {
-              start_date: '2026-12-30',
-              type: 'start_date',
-            },
-            prices: {
-              input_mtok: 0.834,
-              cache_read_mtok: 0.042,
-              output_mtok: 2.501,
-            },
-          },
-        ],
+        prices: {
+          input_mtok: 0.417,
+          cache_read_mtok: 0.021,
+          output_mtok: 1.2505,
+        },
       },
       {
         id: 'tencent/hy4-flash',
