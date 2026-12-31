@@ -43,7 +43,7 @@ The following providers are currently supported:
 - [Cerebras](prices/providers/cerebras.yml) - 9 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
-- [Cursor](prices/providers/cursor.yml) - 8 models
+- [Cursor](prices/providers/cursor.yml) - 10 models
 - [Databricks](prices/providers/databricks.yml) - 23 models
 - [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models

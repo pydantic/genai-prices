@@ -5291,6 +5291,18 @@ providers: list[Provider] = [
                     output_mtok=TieredPrices(base=Decimal('12'), tiers=[Tier(start=256000, price=Decimal('18'))]),
                 ),
             ),
+            ModelInfo(
+                id='grok-5-beta',
+                match=ClauseEquals(equals='grok-5-beta'),
+                name='Grok 5 Beta',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('3')),
+            ),
+            ModelInfo(
+                id='grok-5-beta-576k',
+                match=ClauseEquals(equals='grok-5-beta-576k'),
+                name='Grok 5 Beta 576k',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('6')),
+            ),
         ],
     ),
     Provider(

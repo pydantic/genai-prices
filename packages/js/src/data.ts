@@ -9223,6 +9223,30 @@ export const data: Provider[] = [
           },
         },
       },
+      {
+        id: 'grok-5-beta',
+        name: 'Grok 5 Beta',
+        match: {
+          equals: 'grok-5-beta',
+        },
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 3,
+        },
+      },
+      {
+        id: 'grok-5-beta-576k',
+        name: 'Grok 5 Beta 576k',
+        match: {
+          equals: 'grok-5-beta-576k',
+        },
+        prices: {
+          input_mtok: 2,
+          cache_read_mtok: 0.2,
+          output_mtok: 6,
+        },
+      },
     ],
   },
   {
