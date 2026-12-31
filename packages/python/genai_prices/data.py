@@ -14400,6 +14400,100 @@ providers: list[Provider] = [
         ],
     ),
     Provider(
+        id='infron',
+        name='Infron',
+        api_pattern='https://llm\\.onerouter\\.pro(?:/|$)',
+        pricing_urls=['https://llm.onerouter.pro/v1/models'],
+        description='OpenAI-compatible inference gateway that routes each model id to one upstream provider route.',
+        price_comments="The public catalog (https://llm.onerouter.pro/v1/models) lists a USD price per route, and a model id can carry several routes at different rates. A price entry here holds one route per model id, because the schema has no route selector, so this file lists only models the catalog serves from a single route; the route is named in each model's `price_comments`. A model served from several routes is left out rather than priced from a per-field minimum, which would combine rates from different routes.",
+        extractors=[
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='prompt_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['prompt_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['completion_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='completion_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='chat',
+                model_path='model',
+            ),
+            UsageExtractor(
+                root='usage',
+                mappings=[
+                    UsageExtractorMapping(path='input_tokens', dest='input_tokens', required=True),
+                    UsageExtractorMapping(
+                        path=['input_tokens_details', 'cached_tokens'], dest='cache_read_tokens', required=False
+                    ),
+                    UsageExtractorMapping(
+                        path=['output_tokens_details', 'reasoning_tokens'],
+                        dest='output_reasoning_tokens',
+                        required=False,
+                    ),
+                    UsageExtractorMapping(path='output_tokens', dest='output_tokens', required=True),
+                ],
+                api_flavor='responses',
+                model_path='model',
+            ),
+        ],
+        models=[
+            ModelInfo(
+                id='openai/gpt-4.1',
+                match=ClauseEquals(equals='openai/gpt-4.1'),
+                name='GPT-4.1',
+                context_window=1047576,
+                price_comments='Single route `openai` (`gpt-4.1-2025-04-14`): $2.00 input, $0.50 cached input and $8.00 output per million tokens, https://llm.onerouter.pro/v1/models.',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('8')),
+            ),
+            ModelInfo(
+                id='openai/gpt-4.1-nano',
+                match=ClauseEquals(equals='openai/gpt-4.1-nano'),
+                name='GPT-4.1 nano',
+                context_window=1050000,
+                price_comments='Single route `azure` (`gpt-4.1-nano`): $0.08 input, $0.024 cached input and $0.32 output per million tokens, https://llm.onerouter.pro/v1/models.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.08'), cache_read_mtok=Decimal('0.024'), output_mtok=Decimal('0.32')
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-4o-mini',
+                match=ClauseEquals(equals='openai/gpt-4o-mini'),
+                name='GPT-4o mini',
+                context_window=128000,
+                price_comments='Single route `openai` (`gpt-4o-mini-2024-07-18`): $0.15 input, $0.075 cached input and $0.60 output per million tokens, https://llm.onerouter.pro/v1/models.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-5-mini',
+                match=ClauseEquals(equals='openai/gpt-5-mini'),
+                name='GPT-5 mini',
+                context_window=400000,
+                price_comments='Single route `azure` (`gpt-5-mini`, standard tier): $0.20 input, $0.024 cached input and $1.60 output per million tokens, https://llm.onerouter.pro/v1/models.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.024'), output_mtok=Decimal('1.6')
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-5-nano',
+                match=ClauseEquals(equals='openai/gpt-5-nano'),
+                name='GPT-5 nano',
+                context_window=400000,
+                price_comments='Single route `azure` (`gpt-5-nano`): $0.04 input, $0.004 cached input and $0.32 output per million tokens, https://llm.onerouter.pro/v1/models.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.04'), cache_read_mtok=Decimal('0.004'), output_mtok=Decimal('0.32')
+                ),
+            ),
+        ],
+    ),
+    Provider(
         id='meta',
         name='Meta',
         api_pattern='https://api\\.meta\\.ai(?:/|$)',
