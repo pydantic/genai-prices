@@ -5065,3 +5065,43 @@ def test_december_2026_model_price_variants(
     )
 
     assert price.total_price == expected_total
+
+
+def test_infron_provider_api_url_resolves():
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='openai/gpt-5-mini',
+        provider_api_url='https://llm.onerouter.pro/v1/chat/completions',
+    )
+
+    assert price.provider.id == 'infron'
+    assert price.provider.name == 'Infron'
+    assert price.model.id == 'openai/gpt-5-mini'
+    assert price.total_price == Decimal('1.8')
+
+
+def test_infron_gpt_5_mini_uncached_input_and_output():
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='openai/gpt-5-mini',
+        provider_id='infron',
+    )
+
+    assert price.provider.id == 'infron'
+    assert price.model.id == 'openai/gpt-5-mini'
+    assert price.model.context_window == 400_000
+    assert price.input_price == Decimal('0.2')
+    assert price.output_price == Decimal('1.6')
+    assert price.total_price == Decimal('1.8')
+
+
+def test_infron_gpt_5_mini_cached_input():
+    price = calc_price(
+        Usage(input_tokens=1_000_000, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref='openai/gpt-5-mini',
+        provider_id='infron',
+    )
+
+    assert price.input_price == Decimal('0.1824')
+    assert price.output_price == Decimal('1.6')
+    assert price.total_price == Decimal('1.7824')
