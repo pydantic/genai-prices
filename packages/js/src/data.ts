@@ -11915,6 +11915,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3p1-pro-flex',
+        name: 'Kimi K3.1 Pro Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-flex',
+        },
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 5,
+        },
+      },
+      {
         id: 'kimi-k3p1-pro-ultrafast',
         name: 'Kimi K3.1 Pro Ultra-fast (Preview)',
         match: {
@@ -11948,6 +11960,18 @@ export const data: Provider[] = [
           input_mtok: 0.3,
           cache_read_mtok: 0.006,
           output_mtok: 1.2,
+        },
+      },
+      {
+        id: 'kimi-k3p2-flash-flex',
+        name: 'Kimi K3.2 Flash Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p2-flash-flex',
+        },
+        prices: {
+          input_mtok: 0.15,
+          cache_read_mtok: 0.003,
+          output_mtok: 0.6,
         },
       },
       {

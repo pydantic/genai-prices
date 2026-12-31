@@ -6969,6 +6969,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
+                id='kimi-k3p1-pro-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-flex'),
+                name='Kimi K3.1 Pro Flex',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')),
+            ),
+            ModelInfo(
                 id='kimi-k3p1-pro-ultrafast',
                 match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-ultrafast'),
                 name='Kimi K3.1 Pro Ultra-fast (Preview)',
@@ -6988,6 +6994,14 @@ providers: list[Provider] = [
                 name='Kimi K3.2 Flash',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3p2-flash-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p2-flash-flex'),
+                name='Kimi K3.2 Flash Flex',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(
