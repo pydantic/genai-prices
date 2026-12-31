@@ -92,10 +92,11 @@ def parse_pricing_markdown(
             f'MiniMax: kept {name} unchanged, the pricing page lists it more than once; update it by hand'
         )
     excluded |= duplicates
-    _check_time_of_day({name: bands for name, bands in time_of_day.items() if name not in excluded}, provider)
-    excluded.update(time_of_day)
+    bands_by_name = {name: bands for name, bands in time_of_day.items() if name not in excluded}
+    recorded = _recorded_time_of_day(bands_by_name, provider)
+    excluded.update(time_of_day.keys() - recorded.keys())
     # A model with an unreadable row keeps its prices, rather than taking them from its other rows alone.
-    models = [_model(name, ModelPrice(**rates)) for name, rates in flat.items() if name not in excluded]
+    models = [_model(name, ModelPrice(**rates)) for name, rates in (flat | recorded).items() if name not in excluded]
     for name, bands in tiered.items():
         if name in excluded:
             continue
@@ -169,17 +170,26 @@ def get_minimax_prices() -> None:  # pragma: no cover - thin CLI alias for main
     main()
 
 
-def _check_time_of_day(models: dict[str, dict[str, Rates]], provider: Provider | None) -> None:
+def _recorded_time_of_day(models: dict[str, dict[str, Rates]], provider: Provider | None) -> dict[str, Rates]:
+    """The peak rates of the models whose bands `provider` records. Those are the last entry of each model's prices,
+    so importing them only updates `prices_checked`."""
+    recorded: dict[str, Rates] = {}
     for name, bands in models.items():
-        if not _records_time_of_day(provider.find_model(name) if provider else None, bands):
+        if _records_time_of_day(provider.find_model(name) if provider else None, bands):
+            recorded[name] = bands[' (Peak)']
+        else:
             report_manual_update(
                 f'MiniMax: kept {name} unchanged, minimax.yml does not record its peak and off-peak rates; '
                 'update it by hand'
             )
+    return recorded
 
 
 def _records_time_of_day(model: ModelInfo | None, bands: dict[str, Rates]) -> bool:
     if model is None or not isinstance(model.prices, list) or bands.keys() != TIME_OF_DAY:
+        return False
+    # The unconstrained entry must come first, because the last matching entry prices a request.
+    if model.prices[0].constraint is not None:
         return False
     peak = [entry.prices for entry in model.prices if isinstance(entry.constraint, TimeOfDateConstraint)]
     off_peak = [entry.prices for entry in model.prices if entry.constraint is None]

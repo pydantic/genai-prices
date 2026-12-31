@@ -16,6 +16,8 @@ LONG_CONTEXT_START = 256_000
 PRICE_KEYS = ('input_mtok', 'cache_write_mtok', 'cache_read_mtok', 'output_mtok')
 PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?(?:/M)?')
 NAMED_ROW = re.compile(r'[*+-] (?P<name>.+?) \([^()]+\): ')
+# A note names every model it covers.
+NOTE_NAMES = re.compile(r'[*+-] (?P<names>[^:()]+): ')
 # Bullets that describe rates the model rows already carry. Any other text in one makes it unreadable.
 NOTE_ROW = re.compile(
     r'[*+-] [^:]+: (?:Promotional pricing: rates include a \d+% discount during the beta period'
@@ -45,6 +47,8 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
             # Named before the row is read, so an unreadable row of a model still holds the model.
             if named := NAMED_ROW.match(line.strip()):
                 row.model_ids.add(_model_id(named['name']))
+            elif note := NOTE_NAMES.match(line.strip()):
+                row.model_ids.update(_model_id(name) for name in note['names'].split(', '))
             if (match := ROW.fullmatch(line.strip())) is None:
                 raise UnreadableRowError(f'Unexpected Cursor pricing row: {line}')
             name = _display_name(match['name'])
@@ -60,33 +64,37 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
                 [None if value == '-' else Decimal(value.removeprefix('$').removesuffix('/M')) for value in values],
             )
 
-    long_context_ids = {
-        f'{match["base"]}{match["fast"] or ""}': model_id
-        for model_id in rows.keys() | unreadable
-        if (match := LONG_CONTEXT_ID.fullmatch(model_id))
-    }
+    long_context_ids: dict[str, set[str]] = {}
+    for model_id in rows.keys() | unreadable:
+        if match := LONG_CONTEXT_ID.fullmatch(model_id):
+            long_context_ids.setdefault(f'{match["base"]}{match["fast"] or ""}', set()).add(model_id)
     models: list[ModelInfo] = []
     for model_id, (name, prices) in rows.items():
         if LONG_CONTEXT_ID.fullmatch(model_id):
             continue
-        long_context_id = long_context_ids.get(model_id, model_id)
-        if repeated := sorted({model_id, long_context_id} & duplicates):
+        long_ids = long_context_ids.get(model_id, set())
+        if len(long_ids) > 1:
+            report_manual_update(
+                f'Cursor: kept {model_id} unchanged, the pricing page lists {" and ".join(sorted(long_ids))} for its '
+                'long context; update it by hand'
+            )
+            continue
+        if repeated := sorted(({model_id} | long_ids) & duplicates):
             report_manual_update(
                 f'Cursor: kept {model_id} unchanged, the pricing page lists {" and ".join(repeated)} more than once; '
                 'update it by hand'
             )
             continue
         # A model with an unreadable row keeps its current prices, long-context tier included.
-        if {model_id, long_context_id} & unreadable:
+        if ({model_id} | long_ids) & unreadable:
             continue
-        long_context = rows[long_context_id] if long_context_id != model_id else None
         tiered: list[Decimal | TieredPrices | None] = list(prices)
-        if long_context is not None:
+        for long_context_id in long_ids:
             tiered = [
                 TieredPrices(base=base, tiers=[Tier(start=LONG_CONTEXT_START, price=tier)])
                 if base is not None and tier is not None
                 else base
-                for base, tier in zip(prices, long_context[1])
+                for base, tier in zip(prices, rows[long_context_id][1])
             ]
         models.append(
             ModelInfo(

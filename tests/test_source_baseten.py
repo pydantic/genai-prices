@@ -38,7 +38,9 @@ def test_parse_models_joins_catalog_and_pricing() -> None:
 
 
 def test_parse_catalog_reads_a_context_window_in_scientific_notation() -> None:
-    models = source_baseten.parse_catalog(CATALOG_PAGE.replace('context:200,', 'context:1e3,'))
+    models = source_baseten.parse_catalog(
+        CATALOG_PAGE.replace('context:200,maxOutput:200', 'context:1e3,maxOutput:1e3')
+    )
 
     assert [model.context_window for model in models] == [1_000_000, 128_000]
 

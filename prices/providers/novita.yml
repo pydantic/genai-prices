@@ -1057,6 +1057,8 @@ models:
           cache_read_mtok: 0.021
           output_mtok: 1.2505
       - constraint:
+          # https://api.novita.ai/v3/openai/models - first seen at these rates on 2026-12-30; Novita publishes no
+          # effective date.
           start_date: 2026-12-30
         prices:
           input_mtok: 0.834

@@ -27,7 +27,7 @@ TOKEN_TABLE = re.compile(
 ROW_NAME = re.compile(r'\[\\"([^"\\]+)\\"')
 TABLE_ROW = re.compile(r'\[\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\"')
 # The minifier writes a round number such as 1000 as `1e3`.
-CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+(?:e[0-9]+)?),maxOutput:[0-9]+')
+CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+(?:e[0-9]+)?),maxOutput:[0-9]+(?:e[0-9]+)?')
 PRICE_CELL = re.compile(r'\$\$([0-9]+(?:\.[0-9]+)?)')
 
 
