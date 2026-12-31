@@ -37,6 +37,12 @@ def test_parse_models_joins_catalog_and_pricing() -> None:
     assert all(model.prices_checked == date.today() for model in models)
 
 
+def test_parse_catalog_reads_a_context_window_in_scientific_notation() -> None:
+    models = source_baseten.parse_catalog(CATALOG_PAGE.replace('context:200,', 'context:1e3,'))
+
+    assert [model.context_window for model in models] == [1_000_000, 128_000]
+
+
 def test_parse_catalog_rejects_missing_table() -> None:
     with pytest.raises(RuntimeError, match='Baseten model catalog table was not found'):
         source_baseten.parse_catalog('# Model APIs')
@@ -89,7 +95,7 @@ def test_parse_pricing_page_reports_a_row_in_a_new_shape_and_reads_the_others(
 @pytest.mark.parametrize(
     ('old', 'new', 'entry'),
     [
-        ('context:200,', 'context:2e2,', 'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:2e2,maxOutput:200'),
+        ('context:200,', 'context:.2e3,', 'model:`GLM 4.7`,slug:`zai-org/GLM-4.7`,context:.2e3,maxOutput:200'),
         (
             'maxOutput:200}',
             'maxOutput:200,tags:{new:true}}',

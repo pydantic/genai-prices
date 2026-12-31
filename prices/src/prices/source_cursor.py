@@ -16,6 +16,13 @@ LONG_CONTEXT_START = 256_000
 PRICE_KEYS = ('input_mtok', 'cache_write_mtok', 'cache_read_mtok', 'output_mtok')
 PRICE_CELL = re.compile(r'\$?\d+(?:\.\d+)?(?:/M)?')
 NAMED_ROW = re.compile(r'[*+-] (?P<name>.+?) \([^()]+\): ')
+# Bullets that describe rates the model rows already carry. Any other text in one makes it unreadable.
+NOTE_ROW = re.compile(
+    r'[*+-] [^:]+: (?:Promotional pricing: rates include a \d+% discount during the beta period'
+    r'|Long context \(>256k input tokens\) is billed at 2x standard rates, up to \d+k)'
+)
+# "<model> 500k" rows are the rates for requests over 256k input tokens, not a separate model.
+LONG_CONTEXT_ID = re.compile(r'(?P<base>.+)-\d+k(?P<fast>-fast)?')
 ROW = re.compile(
     NAMED_ROW.pattern + r'input (?P<input>[^,]+), cache write (?P<cache_write>[^,]+), '
     r'cache read (?P<cache_read>[^,]+), output (?P<output>.+)'
@@ -31,8 +38,8 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
     duplicates: set[str] = set()
     unreadable: set[str] = set()
     for line in section_match.group(1).splitlines():
-        # Every bullet in the section is a model's rates; prose around the list is not.
-        if not re.match(r'\s*[*+-] ', line):
+        # Every bullet in the section is a model's rates or a known note on them; prose around the list is not.
+        if not re.match(r'\s*[*+-] ', line) or NOTE_ROW.fullmatch(line.strip()):
             continue
         with skipping_unreadable_row('Cursor', unreadable) as row:
             # Named before the row is read, so an unreadable row of a model still holds the model.
@@ -53,12 +60,16 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
                 [None if value == '-' else Decimal(value.removeprefix('$').removesuffix('/M')) for value in values],
             )
 
+    long_context_ids = {
+        f'{match["base"]}{match["fast"] or ""}': model_id
+        for model_id in rows.keys() | unreadable
+        if (match := LONG_CONTEXT_ID.fullmatch(model_id))
+    }
     models: list[ModelInfo] = []
     for model_id, (name, prices) in rows.items():
-        # "<model> 500k" rows are the rates for requests over 256k input tokens, not a separate model.
-        if '-500k' in model_id:
+        if LONG_CONTEXT_ID.fullmatch(model_id):
             continue
-        long_context_id = re.sub(r'(-fast)?$', r'-500k\1', model_id, count=1)
+        long_context_id = long_context_ids.get(model_id, model_id)
         if repeated := sorted({model_id, long_context_id} & duplicates):
             report_manual_update(
                 f'Cursor: kept {model_id} unchanged, the pricing page lists {" and ".join(repeated)} more than once; '
@@ -68,7 +79,7 @@ def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
         # A model with an unreadable row keeps its current prices, long-context tier included.
         if {model_id, long_context_id} & unreadable:
             continue
-        long_context = rows.get(long_context_id)
+        long_context = rows[long_context_id] if long_context_id != model_id else None
         tiered: list[Decimal | TieredPrices | None] = list(prices)
         if long_context is not None:
             tiered = [

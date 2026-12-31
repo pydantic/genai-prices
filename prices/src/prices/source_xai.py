@@ -13,7 +13,7 @@ from prices.utils import get_markdown, package_dir
 PRICING_URL = 'https://docs.x.ai/developers/pricing.md'
 MIN_MODEL_COUNT = 3
 TABLE_HEADER = '| Model | Context | Input / 1M tokens | Cached input / 1M tokens | Output / 1M tokens |'
-MODEL_CELL = re.compile(r'(?P<id>[\w.-]+)(?: \((?P<op><|≥) (?P<threshold>\d+)k prompt tokens\))?')
+MODEL_CELL = re.compile(r'(?P<id>[\w.-]+)(?: \(Beta\))?(?: \((?P<op><|≥) (?P<threshold>\d+)k prompt tokens\))?')
 
 
 def parse_pricing_markdown(markdown: str) -> list[ModelInfo]:
@@ -97,7 +97,8 @@ def get_xai_prices() -> None:  # pragma: no cover - thin CLI alias for main
 
 
 def _dollars(cell: str, line: str) -> Decimal:
-    if not (match := re.fullmatch(r'\$(\d+(?:\.\d+)?)', cell)):
+    # A discounted cell names the list price after the rate xAI charges: `$1.00 (list price $2.00)`.
+    if not (match := re.fullmatch(r'\$(\d+(?:\.\d+)?)(?: \(list price \$\d+(?:\.\d+)?\))?', cell)):
         raise UnreadableRowError(f'Unexpected xAI price {cell!r} in row: {line}')
     return Decimal(match[1])
 

@@ -94,6 +94,42 @@ def test_parse_pricing_markdown_folds_500k_rows_into_long_context_tiers() -> Non
     )
 
 
+GROK_5_BETA = """\
+### Included models
+
+* Grok 5 Beta (SpaceXSI): input $1/M, cache write -, cache read $0.1/M, output $3/M
+
+* Grok 5 Beta 576k (SpaceXSI): input $2/M, cache write -, cache read $0.2/M, output $6/M
+
+* Grok 5 Beta, Grok 5 Beta 576k: Promotional pricing: rates include a 50% discount during the beta period
+
+* Grok 5 Beta, Grok 5 Beta 576k: Long context (>256k input tokens) is billed at 2x standard rates, up to 576k
+"""
+
+
+def test_parse_pricing_markdown_folds_a_576k_row_and_skips_the_notes_on_it(capsys: pytest.CaptureFixture[str]) -> None:
+    [model] = source_cursor.parse_pricing_markdown(GROK_5_BETA)
+
+    assert model.id == 'grok-5-beta'
+    assert model.prices == ModelPrice(
+        input_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=256_000, price=Decimal('2'))]),
+        cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=256_000, price=Decimal('0.2'))]),
+        output_mtok=TieredPrices(base=Decimal('3'), tiers=[Tier(start=256_000, price=Decimal('6'))]),
+    )
+    assert capsys.readouterr().out == ''
+
+
+def test_parse_pricing_markdown_reports_a_note_that_moves_the_long_context_threshold(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    source_cursor.parse_pricing_markdown(GROK_5_BETA.replace('>256k', '>300k'))
+
+    assert capsys.readouterr().out == (
+        'Cursor: skipped a row it cannot read; update it by hand. Unexpected Cursor pricing row: * Grok 5 Beta, '
+        'Grok 5 Beta 576k: Long context (>300k input tokens) is billed at 2x standard rates, up to 576k\n'
+    )
+
+
 @pytest.mark.parametrize(
     ('markdown', 'note', 'model_ids'),
     [

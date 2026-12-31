@@ -158,6 +158,29 @@ describe('generated data split', () => {
   })
 
   it.each([
+    { expectedTotalPrice: 3.165999, inputTokens: 255_999, providerId: 'x-ai' },
+    { expectedTotalPrice: 6.332, inputTokens: 256_000, providerId: 'x-ai' },
+    { expectedTotalPrice: 3.166, inputTokens: 256_000, providerId: 'cursor' },
+    { expectedTotalPrice: 6.332002, inputTokens: 256_001, providerId: 'cursor' },
+  ])('prices $providerId Grok 5 Beta at $inputTokens input tokens', ({ expectedTotalPrice, inputTokens, providerId }) => {
+    const usage = { cache_read_tokens: 100_000, input_tokens: inputTokens, output_tokens: 1_000_000 }
+    const result = calcPrice(usage, 'grok-5-beta', { providerId, timestamp: PRICES_AS_OF })
+
+    expect(result?.total_price).toBeCloseTo(expectedTotalPrice, 12)
+    expect(result?.model.context_window).toBe(576_000)
+  })
+
+  it.each([
+    { expectedTotalPrice: 0.75, timestamp: new Date('2027-01-31T00:00:00Z') },
+    { expectedTotalPrice: 0.753, timestamp: new Date('2027-02-01T00:00:00Z') },
+  ])('prices Fireworks Flex cached input at $timestamp', ({ expectedTotalPrice, timestamp }) => {
+    const usage = { cache_read_tokens: 1_000_000, input_tokens: 2_000_000, output_tokens: 1_000_000 }
+    const result = calcPrice(usage, 'accounts/fireworks/routers/kimi-k3p2-flash-flex', { providerId: 'fireworks', timestamp })
+
+    expect(result?.total_price).toBeCloseTo(expectedTotalPrice, 12)
+  })
+
+  it.each([
     { expectedTotalPrice: 18.3, model: 'databricks-kimi-k3' },
     { expectedTotalPrice: 0.448, model: 'databricks-deepseek-v4-flash-0731' },
     { expectedTotalPrice: 5.412, model: 'databricks-deepseek-v4-pro-0813' },

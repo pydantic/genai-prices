@@ -26,7 +26,8 @@ TOKEN_TABLE = re.compile(
 )
 ROW_NAME = re.compile(r'\[\\"([^"\\]+)\\"')
 TABLE_ROW = re.compile(r'\[\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\",\\"([^"\\]+)\\"')
-CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+),maxOutput:[0-9]+')
+# The minifier writes a round number such as 1000 as `1e3`.
+CATALOG_ROW = re.compile(r'model:`([^`]+)`,slug:`([^`]+)`,context:([0-9]+(?:e[0-9]+)?),maxOutput:[0-9]+')
 PRICE_CELL = re.compile(r'\$\$([0-9]+(?:\.[0-9]+)?)')
 
 
@@ -47,7 +48,7 @@ def parse_catalog(page: str) -> list[CatalogModel]:
             if (row := CATALOG_ROW.fullmatch(entry)) is None:
                 raise UnreadableRowError(f'Unexpected Baseten catalog entry: {entry}')
             name, model_id, context = row.groups()
-            models.append(CatalogModel(id=model_id, name=name, context_window=int(context) * 1000))
+            models.append(CatalogModel(id=model_id, name=name, context_window=int(Decimal(context) * 1000)))
     ids = [model.id for model in models]
     duplicates = sorted({model_id for model_id in ids if ids.count(model_id) > 1})
     for model_id in duplicates:
