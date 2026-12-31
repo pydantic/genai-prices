@@ -48,7 +48,7 @@ The following providers are currently supported:
 - [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 71 models
+- [Fireworks](prices/providers/fireworks.yml) - 70 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 56 models
 - [Google](prices/providers/google.yml) - 103 models
 - [Groq](prices/providers/groq.yml) - 38 models

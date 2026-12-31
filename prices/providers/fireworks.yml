@@ -623,16 +623,6 @@ models:
       output_mtok: 1.2
     prices_checked: 2026-12-31
 
-  - id: kimi-k3p2-flash-flex
-    name: Kimi K3.2 Flash Flex
-    match:
-      equals: accounts/fireworks/routers/kimi-k3p2-flash-flex
-    prices:
-      input_mtok: 0.15
-      cache_read_mtok: 0.003
-      output_mtok: 0.6
-    prices_checked: 2026-12-31
-
   - id: llama-v3p1-8b-instruct
     name: Llama 3.1 8B Instruct
     description: >-

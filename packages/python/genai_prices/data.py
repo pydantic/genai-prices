@@ -6278,9 +6278,19 @@ providers: list[Provider] = [
                 id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
                 name='DeepSeek V4.1 Flash 1214',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 31)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.45')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='google/gemma-4-31B-it',
@@ -6994,14 +7004,6 @@ providers: list[Provider] = [
                 name='Kimi K3.2 Flash',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
-                ),
-            ),
-            ModelInfo(
-                id='kimi-k3p2-flash-flex',
-                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p2-flash-flex'),
-                name='Kimi K3.2 Flash Flex',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
                 ),
             ),
             ModelInfo(

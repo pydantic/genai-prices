@@ -10828,11 +10828,26 @@ export const data: Provider[] = [
         match: {
           equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
         },
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.01,
-          output_mtok: 0.6,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-31',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.1,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.45,
+            },
+          },
+        ],
       },
       {
         id: 'google/gemma-4-31B-it',
@@ -11960,18 +11975,6 @@ export const data: Provider[] = [
           input_mtok: 0.3,
           cache_read_mtok: 0.006,
           output_mtok: 1.2,
-        },
-      },
-      {
-        id: 'kimi-k3p2-flash-flex',
-        name: 'Kimi K3.2 Flash Flex',
-        match: {
-          equals: 'accounts/fireworks/routers/kimi-k3p2-flash-flex',
-        },
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.003,
-          output_mtok: 0.6,
         },
       },
       {
