@@ -5291,6 +5291,18 @@ providers: list[Provider] = [
                     output_mtok=TieredPrices(base=Decimal('12'), tiers=[Tier(start=256000, price=Decimal('18'))]),
                 ),
             ),
+            ModelInfo(
+                id='grok-5-beta',
+                match=ClauseEquals(equals='grok-5-beta'),
+                name='Grok 5 Beta',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('3')),
+            ),
+            ModelInfo(
+                id='grok-5-beta-576k',
+                match=ClauseEquals(equals='grok-5-beta-576k'),
+                name='Grok 5 Beta 576k',
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('6')),
+            ),
         ],
     ),
     Provider(
@@ -6278,9 +6290,19 @@ providers: list[Provider] = [
                 id='deepseek-ai/DeepSeek-V4.1-Flash-1214',
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214'),
                 name='DeepSeek V4.1 Flash 1214',
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 31)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.45')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='google/gemma-4-31B-it',
@@ -6969,6 +6991,12 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
             ),
             ModelInfo(
+                id='kimi-k3p1-pro-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-flex'),
+                name='Kimi K3.1 Pro Flex',
+                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('5')),
+            ),
+            ModelInfo(
                 id='kimi-k3p1-pro-ultrafast',
                 match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p1-pro-ultrafast'),
                 name='Kimi K3.1 Pro Ultra-fast (Preview)',
@@ -6980,6 +7008,14 @@ providers: list[Provider] = [
                 name='Kimi K3.1 Pro US',
                 prices=ModelPrice(
                     input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('12.5')
+                ),
+            ),
+            ModelInfo(
+                id='kimi-k3p2-flash',
+                match=ClauseEquals(equals='accounts/fireworks/models/kimi-k3p2-flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
                 ),
             ),
             ModelInfo(
@@ -7050,6 +7086,14 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='muse-spark-open-ultrafast',
+                match=ClauseEquals(equals='accounts/fireworks/routers/muse-spark-open-ultrafast'),
+                name='Muse Spark Open Ultra-fast (Preview)',
+                prices=ModelPrice(
+                    input_mtok=Decimal('3.125'), cache_read_mtok=Decimal('0.375'), output_mtok=Decimal('10.625')
+                ),
+            ),
+            ModelInfo(
                 id='nemotron-3-ultra-nvfp4',
                 match=ClauseEquals(equals='accounts/fireworks/models/nemotron-3-ultra-nvfp4'),
                 name='NVIDIA Nemotron 3 Ultra NVFP4',
@@ -7057,6 +7101,14 @@ providers: list[Provider] = [
                 context_window=262000,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.6'), cache_read_mtok=Decimal('0.12'), output_mtok=Decimal('2.4')
+                ),
+            ),
+            ModelInfo(
+                id='nemotron-3p5-super-vl',
+                match=ClauseEquals(equals='accounts/fireworks/models/nemotron-3p5-super-vl'),
+                name='NVIDIA Nemotron 3.5 Super VL',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.04'), output_mtok=Decimal('0.5')
                 ),
             ),
             ModelInfo(
@@ -15809,6 +15861,14 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='moonshotai/Kimi-K3.1-Pro'),
                 name='Kimi K3.1 Pro',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='moonshotai/Kimi-K3.2-Flash',
+                match=ClauseEquals(equals='moonshotai/Kimi-K3.2-Flash'),
+                name='Kimi K3.2 Flash',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                ),
             ),
             ModelInfo(
                 id='nvidia/GLM-5.3-Flash-NVFP4',
@@ -34833,6 +34893,15 @@ providers: list[Provider] = [
                 prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
             ),
             ModelInfo(
+                id='kimi-k3.2-flash',
+                match=ClauseEquals(equals='kimi-k3.2-flash'),
+                name='Kimi K3.2 Flash',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.33'), cache_read_mtok=Decimal('0.0066'), output_mtok=Decimal('1.32')
+                ),
+            ),
+            ModelInfo(
                 id='mimo-v2.5',
                 match=ClauseEquals(equals='mimo-v2.5'),
                 name='MiMo-V2.5',
@@ -34935,6 +35004,15 @@ providers: list[Provider] = [
                 context_window=1048576,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.004'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='muse-ember-1.1',
+                match=ClauseEquals(equals='muse-ember-1.1'),
+                name='Muse Ember 1.1',
+                context_window=1048576,
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.077'), cache_read_mtok=Decimal('0.0022'), output_mtok=Decimal('0.385')
                 ),
             ),
             ModelInfo(
@@ -35444,7 +35522,17 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-spot'),
                 name='DeepSeek V4.1 Flash 1214 Spot',
                 context_window=1048576,
-                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24')),
+                prices=[
+                    ConditionalPrice(
+                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24'))
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 30)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0015'), output_mtok=Decimal('0.3')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',
