@@ -46,6 +46,25 @@ def test_xai_long_context_rows_become_tiers_billed_from_the_threshold() -> None:
     )
 
 
+def test_xai_reads_a_beta_model_at_its_discounted_rates(capsys: pytest.CaptureFixture[str]) -> None:
+    beta = (
+        '| grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) | $0.10 (list price $0.20) '
+        '| $3.00 (list price $6.00) |\n'
+        '| grok-5-beta (Beta) (≥ 256k prompt tokens) | 576k | $2.00 (list price $4.00) | $0.20 (list price $0.40) '
+        '| $6.00 (list price $12.00) |\n'
+    )
+
+    model = source_xai.parse_pricing_markdown(PRICING_MARKDOWN.replace('| grok-4.7 (<', f'{beta}| grok-4.7 (<'))[0]
+
+    assert (model.id, model.context_window) == ('grok-5-beta', 576_000)
+    assert model.prices == ModelPrice(
+        input_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=255_999, price=Decimal('2'))]),
+        cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=255_999, price=Decimal('0.2'))]),
+        output_mtok=TieredPrices(base=Decimal('3'), tiers=[Tier(start=255_999, price=Decimal('6'))]),
+    )
+    assert capsys.readouterr().out == ''
+
+
 def test_xai_rejects_a_page_without_the_text_pricing_table() -> None:
     with pytest.raises(RuntimeError, match='xAI pricing page has no text pricing table'):
         source_xai.parse_pricing_markdown('# Pricing\n')

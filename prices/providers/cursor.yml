@@ -178,3 +178,31 @@ models:
         tiers:
           - start: 256000
             price: 18
+
+  - id: grok-5-beta
+    name: Grok 5 Beta
+    description: SpaceXSI's frontier model for coding and knowledge work, limited to accounts with beta access.
+    match:
+      equals: grok-5-beta
+    context_window: 576000
+    prices_checked: 2026-12-31
+    price_comments: >-
+      Promotional rates, which include a 50% discount during the beta period; no end date is published. Standard rates
+      apply through 256k input tokens; longer requests use the 576k rates for all tokens.
+      https://docs.grok.com/build/agents-window/models/grok-5-beta
+    prices:
+      input_mtok:
+        base: 1
+        tiers:
+          - start: 256000
+            price: 2
+      cache_read_mtok:
+        base: 0.1
+        tiers:
+          - start: 256000
+            price: 0.2
+      output_mtok:
+        base: 3
+        tiers:
+          - start: 256000
+            price: 6

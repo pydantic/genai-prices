@@ -40,6 +40,20 @@ def test_fireworks_fast_and_us_rows_are_router_models() -> None:
     )
 
 
+def test_fireworks_reads_a_free_cached_input_rate(capsys: pytest.CaptureFixture[str]) -> None:
+    row = (
+        '| [Kimi K3.2 Flash Flex](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash)'
+        ' | \\$0.15 / \\$0.00 / \\$0.60 | — | — |'
+    )
+
+    [model] = source_fireworks.parse_pricing_markdown(f'{source_fireworks.TABLE_HEADER}\n| - | - | - | - |\n{row}\n')
+
+    assert model.prices == ModelPrice(
+        input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0'), output_mtok=Decimal('0.60')
+    )
+    assert capsys.readouterr().out == ''
+
+
 def test_fireworks_us_slug_does_not_double_the_router_suffix() -> None:
     row = (
         '| [Ultramarine 1 Flash (US)](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash-us)'
