@@ -63278,10 +63278,25 @@ export const data: Provider[] = [
           equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214-spot',
         },
         context_window: 1048576,
-        prices: {
-          input_mtok: 0.06,
-          output_mtok: 0.24,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.06,
+              output_mtok: 0.24,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2027-01-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.075,
+              cache_read_mtok: 0.0015,
+              output_mtok: 0.3,
+            },
+          },
+        ],
       },
       {
         id: 'deepseek-ai/deepseek-coder-33b-instruct',
