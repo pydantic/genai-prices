@@ -101,8 +101,19 @@ def _standard_tables(markdown: str) -> list[tuple[int, list[tuple[bool, str | No
         if tab in NON_STANDARD_TABS or heading.partition(' ')[0] in NON_STANDARD_TABS:
             continue
         for header, rows in markdown_tables(section):
-            if 'Model' in header[:2] and (columns := _columns(header[header.index('Model') + 1 :])):
-                tables.append((header.index('Model'), columns, rows))
+            if 'Model' not in header[:2]:
+                continue
+            model_column = header.index('Model')
+            names = header[model_column + 1 :]
+            if columns := _columns(names):
+                tables.append((model_column, columns, rows))
+            # Alert only on a recognized text pricing layout with an added last column.
+            # Other tables (e.g. ones with Modality or Training) are deliberately not imported.
+            elif (known := _columns(names[:-1])) and {'input_mtok', 'output_mtok'} <= {key for _, key in known}:
+                report_manual_update(
+                    f'OpenAI: skipped a text pricing table in {heading} with unrecognized column '
+                    f'{names[-1]!r}; update it by hand'
+                )
     return tables
 
 

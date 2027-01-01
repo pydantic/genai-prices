@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -142,6 +143,33 @@ def test_openai_reports_an_unreadable_row_and_reads_the_others(
     assert models == expected
     [note] = capsys.readouterr().out.splitlines()
     assert note.startswith(f'OpenAI: skipped a row it cannot read; update it by hand. {error}')
+
+
+def test_openai_reports_an_unknown_trailing_column_without_importing_the_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    notes_path = tmp_path / 'notes.txt'
+    monkeypatch.setenv('PRICE_UPDATE_NOTES', str(notes_path))
+    changed_table = PRICING_MARKDOWN.replace(
+        '| Model | Input | Output | Cached input |\n| --- | --- | --- | --- |\n'
+        '| gpt-7-pro | $30.00 | $180.00 | - |\n| gpt-bio | $5.00 | $25.00 | $0.50 |',
+        '| Model | Input | Output | Cached input | New rate |\n| --- | --- | --- | --- | --- |\n'
+        '| gpt-7-pro | $30.00 | $180.00 | - | $7.00 |\n| gpt-bio | $5.00 | $25.00 | $0.50 | $1.00 |',
+    )
+
+    models = source_openai.parse_pricing_markdown(changed_table)
+
+    assert {model.id for model in models} == {
+        'gpt-7',
+        'gpt-7-pro',
+        'text-embedding-9',
+        'gpt-cyber',
+        'gpt-cyber-preview',
+    }
+    assert notes_path.read_text() == (
+        'OpenAI: skipped a text pricing table in Grouped Pricing Table data with unrecognized column '
+        "'New rate'; update it by hand\n"
+    )
 
 
 def test_openai_skips_a_tier_named_only_by_its_heading() -> None:
