@@ -172,27 +172,29 @@ apply Groq's documented 10-second minimum. A missing or zero duration costs zero
 You can optionally use `updatePrices` to implement logic that can periodically update the data used by `calcPrice`.
 See the `src/examples/browser` directory for an example that implements a local storage-backed auto-update and `src/examples/node-script.ts` for an example of a file-based asynchronous auto-update implementation.
 
-The factory receives `remoteDataUrl`, `https://genai-prices.pydantic.dev/v1/prices`, a service run by Pydantic that
-serves the live v2 `prices/new_data/v2/data.json` published in this repository. In Node, send
+The factory receives `https://genai-prices.pydantic.dev/v2/prices` as `remoteDataUrl`.
+Pydantic hosts the latest pricing data published in this repository. In Node, send
 `User-Agent: genai-prices-js/<version>` with the request so we can count downloads per client. Browsers can't set that
 header, and the service doesn't answer the CORS preflight that a custom header triggers, so browser code should send
 none. If a download fails, reject the promise passed to `setProviderData`: the data already in use stays in place.
 
-To receive new unit definitions alongside prices, fetch the [full v3 file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
-or the [slim v3 file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
-instead of the default URL. Use a trusted source because the package relies on the publisher to validate unit definitions.
+Pass the whole download to `setProviderData`, directly or as a promise. To download straight from GitHub,
+use the [full file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
+Use a trusted source if you supply your own URL.
 
-Pass the whole download to `setProviderData`, directly or as a promise. It accepts a v2 provider array or a v3
-object containing `providers` and `units`. If you customize prices or append providers, keep the units with them.
-This browser example uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
+**If you parse the download yourself**, `remoteDataUrl` now serves an object instead of a provider array.
+Edit its `providers` array and keep the rest of the object intact. Existing cached arrays still work.
+If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
+
+Both examples below run in the browser. The first uses the `customProvider` defined in [Custom Pricing / New Models](#custom-pricing--new-models) below.
 
 ```ts
 import { updatePrices, waitForUpdate, type WrappedProviderData } from '@pydantic/genai-prices'
 
-updatePrices(({ setProviderData }) => {
-  const url = 'https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json'
+updatePrices(({ remoteDataUrl, setProviderData }) => {
   setProviderData(
-    fetch(url).then(async (response) => {
+    fetch(remoteDataUrl).then(async (response) => {
       if (!response.ok) throw new Error(`Price download failed (${response.status})`)
       const feed = (await response.json()) as WrappedProviderData
       return { ...feed, providers: [...feed.providers, customProvider] }
@@ -202,22 +204,24 @@ updatePrices(({ setProviderData }) => {
 await waitForUpdate()
 ```
 
-Cache the original download. `waitForUpdate()` still returns just the active providers, so caching its result
-would lose the downloaded unit definitions on restart. If you inspect the download yourself, check
-`Array.isArray(data)` before treating it as a provider list.
+Cache the original download. `waitForUpdate()` returns only the active providers.
 
 The synchronous `calcPrice` uses whichever data is currently active: bundled data or data activated by your `updatePrices` setup. To ensure an in-progress update has completed before calculating, await `waitForUpdate()` after configuring the updater and before calling `calcPrice`:
 
 ```ts
 import { calcPrice, updatePrices, waitForUpdate } from '@pydantic/genai-prices'
 
-updatePrices(/** auto-update logic */)
-
-// ...
-
-// this guarantees that the latest data is used
+updatePrices(({ remoteDataUrl, setProviderData }) => {
+  setProviderData(
+    fetch(remoteDataUrl).then((response) => {
+      if (!response.ok) throw new Error(`Price download failed (${response.status})`)
+      return response.json()
+    })
+  )
+})
 await waitForUpdate()
-const result = calcPrice(usage, 'gpt-5', { providerId: 'openai' })
+const result = calcPrice({ input_tokens: 1000 }, 'gpt-5', { providerId: 'openai' })
+if (!result) throw new Error('No price available')
 
 console.log(
   `$${result.total_price} (input: $${result.input_price}, output: $${result.output_price})`,

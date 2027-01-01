@@ -222,13 +222,14 @@ println!("${:.6}", price.total_price);
 calculator that your application is already using; share it across threads with an `Arc` and swap it (e.g. with
 `arc-swap`) once a new snapshot loads.
 
-[`REMOTE_DATA_URL`] still serves a v2 provider array. Arrays use the units shipped with the crate.
-To pick up new units without upgrading, download the
-[full v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
-or [slim v3 feed](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json)
-and pass the entire response to `Calculator::from_json`. Use a trusted source because the publisher checks
-the relationships between units. If you add custom providers, append them to the object's `providers` array
-and serialize the whole object so the calculator also receives `units`.
+[`REMOTE_DATA_URL`] points to `https://genai-prices.pydantic.dev/v2/prices`. To download straight from GitHub,
+use the [full file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data.json)
+or the [slim file](https://raw.githubusercontent.com/pydantic/genai-prices/refs/heads/main/prices/new_data/v3/data_slim.json).
+Use a trusted source if you supply your own URL.
+
+**If you parse the download yourself**, the response is now an object instead of a provider array.
+Add custom providers to its `providers` array and pass the whole object as JSON to `Calculator::from_json`.
+Existing arrays still work. If you need an array from the server, use `https://genai-prices.pydantic.dev/v1/prices`.
 
 Use the same calculator for extraction and pricing. The free functions always use bundled data.
 

@@ -10,6 +10,6 @@ describe('updatePrices', () => {
       remoteDataUrl = options.remoteDataUrl
     })
 
-    expect(remoteDataUrl).toBe('https://genai-prices.pydantic.dev/v1/prices')
+    expect(remoteDataUrl).toBe('https://genai-prices.pydantic.dev/v2/prices')
   })
 })

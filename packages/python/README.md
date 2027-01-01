@@ -216,13 +216,12 @@ print(price.total_price)
 ### `UpdatePrices`
 
 `UpdatePrices` can be used to periodically update the price data by downloading it from
-`https://genai-prices.pydantic.dev/v1/prices`.
+`https://genai-prices.pydantic.dev/v2/prices`.
 
 Please note:
 
 - this functionality is explicitly opt-in
-- the URL serves the live `prices/new_data/v2/data.json` published in this repository, through a service run by
-  Pydantic
+- Pydantic hosts the latest pricing data published in this repository
 - each request sends `User-Agent: genai-prices-python/<version>`, and we log that client name and version to count
   downloads per client
 - to download straight from GitHub instead, pass
@@ -232,7 +231,7 @@ Please note:
   changes that would accumulate on repeated calls, such as applying a discount or appending a mapping.
 - a failed download keeps the prices already in use; there is no fallback URL
 
-At the time of writing, the `data.json` file downloaded by `UpdatePrices` is around 51KB when compressed, so is
+At the time of writing, the `data.json` file downloaded by `UpdatePrices` is around 130 KB when compressed, so is
 generally very quick to download.
 
 By default `UpdatePrices` downloads price data immediately after it's started in the background, then every hour after that.
