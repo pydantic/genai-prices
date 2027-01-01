@@ -39,7 +39,7 @@ models:
         - equals: composer-2.5
         - regex: '^composer-2\.5\[fast=false\]$'
     context_window: 200000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Standard on-demand usage. Fast is a separately priced variant.
     prices:
       input_mtok: 0.5
@@ -54,7 +54,7 @@ models:
         - equals: composer-2.5-fast
         - regex: '^composer-2\.5\[fast=true\]$'
     context_window: 200000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Fast on-demand usage.
     prices:
       input_mtok: 3
@@ -69,7 +69,7 @@ models:
         - equals: grok-4.5
         - regex: '^grok-4\.5\[fast=false\]$'
     context_window: 256000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Standard on-demand usage. Fast is a separately priced variant.
     prices:
       input_mtok: 2
@@ -84,7 +84,7 @@ models:
         - equals: grok-4.5-fast
         - regex: '^grok-4\.5\[fast=true\]$'
     context_window: 256000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Fast on-demand usage.
     prices:
       input_mtok: 4
@@ -99,7 +99,7 @@ models:
         - equals: grok-4.6
         - regex: '^grok-4\.6\[fast=false\]$'
     context_window: 256000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Standard on-demand usage. Fast is a separately priced variant.
     prices:
       input_mtok: 2
@@ -114,7 +114,7 @@ models:
         - equals: grok-4.6-fast
         - regex: '^grok-4\.6\[fast=true\]$'
     context_window: 256000
-    prices_checked: 2026-08-28
+    prices_checked: 2027-01-01
     price_comments: Fast on-demand usage.
     prices:
       input_mtok: 4
@@ -129,7 +129,7 @@ models:
         - equals: grok-4.7
         - regex: '^grok-4\.7\[fast=false\]$'
     context_window: 500000
-    prices_checked: 2026-10-12
+    prices_checked: 2027-01-01
     price_comments: >-
       Standard rates apply through 256k input tokens; longer requests use the 500k rates for all tokens.
       https://cursor.com/docs/models/grok-4-7
@@ -158,7 +158,7 @@ models:
         - equals: grok-4.7-fast
         - regex: '^grok-4\.7\[fast=true\]$'
     context_window: 500000
-    prices_checked: 2026-10-12
+    prices_checked: 2027-01-01
     price_comments: >-
       Fast rates apply through 256k input tokens; longer requests use the 500k Fast rates for all tokens.
       https://cursor.com/docs/models/grok-4-7
@@ -178,3 +178,23 @@ models:
         tiers:
           - start: 256000
             price: 18
+
+  - id: grok-5-beta
+    name: Grok 5 Beta
+    match:
+      equals: grok-5-beta
+    prices:
+      input_mtok: 1
+      cache_read_mtok: 0.1
+      output_mtok: 3
+    prices_checked: 2027-01-01
+
+  - id: grok-5-beta-576k
+    name: Grok 5 Beta 576k
+    match:
+      equals: grok-5-beta-576k
+    prices:
+      input_mtok: 2
+      cache_read_mtok: 0.2
+      output_mtok: 6
+    prices_checked: 2027-01-01
