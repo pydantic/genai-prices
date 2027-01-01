@@ -67,6 +67,13 @@ def test_parse_pricing_markdown_reports_a_duplicate_model_and_reads_the_others(
 SKIPPED_FLASH = 'Arcee: skipped a row it cannot read for deepseek/deepseek-v4-flash-latest; update it by hand. '
 
 
+def test_arcee_parses_pricing_row_with_html_attributes() -> None:
+    row = '<tr><td>deepseek/deepseek-v4-flash-latest</td>'
+    attributed_row = '<tr class="price-row" data-note="price > threshold"><td>deepseek/deepseek-v4-flash-latest</td>'
+    attributed = PRICING_MARKDOWN.replace(row, attributed_row, 1)
+    assert source_arcee.parse_pricing_markdown(attributed) == source_arcee.parse_pricing_markdown(PRICING_MARKDOWN)
+
+
 @pytest.mark.parametrize(
     ('markdown', 'error'),
     [
