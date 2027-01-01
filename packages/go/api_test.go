@@ -83,6 +83,63 @@ func TestCloudflareClairicNativeDecisionResponse(t *testing.T) {
 	}
 }
 
+func TestGrok5BetaLongContextPrices(t *testing.T) {
+	for _, test := range []struct {
+		providerID  string
+		inputTokens float64
+		want        float64
+	}{
+		{"x-ai", 255_999, 3.165999},
+		{"x-ai", 256_000, 6.332},
+		{"cursor", 256_000, 3.166},
+		{"cursor", 256_001, 6.332002},
+	} {
+		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Usage: genai_prices.Usage{
+				genai_prices.UsageInputTokens:     test.inputTokens,
+				genai_prices.UsageCacheReadTokens: 100_000,
+				genai_prices.UsageOutputTokens:    1_000_000,
+			},
+			Model:      "grok-5-beta",
+			ProviderID: test.providerID,
+			Timestamp:  pricesAsOf,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if math.Abs(calculation.TotalPrice-test.want) > 1e-9 {
+			t.Fatalf("%s at %g: got %g, want %g", test.providerID, test.inputTokens, calculation.TotalPrice, test.want)
+		}
+	}
+}
+
+func TestFireworksFlexFreeCachedInput(t *testing.T) {
+	for _, test := range []struct {
+		timestamp time.Time
+		want      float64
+	}{
+		{time.Date(2027, 1, 31, 0, 0, 0, 0, time.UTC), 0.75},
+		{time.Date(2027, 2, 1, 0, 0, 0, 0, time.UTC), 0.753},
+	} {
+		calculation, err := genai_prices.Calculate(genai_prices.PriceRequest{
+			Usage: genai_prices.Usage{
+				genai_prices.UsageInputTokens:     2_000_000,
+				genai_prices.UsageCacheReadTokens: 1_000_000,
+				genai_prices.UsageOutputTokens:    1_000_000,
+			},
+			Model:      "accounts/fireworks/routers/kimi-k3p2-flash-flex",
+			ProviderID: "fireworks",
+			Timestamp:  test.timestamp,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if math.Abs(calculation.TotalPrice-test.want) > 1e-9 {
+			t.Fatalf("at %s: got %g, want %g", test.timestamp, calculation.TotalPrice, test.want)
+		}
+	}
+}
+
 func TestCursorGrok47LongContextPrices(t *testing.T) {
 	for _, test := range []struct {
 		model       string

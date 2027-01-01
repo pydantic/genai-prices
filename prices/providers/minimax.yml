@@ -64,6 +64,41 @@ extractors:
         dest: output_tokens
 
 models:
+  - id: DeepSeek-Flash
+    name: DeepSeek V4.1 Flash
+    description: >-
+      DeepSeek V4.1 Flash (1214), a third-party model with 1M context, text and image input, and toggleable thinking.
+    match:
+      or:
+        - equals: DeepSeek-Flash
+        - equals: deepseek-flash
+    context_window: 1000000
+    price_comments: >-
+      Peak is 01:00-04:00 and 06:00-10:00 UTC Monday to Friday, everything else is off-peak. Weekends and Chinese public
+      holidays are off-peak all day, which needs a day-of-week condition, so on those days the peak prices here are an
+      upper bound. See https://platform.minimax.io/docs/pricing/overview and
+      https://github.com/pydantic/genai-prices/issues/582.
+    prices_checked: 2026-12-31
+    prices:
+      - prices:
+          input_mtok: 0.15
+          cache_read_mtok: 0.003
+          output_mtok: 0.6
+      - constraint:
+          start_time: 01:00:00Z
+          end_time: 04:00:00Z
+        prices:
+          input_mtok: 0.3
+          cache_read_mtok: 0.006
+          output_mtok: 1.2
+      - constraint:
+          start_time: 06:00:00Z
+          end_time: 10:00:00Z
+        prices:
+          input_mtok: 0.3
+          cache_read_mtok: 0.006
+          output_mtok: 1.2
+
   - id: M2-her
     name: MiniMax M2-her
     description: >-

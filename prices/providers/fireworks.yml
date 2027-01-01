@@ -167,6 +167,19 @@ models:
       output_mtok: 0.6
     prices_checked: 2027-01-01
 
+  - id: deepseek-v4p1-flash-1214-flex
+    name: DeepSeek V4.1 Flash 1214 Flex
+    match:
+      equals: accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex
+    price_comments: >-
+      Flex has its own rates for this model rather than half of Standard, and cached input is free:
+      https://docs.fireworks.ai/serverless/serverless-modes#flex
+    prices:
+      input_mtok: 0.075
+      cache_read_mtok: 0
+      output_mtok: 0.6
+    prices_checked: 2027-01-01
+
   - id: deepseek-v4p1-flash-1214-ultrafast
     name: DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)
     match:
@@ -622,6 +635,25 @@ models:
       cache_read_mtok: 0.006
       output_mtok: 1.2
     prices_checked: 2027-01-01
+
+  - id: kimi-k3p2-flash-flex
+    name: Kimi K3.2 Flash Flex
+    match:
+      equals: accounts/fireworks/routers/kimi-k3p2-flash-flex
+    prices:
+      - prices:
+          input_mtok: 0.15
+          cache_read_mtok: 0
+          output_mtok: 0.6
+      - constraint:
+          # https://docs.fireworks.ai/serverless/pricing - "cached input is free ($0.00 per 1M tokens) through
+          # January 31, 2027, then returns to $0.003 per 1M tokens"
+          start_date: 2027-02-01
+        prices:
+          input_mtok: 0.15
+          cache_read_mtok: 0.003
+          output_mtok: 0.6
+    prices_checked: 2026-12-31
 
   - id: llama-v3p1-8b-instruct
     name: Llama 3.1 8B Instruct

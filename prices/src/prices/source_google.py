@@ -18,24 +18,34 @@ MODEL_ID_LIST = re.compile(r'^ *\*(\[`.*?)\*$', re.MULTILINE | re.DOTALL)
 RATE = re.compile(
     r'\$(?P<price>\d+(?:\.\d+)?)'
     r'(?:,? prompts (?P<op><=|>) (?P<threshold>\d+)k(?: tokens)?)?'
-    r'(?: or \$[\d.]+/min)?'
+    r'(?: or ~?\$[\d.]+/min)?'
     r'(?: \((?P<modalities>[a-z /,]+)\))?'
     r'(?: (?P<when>through|starting) (?P<date>\w+ \d+, \d{4})\.)?'
 )
 # A free quota, then one rate per 1,000 searches; any other text in the cell makes the model unreadable.
 SEARCH_RATE = re.compile(
-    r'(?:[\d,]+ (?:RPD|(?:free search )?requests per month)(?: \((?:free|shared)[^()]*\))?, )?then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|grounded prompts)'
+    r'(?:[\d,]+ (?:RPD|(?:free search )?(?:requests|queries) per month)(?: \((?:free|shared)[^()]*\))?, )?'
+    r'then \$(\d+(?:\.\d+)?) (?:per|/) 1,000 (?:requests|search queries|grounded prompts)'
     r'(?: for text and image-based grounding)?'
-    r'(?: \(subject to a \[daily cap\]\([^)]*\) of [\d,]+ requests per day\))?\.?'
+    r'(?: \(subject to a (?:default )?\[daily cap\]\([^)]*\) of [\d,]+ (?:grounded API )?requests per day\))?\.?'
+)
+# Gemini 2.5 Flash Image's table prices output per image, and the prose around it gives the token rates.
+PER_IMAGE_RATE = re.compile(r'\$[\d.]+ per image')
+PROSE_OUTPUT_RATES = re.compile(
+    r'Text output is priced at (?P<text>\$\d+(?:\.\d+)?) per 1M tokens\b.*'
+    r'Image output is priced at (?P<image>\$\d+(?:\.\d+)?) per 1,000,000 tokens\.',
+    re.DOTALL,
 )
 MODALITIES = {'text', 'image', 'reference image', 'audio', 'video'}
 NOISE = [
     re.compile(r',? equivalent to .*$', re.IGNORECASE),
     re.compile(r' ?\(\$[\d.]+ per \w+\)'),
     re.compile(r' ?\$[\d.]+ / 1,000,000 tokens per hour \(storage price\)(?: (?:through|starting) \w+ \d+, \d{4}\.)?'),
-    re.compile(r' ?Implicit caching only \(explicit caching is not supported\)\.'),
+    re.compile(r' ?Implicit caching only \((?:95% discount; )?explicit caching is not supported\)\.'),
     # Genie 4 bills its audio inside the video rate: "$17.50 (video, audio included)".
     re.compile(r', audio included(?=\))'),
+    # The frame rate behind a per-minute video price: "~$0.015/min (image/video at 1 FPS)".
+    re.compile(r' at \d+ FPS(?=\))'),
 ]
 ROWS = {
     'Input price': 'input',
@@ -49,7 +59,11 @@ ROWS = {
 MODALITY_KEYS = {
     'input': {'audio': 'input_audio_mtok', 'image': 'input_image_mtok', 'video': 'input_video_mtok'},
     'output': {'audio': 'output_audio_mtok', 'image': 'output_image_mtok', 'video': 'output_video_mtok'},
-    'cache_read': {'audio': 'cache_audio_read_mtok'},
+    'cache_read': {
+        'audio': 'cache_audio_read_mtok',
+        'image': 'cache_image_read_mtok',
+        'video': 'cache_video_read_mtok',
+    },
 }
 
 Rate: TypeAlias = 'Decimal | TieredPrices'
@@ -87,6 +101,9 @@ def parse_pricing_markdown(
                 print(f'Google: skipped {heading}, its prices are not per 1M tokens')
                 continue
             cells = {label: paid for label, _, paid in rows}
+            prose_rates = PROSE_OUTPUT_RATES.search(body)
+            if prose_rates and PER_IMAGE_RATE.fullmatch(cells.get('Output price', '').strip()):
+                cells['Output price'] = f'{prose_rates["text"]} (text) {prose_rates["image"]} (images)'
             try:
                 prices = _prices(cells, today)
             except ScheduledRateError as e:

@@ -9226,25 +9226,41 @@ export const data: Provider[] = [
       {
         id: 'grok-5-beta',
         name: 'Grok 5 Beta',
+        description: "SpaceXSI's frontier model for coding and knowledge work, limited to accounts with beta access.",
         match: {
           equals: 'grok-5-beta',
         },
+        context_window: 576000,
+        price_comments:
+          'Promotional rates, which include a 50% discount during the beta period; no end date is published. Standard rates apply through 256k input tokens; longer requests use the 576k rates for all tokens. https://docs.grok.com/build/agents-window/models/grok-5-beta',
         prices: {
-          input_mtok: 1,
-          cache_read_mtok: 0.1,
-          output_mtok: 3,
-        },
-      },
-      {
-        id: 'grok-5-beta-576k',
-        name: 'Grok 5 Beta 576k',
-        match: {
-          equals: 'grok-5-beta-576k',
-        },
-        prices: {
-          input_mtok: 2,
-          cache_read_mtok: 0.2,
-          output_mtok: 6,
+          input_mtok: {
+            base: 1,
+            tiers: [
+              {
+                start: 256000,
+                price: 2,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.1,
+            tiers: [
+              {
+                start: 256000,
+                price: 0.2,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 3,
+            tiers: [
+              {
+                start: 256000,
+                price: 6,
+              },
+            ],
+          },
         },
       },
     ],
@@ -9428,6 +9444,27 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'databricks-deepseek-v4-1-flash-1214-fast',
+        name: 'DeepSeek V4.1 Flash 1214 Fast',
+        match: {
+          or: [
+            {
+              equals: 'databricks-deepseek-v4-1-flash-1214-fast',
+            },
+            {
+              equals: 'system.ai.deepseek-v4-1-flash-1214-fast',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments: '7.143 input, 28.571 output and 0.143 cache-read DBU per 1M tokens. Served in AWS us-east-1 only.',
+        prices: {
+          input_mtok: 0.5,
+          cache_read_mtok: 0.01,
+          output_mtok: 2,
+        },
+      },
+      {
         id: 'databricks-deepseek-v4-flash-0731',
         name: 'DeepSeek V4 Flash (0731)',
         match: {
@@ -9549,6 +9586,27 @@ export const data: Provider[] = [
           input_mtok: 0.15,
           cache_read_mtok: 0.03,
           output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'databricks-glm-5-4',
+        name: 'GLM 5.4',
+        match: {
+          or: [
+            {
+              equals: 'databricks-glm-5-4',
+            },
+            {
+              equals: 'system.ai.glm-5-4',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments: '20 input, 62.857 output and 3.714 cache-read DBU per 1M tokens.',
+        prices: {
+          input_mtok: 1.4,
+          cache_read_mtok: 0.26,
+          output_mtok: 4.4,
         },
       },
       {
@@ -9693,6 +9751,27 @@ export const data: Provider[] = [
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
+        },
+      },
+      {
+        id: 'databricks-kimi-k3-1-pro-fast',
+        name: 'Kimi K3.1 Pro Fast',
+        match: {
+          or: [
+            {
+              equals: 'databricks-kimi-k3-1-pro-fast',
+            },
+            {
+              equals: 'system.ai.kimi-k3-1-pro-fast',
+            },
+          ],
+        },
+        context_window: 1048576,
+        price_comments: '57.143 input, 285.714 output and 5.714 cache-read DBU per 1M tokens.',
+        prices: {
+          input_mtok: 4,
+          cache_read_mtok: 0.4,
+          output_mtok: 20,
         },
       },
       {
@@ -11455,6 +11534,20 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'deepseek-v4p1-flash-1214-flex',
+        name: 'DeepSeek V4.1 Flash 1214 Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex',
+        },
+        price_comments:
+          'Flex has its own rates for this model rather than half of Standard, and cached input is free: https://docs.fireworks.ai/serverless/serverless-modes#flex',
+        prices: {
+          input_mtok: 0.075,
+          cache_read_mtok: 0,
+          output_mtok: 0.6,
+        },
+      },
+      {
         id: 'deepseek-v4p1-flash-1214-ultrafast',
         name: 'DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)',
         match: {
@@ -12000,6 +12093,33 @@ export const data: Provider[] = [
           cache_read_mtok: 0.006,
           output_mtok: 1.2,
         },
+      },
+      {
+        id: 'kimi-k3p2-flash-flex',
+        name: 'Kimi K3.2 Flash Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p2-flash-flex',
+        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2027-02-01',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.6,
+            },
+          },
+        ],
       },
       {
         id: 'llama-v3p1-8b-instruct',
@@ -15412,7 +15532,7 @@ export const data: Provider[] = [
         },
         context_window: 1000000,
         price_comments:
-          'Deprecated. Gemini API pricing page announces "Gemini 2.5 Flash Image / Nano Banana (DEPRECATED — shut down Oct 2, 2026); migrate to Gemini 3.1 Flash Image or 3.1 Flash Lite Image." (https://ai.google.dev/gemini-api/docs/pricing). Image output is priced at $30 per 1M tokens, with each 1024x1024 image = 1290 tokens = $0.039/image. Cache pricing is not available for this model. Text output uses the Gemini 2.5 Flash $2.50 rate and is the aggregate remainder when modality details omit text.',
+          'Deprecated. The Gemini API pricing page (https://ai.google.dev/gemini-api/docs/pricing) says it will be shut down on 2027-03-15 and to migrate to Gemini 3.1 Flash Lite Image. Image output is priced at $30 per 1M tokens, with each 1024x1024 image = 1290 tokens = $0.039/image. Cache pricing is not available for this model. Text output uses the Gemini 2.5 Flash $2.50 rate and is the aggregate remainder when modality details omit text.',
         prices: {
           input_mtok: 0.3,
           output_mtok: 2.5,
@@ -17069,6 +17189,21 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'gemini-4-live-translate',
+        name: 'Gemini 4 Live Translate',
+        description: "Google's real-time speech-to-speech translation model for more than 70 languages.",
+        match: {
+          equals: 'gemini-4-live-translate',
+        },
+        context_window: 16384,
+        price_comments:
+          'See https://aistudio.google.com/docs/pricing#gemini-4-live-translate. Input and output are audio. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+        prices: {
+          input_mtok: 3.5,
+          output_mtok: 21,
+        },
+      },
+      {
         id: 'gemini-4-neon',
         name: 'Gemini 4 Neon',
         description:
@@ -17360,6 +17495,30 @@ export const data: Provider[] = [
         ],
       },
       {
+        id: 'gemini-live-1',
+        name: 'Gemini Live 1',
+        description: "Google's production Live API model for real-time audio and video conversations, with configurable reasoning.",
+        match: {
+          equals: 'gemini-live-1',
+        },
+        context_window: 131072,
+        price_comments:
+          'See https://aistudio.google.com/docs/pricing#gemini-live-1. Thinking tokens are included in the output price. Implicit caching only, at a 95% discount per modality. Audio and image/video are also offered per minute, which has no unit here; the per-token prices are shown.',
+        prices: {
+          input_mtok: 0.75,
+          cache_read_mtok: 0.0375,
+          output_mtok: 4.5,
+          input_audio_mtok: 3,
+          cache_audio_read_mtok: 0.15,
+          output_audio_mtok: 12,
+          input_image_mtok: 1,
+          input_video_mtok: 1,
+          cache_image_read_mtok: 0.05,
+          cache_video_read_mtok: 0.05,
+          web_searches_kcount: 14,
+        },
+      },
+      {
         id: 'gemini-live-2.5-flash',
         name: 'Gemini Live 2.5 Flash',
         description:
@@ -17417,6 +17576,35 @@ export const data: Provider[] = [
             constraint: {
               start_date: '2026-10-15',
               type: 'start_date',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gemini-nano-banana-3',
+        name: 'Gemini Nano Banana 3',
+        description:
+          "Google's image generation and editing model with native alpha transparency and output up to 8K, with text and thinking output priced separately from image output.",
+        match: {
+          equals: 'gemini-nano-banana-3',
+        },
+        price_comments:
+          'See https://aistudio.google.com/docs/pricing#gemini-nano-banana-3. Image output is $30 per 1M tokens; text and thinking output is $7.50 per 1M tokens and is the aggregate remainder when modality details omit text. Batch halves input, text output and image output, and launched with the model, so the variant carries no start date. Google Web and Image Search grounding is $14 per 1,000 billable search queries; callers supply the count after account-wide free allowances.',
+        prices: {
+          input_mtok: 1.5,
+          output_mtok: 7.5,
+          output_image_mtok: 30,
+          web_searches_kcount: 14,
+        },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 0.75,
+              output_mtok: 3.75,
+              output_image_mtok: 15,
             },
           },
         ],
@@ -17583,6 +17771,36 @@ export const data: Provider[] = [
             },
           },
         ],
+      },
+      {
+        id: 'gemini-transcribe-1',
+        name: 'Gemini Transcribe 1',
+        description: "Google's speech-to-text model for pre-recorded audio up to 8 hours, with word timestamps and speaker diarization.",
+        match: {
+          equals: 'gemini-transcribe-1',
+        },
+        context_window: 1048576,
+        price_comments:
+          'See https://aistudio.google.com/docs/pricing#gemini-transcribe-1. Input is audio and output is text. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+        prices: {
+          input_mtok: 1.25,
+          output_mtok: 7.5,
+        },
+      },
+      {
+        id: 'gemini-transcribe-live-1',
+        name: 'Gemini Transcribe Live 1',
+        description: "Google's real-time streaming speech-to-text model on the Live API.",
+        match: {
+          equals: 'gemini-transcribe-live-1',
+        },
+        context_window: 32768,
+        price_comments:
+          'See https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1. Input is audio and output is text. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+        prices: {
+          input_mtok: 2.5,
+          output_mtok: 15,
+        },
       },
       {
         id: 'gemma-2-27b-it',
@@ -25400,6 +25618,57 @@ export const data: Provider[] = [
     ],
     models: [
       {
+        id: 'DeepSeek-Flash',
+        name: 'DeepSeek V4.1 Flash',
+        description: 'DeepSeek V4.1 Flash (1214), a third-party model with 1M context, text and image input, and toggleable thinking.',
+        match: {
+          or: [
+            {
+              equals: 'DeepSeek-Flash',
+            },
+            {
+              equals: 'deepseek-flash',
+            },
+          ],
+        },
+        context_window: 1000000,
+        price_comments:
+          'Peak is 01:00-04:00 and 06:00-10:00 UTC Monday to Friday, everything else is off-peak. Weekends and Chinese public holidays are off-peak all day, which needs a day-of-week condition, so on those days the peak prices here are an upper bound. See https://platform.minimax.io/docs/pricing/overview and https://github.com/pydantic/genai-prices/issues/582.',
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.003,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_time: '01:00:00Z',
+              end_time: '04:00:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.3,
+              cache_read_mtok: 0.006,
+              output_mtok: 1.2,
+            },
+          },
+          {
+            constraint: {
+              start_time: '06:00:00Z',
+              end_time: '10:00:00Z',
+              type: 'time_of_date',
+            },
+            prices: {
+              input_mtok: 0.3,
+              cache_read_mtok: 0.006,
+              output_mtok: 1.2,
+            },
+          },
+        ],
+      },
+      {
         id: 'M2-her',
         name: 'MiniMax M2-her',
         description:
@@ -29315,11 +29584,26 @@ export const data: Provider[] = [
           equals: 'tencent/hy4',
         },
         context_window: 1000000,
-        prices: {
-          input_mtok: 0.417,
-          cache_read_mtok: 0.021,
-          output_mtok: 1.2505,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.417,
+              cache_read_mtok: 0.021,
+              output_mtok: 1.2505,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-30',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.834,
+              cache_read_mtok: 0.042,
+              output_mtok: 2.501,
+            },
+          },
+        ],
       },
       {
         id: 'tencent/hy4-flash',
@@ -65112,6 +65396,54 @@ export const data: Provider[] = [
               {
                 start: 199999,
                 price: 12,
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: 'grok-5-beta',
+        name: 'Grok 5 Beta',
+        description:
+          "SpaceX's frontier model for coding, agentic tasks, and knowledge work. Supports text and image inputs with text outputs, function calling, structured outputs, and configurable reasoning, over a 576k-token context window.",
+        match: {
+          or: [
+            {
+              equals: 'grok-5-beta',
+            },
+            {
+              equals: 'x-ai/grok-5-beta',
+            },
+          ],
+        },
+        context_window: 576000,
+        price_comments:
+          'Promotional rates: xAI charges 50% off the list price during the beta and publishes no end date. The list price is $2 input, $0.20 cached input and $6 output per 1M tokens, doubled for long context. API access is limited to selected enterprise teams. Prompts at or above 256k tokens are billed at the higher rate for every token in the request, while a tier here fires on `tokens > start`, so the start is 255999. Refs: https://docs.x.ai/developers/pricing, https://docs.x.ai/developers/models/grok-5-beta',
+        prices: {
+          input_mtok: {
+            base: 1,
+            tiers: [
+              {
+                start: 255999,
+                price: 2,
+              },
+            ],
+          },
+          cache_read_mtok: {
+            base: 0.1,
+            tiers: [
+              {
+                start: 255999,
+                price: 0.2,
+              },
+            ],
+          },
+          output_mtok: {
+            base: 3,
+            tiers: [
+              {
+                start: 255999,
+                price: 6,
               },
             ],
           },

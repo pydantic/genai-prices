@@ -11,7 +11,9 @@ from prices.update import ProviderYaml, skipping_unreadable_row
 from prices.utils import package_dir
 
 MODELS_URL = 'https://api.novita.ai/v3/openai/models'
-MIN_MODEL_COUNT = 40
+# About half the catalog, which fell to 34 models when Novita retired 16 on 2026-12-31:
+# https://novita.ai/docs/changelog/16-12-26 and https://novita.ai/docs/changelog/08-12-26
+MIN_MODEL_COUNT = 20
 PRICE_KEYS = {'prompt': 'input_mtok', 'input_cache_read': 'cache_read_mtok', 'completion': 'output_mtok'}
 
 

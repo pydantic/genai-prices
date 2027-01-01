@@ -43,14 +43,14 @@ The following providers are currently supported:
 - [Cerebras](prices/providers/cerebras.yml) - 9 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
-- [Cursor](prices/providers/cursor.yml) - 10 models
-- [Databricks](prices/providers/databricks.yml) - 23 models
+- [Cursor](prices/providers/cursor.yml) - 9 models
+- [Databricks](prices/providers/databricks.yml) - 26 models
 - [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 70 models
+- [Fireworks](prices/providers/fireworks.yml) - 72 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 56 models
-- [Google](prices/providers/google.yml) - 103 models
+- [Google](prices/providers/google.yml) - 108 models
 - [Groq](prices/providers/groq.yml) - 38 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 4 models
 - [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 18 models
@@ -64,7 +64,7 @@ The following providers are currently supported:
 - [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 11 models
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 45 models
 - [Meta](prices/providers/meta.yml) - 8 models
-- [MiniMax](prices/providers/minimax.yml) - 12 models
+- [MiniMax](prices/providers/minimax.yml) - 13 models
 - [Mistral](prices/providers/mistral.yml) - 58 models
 - [Modal](prices/providers/modal.yml) - 21 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
@@ -78,7 +78,7 @@ The following providers are currently supported:
 - [Together AI](prices/providers/together.yml) - 105 models
 - [TypeSafe](prices/providers/typesafe.yml) - 3 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
-- [X AI](prices/providers/x_ai.yml) - 22 models
+- [X AI](prices/providers/x_ai.yml) - 23 models
 - [Z.AI](prices/providers/zai.yml) - 19 models
 - [Zhipu AI](prices/providers/zhipuai.yml) - 16 models
 

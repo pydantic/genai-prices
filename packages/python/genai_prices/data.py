@@ -5295,13 +5295,14 @@ providers: list[Provider] = [
                 id='grok-5-beta',
                 match=ClauseEquals(equals='grok-5-beta'),
                 name='Grok 5 Beta',
-                prices=ModelPrice(input_mtok=Decimal('1'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('3')),
-            ),
-            ModelInfo(
-                id='grok-5-beta-576k',
-                match=ClauseEquals(equals='grok-5-beta-576k'),
-                name='Grok 5 Beta 576k',
-                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('6')),
+                description="SpaceXSI's frontier model for coding and knowledge work, limited to accounts with beta access.",
+                context_window=576000,
+                price_comments='Promotional rates, which include a 50% discount during the beta period; no end date is published. Standard rates apply through 256k input tokens; longer requests use the 576k rates for all tokens. https://docs.grok.com/build/agents-window/models/grok-5-beta',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=256000, price=Decimal('2'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=256000, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('3'), tiers=[Tier(start=256000, price=Decimal('6'))]),
+                ),
             ),
         ],
     ),
@@ -5404,6 +5405,19 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='databricks-deepseek-v4-1-flash-1214-fast',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-deepseek-v4-1-flash-1214-fast'),
+                        ClauseEquals(equals='system.ai.deepseek-v4-1-flash-1214-fast'),
+                    ]
+                ),
+                name='DeepSeek V4.1 Flash 1214 Fast',
+                context_window=1048576,
+                price_comments='7.143 input, 28.571 output and 0.143 cache-read DBU per 1M tokens. Served in AWS us-east-1 only.',
+                prices=ModelPrice(input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('2')),
+            ),
+            ModelInfo(
                 id='databricks-deepseek-v4-flash-0731',
                 match=ClauseOr(
                     or_=[
@@ -5479,6 +5493,18 @@ providers: list[Provider] = [
                 price_comments='2.143 input, 7.143 output and 0.429 cache-read DBU per 1M tokens.',
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.5')
+                ),
+            ),
+            ModelInfo(
+                id='databricks-glm-5-4',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='databricks-glm-5-4'), ClauseEquals(equals='system.ai.glm-5-4')]
+                ),
+                name='GLM 5.4',
+                context_window=1048576,
+                price_comments='20 input, 62.857 output and 3.714 cache-read DBU per 1M tokens.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.4'), cache_read_mtok=Decimal('0.26'), output_mtok=Decimal('4.4')
                 ),
             ),
             ModelInfo(
@@ -5561,6 +5587,19 @@ providers: list[Provider] = [
                 context_window=1048576,
                 price_comments='28.571 input, 142.857 output and 2.857 cache-read DBU per 1M tokens.',
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('10')),
+            ),
+            ModelInfo(
+                id='databricks-kimi-k3-1-pro-fast',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='databricks-kimi-k3-1-pro-fast'),
+                        ClauseEquals(equals='system.ai.kimi-k3-1-pro-fast'),
+                    ]
+                ),
+                name='Kimi K3.1 Pro Fast',
+                context_window=1048576,
+                price_comments='57.143 input, 285.714 output and 5.714 cache-read DBU per 1M tokens.',
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.4'), output_mtok=Decimal('20')),
             ),
             ModelInfo(
                 id='databricks-llama-4-maverick',
@@ -6667,6 +6706,15 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='deepseek-v4p1-flash-1214-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex'),
+                name='DeepSeek V4.1 Flash 1214 Flex',
+                price_comments='Flex has its own rates for this model rather than half of Standard, and cached input is free: https://docs.fireworks.ai/serverless/serverless-modes#flex',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0'), output_mtok=Decimal('0.6')
+                ),
+            ),
+            ModelInfo(
                 id='deepseek-v4p1-flash-1214-ultrafast',
                 match=ClauseEquals(equals='accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast'),
                 name='DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)',
@@ -7017,6 +7065,24 @@ providers: list[Provider] = [
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
                 ),
+            ),
+            ModelInfo(
+                id='kimi-k3p2-flash-flex',
+                match=ClauseEquals(equals='accounts/fireworks/routers/kimi-k3p2-flash-flex'),
+                name='Kimi K3.2 Flash Flex',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0'), output_mtok=Decimal('0.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2027, 2, 1)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='llama-v3p1-8b-instruct',
@@ -8897,7 +8963,7 @@ providers: list[Provider] = [
                 name='Gemini 2.5 Flash Image',
                 description="Google's specialized image generation model optimized for fast, high-quality image generation. Outputs images at 1024x1024 resolution, with each image consuming 1290 output tokens.",
                 context_window=1000000,
-                price_comments='Deprecated. Gemini API pricing page announces "Gemini 2.5 Flash Image / Nano Banana (DEPRECATED — shut down Oct 2, 2026); migrate to Gemini 3.1 Flash Image or 3.1 Flash Lite Image." (https://ai.google.dev/gemini-api/docs/pricing). Image output is priced at $30 per 1M tokens, with each 1024x1024 image = 1290 tokens = $0.039/image. Cache pricing is not available for this model. Text output uses the Gemini 2.5 Flash $2.50 rate and is the aggregate remainder when modality details omit text.',
+                price_comments='Deprecated. The Gemini API pricing page (https://ai.google.dev/gemini-api/docs/pricing) says it will be shut down on 2027-03-15 and to migrate to Gemini 3.1 Flash Lite Image. Image output is priced at $30 per 1M tokens, with each 1024x1024 image = 1290 tokens = $0.039/image. Cache pricing is not available for this model. Text output uses the Gemini 2.5 Flash $2.50 rate and is the aggregate remainder when modality details omit text.',
                 deprecated=True,
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), output_mtok=Decimal('2.5'), output_image_mtok=Decimal('30')
@@ -9876,6 +9942,15 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
+                id='gemini-4-live-translate',
+                match=ClauseEquals(equals='gemini-4-live-translate'),
+                name='Gemini 4 Live Translate',
+                description="Google's real-time speech-to-speech translation model for more than 70 languages.",
+                context_window=16384,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-4-live-translate. Input and output are audio. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('3.5'), output_mtok=Decimal('21')),
+            ),
+            ModelInfo(
                 id='gemini-4-neon',
                 match=ClauseOr(
                     or_=[
@@ -10039,6 +10114,27 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
+                id='gemini-live-1',
+                match=ClauseEquals(equals='gemini-live-1'),
+                name='Gemini Live 1',
+                description="Google's production Live API model for real-time audio and video conversations, with configurable reasoning.",
+                context_window=131072,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-live-1. Thinking tokens are included in the output price. Implicit caching only, at a 95% discount per modality. Audio and image/video are also offered per minute, which has no unit here; the per-token prices are shown.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'),
+                    cache_read_mtok=Decimal('0.0375'),
+                    output_mtok=Decimal('4.5'),
+                    input_audio_mtok=Decimal('3'),
+                    cache_audio_read_mtok=Decimal('0.15'),
+                    output_audio_mtok=Decimal('12'),
+                    input_image_mtok=Decimal('1'),
+                    input_video_mtok=Decimal('1'),
+                    cache_image_read_mtok=Decimal('0.05'),
+                    cache_video_read_mtok=Decimal('0.05'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+            ),
+            ModelInfo(
                 id='gemini-live-2.5-flash',
                 match=ClauseOr(
                     or_=[
@@ -10078,6 +10174,27 @@ providers: list[Provider] = [
                             input_mtok=Decimal('0.75'), output_mtok=Decimal('3.75'), output_image_mtok=Decimal('15')
                         ),
                         constraint=StartDateConstraint(start_date=datetime.date(2026, 10, 15)),
+                    )
+                ],
+            ),
+            ModelInfo(
+                id='gemini-nano-banana-3',
+                match=ClauseEquals(equals='gemini-nano-banana-3'),
+                name='Gemini Nano Banana 3',
+                description="Google's image generation and editing model with native alpha transparency and output up to 8K, with text and thinking output priced separately from image output.",
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-nano-banana-3. Image output is $30 per 1M tokens; text and thinking output is $7.50 per 1M tokens and is the aggregate remainder when modality details omit text. Batch halves input, text output and image output, and launched with the model, so the variant carries no start date. Google Web and Image Search grounding is $14 per 1,000 billable search queries; callers supply the count after account-wide free allowances.',
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'),
+                    output_mtok=Decimal('7.5'),
+                    output_image_mtok=Decimal('30'),
+                    web_searches_kcount=Decimal('14'),
+                ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.75'), output_mtok=Decimal('3.75'), output_image_mtok=Decimal('15')
+                        ),
                     )
                 ],
             ),
@@ -10174,6 +10291,24 @@ providers: list[Provider] = [
                         ),
                     ),
                 ],
+            ),
+            ModelInfo(
+                id='gemini-transcribe-1',
+                match=ClauseEquals(equals='gemini-transcribe-1'),
+                name='Gemini Transcribe 1',
+                description="Google's speech-to-text model for pre-recorded audio up to 8 hours, with word timestamps and speaker diarization.",
+                context_window=1048576,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-transcribe-1. Input is audio and output is text. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('1.25'), output_mtok=Decimal('7.5')),
+            ),
+            ModelInfo(
+                id='gemini-transcribe-live-1',
+                match=ClauseEquals(equals='gemini-transcribe-live-1'),
+                name='Gemini Transcribe Live 1',
+                description="Google's real-time streaming speech-to-text model on the Live API.",
+                context_window=32768,
+                price_comments='See https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1. Input is audio and output is text. Google also quotes per-minute prices, which have no unit here; the per-token prices are shown.',
+                prices=ModelPrice(input_mtok=Decimal('2.5'), output_mtok=Decimal('15')),
             ),
             ModelInfo(
                 id='gemma-2-27b-it',
@@ -14674,6 +14809,39 @@ providers: list[Provider] = [
         ],
         models=[
             ModelInfo(
+                id='DeepSeek-Flash',
+                match=ClauseOr(or_=[ClauseEquals(equals='DeepSeek-Flash'), ClauseEquals(equals='deepseek-flash')]),
+                name='DeepSeek V4.1 Flash',
+                description='DeepSeek V4.1 Flash (1214), a third-party model with 1M context, text and image input, and toggleable thinking.',
+                context_window=1000000,
+                price_comments='Peak is 01:00-04:00 and 06:00-10:00 UTC Monday to Friday, everything else is off-peak. Weekends and Chinese public holidays are off-peak all day, which needs a day-of-week condition, so on those days the peak prices here are an upper bound. See https://platform.minimax.io/docs/pricing/overview and https://github.com/pydantic/genai-prices/issues/582.',
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.003'), output_mtok=Decimal('0.6')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=TimeOfDateConstraint(
+                            start_time=datetime.time(1, 0, tzinfo=datetime.UTC),
+                            end_time=datetime.time(4, 0, tzinfo=datetime.UTC),
+                        ),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                        ),
+                    ),
+                    ConditionalPrice(
+                        constraint=TimeOfDateConstraint(
+                            start_time=datetime.time(6, 0, tzinfo=datetime.UTC),
+                            end_time=datetime.time(10, 0, tzinfo=datetime.UTC),
+                        ),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.006'), output_mtok=Decimal('1.2')
+                        ),
+                    ),
+                ],
+            ),
+            ModelInfo(
                 id='M2-her',
                 match=ClauseOr(or_=[ClauseEquals(equals='M2-her'), ClauseEquals(equals='m2-her')]),
                 name='MiniMax M2-her',
@@ -16948,9 +17116,19 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='tencent/hy4'),
                 name='Hy4',
                 context_window=1000000,
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
-                ),
+                prices=[
+                    ConditionalPrice(
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.417'), cache_read_mtok=Decimal('0.021'), output_mtok=Decimal('1.2505')
+                        )
+                    ),
+                    ConditionalPrice(
+                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 30)),
+                        prices=ModelPrice(
+                            input_mtok=Decimal('0.834'), cache_read_mtok=Decimal('0.042'), output_mtok=Decimal('2.501')
+                        ),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='tencent/hy4-flash',
@@ -36633,6 +36811,19 @@ providers: list[Provider] = [
                     input_mtok=TieredPrices(base=Decimal('2'), tiers=[Tier(start=199999, price=Decimal('4'))]),
                     cache_read_mtok=TieredPrices(base=Decimal('0.5'), tiers=[Tier(start=199999, price=Decimal('1'))]),
                     output_mtok=TieredPrices(base=Decimal('6'), tiers=[Tier(start=199999, price=Decimal('12'))]),
+                ),
+            ),
+            ModelInfo(
+                id='grok-5-beta',
+                match=ClauseOr(or_=[ClauseEquals(equals='grok-5-beta'), ClauseEquals(equals='x-ai/grok-5-beta')]),
+                name='Grok 5 Beta',
+                description="SpaceX's frontier model for coding, agentic tasks, and knowledge work. Supports text and image inputs with text outputs, function calling, structured outputs, and configurable reasoning, over a 576k-token context window.",
+                context_window=576000,
+                price_comments='Promotional rates: xAI charges 50% off the list price during the beta and publishes no end date. The list price is $2 input, $0.20 cached input and $6 output per 1M tokens, doubled for long context. API access is limited to selected enterprise teams. Prompts at or above 256k tokens are billed at the higher rate for every token in the request, while a tier here fires on `tokens > start`, so the start is 255999. Refs: https://docs.x.ai/developers/pricing, https://docs.x.ai/developers/models/grok-5-beta',
+                prices=ModelPrice(
+                    input_mtok=TieredPrices(base=Decimal('1'), tiers=[Tier(start=255999, price=Decimal('2'))]),
+                    cache_read_mtok=TieredPrices(base=Decimal('0.1'), tiers=[Tier(start=255999, price=Decimal('0.2'))]),
+                    output_mtok=TieredPrices(base=Decimal('3'), tiers=[Tier(start=255999, price=Decimal('6'))]),
                 ),
             ),
             ModelInfo(
