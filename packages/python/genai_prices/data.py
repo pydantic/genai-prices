@@ -35700,17 +35700,7 @@ providers: list[Provider] = [
                 match=ClauseEquals(equals='deepseek-ai/DeepSeek-V4.1-Flash-1214-spot'),
                 name='DeepSeek V4.1 Flash 1214 Spot',
                 context_window=1048576,
-                prices=[
-                    ConditionalPrice(
-                        constraint=None, prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24'))
-                    ),
-                    ConditionalPrice(
-                        constraint=StartDateConstraint(start_date=datetime.date(2026, 12, 30)),
-                        prices=ModelPrice(
-                            input_mtok=Decimal('0.075'), cache_read_mtok=Decimal('0.0015'), output_mtok=Decimal('0.3')
-                        ),
-                    ),
-                ],
+                prices=ModelPrice(input_mtok=Decimal('0.06'), output_mtok=Decimal('0.24')),
             ),
             ModelInfo(
                 id='deepseek-ai/deepseek-coder-33b-instruct',
