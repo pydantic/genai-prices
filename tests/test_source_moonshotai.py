@@ -66,6 +66,14 @@ def test_moonshot_maps_columns_by_title_and_reads_each_sections_context_window()
     assert models[1].prices_checked == date.today()
 
 
+def test_moonshot_reads_rows_before_another_table_property() -> None:
+    first = section('1,048,576', K3_COLUMNS, K3_ROW).replace(']]}', ']],striped:true}')
+    second = section('262,144', K2_REORDERED_COLUMNS, K2_REORDERED_ROW)
+    models = source_moonshotai.parse_pricing_page(first + second)
+
+    assert [(model.id, model.context_window) for model in models] == [('kimi-k3', 1048576), ('kimi-k2.6', 262144)]
+
+
 @pytest.mark.parametrize(
     ('page', 'error'),
     [
