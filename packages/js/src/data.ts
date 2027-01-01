@@ -10931,11 +10931,26 @@ export const data: Provider[] = [
         match: {
           equals: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
         },
-        prices: {
-          input_mtok: 0.15,
-          cache_read_mtok: 0.01,
-          output_mtok: 0.6,
-        },
+        prices: [
+          {
+            prices: {
+              input_mtok: 0.15,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.6,
+            },
+          },
+          {
+            constraint: {
+              start_date: '2026-12-31',
+              type: 'start_date',
+            },
+            prices: {
+              input_mtok: 0.1,
+              cache_read_mtok: 0.01,
+              output_mtok: 0.45,
+            },
+          },
+        ],
       },
       {
         id: 'google/gemma-4-31B-it',
@@ -12032,6 +12047,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3p1-pro-flex',
+        name: 'Kimi K3.1 Pro Flex',
+        match: {
+          equals: 'accounts/fireworks/routers/kimi-k3p1-pro-flex',
+        },
+        prices: {
+          input_mtok: 1,
+          cache_read_mtok: 0.1,
+          output_mtok: 5,
+        },
+      },
+      {
         id: 'kimi-k3p1-pro-ultrafast',
         name: 'Kimi K3.1 Pro Ultra-fast (Preview)',
         match: {
@@ -12053,6 +12080,18 @@ export const data: Provider[] = [
           input_mtok: 2.5,
           cache_read_mtok: 0.25,
           output_mtok: 12.5,
+        },
+      },
+      {
+        id: 'kimi-k3p2-flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'accounts/fireworks/models/kimi-k3p2-flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
         },
       },
       {
@@ -12189,6 +12228,18 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'muse-spark-open-ultrafast',
+        name: 'Muse Spark Open Ultra-fast (Preview)',
+        match: {
+          equals: 'accounts/fireworks/routers/muse-spark-open-ultrafast',
+        },
+        prices: {
+          input_mtok: 3.125,
+          cache_read_mtok: 0.375,
+          output_mtok: 10.625,
+        },
+      },
+      {
         id: 'nemotron-3-ultra-nvfp4',
         name: 'NVIDIA Nemotron 3 Ultra NVFP4',
         description:
@@ -12201,6 +12252,18 @@ export const data: Provider[] = [
           input_mtok: 0.6,
           cache_read_mtok: 0.12,
           output_mtok: 2.4,
+        },
+      },
+      {
+        id: 'nemotron-3p5-super-vl',
+        name: 'NVIDIA Nemotron 3.5 Super VL',
+        match: {
+          equals: 'accounts/fireworks/models/nemotron-3p5-super-vl',
+        },
+        prices: {
+          input_mtok: 0.2,
+          cache_read_mtok: 0.04,
+          output_mtok: 0.5,
         },
       },
       {
@@ -27719,6 +27782,18 @@ export const data: Provider[] = [
           input_mtok: 2,
           cache_read_mtok: 0.2,
           output_mtok: 10,
+        },
+      },
+      {
+        id: 'moonshotai/Kimi-K3.2-Flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'moonshotai/Kimi-K3.2-Flash',
+        },
+        prices: {
+          input_mtok: 0.3,
+          cache_read_mtok: 0.006,
+          output_mtok: 1.2,
         },
       },
       {
@@ -62192,6 +62267,19 @@ export const data: Provider[] = [
         },
       },
       {
+        id: 'kimi-k3.2-flash',
+        name: 'Kimi K3.2 Flash',
+        match: {
+          equals: 'kimi-k3.2-flash',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.33,
+          cache_read_mtok: 0.0066,
+          output_mtok: 1.32,
+        },
+      },
+      {
         id: 'mimo-v2.5',
         name: 'MiMo-V2.5',
         match: {
@@ -62336,6 +62424,19 @@ export const data: Provider[] = [
           input_mtok: 0.1,
           cache_read_mtok: 0.004,
           output_mtok: 0.5,
+        },
+      },
+      {
+        id: 'muse-ember-1.1',
+        name: 'Muse Ember 1.1',
+        match: {
+          equals: 'muse-ember-1.1',
+        },
+        context_window: 1048576,
+        prices: {
+          input_mtok: 0.077,
+          cache_read_mtok: 0.0022,
+          output_mtok: 0.385,
         },
       },
       {
