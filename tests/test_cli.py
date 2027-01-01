@@ -111,6 +111,27 @@ def test_parse_cli_none(monkeypatch: pytest.MonkeyPatch):
     assert cli.version is True
 
 
+def test_calc_ignores_environment_variables_named_like_flags(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv('i', '1000000')
+    monkeypatch.setenv('u', '1')
+
+    calc = _parse_cli(['calc', '--timestamp', PRICES_AS_OF.isoformat(), '-o', '150', 'gpt-4o']).calc
+
+    assert calc is not None
+    assert calc.input_tokens is None
+    assert calc.output_tokens == 150
+    assert calc.update_prices is False
+
+
+def test_list_ignores_provider_environment_variable(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv('provider', 'openai')
+
+    listing = _parse_cli(['list']).list
+
+    assert listing is not None
+    assert listing.provider is None
+
+
 def test_cli_import_exits_for_missing_optional_dependency():
     package_path = Path(__file__).parents[1] / 'packages' / 'python'
     script_path = Path(__file__).with_name('cli_missing_dependency_import.py')

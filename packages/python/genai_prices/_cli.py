@@ -8,7 +8,7 @@ from collections.abc import Iterable, Sequence
 from datetime import datetime
 from typing import Any, cast
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, BaseModel, Field
 from pydantic.fields import FieldInfo
 
 from . import Usage, __version__, calc_price, update_prices
@@ -111,20 +111,6 @@ def _build_root_parser() -> argparse.ArgumentParser:
     )
 
 
-class _CLIBase(
-    BaseSettings,
-    cli_enforce_required=True,
-    cli_hide_none_type=True,
-    cli_exit_on_error=True,
-    case_sensitive=True,
-):
-    model_config = SettingsConfigDict(
-        extra='forbid',
-        cli_parse_args=False,
-        cli_implicit_flags=True,
-    )
-
-
 class _ToggleCliSettingsSource(CliSettingsSource[Any]):
     # Workaround for toggle-only boolean flags; upstream support merged in
     # https://github.com/pydantic/pydantic-settings/pull/717 but not in a tagged release yet.
@@ -137,7 +123,8 @@ class _ToggleCliSettingsSource(CliSettingsSource[Any]):
                 kwargs['action'] = 'store_false' if model_default is True else 'store_true'
 
 
-class CalcCLI(_CLIBase):
+# Nested BaseSettings would read environment variables such as "i" and "u" as flags.
+class CalcCLI(BaseModel, extra='forbid'):
     """calculate prices"""
 
     model: CliPositionalArg[list[str]] = Field(
@@ -207,7 +194,7 @@ class CalcCLI(_CLIBase):
     )
 
 
-class ListCLI(_CLIBase):
+class ListCLI(BaseModel, extra='forbid'):
     """list providers and models"""
 
     provider: CliPositionalArg[str | None] = Field(
@@ -216,7 +203,19 @@ class ListCLI(_CLIBase):
     )
 
 
-class CLIRoot(_CLIBase):
+class CLIRoot(
+    BaseSettings,
+    cli_enforce_required=True,
+    cli_hide_none_type=True,
+    cli_exit_on_error=True,
+    case_sensitive=True,
+):
+    model_config = SettingsConfigDict(
+        extra='forbid',
+        cli_parse_args=False,
+        cli_implicit_flags=True,
+    )
+
     calc: CliSubCommand[CalcCLI] = Field(
         description='Calculate prices.',
     )
