@@ -37,14 +37,15 @@ def compute_leaf_values(
             raise ValueError(_negative_leaf_error_message(unit, priced_units, usage, leaf_value))
 
         leaf_values[unit.usage_key] = leaf_value
-        operands = tuple(
-            _usage_value(usage, descendant.usage_key)
-            for descendant in priced_units
-            if is_descendant_or_self(unit, descendant)
-        )
-        result[unit.usage_key] = (
-            decimal_usage_result(leaf_value, operands) if isinstance(leaf_value, Decimal) else leaf_value
-        )
+        if isinstance(leaf_value, Decimal):
+            operands = tuple(
+                _usage_value(usage, descendant.usage_key)
+                for descendant in priced_units
+                if is_descendant_or_self(unit, descendant)
+            )
+            result[unit.usage_key] = decimal_usage_result(leaf_value, operands)
+        else:
+            result[unit.usage_key] = leaf_value
 
     return result
 
