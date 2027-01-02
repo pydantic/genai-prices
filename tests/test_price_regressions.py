@@ -1382,6 +1382,19 @@ def test_kimi_k3_batch_prices(model_ref: str, processing: str | None, expected_p
     assert price.total_price == Decimal(expected_price)
 
 
+def test_kimi_k3_batch_before_variant_start() -> None:
+    """Batch requests before the batch page's 2026-11-12 update are priced at standard rates."""
+    price = calc_price(
+        Usage(input_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='kimi-k3',
+        provider_id='moonshotai',
+        genai_request_timestamp=datetime(2026, 11, 11, tzinfo=UTC),
+        price_context={'processing': 'batch'},
+    )
+
+    assert price.total_price == Decimal('18')
+
+
 @pytest.mark.parametrize(
     ('model', 'input_rate', 'output_rate', 'cache_rate'),
     [
