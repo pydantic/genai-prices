@@ -48,7 +48,7 @@ The following providers are currently supported:
 - [Deepseek](prices/providers/deepseek.yml) - 10 models
 - [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 68 models
+- [Fireworks](prices/providers/fireworks.yml) - 72 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 56 models
 - [Google](prices/providers/google.yml) - 108 models
 - [Groq](prices/providers/groq.yml) - 38 models
@@ -66,7 +66,7 @@ The following providers are currently supported:
 - [Meta](prices/providers/meta.yml) - 8 models
 - [MiniMax](prices/providers/minimax.yml) - 13 models
 - [Mistral](prices/providers/mistral.yml) - 58 models
-- [Modal](prices/providers/modal.yml) - 20 models
+- [Modal](prices/providers/modal.yml) - 21 models
 - [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
 - [Novita](prices/providers/novita.yml) - 120 models
 - [OpenAI](prices/providers/openai.yml) - 128 models
@@ -74,7 +74,7 @@ The following providers are currently supported:
 - [OpenRouter](prices/providers/openrouter.yml) - 1074 models
 - [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
 - [Perplexity](prices/providers/perplexity.yml) - 29 models
-- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 97 models
+- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 99 models
 - [Together AI](prices/providers/together.yml) - 105 models
 - [TypeSafe](prices/providers/typesafe.yml) - 3 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
