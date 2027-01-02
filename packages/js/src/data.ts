@@ -28017,7 +28017,7 @@ export const data: Provider[] = [
         },
         context_window: 1048576,
         price_comments:
-          'Ref: https://platform.kimi.ai/docs/pricing/chat-k3.md. Re-verified on 2026-10-15: input, cached input and output rates are unchanged; the page now also publishes 5-minute cache writes at $3 / 1M tokens and 1-hour cache writes at $6 / 1M tokens, both added on 2026-10-15.',
+          "Ref: https://platform.kimi.ai/docs/pricing/chat-k3.md. Re-verified on 2026-10-15: input, cached input and output rates are unchanged; the page now also publishes 5-minute cache writes at $3 / 1M tokens and 1-hour cache writes at $6 / 1M tokens, both added on 2026-10-15. Batch API rates (checked 2027-01-02) are 60% of standard, cache writes and hits included: https://platform.kimi.ai/docs/pricing/batch.md. The batch variant starts at that page's last update (2026-11-12); earlier batch history is not modelled.",
         prices: {
           input_mtok: 3,
           cache_write_mtok: 3,
@@ -28025,6 +28025,24 @@ export const data: Provider[] = [
           output_mtok: 15,
           cache_write_1h_mtok: 6,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1.8,
+              cache_write_mtok: 1.8,
+              cache_read_mtok: 0.18,
+              output_mtok: 9,
+              cache_write_1h_mtok: 3.6,
+            },
+            constraint: {
+              start_date: '2026-11-12',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'kimi-k3.1-pro',
@@ -28032,6 +28050,8 @@ export const data: Provider[] = [
           equals: 'kimi-k3.1-pro',
         },
         context_window: 1048576,
+        price_comments:
+          "Batch API rates (checked 2027-01-02) are 60% of standard, cache writes and hits included: https://platform.kimi.ai/docs/pricing/batch.md. The batch variant starts at that page's last update (2026-11-12); earlier batch history is not modelled.",
         prices: {
           input_mtok: 2,
           cache_write_mtok: 2,
@@ -28039,6 +28059,24 @@ export const data: Provider[] = [
           output_mtok: 10,
           cache_write_1h_mtok: 4,
         },
+        price_variants: [
+          {
+            when: {
+              processing: 'batch',
+            },
+            prices: {
+              input_mtok: 1.2,
+              cache_write_mtok: 1.2,
+              cache_read_mtok: 0.12,
+              output_mtok: 6,
+              cache_write_1h_mtok: 2.4,
+            },
+            constraint: {
+              start_date: '2026-11-12',
+              type: 'start_date',
+            },
+          },
+        ],
       },
       {
         id: 'kimi-k3.1-pro-highspeed',

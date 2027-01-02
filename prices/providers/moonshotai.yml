@@ -213,12 +213,24 @@ models:
       cached input and output rates are unchanged; the page now also publishes 5-minute cache
       writes at $3 / 1M tokens and 1-hour cache writes at $6 / 1M tokens, both added on
       2026-10-15.
+      Batch API rates (checked 2027-01-02) are 60% of standard, cache writes and hits included:
+      https://platform.kimi.ai/docs/pricing/batch.md. The batch variant starts at that page's
+      last update (2026-11-12); earlier batch history is not modelled.
     prices:
       input_mtok: 3.00
       cache_read_mtok: 0.30
       cache_write_mtok: 3.00
       cache_write_1h_mtok: 6.00
       output_mtok: 15.00
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-11-12 }
+        prices:
+          input_mtok: 1.80
+          cache_read_mtok: 0.18
+          cache_write_mtok: 1.80
+          cache_write_1h_mtok: 3.60
+          output_mtok: 9.00
 
   - id: kimi-k3.1-pro
     match:
@@ -230,6 +242,19 @@ models:
       cache_read_mtok: 0.2
       output_mtok: 10
       cache_write_1h_mtok: 4
+    price_variants:
+      - when: { processing: batch }
+        constraint: { start_date: 2026-11-12 }
+        prices:
+          input_mtok: 1.2
+          cache_write_mtok: 1.2
+          cache_read_mtok: 0.12
+          output_mtok: 6
+          cache_write_1h_mtok: 2.4
+    price_comments: >-
+      Batch API rates (checked 2027-01-02) are 60% of standard, cache writes and hits included:
+      https://platform.kimi.ai/docs/pricing/batch.md. The batch variant starts at that page's
+      last update (2026-11-12); earlier batch history is not modelled.
     prices_checked: 2026-12-24
 
   - id: kimi-k3.1-pro-highspeed
