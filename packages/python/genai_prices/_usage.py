@@ -51,7 +51,7 @@ def sum_usage_values(values: Iterable[UsageValue]) -> UsageValue:
     with localcontext(_usage_context(decimal_values)):
         total = sum(decimal_values, start=Decimal(0))
 
-    return _decimal_result(total, values)
+    return decimal_usage_result(total, values)
 
 
 def subtract_usage_values(minuend: UsageValue, subtrahends: Iterable[UsageValue]) -> UsageValue:
@@ -63,7 +63,7 @@ def subtract_usage_values(minuend: UsageValue, subtrahends: Iterable[UsageValue]
     with localcontext(_usage_context(decimal_values)):
         result = decimal_values[0] - sum(decimal_values[1:], start=Decimal(0))
 
-    return _decimal_result(result, (minuend, *subtrahends))
+    return decimal_usage_result(result, (minuend, *subtrahends))
 
 
 def _usage_context(values: tuple[Decimal, ...]) -> Context:
@@ -80,7 +80,7 @@ def _decimal_result_as_float(value: Decimal) -> float:
     return result
 
 
-def _decimal_result(value: Decimal, operands: tuple[UsageValue, ...]) -> UsageValue:
+def decimal_usage_result(value: Decimal, operands: tuple[UsageValue, ...]) -> UsageValue:
     if any(isinstance(operand, Decimal) for operand in operands):
         return value
     return _decimal_result_as_float(value)

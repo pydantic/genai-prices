@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from decimal import Decimal
 from typing import cast
 
-from genai_prices._usage import UsageValue, subtract_usage_values
+from genai_prices._usage import UsageValue, decimal_usage_result, subtract_usage_values, usage_value_as_decimal
 from genai_prices.units import UnitDef
 
 
@@ -19,6 +20,7 @@ def compute_leaf_values(
         key=lambda unit: (-len(unit.dimensions), unit.usage_key),
     )
     leaf_values: dict[str, UsageValue] = {}
+    result: dict[str, UsageValue] = {}
 
     for unit in priced_units:
         descendant_values = (
@@ -26,14 +28,26 @@ def compute_leaf_values(
             for descendant in priced_units
             if descendant is not unit and is_descendant_or_self(unit, descendant)
         )
-        leaf_value = subtract_usage_values(_usage_value(usage, unit.usage_key), descendant_values)
+        raw_value = _usage_value(usage, unit.usage_key)
+        # Keep fractional remainders exact until all ancestors have been computed.
+        value = usage_value_as_decimal(raw_value) if isinstance(raw_value, float) else raw_value
+        leaf_value = subtract_usage_values(value, descendant_values)
 
         if leaf_value < 0:
             raise ValueError(_negative_leaf_error_message(unit, priced_units, usage, leaf_value))
 
         leaf_values[unit.usage_key] = leaf_value
+        if isinstance(leaf_value, Decimal):
+            operands = tuple(
+                _usage_value(usage, descendant.usage_key)
+                for descendant in priced_units
+                if is_descendant_or_self(unit, descendant)
+            )
+            result[unit.usage_key] = decimal_usage_result(leaf_value, operands)
+        else:
+            result[unit.usage_key] = leaf_value
 
-    return leaf_values
+    return result
 
 
 def _usage_value(usage: object, usage_key: str) -> UsageValue:

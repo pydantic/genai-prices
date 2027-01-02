@@ -266,3 +266,31 @@ def test_compute_leaf_values_reports_overlapping_contradictions_in_usage_terms()
             Usage(input_tokens=100, cache_read_tokens=80, input_audio_tokens=80, cache_audio_read_tokens=0),
             registry.units,
         )
+
+
+@pytest.mark.parametrize('fraction', [2 / 3, 1 / 7, 0.12345678901234567])
+def test_compute_leaf_values_preserves_fully_cached_fractional_input(fraction: float) -> None:
+    registry = UnitRegistry(load_units())
+    leaves = compute_leaf_values(
+        {'input_tokens', 'cache_read_tokens', 'input_audio_tokens', 'cache_audio_read_tokens'},
+        Usage(input_tokens=2, cache_read_tokens=2, input_audio_tokens=fraction, cache_audio_read_tokens=fraction),
+        registry.units,
+    )
+    assert leaves == {
+        'cache_audio_read_tokens': fraction,
+        'cache_read_tokens': 2 - fraction,
+        'input_audio_tokens': 0.0,
+        'input_tokens': 0.0,
+    }
+    assert all(type(value) is float for value in leaves.values())
+
+
+def test_compute_leaf_values_preserves_fractional_cache_write_remainders() -> None:
+    registry = UnitRegistry(load_units())
+    leaves = compute_leaf_values(
+        {'input_tokens', 'cache_read_tokens', 'cache_write_tokens', 'cache_write_1h_tokens'},
+        Usage(input_tokens=12, cache_read_tokens=10, cache_write_tokens=2, cache_write_1h_tokens=2 / 3),
+        registry.units,
+    )
+    assert leaves['input_tokens'] == 0.0
+    assert leaves['cache_write_tokens'] == 2 - 2 / 3

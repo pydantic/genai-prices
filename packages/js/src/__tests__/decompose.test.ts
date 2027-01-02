@@ -251,3 +251,24 @@ function getUnit(usageKey: string): UnitDef {
   if (!unit) throw new Error(`Missing test unit for ${usageKey}`)
   return unit
 }
+
+describe('fully cached fractional input', () => {
+  it('keeps cached audio inside its parent totals', () => {
+    const leaves = computeLeafValues(
+      new Set(['cache_audio_read_tokens', 'cache_read_tokens', 'input_audio_tokens', 'input_tokens']),
+      normalizeUsage({ cache_audio_read_tokens: 2 / 3, cache_read_tokens: 2, input_audio_tokens: 2 / 3, input_tokens: 2 })
+    )
+    expect(leaves.input_tokens).toBe(0)
+    expect(leaves.input_audio_tokens).toBe(0)
+    expect(leaves.cache_read_tokens).toBeCloseTo(4 / 3)
+  })
+
+  it('keeps fractional one-hour writes inside the cache total', () => {
+    const leaves = computeLeafValues(
+      new Set(['cache_read_tokens', 'cache_write_1h_tokens', 'cache_write_tokens', 'input_tokens']),
+      normalizeUsage({ cache_read_tokens: 10, cache_write_1h_tokens: 2 / 3, cache_write_tokens: 2, input_tokens: 12 })
+    )
+    expect(leaves.input_tokens).toBe(0)
+    expect(leaves.cache_write_tokens).toBeCloseTo(4 / 3)
+  })
+})
