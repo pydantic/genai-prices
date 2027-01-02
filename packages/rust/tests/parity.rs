@@ -396,3 +396,38 @@ fn invalid_provider_data() {
         );
     }
 }
+
+#[test]
+fn fully_cached_fractional_input() {
+    let calculator = calculator(
+        r#"[{"id":"testing","name":"Testing","api_pattern":"testing","models":[
+            {"id":"audio","match":{"equals":"audio"},"prices":{"input_mtok":1,"cache_read_mtok":2,"input_audio_mtok":3,"cache_audio_read_mtok":4}},
+            {"id":"writes","match":{"equals":"writes"},"prices":{"input_mtok":1,"cache_read_mtok":2,"cache_write_mtok":3,"cache_write_1h_mtok":4}}
+        ]}]"#,
+    );
+    for (model, usage, want) in [
+        (
+            "audio",
+            usage([
+                (UsageKey::INPUT_TOKENS, 2.0),
+                (UsageKey::CACHE_READ_TOKENS, 2.0),
+                (UsageKey::INPUT_AUDIO_TOKENS, 2.0 / 3.0),
+                (UsageKey::CACHE_AUDIO_READ_TOKENS, 2.0 / 3.0),
+            ]),
+            16.0 / 3.0 / 1e6,
+        ),
+        (
+            "writes",
+            usage([
+                (UsageKey::INPUT_TOKENS, 12.0),
+                (UsageKey::CACHE_READ_TOKENS, 10.0),
+                (UsageKey::CACHE_WRITE_TOKENS, 2.0),
+                (UsageKey::CACHE_WRITE_1H_TOKENS, 2.0 / 3.0),
+            ]),
+            80.0 / 3.0 / 1e6,
+        ),
+    ] {
+        let result = calculator.calculate(&PriceRequest::new(model, &usage).with_provider_id("testing")).unwrap();
+        assert_close(result.total_price, want, 1e-15);
+    }
+}

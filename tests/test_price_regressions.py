@@ -1382,3 +1382,23 @@ def test_quicksilver_long_context_prices(
         input_multiplier if long else 1
     )
     assert price.output_price == Decimal(output_rate) * (output_multiplier if long else 1)
+
+
+def test_model_price_fully_cached_fractional_audio() -> None:
+    price = ModelPrice(
+        input_mtok=Decimal('1'),
+        cache_read_mtok=Decimal('2'),
+        input_audio_mtok=Decimal('3'),
+        cache_audio_read_mtok=Decimal('4'),
+    ).calc_price(Usage(input_tokens=2, cache_read_tokens=2, input_audio_tokens=2 / 3, cache_audio_read_tokens=2 / 3))
+    assert price['total_price'] == pytest.approx(Decimal('0.0000053333333333333333'))
+
+
+def test_model_price_fully_cached_fractional_cache_write() -> None:
+    price = ModelPrice(
+        input_mtok=Decimal('1'),
+        cache_read_mtok=Decimal('2'),
+        cache_write_mtok=Decimal('3'),
+        cache_write_1h_mtok=Decimal('4'),
+    ).calc_price(Usage(input_tokens=12, cache_read_tokens=10, cache_write_tokens=2, cache_write_1h_tokens=2 / 3))
+    assert price['total_price'] == pytest.approx(Decimal('0.0000266666666666666667'))

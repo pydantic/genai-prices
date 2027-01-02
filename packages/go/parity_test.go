@@ -445,3 +445,28 @@ func newTestCalculator(t *testing.T, data string) *genai_prices.Calculator {
 	}
 	return calculator
 }
+
+func TestFullyCachedFractionalInput(t *testing.T) {
+	calculator := newTestCalculator(t, `[{"id":"testing","name":"Testing","api_pattern":"testing","models":[
+		{"id":"audio","match":{"equals":"audio"},"prices":{"input_mtok":1,"cache_read_mtok":2,"input_audio_mtok":3,"cache_audio_read_mtok":4}},
+		{"id":"writes","match":{"equals":"writes"},"prices":{"input_mtok":1,"cache_read_mtok":2,"cache_write_mtok":3,"cache_write_1h_mtok":4}}
+	]}]`)
+	for _, tc := range []struct {
+		model string
+		usage genai_prices.Usage
+		want  float64
+	}{
+		{"audio", genai_prices.Usage{genai_prices.UsageInputTokens: 2, genai_prices.UsageCacheReadTokens: 2, genai_prices.UsageInputAudioTokens: 2.0 / 3, genai_prices.UsageCacheAudioReadTokens: 2.0 / 3}, 16.0 / 3 / 1e6},
+		{"writes", genai_prices.Usage{genai_prices.UsageInputTokens: 12, genai_prices.UsageCacheReadTokens: 10, genai_prices.UsageCacheWriteTokens: 2, genai_prices.UsageCacheWrite1HTokens: 2.0 / 3}, 80.0 / 3 / 1e6},
+	} {
+		t.Run(tc.model, func(t *testing.T) {
+			result, err := calculator.Calculate(genai_prices.PriceRequest{Model: tc.model, ProviderID: "testing", Usage: tc.usage})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(result.TotalPrice-tc.want) > 1e-15 {
+				t.Fatalf("got %g, want %g", result.TotalPrice, tc.want)
+			}
+		})
+	}
+}
