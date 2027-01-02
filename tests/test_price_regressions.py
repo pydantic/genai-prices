@@ -1354,6 +1354,35 @@ def test_openrouter_claude_haiku_latest_moves_to_haiku_5_5(timestamp: datetime, 
 
 
 @pytest.mark.parametrize(
+    ('model_ref', 'processing', 'expected_price'),
+    [
+        ('kimi-k3', None, '40.8'),
+        ('kimi-k3', 'batch', '24.48'),
+        ('kimi-k3.1-pro', None, '27.2'),
+        ('kimi-k3.1-pro', 'batch', '16.32'),
+    ],
+)
+def test_kimi_k3_batch_prices(model_ref: str, processing: str | None, expected_price: str) -> None:
+    """Moonshot's Batch API bills 60% of standard, cache writes and hits included."""
+    # 4M uncached input, 3M 5m writes, 2M 1h writes, 1M reads: a distinct count per rate, so swapped rates fail.
+    price = calc_price(
+        Usage(
+            input_tokens=10_000_000,
+            cache_read_tokens=1_000_000,
+            cache_write_tokens=5_000_000,
+            cache_write_1h_tokens=2_000_000,
+            output_tokens=500_000,
+        ),
+        model_ref=model_ref,
+        provider_id='moonshotai',
+        genai_request_timestamp=PRICES_AS_OF,
+        price_context={'processing': processing} if processing else None,
+    )
+
+    assert price.total_price == Decimal(expected_price)
+
+
+@pytest.mark.parametrize(
     ('model', 'input_rate', 'output_rate', 'cache_rate'),
     [
         ('claude-haiku-5-5', '0.025', '0.125', '0.0025'),

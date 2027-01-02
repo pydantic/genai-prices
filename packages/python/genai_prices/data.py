@@ -16177,7 +16177,7 @@ providers: list[Provider] = [
                 name='Kimi K3',
                 description="Kimi's flagship reasoning model with always-on thinking, native multimodal (image and video) input, tool use, and structured output. 2.8 trillion total parameters MoE.",
                 context_window=1048576,
-                price_comments='Ref: https://platform.kimi.ai/docs/pricing/chat-k3.md. Re-verified on 2026-10-15: input, cached input and output rates are unchanged; the page now also publishes 5-minute cache writes at $3 / 1M tokens and 1-hour cache writes at $6 / 1M tokens, both added on 2026-10-15.',
+                price_comments='Ref: https://platform.kimi.ai/docs/pricing/chat-k3.md. Re-verified on 2026-10-15: input, cached input and output rates are unchanged; the page now also publishes 5-minute cache writes at $3 / 1M tokens and 1-hour cache writes at $6 / 1M tokens, both added on 2026-10-15. Batch API rates are 60% of standard, cache writes and hits included: https://platform.kimi.ai/docs/pricing/batch.md',
                 prices=ModelPrice(
                     input_mtok=Decimal('3'),
                     cache_write_mtok=Decimal('3'),
@@ -16185,11 +16185,24 @@ providers: list[Provider] = [
                     output_mtok=Decimal('15'),
                     cache_write_1h_mtok=Decimal('6'),
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.8'),
+                            cache_write_mtok=Decimal('1.8'),
+                            cache_read_mtok=Decimal('0.18'),
+                            output_mtok=Decimal('9'),
+                            cache_write_1h_mtok=Decimal('3.6'),
+                        ),
+                    )
+                ],
             ),
             ModelInfo(
                 id='kimi-k3.1-pro',
                 match=ClauseEquals(equals='kimi-k3.1-pro'),
                 context_window=1048576,
+                price_comments='Batch API rates are 60% of standard, cache writes and hits included: https://platform.kimi.ai/docs/pricing/batch.md',
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2'),
@@ -16197,6 +16210,18 @@ providers: list[Provider] = [
                     output_mtok=Decimal('10'),
                     cache_write_1h_mtok=Decimal('4'),
                 ),
+                price_variants=[
+                    PriceVariant(
+                        when={'processing': 'batch'},
+                        prices=ModelPrice(
+                            input_mtok=Decimal('1.2'),
+                            cache_write_mtok=Decimal('1.2'),
+                            cache_read_mtok=Decimal('0.12'),
+                            output_mtok=Decimal('6'),
+                            cache_write_1h_mtok=Decimal('2.4'),
+                        ),
+                    )
+                ],
             ),
             ModelInfo(
                 id='kimi-k3.1-pro-highspeed',
