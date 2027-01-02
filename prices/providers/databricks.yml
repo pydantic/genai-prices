@@ -119,6 +119,20 @@ models:
       output_mtok: 1.2
     prices_checked: 2026-12-24
 
+  - id: databricks-deepseek-v4-1-flash-1214-fast
+    name: DeepSeek V4.1 Flash 1214 Fast
+    match:
+      or:
+        - equals: databricks-deepseek-v4-1-flash-1214-fast
+        - equals: system.ai.deepseek-v4-1-flash-1214-fast
+    context_window: 1048576
+    prices_checked: 2026-12-31
+    price_comments: 7.143 input, 28.571 output and 0.143 cache-read DBU per 1M tokens. Served in AWS us-east-1 only.
+    prices:
+      input_mtok: 0.50
+      cache_read_mtok: 0.01
+      output_mtok: 2.00
+
   - id: databricks-deepseek-v4-flash-0731
     name: DeepSeek V4 Flash (0731)
     match:
@@ -200,6 +214,20 @@ models:
       input_mtok: 0.15
       cache_read_mtok: 0.03
       output_mtok: 0.50
+
+  - id: databricks-glm-5-4
+    name: GLM 5.4
+    match:
+      or:
+        - equals: databricks-glm-5-4
+        - equals: system.ai.glm-5-4
+    context_window: 1048576
+    prices_checked: 2026-12-31
+    price_comments: 20 input, 62.857 output and 3.714 cache-read DBU per 1M tokens.
+    prices:
+      input_mtok: 1.40
+      cache_read_mtok: 0.26
+      output_mtok: 4.40
 
   - id: databricks-gpt-oss-120b
     name: GPT OSS 120B
@@ -284,8 +312,6 @@ models:
       cache_read_mtok: 0.30
       output_mtok: 15.00
 
-  # The separate databricks-kimi-k3-1-pro-fast endpoint has no rate of its own on the pricing page, so it is not listed.
-  # https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
   - id: databricks-kimi-k3-1-pro
     name: Kimi K3.1 Pro
     match:
@@ -299,6 +325,20 @@ models:
       input_mtok: 2.00
       cache_read_mtok: 0.20
       output_mtok: 10.00
+
+  - id: databricks-kimi-k3-1-pro-fast
+    name: Kimi K3.1 Pro Fast
+    match:
+      or:
+        - equals: databricks-kimi-k3-1-pro-fast
+        - equals: system.ai.kimi-k3-1-pro-fast
+    context_window: 1048576
+    prices_checked: 2026-12-31
+    price_comments: 57.143 input, 285.714 output and 5.714 cache-read DBU per 1M tokens.
+    prices:
+      input_mtok: 4.00
+      cache_read_mtok: 0.40
+      output_mtok: 20.00
 
   - id: databricks-llama-4-maverick
     name: Llama 4 Maverick

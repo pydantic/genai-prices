@@ -263,7 +263,8 @@ class ModelPrice(_Model):
     # A zero rate makes writes free, while an omitted rate falls back to input pricing.
     cache_write_mtok: Annotated[DollarAmount, Ge(0)] | TieredPrices | None = None
     """price in USD per million tokens written to the cache"""
-    cache_read_mtok: DollarPrice | TieredPrices | None = None
+    # The same holds for a free cache read.
+    cache_read_mtok: Annotated[DollarAmount, Ge(0)] | TieredPrices | None = None
     """price in USD per million tokens read from the cache"""
 
     output_mtok: DollarPrice | TieredPrices | None = None

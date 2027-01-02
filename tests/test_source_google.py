@@ -290,6 +290,54 @@ def test_google_skips_a_model_whose_prices_it_cannot_read(
     )
 
 
+SEARCH_QUERIES = '5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries'
+DAILY_CAP = (
+    ' (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).'
+)
+
+
+@pytest.mark.parametrize('kind', ['', ' for text and image-based grounding'])
+def test_google_reads_a_search_price_per_query(kind: str) -> None:
+    rows = (
+        f'| Input price | Free | $1.00 |\n| Grounding with Google Search* | Free | {SEARCH_QUERIES}{kind}{DAILY_CAP} |'
+    )
+
+    [model] = source_google.parse_pricing_markdown(section('Query', '[`gemini-query-x`](https://x)', rows), today=TODAY)
+    assert model.prices == price(input_mtok=Decimal('1'), web_searches_kcount=Decimal('14'))
+
+
+def test_google_reads_cache_rates_by_modality_and_a_video_frame_rate() -> None:
+    rows = (
+        '| Input price | Free | $0.75 (text) $3.00 or $0.005/min (audio) $1.00 or ~$0.015/min (image/video at 1 FPS) |\n'
+        '| Context caching price | Free | $0.0375 (text) $0.15 (audio) $0.05 (image/video) '
+        'Implicit caching only (95% discount; explicit caching is not supported). |'
+    )
+
+    [model] = source_google.parse_pricing_markdown(section('Live', '[`gemini-live-y`](https://x)', rows), today=TODAY)
+    assert model.prices == price(
+        input_mtok=Decimal('0.75'),
+        input_audio_mtok=Decimal('3'),
+        input_image_mtok=Decimal('1'),
+        input_video_mtok=Decimal('1'),
+        cache_read_mtok=Decimal('0.0375'),
+        cache_audio_read_mtok=Decimal('0.15'),
+        cache_image_read_mtok=Decimal('0.05'),
+        cache_video_read_mtok=Decimal('0.05'),
+    )
+
+
+def test_google_takes_token_rates_from_the_prose_around_a_per_image_table() -> None:
+    markdown = section(
+        'Image',
+        '[`gemini-image-y`](https://x)',
+        '| Input price | Free | $0.30 (text / image) |\n| Output price | Free | $0.039 per image* |',
+    ).replace('Standard\n', 'Text output is priced at $2.50 per 1M tokens ($1.25 for Batch).\n\nStandard\n')
+    markdown += '* Image output is priced at $30 per 1,000,000 tokens. Images consume 1290 tokens.\n'
+
+    [model] = source_google.parse_pricing_markdown(markdown, today=TODAY)
+    assert model.prices == price(input_mtok=Decimal('0.3'), output_mtok=Decimal('2.5'), output_image_mtok=Decimal('30'))
+
+
 def test_google_reads_a_modality_list_with_a_serial_comma() -> None:
     markdown = section('Tri', '[`gemini-tri-x`](https://x)', '| Input price | Free | $0.30 (text, image, and video) |')
 
@@ -381,6 +429,6 @@ def test_google_main_fetches_recorded_pricing_page(
 
     out = capsys.readouterr().out.splitlines()
     assert 'Google: skipped gemini-3.5-transcribe, it is not in google.yml yet; add it by hand' in out
-    assert out[-1] == 'Google prices updated: 0 added, 20 updated'
+    assert out[-1] == 'Google prices updated: 0 added, 21 updated'
     record = ProviderYaml(provider_path).provider.find_model('gemini-3.1-pro-preview')
     assert record is not None and record.prices_checked == RECORDED

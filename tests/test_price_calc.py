@@ -488,6 +488,67 @@ def test_cursor_grok_4_7_long_context_prices(model_ref: str, input_tokens: int, 
     assert price.model.context_window == 500_000
 
 
+@pytest.mark.parametrize(
+    ('provider_id', 'model_ref', 'input_tokens', 'expected_total_price'),
+    [
+        # xAI bills a prompt of exactly 256k tokens at the long-context rates.
+        ('x-ai', 'grok-5-beta', 255_999, Decimal('3.165999')),
+        ('x-ai', 'x-ai/grok-5-beta', 256_000, Decimal('6.332')),
+        # Cursor bills it at the standard rates.
+        ('cursor', 'grok-5-beta', 256_000, Decimal('3.166')),
+        ('cursor', 'grok-5-beta', 256_001, Decimal('6.332002')),
+    ],
+)
+def test_grok_5_beta_long_context_prices(
+    provider_id: str, model_ref: str, input_tokens: int, expected_total_price: Decimal
+) -> None:
+    price = calc_price(
+        Usage(input_tokens=input_tokens, cache_read_tokens=100_000, output_tokens=1_000_000),
+        model_ref=model_ref,
+        provider_id=provider_id,
+        genai_request_timestamp=PRICES_AS_OF,
+    )
+
+    assert price.model.id == 'grok-5-beta'
+    assert price.total_price == expected_total_price
+    assert price.model.context_window == 576_000
+
+
+@pytest.mark.parametrize(
+    ('model_ref', 'timestamp', 'expected_total_price'),
+    [
+        ('kimi-k3p2-flash-flex', datetime(2027, 1, 31, tzinfo=UTC), Decimal('0.75')),
+        ('kimi-k3p2-flash-flex', datetime(2027, 2, 1, tzinfo=UTC), Decimal('0.753')),
+        ('deepseek-v4p1-flash-1214-flex', PRICES_AS_OF, Decimal('0.675')),
+    ],
+)
+def test_fireworks_flex_free_cached_input(model_ref: str, timestamp: datetime, expected_total_price: Decimal) -> None:
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref=f'accounts/fireworks/routers/{model_ref}',
+        provider_id='fireworks',
+        genai_request_timestamp=timestamp,
+    )
+
+    assert price.model.id == model_ref
+    assert price.total_price == expected_total_price
+
+
+@pytest.mark.parametrize(
+    ('hour', 'expected_total_price'),
+    [(0, '0.753'), (1, '1.506'), (4, '0.753'), (6, '1.506'), (10, '0.753')],
+)
+def test_minimax_deepseek_flash_peak_prices(hour: int, expected_total_price: str) -> None:
+    price = calc_price(
+        Usage(input_tokens=2_000_000, cache_read_tokens=1_000_000, output_tokens=1_000_000),
+        model_ref='DeepSeek-Flash',
+        provider_id='minimax',
+        genai_request_timestamp=PRICES_AS_OF.replace(hour=hour),
+    )
+
+    assert price.total_price == Decimal(expected_total_price)
+
+
 def test_cursor_provider_inference():
     composer_price = calc_price(
         Usage(input_tokens=1), model_ref='composer-2.5[fast=true]', genai_request_timestamp=PRICES_AS_OF

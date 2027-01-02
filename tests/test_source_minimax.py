@@ -6,10 +6,10 @@ from decimal import Decimal
 import pytest
 
 from prices import source_minimax
-from prices.prices_types import ClauseEquals, ClauseOr, ModelPrice, Tier, TieredPrices
+from prices.prices_types import ClauseEquals, ClauseOr, ModelPrice, Provider, Tier, TieredPrices
 from prices.update import ProviderYaml
 
-from .fixtures import ProviderSnapshot
+from .fixtures import IMPORT_TIME, ProviderSnapshot
 
 M3_HEADER = (
     '| **Model** | **Input** \\$ / M tokens | **Output** \\$ / M tokens | **Prompt caching Read** \\$ / M tokens |\n'
@@ -213,6 +213,78 @@ def test_minimax_keeps_a_model_listed_more_than_once_unchanged(
     )
 
 
+PEAK_ROW = '| **DeepSeek-Flash** (Peak) | \\$0.30 | \\$1.20 | \\$0.006 |\n'
+OFF_PEAK_ROW = '| **DeepSeek-Flash** (Off-peak) | \\$0.15 | \\$0.60 | \\$0.003 |\n'
+PEAK_NOTE = (
+    'MiniMax: kept DeepSeek-Flash unchanged, minimax.yml does not record its peak and off-peak rates; '
+    'update it by hand\n'
+)
+
+
+def deepseek_flash_provider(peak_input: float, off_peak_first: bool = True) -> Provider:
+    peak = {'input_mtok': peak_input, 'cache_read_mtok': 0.006, 'output_mtok': 1.2}
+    prices = [
+        {'prices': {'input_mtok': 0.15, 'cache_read_mtok': 0.003, 'output_mtok': 0.6}},
+        {'constraint': {'start_time': '01:00:00Z', 'end_time': '04:00:00Z'}, 'prices': peak},
+        {'constraint': {'start_time': '06:00:00Z', 'end_time': '10:00:00Z'}, 'prices': peak},
+    ]
+    model = {
+        'id': 'DeepSeek-Flash',
+        'match': {'equals': 'DeepSeek-Flash'},
+        'prices': prices if off_peak_first else prices[::-1],
+    }
+    return Provider.model_validate({'id': 'minimax', 'name': 'MiniMax', 'api_pattern': 'x', 'models': [model]})
+
+
+def test_minimax_updates_only_the_check_date_of_recorded_peak_rates(
+    monkeypatch: pytest.MonkeyPatch, provider_snapshot: ProviderSnapshot, capsys: pytest.CaptureFixture[str]
+) -> None:
+    provider_path = provider_snapshot('minimax.yml')
+    provider_yaml = ProviderYaml(provider_path)
+    recorded = deepseek_flash_provider(0.3).models[0].model_copy(update={'prices_checked': date(2026, 1, 1)})
+    provider_yaml.add_model(recorded)
+    provider_yaml.save()
+    pricing = page(M3_HEADER + PEAK_ROW + OFF_PEAK_ROW + '\n' + FLAT_HEADER + M27_ROW)
+    monkeypatch.setattr(
+        source_minimax, 'get_markdown', {source_minimax.PRICING_URL: pricing, source_minimax.MODELS_URL: ''}.get
+    )
+
+    source_minimax.main(provider_path)
+
+    updated = ProviderYaml(provider_path).provider.find_model('DeepSeek-Flash')
+    assert updated is not None
+    assert updated.prices == recorded.prices
+    assert updated.prices_checked == IMPORT_TIME.date()
+    assert capsys.readouterr().out == 'MiniMax prices updated: 0 added, 2 updated\n'
+
+
+@pytest.mark.parametrize(
+    ('rows', 'provider', 'note'),
+    [
+        (PEAK_ROW + OFF_PEAK_ROW, deepseek_flash_provider(0.2), PEAK_NOTE),
+        (PEAK_ROW, deepseek_flash_provider(0.3), PEAK_NOTE),
+        (PEAK_ROW + OFF_PEAK_ROW, deepseek_flash_provider(0.3, off_peak_first=False), PEAK_NOTE),
+        (PEAK_ROW + OFF_PEAK_ROW, None, PEAK_NOTE),
+        (
+            PEAK_ROW * 2 + OFF_PEAK_ROW,
+            deepseek_flash_provider(0.3),
+            'MiniMax: skipped a row it cannot read for DeepSeek-Flash; update it by hand. '
+            'Unexpected MiniMax pricing row: **DeepSeek-Flash** (Peak)\n',
+        ),
+        (
+            PEAK_ROW + OFF_PEAK_ROW.replace(' (Off-peak)', ''),
+            deepseek_flash_provider(0.3),
+            'MiniMax: kept DeepSeek-Flash unchanged, the pricing page lists it more than once; update it by hand\n',
+        ),
+    ],
+)
+def test_minimax_notes_peak_rates_that_minimax_yml_does_not_record(
+    rows: str, provider: Provider | None, note: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert source_minimax.parse_pricing_markdown(page(M3_HEADER + rows), provider=provider) == []
+    assert capsys.readouterr().out == note
+
+
 @pytest.mark.parametrize(
     ('legacy', 'notes'),
     [
@@ -315,14 +387,7 @@ def test_minimax_main_fetches_recorded_pricing_page(
 
     source_minimax.main(provider_path)
 
-    note = (
-        'MiniMax: skipped a row it cannot read for DeepSeek-Flash; update it by hand. Unexpected MiniMax pricing row: '
-    )
-    assert capsys.readouterr().out == (
-        f'{note}**DeepSeek-Flash** (Peak)\n'
-        f'{note}**DeepSeek-Flash** (Off-peak)\n'
-        'MiniMax prices updated: 2 added, 2 updated\n'
-    )
+    assert capsys.readouterr().out == f'{PEAK_NOTE}MiniMax prices updated: 2 added, 2 updated\n'
     highspeed = ProviderYaml(provider_path).provider.find_model('MiniMax-M4-Highspeed')
     assert highspeed is not None
     assert highspeed.context_window == 1_000_000

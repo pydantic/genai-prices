@@ -14,7 +14,7 @@ TABLE = (
     '<h2>Foundation Model Serving DBU rates</h2><h3>Pay Per Token</h3><table><thead><tr><th>Model</th>'
     '<th>Pay Per Token (DBU Per 1M Tokens)</th></tr></thead><tbody>'
     '<tr><td>Kimi K3 ⌖</td><td style="text-align:right;">42.857</td><td>214.286</td><td>4.286</td></tr>'
-    '<tr><td>GLM-5.2, 5.3</td><td>20.000</td><td>62.857</td><td>3.714</td></tr>'
+    '<tr><td>GLM-5.2, 5.3, 5.4</td><td>20.000</td><td>62.857</td><td>3.714</td></tr>'
     '<tr><td>BGE Large</td><td>1.429</td><td>-</td><td>-</td></tr>'
     '<tr><td>Brand New Model</td><td>1.000</td><td>2.000</td><td>-</td></tr>'
     '</tbody></table><h3>Priority Pay Per Token</h3><table><tbody>'
@@ -55,6 +55,9 @@ def test_databricks_converts_dbu_rates_to_usd(capsys: pytest.CaptureFixture[str]
         'databricks-glm-5-3': ModelPrice(
             input_mtok=Decimal('1.400'), output_mtok=Decimal('4.400'), cache_read_mtok=Decimal('0.260')
         ),
+        'databricks-glm-5-4': ModelPrice(
+            input_mtok=Decimal('1.400'), output_mtok=Decimal('4.400'), cache_read_mtok=Decimal('0.260')
+        ),
         'databricks-bge-large-en': ModelPrice(input_mtok=Decimal('0.100')),
     }
     assert [model.id for model in models if model.match.is_match('system.ai.glm-5-3')] == ['databricks-glm-5-3']
@@ -81,7 +84,7 @@ def test_databricks_rejects_an_unexpected_pricing_table(data: dict[str, Any], er
         (
             page_data(TABLE.replace('<td>-</td><td>-</td>', '<td>-</td>')),
             'Unexpected Databricks pricing row',
-            ['databricks-kimi-k3', 'databricks-glm-5-2', 'databricks-glm-5-3'],
+            ['databricks-kimi-k3', 'databricks-glm-5-2', 'databricks-glm-5-3', 'databricks-glm-5-4'],
         ),
         (
             page_data(TABLE.replace('20.000', '20 DBU')),

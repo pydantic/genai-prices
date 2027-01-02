@@ -271,6 +271,42 @@ fn databricks_provider_selection() {
 }
 
 #[test]
+fn grok_5_beta_long_context() {
+    for (provider_id, input_tokens, want) in [
+        ("x-ai", 255_999.0, 3.165_999),
+        ("x-ai", 256_000.0, 6.332),
+        ("cursor", 256_000.0, 3.166),
+        ("cursor", 256_001.0, 6.332_002),
+    ] {
+        let counts = usage([
+            (UsageKey::INPUT_TOKENS, input_tokens),
+            (UsageKey::CACHE_READ_TOKENS, 100_000.0),
+            (UsageKey::OUTPUT_TOKENS, 1_000_000.0),
+        ]);
+        let request =
+            PriceRequest::new("grok-5-beta", &counts).with_provider_id(provider_id).with_timestamp(prices_as_of());
+        let price = genai_prices::calculate(&request).unwrap();
+        assert_close(price.total_price, want, 1e-9);
+    }
+}
+
+#[test]
+fn fireworks_flex_free_cached_input() {
+    let counts = usage([
+        (UsageKey::INPUT_TOKENS, 2_000_000.0),
+        (UsageKey::CACHE_READ_TOKENS, 1_000_000.0),
+        (UsageKey::OUTPUT_TOKENS, 1_000_000.0),
+    ]);
+    for (timestamp, want) in [(date(2027, 1, 31), 0.75), (date(2027, 2, 1), 0.753)] {
+        let request = PriceRequest::new("accounts/fireworks/routers/kimi-k3p2-flash-flex", &counts)
+            .with_provider_id("fireworks")
+            .with_timestamp(timestamp);
+        let price = genai_prices::calculate(&request).unwrap();
+        assert_close(price.total_price, want, 1e-9);
+    }
+}
+
+#[test]
 fn aws_nova_free_cache_writes() {
     let counts = usage([
         (UsageKey::INPUT_TOKENS, 6_000.0),
